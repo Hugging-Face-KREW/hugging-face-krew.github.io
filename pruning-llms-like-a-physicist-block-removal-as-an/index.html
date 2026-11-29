@@ -209,7 +209,7 @@
                 <!-- End Categories -->
                 
                 <!-- Post Title -->
-				<h1 class="posttitle">물리학자처럼 LLM 가지치기하기: 블록 제거를 Ising 최적화 문제로 보기</h1>
+				<h1 class="posttitle" id="물리학자처럼-llm-가지치기하기-블록-제거를-ising-최적화-문제로-보기">물리학자처럼 LLM 가지치기하기: 블록 제거를 Ising 최적화 문제로 보기</h1>
                 
 			</div>
 
@@ -243,7 +243,7 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-<h1 id="물리학자처럼-llm-가지치기하기-블록-제거를-ising-최적화-문제로-보기">물리학자처럼 LLM 가지치기하기: 블록 제거를 Ising 최적화 문제로 보기</h1>
+
 
 <p>대규모 언어 모델을 더 빠르게 만드는 가장 저렴한 방법 중 하나는 동시에 가장 투박한 방법이기도 합니다. 바로 transformer 블록 전체를 삭제하는 것입니다. 모델이 실제로 더 짧아지기 때문에 <a href="https://huggingface.co/papers/2602.00161">block removal</a>(depth pruning이라고도 함)는 메모리 절감 효과에 더해 예측 가능한 추론 속도 향상을 제공하며, 양자화(quantization), 저랭크 압축 및 기타 기법과도 깔끔하게 결합됩니다. 어려운 부분은 어떤 블록을 제거할지 결정하는 것입니다. 잘못된 블록을 제거하면 모델이 무너지고, 어떤 블록 하나를 제거했을 때의 효과는 함께 제거하는 다른 블록에 따라 달라지므로 선택들이 서로 상호작용합니다. 따라서 이는 순위 매기기 문제가 아니라 조합 문제이며, 상호작용하는 이진 변수를 가진 조합 문제는 바로 스핀 시스템의 물리학으로 설명하기에 적합한 문제입니다.</p>
 

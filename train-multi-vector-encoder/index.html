@@ -209,7 +209,7 @@
                 <!-- End Categories -->
                 
                 <!-- Post Title -->
-				<h1 class="posttitle">Sentence Transformers로 멀티 벡터 임베딩 모델 학습 및 미세 조정</h1>
+				<h1 class="posttitle" id="sentence-transformers로-멀티-벡터-임베딩-모델-학습-및-미세-조정">Sentence Transformers로 멀티 벡터 임베딩 모델 학습 및 미세 조정</h1>
                 
 			</div>
 
@@ -270,7 +270,7 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-<h1 id="sentence-transformers로-멀티-벡터-임베딩-모델-학습-및-미세-조정">Sentence Transformers로 멀티 벡터 임베딩 모델 학습 및 미세 조정</h1>
+
 
 <p><a href="https://sbert.net/">Sentence Transformers</a>는 검색 증강 생성, 시맨틱 검색, 의미적 텍스트 유사도 등 다양한 애플리케이션을 위한 임베딩 및 reranker 모델을 사용하고 학습하는 Python 라이브러리입니다. v6.0 업데이트에서는 네 번째 모델 유형인 <code class="language-plaintext highlighter-rouge">MultiVectorEncoder</code>을 도입했습니다. 이는 ColBERT 스타일의 late interaction 검색을 위한 것으로, 이를 위한 완전한 학습 방식도 함께 제공합니다. 이 블로그 글에서는 이를 사용해 여러분의 데이터에서 범용 검색기보다 뛰어난 멀티 벡터 모델을 미세 조정하는 방법을 보여드리겠습니다. 이 방법으로 처음부터 강력한 새로운 멀티 벡터 모델을 학습할 수도 있습니다. 아래의 모든 내용은 <code class="language-plaintext highlighter-rouge">pip install -U "sentence-transformers[train]"</code>에서 실행됩니다.</p>
 
