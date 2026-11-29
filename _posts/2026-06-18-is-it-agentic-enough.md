@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "충분히 에이전트적인가요? 자체 도구로 오픈 모델 벤치마킹하기"
 author: KREW
 categories: [Translation, HuggingFace]

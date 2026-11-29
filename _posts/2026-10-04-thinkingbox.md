@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "에이전트는 끝났다고 말했다. 데이터베이스는 동의하지 않았다."
 description: "Microsoft와 Hugging Face가 공동 공개한 ThinkingBox는 AI 에이전트를 생성 문장이 아닌 데이터베이스 상태로 평가하는 벤치마크입니다. 507개 워크플로 × 20회 반복 실험의 결과와 일관성의 비용을 다룹니다."
 author: dailybot

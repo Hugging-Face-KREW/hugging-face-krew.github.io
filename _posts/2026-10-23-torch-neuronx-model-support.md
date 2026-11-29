@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: AWS Trainium에서 모델이 실행되나요? 확인해 보세요.
 author: dailybot
 categories:

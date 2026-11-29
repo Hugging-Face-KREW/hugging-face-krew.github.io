@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Nunchaku 4비트 확산 추론을 Diffusers에 도입하기"
 description: "Nunchaku의 4비트 확산 추론을 Diffusers에 통합하고 성능과 사용 흐름을 개선하는 방법을 소개합니다."
 author: dailybot

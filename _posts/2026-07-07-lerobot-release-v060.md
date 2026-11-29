@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "LeRobot v0.6.0: 상상하고, 평가하고, 개선하기"
 author: KREW
 categories: [Translation, HuggingFace]

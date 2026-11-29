@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "물리학자처럼 LLM 가지치기하기: 블록 제거를 Ising 최적화 문제로 보기"
 description: "트랜스포머 블록 전체를 삭제하는 가지치기를 Ising 최적화 문제로 바꿔, Llama-3.3-70B-Instruct 50% 압축에서 MMLU를 경쟁 방법보다 거의 23점 높게 유지하는 방법을 소개합니다."
 author: dailybot

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Project ProtoStar 발표: 공공 자금으로 수행된 과학을 AI-ready하게 만들기"
 author: dailybot
 categories: [Translation, HuggingFace]

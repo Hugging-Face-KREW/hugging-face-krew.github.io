@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Beyond LoRA: 가장 인기 있는 미세조정 기법을 이길 수 있을까?"
 author: KREW
 categories: [Translation, HuggingFace]

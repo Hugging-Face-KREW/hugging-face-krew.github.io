@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: 'NVIDIA Nemotron 3.5 Transcribe and Granary v2: 프롬프트로 지시하고 조정할 수 있는 지능형 다국어
   전사'
 author: dailybot

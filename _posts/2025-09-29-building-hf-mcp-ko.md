@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Hugging Face MCP 서버 구축기"
 author: hyeonseo
 categories: [MCP]

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "음성 인식에서 벤치마크 최적화 측정"
 author: dailybot
 categories: [Translation, HuggingFace]

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Hugging Face의 Le Chonk 소개: Mistral Large 4"
 description: "Mistral의 멀티모달 다국어 MoE 모델 Mistral Large 4(Le Chonk)의 아키텍처, 사이버 보안·코딩 벤치마크, Transformers·vLLM·llama.cpp·TRL 활용법을 한국어로 소개합니다."
 author: dailybot

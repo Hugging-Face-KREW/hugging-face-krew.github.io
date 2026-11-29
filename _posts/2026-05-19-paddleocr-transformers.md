@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "PaddleOCR 3.5: Transformers 백엔드를 활용한 OCR 및 문서 파싱 작업 실행"
 author: KREW
 categories: [Translation, HuggingFace]

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "IBM Granite 시계열 모델을 활용한 앙상블 예측"
 author: dailybot
 categories: [Translation, HuggingFace]

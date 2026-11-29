@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "ICML에서 2,200편의 논문 재현으로 배운 것"
 description: "ICML 2026 논문 2,226편을 커뮤니티 코딩 에이전트로 재현한 해커톤에서 배운 점 — 검증된 주장, 반증된 주장, 그리고 인간 심사자의 역할을 소개합니다."
 author: dailybot

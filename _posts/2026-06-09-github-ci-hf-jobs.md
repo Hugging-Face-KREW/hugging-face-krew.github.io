@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "GitHub CI를 Hugging Face Jobs로 마이그레이션"
 author: KREW
 categories: [Translation, HuggingFace]

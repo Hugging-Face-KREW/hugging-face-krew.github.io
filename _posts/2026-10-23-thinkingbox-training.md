@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "데이터베이스 채점을 RL 보상으로 전환하기: ThinkingBox를 활용한 에이전트 사후 학습"
 author: dailybot
 categories: [Translation, HuggingFace]

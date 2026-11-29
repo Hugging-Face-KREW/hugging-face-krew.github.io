@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "에이전트 리더보드: 다중 도메인 시나리오에서의 AI 에이전트 평가"
 author: Jimin
 categories: [Agent]

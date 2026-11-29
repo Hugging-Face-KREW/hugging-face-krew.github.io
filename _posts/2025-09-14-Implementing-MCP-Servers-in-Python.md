@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Python으로 구현하는 MCP 서버: Gradio를 활용한 AI 쇼핑 어시스턴트"
 author: sohyun
 categories: [MCP, Gradio]

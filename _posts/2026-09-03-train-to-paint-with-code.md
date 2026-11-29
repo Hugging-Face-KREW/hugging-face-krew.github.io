@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "TRL과 OpenEnv로 수채화를 그리는 코딩 모델 학습하기"
 author: dailybot
 categories: [Translation, HuggingFace]

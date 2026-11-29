@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "UK AISI와 EvalEval이 벤치마크 결과의 재현성을 높이는 방법"
 description: "UK AI Security Institute(AISI)가 EvalEval의 인프라를 활용해 HealthBench 등 5개 벤치마크의 검증된 평가 결과를 Evaluation Cards로 공개합니다. 벤치마크 결과의 재현성을 높이는 공유 보고 스키마 Every Eval Ever와 이번 협력의 내용을 소개합니다."
 author: dailybot

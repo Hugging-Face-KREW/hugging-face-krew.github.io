@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "에이전트 기반 리소스 탐색: 에이전트에게 도구·스킬·다른 에이전트 검색을 맡기다"
 author: KREW
 categories: [Translation, HuggingFace]

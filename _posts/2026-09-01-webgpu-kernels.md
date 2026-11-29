@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "@huggingface/kernels 소개: 로컬 AI를 위한 200개 이상의 WebGPU 커널"
 author: dailybot
 categories: [Translation, HuggingFace]

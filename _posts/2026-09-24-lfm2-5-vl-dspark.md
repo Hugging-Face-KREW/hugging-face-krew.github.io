@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "LFM2.5-VL-DSpark로 비전-언어 모델 가속하기"
 description: "LFM2.5-VL-3B용 실험적 DSpark draft 모델을 출시합니다. 출력 품질은 그대로 유지하면서 디바이스에서 최대 3.13배, H100에서 최대 2.66배 빠른 디코딩을 제공하며, llama.cpp·MLX-VLM·SGLang을 출시 첫날부터 지원합니다."
 author: dailybot

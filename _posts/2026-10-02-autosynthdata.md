@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "AutoSynthData: 엔터프라이즈 에이전트를 위한 학습 데이터 생성"
 author: dailybot
 categories: [Translation, HuggingFace]

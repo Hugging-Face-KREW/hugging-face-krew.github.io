@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: 'StateBench: 긴 문서에서 언어 모델이 상태 변화를 추적하는 방식 테스트'
 author: dailybot
 categories:

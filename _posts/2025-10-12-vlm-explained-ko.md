@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "비전 언어 모델 쉽게 이해하기"
 author: woojun
 categories: [Multimodal]

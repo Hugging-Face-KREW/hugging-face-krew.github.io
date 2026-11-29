@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "에이전트가 작업을 해냈다. 다시 해낼 수 있을까?"
 description: "에이전트는 평균 77.4% 성공해도 5번 모두 성공하는 작업은 53.0%에 불과합니다. ALTK-Evolve의 일관성 가이드라인과 Consistency Analyzer로 평균 정확도를 잃지 않고 일관성 격차를 절반으로 줄이는 방법을 소개합니다."
 author: dailybot

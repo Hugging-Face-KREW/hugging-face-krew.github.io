@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Transformers.js에서 제안된 Cross-Origin Storage API 실험하기"
 author: KREW
 categories: [Translation, HuggingFace]

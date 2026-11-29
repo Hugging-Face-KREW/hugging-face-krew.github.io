@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Math-Verify로 Open LLM 리더보드 바로잡기"
 author: Jimin
 categories: [LLM, leaderboard]

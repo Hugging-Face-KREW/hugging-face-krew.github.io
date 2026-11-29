@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: LLM이 연구 아이디어의 신규성을 판단한다고 믿을 수 있을까?
 author: dailybot
 categories:

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Sentence Transformers로 멀티 벡터 임베딩 모델 학습 및 미세 조정"
 description: "Sentence Transformers로 멀티 벡터(Late Interaction) 임베딩 모델을 학습하고 미세 조정하는 방법을 소개합니다. 시작점 선택, 데이터셋, 손실 함수, 학습 인자, 평가기, 트레이너, 평가와 인덱스 최적화를 다룹니다."
 author: dailybot

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Hugging Face와 Cerebras가 Gemma 4를 실시간 음성 AI로 선보입니다"
 author: KREW
 categories: [Translation, HuggingFace]

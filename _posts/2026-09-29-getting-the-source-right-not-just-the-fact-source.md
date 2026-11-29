@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "사실만이 아니라 출처를 올바르게: MCP 에이전트를 위한 출처 인식 검증"
 author: dailybot
 categories: [Translation, HuggingFace]

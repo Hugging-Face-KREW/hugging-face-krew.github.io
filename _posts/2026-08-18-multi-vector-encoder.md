@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "멀티 벡터 (Late Interaction) 임베딩 모델과 Sentence Transformers"
 description: "Sentence Transformers v6.0의 멀티 벡터(Late Interaction) 임베딩 모델 사용법을 소개합니다. MaxSim 연산자, 체크포인트 로딩, 인코딩과 점수 산정, 검색 스택 연동, 시각·오디오·비디오 문서 검색, 인덱싱과 토큰 풀링을 다룹니다."
 author: dailybot

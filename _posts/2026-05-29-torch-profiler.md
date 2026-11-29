@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "PyTorch에서의 프로파일링(Part 1): torch.profiler에 대한 초보자 가이드"
 author: KREW
 categories: [Translation, HuggingFace]

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "오픈 소스 커뮤니티가 에이전틱 RL을 위한 OpenEnv에 힘을 싣다"
 author: KREW
 categories: [Translation, HuggingFace]

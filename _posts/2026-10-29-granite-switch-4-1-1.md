@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: Granite Switch 4.1.1 — 소프트웨어를 업데이트하듯 모델을 업데이트하세요
 description: 'Granite Switch 4.1.1 패치 릴리스: 4.1과 완전히 하위 호환되면서 새로운 다국어 음성 인식 모델과 Decision
   어댑터를 교체해 모델을 소프트웨어처럼 업데이트하는 방법을 소개합니다.'

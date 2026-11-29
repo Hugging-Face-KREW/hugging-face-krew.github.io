@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "🤗 Kernels: 주요 업데이트"
 description: "Hugging Face Kernels의 새 저장소 유형, 보안 강화, CLI 개편, 프레임워크 지원 확대를 소개합니다."
 author: dailybot

@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "tokenizers v1: 인코딩, 디코딩 및 스케일링 성능 측정"
 description: "tokenizers v1은 인코딩을 3~30배 빠르게 만드는 성능 중심의 메이저 버전입니다. 정규식 대신 비트스트림 분할, 단어 캐시, 무할당 병합 루프 등 v1이 v0.23보다 빠른 이유와 벤치마크 방법을 소개합니다."
 author: dailybot

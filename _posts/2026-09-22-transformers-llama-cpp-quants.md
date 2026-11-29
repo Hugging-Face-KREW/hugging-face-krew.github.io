@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "이제 Transformers에서 llama.cpp 양자화 모델을 실행할 수 있습니다"
 description: "Transformers에서 GGUF 모델을 효율적으로 실행하는 방법을 소개합니다. llama.cpp의 ggml 커널 재사용과 generate 오버헤드 감소로 Apple Silicon에서 로컬 추론 성능을 llama.cpp 수준에 가깝게 끌어올린 과정을 설명합니다."
 author: dailybot

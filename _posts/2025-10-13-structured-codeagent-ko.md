@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "CodeAgents + Structure: 액션 실행을 위한 더 좋은 방법"
 author: Jimin
 categories: [Agent]

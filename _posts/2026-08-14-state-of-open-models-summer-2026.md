@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "오픈 모델 현황: 2026년 여름 동향"
 description: "2026년 1~8월 Hugging Face Hub 데이터를 바탕으로 오픈 모델 생태계를 살펴본 보고서입니다. 중국 연구소의 프런티어 규모 확대, 관심과 채택의 괴리, 라이선스, Qwen 파생 생태계, 소형 모델의 실용 계층, 에이전트라는 새로운 사용자를 다룹니다."
 author: dailybot

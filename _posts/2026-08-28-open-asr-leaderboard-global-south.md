@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Open ASR Leaderboard에 최초의 글로벌 사우스 언어가 추가되다"
 author: dailybot
 categories: [Translation, HuggingFace]

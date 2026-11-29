@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "파이썬 Tiny Agents: 약 70줄의 코드로 MCP 기반 에이전트 구현하기"
 author: minju
 categories: [Agent]

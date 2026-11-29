@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "FFASR Leaderboard 소개: 현실 세계에서의 ASR 벤치마크"
 author: KREW
 categories: [Translation, HuggingFace]

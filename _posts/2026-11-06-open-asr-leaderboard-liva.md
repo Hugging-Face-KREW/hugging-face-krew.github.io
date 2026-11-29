@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "이집트 및 나이지리아 영어, Open ASR Leaderboard에 합류"
 author: dailybot
 categories: [Translation, HuggingFace]

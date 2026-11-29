@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "gr.Workflow로 무엇이든 만들기"
 description: "Gradio에 내장된 gr.Workflow로 AI 파이프라인을 노드 그래프로 만들고, REST API로 호출하고, Hugging Face Spaces에 배포하는 방법을 소개합니다. 이미지 편집, 미디어 스튜디오, 병렬 생성, 데이터셋 프로파일링, GPU 실행 예제를 다룹니다."
 author: dailybot

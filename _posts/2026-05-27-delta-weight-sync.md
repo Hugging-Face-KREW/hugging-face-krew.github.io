@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "TRL에서 Hub Bucket으로 1조 매개변수 전송: 델타 가중치 동기화"
 description: "TRL의 Delta Weight Sync가 Hub Bucket을 활용해 대규모 모델 체크포인트를 효율적으로 동기화하는 방법을 설명합니다."
 author: dailybot

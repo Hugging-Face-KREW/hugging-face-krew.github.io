@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Hugging Face 모델 페이지에서 Every Eval Ever 결과 보기"
 author: KREW
 categories: [Translation, HuggingFace]

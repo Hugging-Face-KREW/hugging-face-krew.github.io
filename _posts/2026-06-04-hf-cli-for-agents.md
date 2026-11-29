@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "에이전트에 최적화된 Hub 작업을 위한 hf CLI 설계"
 description: "Hugging Face Hub 작업을 코딩 에이전트에 맞게 단순화한 hf CLI 설계와 벤치마크 결과를 소개합니다."
 author: dailybot

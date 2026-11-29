@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Open TTS Leaderboard: 다국어 Text-to-Speech 및 Voice Cloning을 위한 확장 가능한 평가"
 author: dailybot
 categories: [Translation, HuggingFace]

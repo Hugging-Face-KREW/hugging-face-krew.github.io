@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "네이티브-스피드 vLLM transformers 모델링 백엔드"
 author: KREW
 categories: [Translation, HuggingFace]

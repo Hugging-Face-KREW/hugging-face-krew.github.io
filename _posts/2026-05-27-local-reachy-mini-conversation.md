@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Reachy Mini를 로컬에서 완전히 실행하기"
 author: KREW
 categories: [Translation, HuggingFace]

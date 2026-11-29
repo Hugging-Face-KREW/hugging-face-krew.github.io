@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "파이토치의 프로파일링(3부): 어텐션이 전부다"
 author: KREW
 categories: [Translation, HuggingFace]

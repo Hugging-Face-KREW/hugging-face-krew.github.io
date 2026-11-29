@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Phonon TTS 자세히 살펴보기: 벤치마크를 뛰어넘는 고품질 온디바이스 음성 출시"
 author: dailybot
 categories: [Translation, HuggingFace]

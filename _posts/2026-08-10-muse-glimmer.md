@@ -1,5 +1,6 @@
 ---
 layout: post
+deduplicate_title: true
 title: "Meta가 Muse Glimmer로 돌아왔다: 로컬, 에이전트형, 멀티모달, 그리고 오픈 소스!"
 author: dailybot
 categories: [Translation, HuggingFace]
