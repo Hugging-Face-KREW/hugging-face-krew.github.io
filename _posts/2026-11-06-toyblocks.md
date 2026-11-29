@@ -16,8 +16,7 @@ source_published_at: '2026-11-06T14:00:48+00:00'
 locale: ko
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [ToyBlocks: A controlled
-  world for robot learning and evaluation](https://huggingface.'
+description: "ToyBlocks는 테이블 위 로봇 팔과 블록으로 이뤄진 통제된 시뮬레이션 세계에서 로봇 학습과 평가를 연구하는 프레임워크입니다. 시연 자동 생성부터 공간 일반화, 다단계 계획, Sim-to-real 전이까지 실험 결과를 소개합니다."
 ---
 * TOC
 {:toc}
@@ -36,7 +35,7 @@ Review instructions:
 
 # ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계
 
-💻 [코드](https://github.com/allenai/ToyBlocks) | 📊 [Datasets](httpshttps://huggingface.co/datasets/allenai/toyblocks-data) | 🤖 [모델](https://huggingface.co/collections/allenai/toyblocks) | 📖 [문서](https://allenai.github.io/ToyBlocks/docs/user_guide/index.html)
+💻 [코드](https://github.com/allenai/ToyBlocks) | 📊 [Datasets](https://huggingface.co/datasets/allenai/toyblocks-data) | 🤖 [모델](https://huggingface.co/collections/allenai/toyblocks) | 📖 [문서](https://allenai.github.io/ToyBlocks/docs/user_guide/index.html)
 
 [![ToyBlocks isometric robot illustration](https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg)](https://www.datocms-assets.com/64837/1793826687-david-thumbnail-download-1.jpg)
 
