@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계'
+title: 'ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계'
 author: dailybot
 categories:
 - Translation
