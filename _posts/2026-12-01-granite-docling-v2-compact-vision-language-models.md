@@ -1,21 +1,24 @@
 ---
 layout: post
-title: "Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델"
+title: 'Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델'
 author: dailybot
-categories: [Translation, HuggingFace]
+categories:
+- Translation
+- HuggingFace
 thumbnail: https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/w26nJ_bJx4XwNsIpoSSLJ.png
 image: assets/images/blog/posts/2026-11-30-granite-docling-v2-compact-vision-language-models/thumbnail.png
 authors:
-  - user: ibm-granite
-slug: "granite-docling-v2-compact-vision-language-models"
-source_url: "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
-source_published_date: "2026-11-30"
-source_published_at: "2026-11-30T15:10:01+00:00"
-locale: "ko"
-translation_status: "draft"
-translator: "openai"
+- user: ibm-granite
+slug: granite-docling-v2-compact-vision-language-models
+source_url: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models
+source_published_date: '2026-11-30'
+source_published_at: '2026-11-30T15:10:01+00:00'
+locale: ko
+translation_status: draft
+translator: openai
+description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Granite Docling V2:
+  Compact Vision-Language Models for End-to-End Document Conversion](https://huggingface.'
 ---
-
 * TOC
 {:toc}
 <!--toc-->
