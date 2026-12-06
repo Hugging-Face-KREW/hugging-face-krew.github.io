@@ -1,21 +1,24 @@
 ---
 layout: post
-title: "Ash: 엣지를 위해 구축된 선도적인 Physical AI 모델"
+title: 'Ash: 엣지를 위해 구축된 선도적인 Physical AI 모델'
 author: dailybot
-categories: [Translation, HuggingFace]
+categories:
+- Translation
+- HuggingFace
 thumbnail: https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/qlHcLMa3T031GlcmUkMbY.png
 image: assets/images/blog/posts/2026-12-04-ash-a-compact-robot-model/thumbnail.png
 authors:
-  - user: MultiverseComputingCAI
-slug: "ash-a-compact-robot-model"
-source_url: "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
-source_published_date: "2026-12-04"
-source_published_at: "2026-12-04T15:30:06+00:00"
-locale: "ko"
-translation_status: "draft"
-translator: "openai"
+- user: MultiverseComputingCAI
+slug: ash-a-compact-robot-model
+source_url: https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model
+source_published_date: '2026-12-04'
+source_published_at: '2026-12-04T15:30:06+00:00'
+locale: ko
+translation_status: draft
+translator: openai
+description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Ash: a leading Physical
+  AI model built for the edge](https://huggingface.'
 ---
-
 * TOC
 {:toc}
 <!--toc-->
