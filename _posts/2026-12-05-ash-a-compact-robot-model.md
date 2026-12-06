@@ -47,16 +47,16 @@ Review instructions:
 | MolmoSpaces | 20.5% | 30.8% |   |
 | RoboLab | 30.6% | 41.8% |   |
 | LIBERO-PRO | 53.7% |   | 58.1% |
-| 지연 시간, NVIDIA H200 | 30.2 ms 및 26.1 ms | 17.1 ms | 15.6 ms |
-| 지연 시간, NVIDIA RTX 5080 | 53.6 ms 및 50.7 ms | 25.7 ms | 24.2 ms |
-| 지연 시간, Jetson Orin Nano Super, 8 GB | 실행되지 않음* | 230 ms | 221 ms |
-| 지연 시간, Raspberry Pi 5, 8 GB, INT8 | 16.9 s | 7.1 s (2.4× 빠름) |   |
+| 지연 시간(latency), NVIDIA H200 | 30.2 ms 및 26.1 ms | 17.1 ms | 15.6 ms |
+| 지연 시간(latency), NVIDIA RTX 5080 | 53.6 ms 및 50.7 ms | 25.7 ms | 24.2 ms |
+| 지연 시간(latency), Jetson Orin Nano Super, 8 GB | 실행되지 않음* | 230 ms | 221 ms |
+| 지연 시간(latency), Raspberry Pi 5, 8 GB, INT8 | 16.9 s | 7.1 s (2.4× 빠름) |   |
 | 최대 메모리, NVIDIA H200 | 7.3 GB | 3.6 GB | 3.7 GB |
 | 최대 메모리, NVIDIA RTX 5080 | 7.0 GB | 3.3 GB | 3.4 GB |
 
 * JetPack 6.2.1에서 기본 PyTorch와 TensorRT를 사용하고, 전체 정밀도로 측정했습니다. 자세한 내용은 속도 섹션을 참고하세요.
 
-벤치마크 점수는 두 모델을 직접 실행해 얻은 결과입니다. π0.5의 파라미터 수는 출시된 체크포인트 기준입니다. 지연 시간은 TensorRT를 사용해 측정했으며, 원본에 두 값이 있는 경우 DROID 버전과 LIBERO 버전의 결과입니다.
+벤치마크 점수는 두 모델을 직접 실행해 얻은 결과입니다. π0.5의 파라미터 수는 출시된 체크포인트(checkpoint)에 36억 2천만 개의 파라미터를 포함합니다. 지연 시간은 TensorRT를 사용해 측정했으며, 원본에 두 값이 있는 경우 DROID 버전과 LIBERO 버전의 결과입니다.
 
 ## 로봇은 자신의 모델을 함께 싣고 다닌다 {#section-2}
 
@@ -80,15 +80,15 @@ Review instructions:
 
 - 복원. 전체 크기 모델을 교사로 사용해 압축된 모델을 재학습하고, 교사의 동작을 재현할 때까지 학습합니다.
 
-- 파인튜닝. 이 단계에서 Ash는 단순히 더 작은 복사본을 넘어섭니다. 소형 모델은 학습 비용이 저렴하므로, 원본에서 드러난 약점을 보완하도록 선택한 데이터로 파인튜닝했습니다.
+- 미세 조정. 이 단계에서 Ash는 단순히 더 작은 복사본을 넘어섭니다. 소형 모델은 학습 비용이 저렴하므로, 원본에서 드러난 약점을 보완하도록 선택한 데이터로 미세 조정했습니다.
 
-이 과정을 Physical Intelligence가 공개한 π0.5의 두 버전에서 각각 수행했습니다. DROID 버전은 여러 연구실, 장면, 물체에서 수집한 실제 로봇 데이터로 학습된 범용 모델입니다. LIBERO 버전은 전문 모델로, 하나의 시뮬레이션 테이블탑에서 설정된 40개 작업에 대해 파인튜닝되었습니다. Ash-Droid와 Ash-Libero는 이러한 역할을 물려받았으며, 각각 해당 역할이 시험받는 환경에서 평가했습니다.
+이 과정을 Physical Intelligence가 공개한 π0.5의 두 버전에서 각각 수행했습니다. DROID 버전은 여러 연구실, 장면, 물체에서 수집한 실제 로봇 데이터로 학습된 범용 모델입니다. LIBERO 버전은 전문 모델로, 하나의 시뮬레이션 테이블탑에서 설정된 40개 작업에 대해 미세 조정되었습니다. Ash-Droid와 Ash-Libero는 이러한 역할을 물려받았으며, 각각 해당 역할이 시험받는 환경에서 평가했습니다.
 
 ## Ash-Droid: MolmoSpaces에서 훨씬 더 큰 경쟁 모델을 앞서는 범용 모델 {#section-4}
 
 MolmoSpaces는 Allen Institute for AI가 제공하는 공개 벤치마크로, 모델이 학습 대상으로 삼지 않은 물체와 카메라 시점이 있는 시뮬레이션 주택에 로봇 팔을 배치하고, 집기, 놓기, 열기, 닫기 작업을 수행하도록 합니다.
 
-리더보드는 MolmoSpaces 데이터로 학습한 모델과 그렇지 않은 모델을 구분합니다. Ash-Droid는 MolmoSpaces 데이터를 전혀 보지 않았으므로, 원본 π0.5(`pi05_droid_jointpos`)와 함께 두 번째 그룹에서 경쟁합니다. 우리는 해당 체크포인트를 압축한 뒤, 두 테스트 벤치마크 외부의 DROID 실제 로봇 데이터와 공개 시뮬레이션 데이터로 소형 모델을 파인튜닝했습니다.
+리더보드는 MolmoSpaces 데이터로 학습한 모델과 그렇지 않은 모델을 구분합니다. Ash-Droid는 MolmoSpaces 데이터를 전혀 보지 않았으므로, 원본 π0.5(`pi05_droid_jointpos`)와 함께 두 번째 그룹에서 경쟁합니다. 우리는 해당 체크포인트를 압축한 뒤, 두 테스트 벤치마크 외부의 DROID 실제 로봇 데이터와 공개 시뮬레이션 데이터로 소형 모델을 미세 조정했습니다.
 
 MolmoSpaces, 9개 작업의 평균: Ash-Droid(1.51B 파라미터) 30.8%, 원본 π0.5 DROID(3.62B) 20.5%.
 이는 원본보다 10포인트 높은 수치이며, 크기는 원본의 42%입니다(95% 구간 +9.1~+11.4). 또한 9개 작업 모두에서 앞섰습니다.
@@ -126,7 +126,7 @@ LIBERO-PRO, 20개 제품군의 평균: Ash-Libero(1.46B 파라미터) 58.1%, 원
 
 * 작업 열에서는 목표가 바뀌어도 원본 지시문을 사용하므로, 어떤 모델이든 성공률이 거의 0에 가까울 것으로 예상됩니다.
 
-압축과 복원만으로 원본과 비슷한 성능을 냈고(53.9% 대 53.7%), 작업 변형 데이터로 소형 모델을 파인튜닝하자 58.1%까지 상승했습니다. 향상은 대부분 LIBERO-PRO가 도입한 두 가지 변경 유형에서 나타났습니다. 물체를 옮겼을 때 성공률은 26.9%에서 39.0%로, 환경을 바꿨을 때는 56.5%에서 66.9%로 상승했습니다. 나머지 세 가지 변경 유형에서는 두 모델의 성능이 같았습니다.
+압축과 복원만으로 원본과 비슷한 성능을 냈고(53.9% 대 53.7%), 작업 변형 데이터로 소형 모델을 미세 조정하자 58.1%까지 상승했습니다. 향상은 대부분 LIBERO-PRO가 도입한 두 가지 변경 유형에서 나타났습니다. 물체를 옮겼을 때 성공률은 26.9%에서 39.0%로, 환경을 바꿨을 때는 56.5%에서 66.9%로 상승했습니다. 나머지 세 가지 변경 유형에서는 두 모델의 성능이 같았습니다.
 
 [![Model size against LIBERO-PRO score, with Ash-Libero above the original, OpenVLA, pi0, X-VLA and MolmoAct](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)
 
@@ -162,7 +162,7 @@ NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본�
 
 엣지 보드에서는 양자화 없이 TensorRT를 사용했을 때 두 Ash 모델 모두 초당 약 네 번의 결정을 내립니다. 가속기가 없는 Raspberry Pi 5에서는 원본이 fp32로 실행되지 않습니다. 두 모델에 동일하게 INT8 + SmoothQuant 양자화를 적용하면 Ash-Droid는 결정당 7.1초가 걸리는 반면 원본은 16.9초가 걸립니다. 즉 2.4× 빠르며, 메모리는 원본의 5.3 GB 대비 3.8 GB를 사용합니다.
 
-[![ash_droid_rtx5080_mvc_light](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif)](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif)
+[![ash_droid_rtx5080_mvc_light](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/ jFQ9rKneJpPb_6N3-VWS4.gif)](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif)
 
 그림 5. TensorRT를 사용하는 NVIDIA RTX 5080에서 동일한 206 ms 동안 완료한 결정 수: Ash-Droid 8회, 원본 3.8회.
 
@@ -172,7 +172,7 @@ NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본�
 
 - 공개 벤치마크와 공식 코드. LIBERO-PRO는 500개 에피소드로 구성된 20개 제품군을 포함합니다. MolmoSpaces는 기본 리더보드 화면에서 9개 작업을 제공하며, 작업당 약 1,000개의 에피소드로 구성됩니다: Pick, Pick classic, Pick filament, Pick with randomized cameras, Pick and Place, Next-To, Color, Open and Close. RoboLab은 NVIDIA Isaac Sim에서 120개 조작 작업을 제공하며, 작업당 10개 에피소드를 사용합니다.
 
-- 동일한 조건끼리 비교. MolmoSpaces에서 Ash-Droid는 MolmoSpaces 데이터로 학습하지 않은 모델과만 비교했습니다. 이는 리더보드 자체가 사용하는 구분입니다. 두 Ash 모델은 압축 후 파인튜닝했으며, 사용한 데이터는 모델 카드에 기재되어 있습니다. Ash-Droid와 원본 모두 MolmoSpaces 또는 RoboLab 데이터로 학습하지 않았습니다.
+- 동일한 조건끼리 비교. MolmoSpaces에서 Ash-Droid는 MolmoSpaces 데이터로 학습하지 않은 모델과만 비교했습니다. 이는 리더보드 자체가 사용하는 구분입니다. 두 Ash 모델은 압축 후 미세 조정했으며, 사용한 데이터는 모델 카드에 기재되어 있습니다. Ash-Droid와 원본 모두 MolmoSpaces 또는 RoboLab 데이터로 학습하지 않았습니다.
 
 - 구간과 두 번째 팀. 차이는 95% 구간과 함께 보고합니다. LIBERO-PRO 결과는 Multiverse 내부의 두 번째 팀이 별도의 평가 설정으로 재현했습니다: 58.3% 대 54.0%.
 
@@ -188,7 +188,7 @@ NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본�
 
 ## 무엇을 할 수 있을까요? {#section-9}
 
-Ash는 여러분의 소형 로봇 두뇌입니다. DROID 또는 LIBERO 호환 설정에서 바로 사용하거나, 우리가 테스트한 SO-101과 같은 자체 하드웨어에 맞게 파인튜닝할 수 있습니다. 또한 엣지 GPU에서, 심지어 Raspberry Pi에서도 로컬로 실행할 수 있습니다!
+Ash는 여러분의 소형 로봇 두뇌입니다. DROID 또는 LIBERO 호환 설정에서 바로 사용하거나, 우리가 테스트한 SO-101과 같은 자체 하드웨어에 맞게 미세 조정할 수 있습니다. 또한 엣지 GPU에서, 심지어 Raspberry Pi에서도 로컬로 실행할 수 있습니다!
 
 ## 모델을 찾을 수 있는 곳 {#section-10}
 
