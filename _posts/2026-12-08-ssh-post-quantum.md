@@ -1,21 +1,24 @@
 ---
 layout: post
-title: "Hugging Face Hub의 포스트 퀀텀 SSH"
+title: Hugging Face Hub의 포스트 퀀텀 SSH
 author: dailybot
-categories: [Translation, HuggingFace]
+categories:
+- Translation
+- HuggingFace
 thumbnail: /blog/assets/ssh-post-quantum/thumbnail.png
 image: assets/images/blog/posts/2026-12-08-ssh-post-quantum/thumbnail.png
 authors:
-  - user: XciD
-slug: "ssh-post-quantum"
-source_url: "https://huggingface.co/blog/ssh-post-quantum"
-source_published_date: "2026-12-08"
-source_published_at: "2026-12-08T00:00:00+00:00"
-locale: "ko"
-translation_status: "draft"
-translator: "openai"
+- user: XciD
+slug: ssh-post-quantum
+source_url: https://huggingface.co/blog/ssh-post-quantum
+source_published_date: '2026-12-08'
+source_published_at: '2026-12-08T00:00:00+00:00'
+locale: ko
+translation_status: draft
+translator: openai
+description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Post-quantum SSH on
+  the Hub](https://huggingface.co/blog/ssh-post-quantum)를 한국어로 번역한 글입니다._'
 ---
-
 * TOC
 {:toc}
 <!--toc-->
