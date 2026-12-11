@@ -1,21 +1,24 @@
 ---
 layout: post
-title: "QVAC TranscribePsy2: 더욱 정확한 다국어 음성 인식, 휴대폰부터 GPU까지"
+title: 'QVAC TranscribePsy2: 더욱 정확한 다국어 음성 인식, 휴대폰부터 GPU까지'
 author: dailybot
-categories: [Translation, HuggingFace]
+categories:
+- Translation
+- HuggingFace
 thumbnail: https://cdn-uploads.huggingface.co/production/uploads/6468b319b2321e47d3267049/UlkIoHF8utiV_2uPcieKD.gif
 image: assets/images/blog/posts/2026-12-10-transcribepsy2/thumbnail.gif
 authors:
-  - user: qvac
-slug: "transcribepsy2"
-source_url: "https://huggingface.co/blog/qvac/transcribepsy2"
-source_published_date: "2026-12-10"
-source_published_at: "2026-12-10T09:18:08+00:00"
-locale: "ko"
-translation_status: "draft"
-translator: "openai"
+- user: qvac
+slug: transcribepsy2
+source_url: https://huggingface.co/blog/qvac/transcribepsy2
+source_published_date: '2026-12-10'
+source_published_at: '2026-12-10T09:18:08+00:00'
+locale: ko
+translation_status: draft
+translator: openai
+description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [QVAC TranscribePsy2:
+  More Accurate Multilingual Speech Recognition, from Phone to GPU](https://huggingface.'
 ---
-
 * TOC
 {:toc}
 <!--toc-->
