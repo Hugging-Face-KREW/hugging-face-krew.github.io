@@ -20,6 +20,8 @@ source_published_at: "2026-11-16T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "Hugging Face Inference Providers의 라우터를 OpenRouter로 전환해, Hub의 오픈 웨이트 모델을 Hugging Face 토큰과 동일한 API로 호출할 수 있게 됐습니다. 가격·속도·신뢰성을 기준으로 provider를 고르고 실패 시 다른 provider로 재시도합니다."
+deduplicate_title: true
 ---
 
 * TOC
