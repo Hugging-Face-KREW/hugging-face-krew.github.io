@@ -29,8 +29,8 @@
 <meta property="og:title" content="3D 생성 모델을 위한 결정판 미세 조정 가이드" />
 <meta name="author" content="dailybot" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="이 글은 Hugging Face 블로그의 The Definitive Fine-Tuning Guide for 3D Generation Models를 한국어로 번역한 글입니다." />
-<meta name="twitter:description" property="og:description" content="이 글은 Hugging Face 블로그의 The Definitive Fine-Tuning Guide for 3D Generation Models를 한국어로 번역한 글입니다." />
+<meta name="description" content="TRELLIS.2의 희소 구조와 형태 흐름 DiT에 LoRA를 적용해 3D 자산을 미세 조정하는 전처리와 학습 절차를 안내합니다." />
+<meta name="twitter:description" property="og:description" content="TRELLIS.2의 희소 구조와 형태 흐름 DiT에 LoRA를 적용해 3D 자산을 미세 조정하는 전처리와 학습 절차를 안내합니다." />
 <link rel="canonical" href="https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/" />
 <meta property="og:url" content="https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/" />
 <meta property="og:site_name" content="Hugging Face KREW" />
@@ -42,7 +42,7 @@
 <meta name="twitter:image" content="https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/assets/images/blog/posts/2026-11-12-3d-lora-finetuning/thumbnail.gif" />
 <meta name="twitter:title" content="3D 생성 모델을 위한 결정판 미세 조정 가이드" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"dailybot"},"dateModified":"2026-11-12T00:00:00+09:00","datePublished":"2026-11-12T00:00:00+09:00","description":"이 글은 Hugging Face 블로그의 The Definitive Fine-Tuning Guide for 3D Generation Models를 한국어로 번역한 글입니다.","headline":"3D 생성 모델을 위한 결정판 미세 조정 가이드","image":"https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/assets/images/blog/posts/2026-11-12-3d-lora-finetuning/thumbnail.gif","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-272/assets/images/hfkr_logo.png"},"name":"dailybot"},"url":"https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"dailybot"},"dateModified":"2026-11-12T00:00:00+09:00","datePublished":"2026-11-12T00:00:00+09:00","description":"TRELLIS.2의 희소 구조와 형태 흐름 DiT에 LoRA를 적용해 3D 자산을 미세 조정하는 전처리와 학습 절차를 안내합니다.","headline":"3D 생성 모델을 위한 결정판 미세 조정 가이드","image":"https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/assets/images/blog/posts/2026-11-12-3d-lora-finetuning/thumbnail.gif","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-272/assets/images/hfkr_logo.png"},"name":"dailybot"},"url":"https://huggingface-krew.co/pr-preview/pr-272/3d-lora-finetuning/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -209,7 +209,7 @@
                 <!-- End Categories -->
                 
                 <!-- Post Title -->
-				<h1 class="posttitle">3D 생성 모델을 위한 결정판 미세 조정 가이드</h1>
+				<h1 class="posttitle" id="3d-생성-모델을-위한-결정판-미세-조정-가이드">3D 생성 모델을 위한 결정판 미세 조정 가이드</h1>
                 
 			</div>
 
@@ -233,7 +233,7 @@
           <li><a href="#입력-이미지-인코딩" id="markdown-toc-입력-이미지-인코딩">입력 이미지 인코딩</a></li>
           <li><a href="#희소-구조-생성sparse-structure-flow" id="markdown-toc-희소-구조-생성sparse-structure-flow">희소 구조 생성(Sparse Structure Flow)</a></li>
           <li><a href="#o-voxel-및-structured-latents" id="markdown-toc-o-voxel-및-structured-latents">O-Voxel 및 Structured Latents</a></li>
-          <li><a href="#geometry-generationshape-flow" id="markdown-toc-geometry-generationshape-flow">Geometry Generation(Shape Flow)</a></li>
+          <li><a href="#지오메트리-생성shape-flow" id="markdown-toc-지오메트리-생성shape-flow">지오메트리 생성(Shape Flow)</a></li>
           <li><a href="#재질-생성--메시-생성" id="markdown-toc-재질-생성--메시-생성">재질 생성 + 메시 생성</a></li>
         </ul>
       </li>
@@ -258,9 +258,9 @@
         </ul>
       </li>
       <li><a href="#section-5" id="markdown-toc-section-5">학습 파이프라인 내부</a>        <ul>
-          <li><a href="#latent로-전처리" id="markdown-toc-latent로-전처리">latent로 전처리</a></li>
+          <li><a href="#preprocessing-into-latents" id="markdown-toc-preprocessing-into-latents">latent로 전처리</a></li>
           <li><a href="#lora-어댑터-준비" id="markdown-toc-lora-어댑터-준비">LoRA 어댑터 준비</a></li>
-          <li><a href="#학습" id="markdown-toc-학습">학습</a></li>
+          <li><a href="#training" id="markdown-toc-training">학습</a></li>
           <li><a href="#결과" id="markdown-toc-결과">결과</a></li>
           <li><a href="#" id="markdown-toc-"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/heldout_metrics.png" alt="Heldout Metrics" /></a></li>
         </ul>
@@ -282,12 +282,12 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-<h1 id="3d-생성-모델을-위한-결정판-미세-조정-가이드">3D 생성 모델을 위한 결정판 미세 조정 가이드</h1>
+
 
 <p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/sole_orbit_base_vs_lora.gif" alt="Hero GIF" /></p>
 
 <blockquote>
-  <p>한눈에 보기: 이 블로그에서는 Hugging Face Jobs와 로컬 환경 모두에서 실행할 수 있는, 널리 사용되는 3D 모델 TRELLIS.2를 여러분의 3D 에셋에 맞게 미세 조정할 수 있는 스크립트와 컨테이너를 제공합니다. 미세 조정에 관심이 있다면 몇 가지 인자만으로 <a href="#walkthrough">저희 스크립트를 사용할 수 있으며</a>(데이터셋을 Hugging Face Hub에 업데이트했다고 가정), 직접 수정해 볼 수도 있습니다 <a href="https://github.com/suvadityamuk/trellis2-finetuning">이 저장소에서</a>. 더 자세히 알아보고 싶다면 <a href="#inside-the-training-pipeline">스크립트의 작동 방식</a>을 살펴봅니다. 시작해 보겠습니다!</p>
+  <p>한눈에 보기: 이 블로그에서는 Hugging Face Jobs와 로컬 환경 모두에서 실행할 수 있는, 널리 사용되는 3D 모델 TRELLIS.2를 여러분의 3D 에셋에 맞게 미세 조정할 수 있는 스크립트와 컨테이너를 제공합니다. 미세 조정에 관심이 있다면 몇 가지 인자만으로 <a href="#section-4">저희 스크립트를 사용할 수 있으며</a>(데이터셋을 Hugging Face Hub에 업데이트했다고 가정), 직접 수정해 볼 수도 있습니다 <a href="https://github.com/suvadityamuk/trellis2-finetuning">이 저장소에서</a>. 더 자세히 알아보고 싶다면 <a href="#section-5">스크립트의 작동 방식</a>을 살펴봅니다. 시작해 보겠습니다!</p>
 </blockquote>
 
 <h2 id="section-1">소개</h2>
@@ -354,7 +354,7 @@ Review instructions:
 <p>Structured sparse latent는 TRELLIS에서 유래합니다. 3D 데이터를 sparse tensor에 저장하므로 계산이 더 빨라집니다. 모델은 그리드 voxel의 약 10%만 사용하므로 빈 voxel에 연산을 소비하지 않습니다. 따라서 shape flow DiT와 texture flow DiT는 sparse transformer입니다. sparse-structure flow DiT는 dense transformer입니다.<br />
 <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/ovoxel_sparse.png" alt="O-Voxel" /></p>
 
-<h3 id="geometry-generationshape-flow">Geometry Generation(Shape Flow)</h3>
+<h3 id="지오메트리-생성shape-flow">지오메트리 생성(Shape Flow)</h3>
 
 <p>shape flow DiT는 occupancy grid와 DINOv3 feature token을 사용해 latent를 만듭니다. 또 다른 VAE 디코더가 이 latent를 512 × 512 × 512 해상도의 O-Voxel geometry로 변환합니다.</p>
 
@@ -591,7 +591,7 @@ docker run <span class="nt">--gpus</span> all <span class="nt">--rm</span> <span
 
 <h2 id="section-5">학습 파이프라인 내부</h2>
 
-<h4 id="latent로-전처리">latent로 전처리</h4>
+<h4 id="preprocessing-into-latents">latent로 전처리</h4>
 
 <p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/preprocessing.png" alt="Preprocessing" />
 TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 변환합니다. 이 latent를 저장하므로 이후 실행에서는 메시를 다시 인코딩할 필요가 없습니다.</p>
@@ -679,7 +679,7 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
 
 </code></pre></div></div>
 
-<h4 id="학습">학습</h4>
+<h4 id="training">학습</h4>
 
 <p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/training_loop.png" alt="Training Loop" />
 여기서 objective function은 널리 사용되는 이미지 생성 모델 <a href="https://huggingface.co/collections/stabilityai/stable-diffusion-3">Stable Diffusion 3</a>, <a href="https://huggingface.co/collections/black-forest-labs/flux2">Flux 2</a> 등에서 볼 수 있는 전통적인 rectified flow matching이라는 점에 유의해야 합니다. TRELLIS.2도 pretraining에서 같은 objective를 사용했으므로 미세 조정에 적합합니다. 이론은 flow matching을 다루는 <a href="https://huggingface.co/spaces/ariG23498/flow-matching">이 블로그</a>를 참고하세요.</p>
@@ -894,7 +894,7 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
           <li><a href="#입력-이미지-인코딩" id="markdown-toc-입력-이미지-인코딩">입력 이미지 인코딩</a></li>
           <li><a href="#희소-구조-생성sparse-structure-flow" id="markdown-toc-희소-구조-생성sparse-structure-flow">희소 구조 생성(Sparse Structure Flow)</a></li>
           <li><a href="#o-voxel-및-structured-latents" id="markdown-toc-o-voxel-및-structured-latents">O-Voxel 및 Structured Latents</a></li>
-          <li><a href="#geometry-generationshape-flow" id="markdown-toc-geometry-generationshape-flow">Geometry Generation(Shape Flow)</a></li>
+          <li><a href="#지오메트리-생성shape-flow" id="markdown-toc-지오메트리-생성shape-flow">지오메트리 생성(Shape Flow)</a></li>
           <li><a href="#재질-생성--메시-생성" id="markdown-toc-재질-생성--메시-생성">재질 생성 + 메시 생성</a></li>
         </ul>
       </li>
@@ -919,9 +919,9 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
         </ul>
       </li>
       <li><a href="#section-5" id="markdown-toc-section-5">학습 파이프라인 내부</a>        <ul>
-          <li><a href="#latent로-전처리" id="markdown-toc-latent로-전처리">latent로 전처리</a></li>
+          <li><a href="#preprocessing-into-latents" id="markdown-toc-preprocessing-into-latents">latent로 전처리</a></li>
           <li><a href="#lora-어댑터-준비" id="markdown-toc-lora-어댑터-준비">LoRA 어댑터 준비</a></li>
-          <li><a href="#학습" id="markdown-toc-학습">학습</a></li>
+          <li><a href="#training" id="markdown-toc-training">학습</a></li>
           <li><a href="#결과" id="markdown-toc-결과">결과</a></li>
           <li><a href="#" id="markdown-toc-"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/heldout_metrics.png" alt="Heldout Metrics" /></a></li>
         </ul>
@@ -968,7 +968,7 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
     <div class="filter-tabs">
       <button class="filter-btn active" data-category="all">
         All
-        <span class="count">72</span>
+        <span class="count">74</span>
       </button>
 
       
@@ -976,7 +976,7 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
         
           <button class="filter-btn" data-category="translation">
             Translation
-            <span class="count">72</span>
+            <span class="count">74</span>
           </button>
         
       
@@ -984,7 +984,7 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
         
           <button class="filter-btn" data-category="huggingface">
             HuggingFace
-            <span class="count">71</span>
+            <span class="count">73</span>
           </button>
         
       
@@ -994,6 +994,10 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
 
 
 <section class="row featured-posts">
+  
+      
+  
+      
   
       
   
@@ -1154,11 +1158,11 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
 <div class="card">
     
     <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-272/toyblocks/">
-        <img class="post-thumbnail rounded" src="/pr-preview/pr-272/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계" width="1160" height="580">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-272/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계" width="1160" height="580">
     </a>
     
     <div class="card-block">
-        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-272/toyblocks/">ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계</a></h2>
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-272/toyblocks/">ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 ToyBlocks: A controlled world for robot learning and evaluation를 한국어로...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
@@ -1188,6 +1192,34 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-272/open-asr-leaderboard-liva/">이집트 및 나이지리아 영어, Open ASR Leaderboard에 합류</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Egyptian and Nigerian English join the Open ASR Leaderboard를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-272/cosmos-interactive-world-simulation/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-272/assets/images/blog/posts/2026-11-05-cosmos-interactive-world-simulation/thumbnail.png" alt="인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-272/cosmos-interactive-world-simulation/">인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 New NVIDIA Cosmos 3 Open Models for Interactive World Simulation를...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
@@ -1954,6 +1986,36 @@ TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 �
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-272/ibm-releases-sota-granite-time-series/">상업 친화적 라이선스와 함께 SOTA Granite Time Series PatchTST-FM-r2 모델 출시</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 IBM releases SOTA Granite Time Series PatchTST-FM-r2 model with commercial-friendly...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-272/gradio-workflow-1111/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-272/assets/images/blog/posts/2026-09-10-gradio-workflow-1111/thumbnail.png" alt="Gradio Workflow로 AUTOMATIC1111 재구축하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-272/gradio-workflow-1111/">Gradio Workflow로 AUTOMATIC1111 재구축하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Rebuilding AUTOMATIC1111 with Gradio Workflow를 한국어로 번역한 글입니다.
+</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
