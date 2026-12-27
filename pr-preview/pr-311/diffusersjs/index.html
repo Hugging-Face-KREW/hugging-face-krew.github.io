@@ -1,0 +1,3504 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="QZ-KTokmKMtUlByGsNQgbr3cEYN3fR5o_Iv8FzAr6MA" />
+   <!-- Google Search Console Verification end -->
+
+    <!-- Google analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F80XVQTHJL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-F80XVQTHJL');
+    </script>
+    <!-- Google analytics end -->
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <link rel="icon" href="/pr-preview/pr-311/assets/images/favicon.ico" />
+
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성 | Hugging Face KREW</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성" />
+<meta name="author" content="dailybot" />
+<meta property="og:locale" content="ko" />
+<meta name="description" content="Diffusers.js는 최첨단 diffusion 모델을 브라우저에서 로컬로 실행하는 JavaScript 라이브러리로, WebGPU kernel을 사용해 이미지 생성·편집·업스케일링, 짧은 비디오, 노래 작곡까지 기기 안에서 처리합니다. 8개 모델군과 사용법, PyTorch 대비 성능 측정을 소개합니다." />
+<meta name="twitter:description" property="og:description" content="Diffusers.js는 최첨단 diffusion 모델을 브라우저에서 로컬로 실행하는 JavaScript 라이브러리로, WebGPU kernel을 사용해 이미지 생성·편집·업스케일링, 짧은 비디오, 노래 작곡까지 기기 안에서 처리합니다. 8개 모델군과 사용법, PyTorch 대비 성능 측정을 소개합니다." />
+<link rel="canonical" href="https://huggingface-krew.co/pr-preview/pr-311/diffusersjs/" />
+<meta property="og:url" content="https://huggingface-krew.co/pr-preview/pr-311/diffusersjs/" />
+<meta property="og:site_name" content="Hugging Face KREW" />
+<meta property="og:image" content="https://huggingface-krew.co/pr-preview/pr-311/diffusersjs/assets/images/blog/posts/2026-12-15-diffusersjs/thumbnail.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-15T00:00:00+09:00" />
+<meta property="article:modified_time" content="2026-12-15T00:00:00+09:00" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://huggingface-krew.co/pr-preview/pr-311/diffusersjs/assets/images/blog/posts/2026-12-15-diffusersjs/thumbnail.png" />
+<meta name="twitter:title" content="Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"dailybot"},"dateModified":"2026-12-15T00:00:00+09:00","datePublished":"2026-12-15T00:00:00+09:00","description":"Diffusers.js는 최첨단 diffusion 모델을 브라우저에서 로컬로 실행하는 JavaScript 라이브러리로, WebGPU kernel을 사용해 이미지 생성·편집·업스케일링, 짧은 비디오, 노래 작곡까지 기기 안에서 처리합니다. 8개 모델군과 사용법, PyTorch 대비 성능 측정을 소개합니다.","headline":"Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성","image":"https://huggingface-krew.co/pr-preview/pr-311/diffusersjs/assets/images/blog/posts/2026-12-15-diffusersjs/thumbnail.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-311/diffusersjs/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-311/assets/images/hfkr_logo.png"},"name":"dailybot"},"url":"https://huggingface-krew.co/pr-preview/pr-311/diffusersjs/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link href="/pr-preview/pr-311/assets/css/theme.css" rel="stylesheet" />
+
+    <!-- custom CSS - Remove this if you don't use it or choose to customize the stylesheet with sass-->
+    <link href="/pr-preview/pr-311/assets/css/custom.css" rel="stylesheet" />
+    <link href="/pr-preview/pr-311/assets/css/syntax.css" rel="stylesheet" />
+    <!-- custom CSS end-->
+
+    
+
+    <!-- KaTeX -->
+    <!-- KaTeX CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+
+<!-- KaTeX JS -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        renderMathInElement(document.body, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false}
+            ]
+        });
+    });
+</script>
+  </head>
+
+  
+  <body class="layout-post">
+    <!-- Menu Navigation
+================================================== -->
+    <div class="navigation-wrap start-header start-style">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a
+            class="navbar-brand text-dark font-weight-bold big d-flex align-items-center"
+            href="/pr-preview/pr-311/"
+          >
+            
+            <img class="mr-2" src="/pr-preview/pr-311/assets/images/hfkr_logo.png" alt="logo" />
+            
+
+            <span class="font-weight-bold serif-font"
+              >Hugging Face KREW Blog</span
+            >
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarResponsive"
+            aria-controls="navbarResponsive"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="26"
+              height="26"
+              fill="currentColor"
+              class="bi bi-three-dots-vertical"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"
+              />
+            </svg>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul
+              class="navbar-nav ml-auto font-weight-bold d-flex align-items-center"
+            >
+              
+              <li class="nav-item">
+                <a
+                  class="nav-link px-3 "
+                  href="/pr-preview/pr-311/"
+                  alt="Home"
+                  >Home</a
+                >
+              </li>
+              
+              <li class="nav-item">
+                <a
+                  class="nav-link px-3 "
+                  href="/pr-preview/pr-311/about/"
+                  alt="About"
+                  >About</a
+                >
+              </li>
+              
+              <li class="nav-item">
+                <a
+                  class="nav-link px-3 "
+                  href="/pr-preview/pr-311/activities/"
+                  alt="Activities"
+                  >Activities</a
+                >
+              </li>
+              
+              <li class="nav-item">
+                <a
+                  class="nav-link px-3 ml-2 btn btn-dark text-white px-3"
+                  href="https://hugging-face-krew.github.io/how-to-contribute/"
+                  alt="🤗 어떻게 기여하나요?"
+                  >🤗 어떻게 기여하나요?</a
+                >
+              </li>
+              
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Container
+================================================== -->
+    <main class="container"><!-- Begin Article
+================================================== -->
+
+
+
+
+	<div class="row">
+
+		<!-- Post -->        
+        
+
+        <!-- Post Featured Image -->
+            
+        
+            <div id="featured-image">
+                <img class="back-image img-fluid rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-12-15-diffusersjs/thumbnail.png" alt="Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성">    
+                <img class="featured-image img-fluid rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-12-15-diffusersjs/thumbnail.png" alt="Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성">    
+            </div>
+        
+        <!-- End Featured Image -->
+
+		<div class="col-sm-8">
+			<div class="mainheading">             
+                
+                <!-- Post Categories -->
+                <div class="after-post-tags">
+                    <ul class="tags">
+                        
+                        
+                        <li>
+                         <a href="/pr-preview/pr-311/categories#huggingface">HuggingFace</a>
+                        </li>
+                        
+                        <li>
+                         <a href="/pr-preview/pr-311/categories#translation">Translation</a>
+                        </li>
+                        
+                    </ul>
+                </div>
+                <!-- End Categories -->
+                
+                <!-- Post Title -->
+				<h1 class="posttitle" id="diffusersjs-소개-브라우저에서-로컬-이미지-비디오-및-음악-생성">Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성</h1>
+                
+			</div>
+
+			
+
+			<!-- Post Content -->
+			<div class="article-post serif-font">
+                
+                    <ul id="markdown-toc">
+  <li><a href="#diffusersjs-소개-브라우저에서-로컬-이미지-비디오-및-음악-생성" id="markdown-toc-diffusersjs-소개-브라우저에서-로컬-이미지-비디오-및-음악-생성">Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성</a>    <ul>
+      <li><a href="#section-1" id="markdown-toc-section-1">요약</a></li>
+      <li><a href="#section-2" id="markdown-toc-section-2">Transformers.js에서 Diffusers.js로</a></li>
+      <li><a href="#section-3" id="markdown-toc-section-3">시작하기</a></li>
+      <li><a href="#section-4" id="markdown-toc-section-4">무엇을 만들 수 있나요?</a>        <ul>
+          <li><a href="#qwen-image-21" id="markdown-toc-qwen-image-21">Qwen-Image 2.1</a></li>
+          <li><a href="#flux3-klein" id="markdown-toc-flux3-klein">FLUX.3 Klein</a></li>
+          <li><a href="#ideogram-46" id="markdown-toc-ideogram-46">Ideogram 4.6</a></li>
+          <li><a href="#dreamlite" id="markdown-toc-dreamlite">DreamLite</a></li>
+          <li><a href="#kandinsky-imagesr-20" id="markdown-toc-kandinsky-imagesr-20">Kandinsky ImageSR 2.0</a></li>
+          <li><a href="#wan-21" id="markdown-toc-wan-21">Wan 2.1</a></li>
+          <li><a href="#ace-step-15" id="markdown-toc-ace-step-15">ACE-Step 1.5</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-5" id="markdown-toc-section-5">성능</a></li>
+      <li><a href="#section-6" id="markdown-toc-section-6">기능</a></li>
+      <li><a href="#section-7" id="markdown-toc-section-7">제한 사항 및 향후 작업</a></li>
+    </ul>
+  </li>
+</ul>
+<!--toc-->
+<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/diffusersjs">Introducing Diffusers.js: local image, video and music generation in your browser</a>를 한국어로 번역한 글입니다.</em></p>
+
+<!-- Source: https://huggingface.co/blog/diffusersjs -->
+
+<hr />
+
+<!--
+Review instructions:
+- Verify the Korean translation against the source post.
+- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
+-->
+
+
+
+<p>오늘 <strong><a href="https://www.npmjs.com/package/@huggingface/diffusers">Diffusers.js</a></strong>를 공개합니다. Diffusers.js는 최첨단 diffusion 모델을 브라우저에서 로컬로 실행하는 JavaScript 라이브러리입니다. 사용자 기기의 GPU에서 custom WebGPU kernels를 사용해 이미지를 생성·편집·업스케일링하고, 짧은 비디오를 만들며, 노래까지 작곡할 수 있습니다. 서버도 API key도 필요하지 않으므로 prompt나 생성 결과가 기기 밖으로 나가지 않습니다.</p>
+
+<figure class="image text-center">
+  <video class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/diffusersjs-launch-video-small.mp4" width="100%" autoplay="" muted="" loop="" playsinline="" controls="" aria-label="The Diffusers.js launch video"></video>
+</figure>
+
+<h2 id="section-1">요약</h2>
+
+<ul>
+  <li><strong>로컬에서 실행되는 8개 모델군:</strong> Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image 및 Kandinsky ImageSR 2.0을 사용한 이미지 생성, Wan 2.1을 사용한 비디오 생성, ACE-Step 1.5를 사용한 음악 생성.</li>
+  <li><strong>JavaScript의 Diffusers API:</strong> <code class="language-plaintext highlighter-rouge">from_pretrained</code>, LoRAs, schedulers, CPU offload 및 PyTorch의 것과 일치하는 seeded generators.</li>
+  <li><strong>변환 단계 없음:</strong> 모델 작성자가 공개한 형식(safetensors, GGUF, MLX 및 bitsandbytes NF4) 그대로 Hugging Face Hub에서 모델을 로드합니다.</li>
+  <li><strong>빠른 실행:</strong> 최적화된 WebGPU kernels인 <a href="https://huggingface.co/blog/webgpu-kernels"><code class="language-plaintext highlighter-rouge">@huggingface/kernels</code></a>에서 실행됩니다. <a href="#section-5">얼마나 빠른지 확인하세요</a>.</li>
+  <li><strong>오픈 소스:</strong> 코드는 <a href="https://github.com/huggingface/diffusers.js">huggingface/diffusers.js</a>에 있습니다. 코딩 에이전트와 함께 빌드하시나요? 저장소의 <a href="https://github.com/huggingface/diffusers.js/blob/main/AGENTS.md">AGENTS.md</a>를 참고하세요. 이 파일은 npm package에도 포함되어 있습니다.</li>
+  <li><strong>사용해 보기:</strong> <a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">demo</a>에서 브라우저로 이미지, 비디오 및 노래를 생성할 수 있습니다.</li>
+</ul>
+
+<h2 id="section-2">Transformers.js에서 Diffusers.js로</h2>
+
+<p>웹에서 🤗 Transformers를 사용할 수 있도록 2023년 2월에 <a href="https://github.com/huggingface/transformers.js">Transformers.js</a>를 공개했습니다. 2026년 10월 한 달에만 npm에서 2,450만 회 이상 다운로드되었습니다. Diffusers는 항상 다음 목표였지만, 당시에는 기술이 준비되지 않았습니다.</p>
+
+<ul>
+  <li>diffusion 모델은 크기가 큽니다.</li>
+  <li>모든 모델은 실행하기 전에 다른 형식으로 변환해야 했습니다.</li>
+  <li>브라우저에서 사용할 수 있는 GPU 코드는 이미지 하나를 처리하는 데 필요한 작업을 수행하기에 턱없이 느렸습니다.</li>
+</ul>
+
+<p>이제 상황이 달라졌습니다. 최근 Hub에 <a href="https://huggingface.co/blog/webgpu-kernels"><code class="language-plaintext highlighter-rouge">@huggingface/kernels</code></a>를 공개했습니다. 실제 디바이스에서 테스트하고 벤치마크한 최적화된 WebGPU kernels입니다. 이번 릴리스에는 이러한 kernel이 257개 포함되며, Diffusers.js는 이를 기반으로 합니다. 각 모델은 JavaScript로 직접 구현되어 있으므로 Diffusers.js는 Python과 동일한 checkpoint 파일을 읽고, 이러한 kernel을 사용해 사용자의 GPU에서 실행합니다.</p>
+
+<h2 id="section-3">시작하기</h2>
+
+<p>npm에서 preview 버전을 설치합니다.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install</span> @huggingface/diffusers@preview
+</code></pre></div></div>
+
+<p>또는 bundler가 없는 페이지에서는 <a href="https://cdn.jsdelivr.net/npm/@huggingface/diffusers@0.0.1-preview.1">jsDelivr</a> 같은 CDN에서 가져올 수 있습니다. 아래 예제는 이 import를 사용해도 동일하게 작동합니다.</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;script </span><span class="na">type=</span><span class="s">"module"</span><span class="nt">&gt;</span>
+  <span class="k">import</span> <span class="p">{</span> <span class="nx">DiffusionPipeline</span><span class="p">,</span> <span class="nx">Generator</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">https://cdn.jsdelivr.net/npm/@huggingface/diffusers@0.0.1-preview.1</span><span class="dl">"</span><span class="p">;</span>
+<span class="nt">&lt;/script&gt;</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p><strong>주의:</strong> Diffusers.js는 preview 단계이며 릴리스마다 API가 변경될 수 있습니다. 빌드에 사용하는 정확한 버전을 고정하는 것을 권장합니다(예: <code class="language-plaintext highlighter-rouge">--save-exact</code> 사용).</p>
+</blockquote>
+
+<p>Diffusers.js를 사용하려면 WebGPU를 지원하는 브라우저가 필요합니다. 현재는 Chrome 또는 Edge(또는 기타 Chromium 기반 브라우저)를 권장하지만, 대부분의 주요 브라우저가 WebGPU를 지원해야 합니다. 처음 실행할 때 모델 weight(일반적으로 수 GB)를 다운로드하고, 이후 방문을 위해 캐시합니다.</p>
+
+<p>최상의 성능을 위해 <code class="language-plaintext highlighter-rouge">chrome://flags/#enable-unsafe-webgpu</code>를 활성화하는 것을 권장합니다. 이 옵션은 가장 빠른 kernel이 사용하는 subgroup matrices 같은 실험적인 WebGPU 기능을 활성화합니다. 활성화하지 않아도 모든 기능은 작동하지만 더 느립니다.</p>
+
+<p>Python에서 <a href="https://github.com/huggingface/diffusers">🤗 Diffusers</a>를 사용해 보았다면 사용법은 이미 알고 있을 것입니다. <code class="language-plaintext highlighter-rouge">from_pretrained</code>로 checkpoint를 로드한 다음 pipeline을 호출하면 됩니다. 이 예제는 <a href="https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit">Bonsai Image</a>로 이미지를 생성하고 페이지에 표시합니다.</p>
+
+<div class="language-js highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="p">{</span> <span class="nx">DiffusionPipeline</span><span class="p">,</span> <span class="nx">Generator</span> <span class="p">}</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">@huggingface/diffusers</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">model_id</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">prism-ml/bonsai-image-ternary-4B-mlx-2bit</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="c1">// Check that this browser and GPU can run the model, before downloading anything.</span>
+<span class="kd">const</span> <span class="p">{</span> <span class="nx">ok</span><span class="p">,</span> <span class="nx">reason</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">DiffusionPipeline</span><span class="p">.</span><span class="nf">checkAvailability</span><span class="p">(</span><span class="nx">model_id</span><span class="p">);</span>
+<span class="k">if </span><span class="p">(</span><span class="o">!</span><span class="nx">ok</span><span class="p">)</span> <span class="k">throw</span> <span class="k">new</span> <span class="nc">Error</span><span class="p">(</span><span class="nx">reason</span><span class="p">);</span>
+
+<span class="kd">const</span> <span class="nx">pipe</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">DiffusionPipeline</span><span class="p">.</span><span class="nf">from_pretrained</span><span class="p">(</span><span class="nx">model_id</span><span class="p">);</span>
+<span class="kd">const</span> <span class="p">{</span> <span class="nx">images</span> <span class="p">}</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">pipe</span><span class="p">({</span>
+  <span class="na">prompt</span><span class="p">:</span> <span class="dl">"</span><span class="s2">An icy Bonsai tree, in a rainy forest with snowy mountains in the background, photo realistic</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">height</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span>
+  <span class="na">width</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span>
+  <span class="na">num_inference_steps</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+  <span class="na">generator</span><span class="p">:</span> <span class="k">new</span> <span class="nc">Generator</span><span class="p">().</span><span class="nf">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="p">});</span>
+
+<span class="c1">// Show the result, or download it with `await images[0].save("icy-bonsai.png")`.</span>
+<span class="nb">document</span><span class="p">.</span><span class="nf">querySelector</span><span class="p">(</span><span class="dl">"</span><span class="s2">img</span><span class="dl">"</span><span class="p">).</span><span class="nx">src</span> <span class="o">=</span> <span class="nx">URL</span><span class="p">.</span><span class="nf">createObjectURL</span><span class="p">(</span><span class="k">await</span> <span class="nx">images</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nf">toBlob</span><span class="p">());</span>
+</code></pre></div></div>
+
+<figure class="image text-center">
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/icy-bonsai.png" alt="A snow-covered bonsai tree in a stone pot, in a rainy pine forest with snowy mountains behind it" width="60%" />
+  <figcaption>이 예제가 만드는 이미지.</figcaption>
+</figure>
+
+<p>다음 몇 가지를 알아 두세요.</p>
+
+<ul>
+  <li>각 pipeline은 한 번에 하나의 생성만 실행하므로, 다음 생성 전에 각 호출을 <code class="language-plaintext highlighter-rouge">await</code>해야 합니다.</li>
+  <li>작업이 끝나면 <code class="language-plaintext highlighter-rouge">await pipe.dispose()</code>가 GPU memory를 해제합니다.</li>
+  <li><code class="language-plaintext highlighter-rouge">DiffusionPipeline</code>는 checkpoint에 맞는 pipeline class를 선택합니다. 대신 <code class="language-plaintext highlighter-rouge">Flux2KleinPipeline</code>처럼 해당 class를 직접 import하면 bundler가 다른 class를 제외할 수 있습니다.</li>
+</ul>
+
+<details>
+<summary>Python에서 넘어오기</summary>
+
+호출 방식은 동일하지만 몇 가지 규칙이 있습니다.
+
+- Keyword arguments는 하나의 options object가 됩니다.
+- 로드하거나 실행하는 모든 작업은 `await`됩니다.
+- 이름은 Python 표기를 유지합니다.
+
+| Diffusers (Python) | Diffusers.js |
+| --- | --- |
+| `pipe = WanPipeline.from_pretrained(model_id, torch_dtype=torch.bfloat16)` | `const pipe = await WanPipeline.from_pretrained(model_id, { dtype: "bfloat16" })` |
+| `frames = pipe(prompt=prompt, num_frames=33).frames[0]` | `const { frames } = await pipe({ prompt, num_frames: 33 })` |
+| `generator=torch.Generator().manual_seed(0)` | `generator: new Generator().manual_seed(0)` |
+| `pipe.load_lora_weights(repo_id, weight_name=name)` | `await pipe.load_lora_weights(repo_id, { weight_name: name })` |
+| `pipe.scheduler = Scheduler.from_config(pipe.scheduler.config, shift=1)` | `pipe.scheduler = Scheduler.from_config(pipe.scheduler.config, { shift: 1 })` |
+| `pipe.enable_model_cpu_offload()` | `pipe.enable_model_cpu_offload()` |
+| `export_to_video(frames, "video.mp4", fps=16)` | `await export_to_video(frames[0], "video.mp4", 16)` |
+
+</details>
+
+<h2 id="section-4">무엇을 만들 수 있나요?</h2>
+
+<p>이번 첫 릴리스는 엄선하고 테스트한 모델 모음입니다. checkpoint를 목록에 추가하기 전에 브라우저에서 seeded run을 실행하고 Python Diffusers pipeline과 비교합니다. 각 모델에는 Diffusers.js가 기본으로 로드하는 Hub repository 링크가 있습니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>모델</th>
+      <th>작업</th>
+      <th>기본 repository</th>
+      <th>형식</th>
+      <th style="text-align: right">다운로드</th>
+      <th>라이선스</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#qwen-image-21">Qwen-Image 2.1</a></td>
+      <td>Text-to-image, image editing</td>
+      <td><a href="https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-GGUF"><code class="language-plaintext highlighter-rouge">unsloth/Qwen-Image-2.1-Turbo-GGUF</code></a></td>
+      <td>GGUF</td>
+      <td style="text-align: right">9.3 GB</td>
+      <td>Qwen research</td>
+    </tr>
+    <tr>
+      <td><a href="#flux3-klein">FLUX.3 Klein</a></td>
+      <td>Text-to-image</td>
+      <td><a href="https://huggingface.co/unsloth/flux-3-image-klein-GGUF"><code class="language-plaintext highlighter-rouge">unsloth/flux-3-image-klein-GGUF</code></a></td>
+      <td>GGUF</td>
+      <td style="text-align: right">13.1 GB</td>
+      <td>FLUX Kommunity License</td>
+    </tr>
+    <tr>
+      <td><a href="#ideogram-46">Ideogram 4.6</a></td>
+      <td>Text-to-image</td>
+      <td><a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-nf4"><code class="language-plaintext highlighter-rouge">ideogram-ai/Ideogram-4.6-dev-nf4</code></a></td>
+      <td>bitsandbytes NF4</td>
+      <td style="text-align: right">9.7 GB</td>
+      <td>Non-commercial (gated)</td>
+    </tr>
+    <tr>
+      <td><a href="#dreamlite">DreamLite</a></td>
+      <td>Text-to-image</td>
+      <td><a href="https://huggingface.co/carlofkl/DreamLite-mobile"><code class="language-plaintext highlighter-rouge">carlofkl/DreamLite-mobile</code></a></td>
+      <td>safetensors</td>
+      <td style="text-align: right">3.6 GB</td>
+      <td>CC BY-NC 4.0</td>
+    </tr>
+    <tr>
+      <td><a href="#section-3">Bonsai Image</a></td>
+      <td>Text-to-image</td>
+      <td><a href="https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit"><code class="language-plaintext highlighter-rouge">prism-ml/bonsai-image-ternary-4B-mlx-2bit</code></a></td>
+      <td>MLX 2-bit</td>
+      <td style="text-align: right">3.9 GB</td>
+      <td>Apache 2.0</td>
+    </tr>
+    <tr>
+      <td><a href="#kandinsky-imagesr-20">Kandinsky ImageSR 2.0</a></td>
+      <td>Upscaling (2×, 4×)</td>
+      <td><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF"><code class="language-plaintext highlighter-rouge">kandinskylab/Kandinsky-ImageSR-2.0-GGUF</code></a></td>
+      <td>GGUF</td>
+      <td style="text-align: right">4.4 GB</td>
+      <td>MIT</td>
+    </tr>
+    <tr>
+      <td><a href="#wan-21">Wan 2.1 1.3B</a></td>
+      <td>Text-to-video</td>
+      <td><a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers"><code class="language-plaintext highlighter-rouge">Wan-AI/Wan2.1-T2V-1.3B-Diffusers</code></a></td>
+      <td>safetensors + GGUF</td>
+      <td style="text-align: right">6.7 GB</td>
+      <td>Apache 2.0</td>
+    </tr>
+    <tr>
+      <td><a href="#ace-step-15">ACE-Step 1.5 XL Turbo</a></td>
+      <td>Text-to-music</td>
+      <td><a href="https://huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers"><code class="language-plaintext highlighter-rouge">ACE-Music/acestep-v15-xl-turbo-diffusers</code></a></td>
+      <td>safetensors</td>
+      <td style="text-align: right">10.8 GB</td>
+      <td>MIT</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">SUPPORTED_MODELS</code>에는 library가 지원하는 모든 repository가 나열되어 있습니다. 여기에는 이러한 모델의 다른 버전(Qwen-Image 2.1 base 및 Bonsai Image 1-bit 등), 해당 LoRA 및 빠른 Qwen-Image preview를 위한 작은 autoencoder도 포함됩니다. 아래 예제는 모두 seeded되어 있으므로 표시된 이미지, 비디오 또는 노래를 생성합니다.</p>
+
+<h3 id="qwen-image-21">Qwen-Image 2.1</h3>
+
+<p><a href="https://huggingface.co/Qwen/Qwen-Image-2.1">Qwen-Image 2.1</a>는 prompt에서 이미지를 생성하고, 제공한 사진을 편집하거나 결합합니다. prompt에서 사진을 “Picture 1”, “Picture 2” 등으로 지칭하면 됩니다. Turbo는 8-step 버전입니다.</p>
+
+<figure class="image text-center">
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-poster.png" alt="A hand-drawn chemistry study poster titled 'Chemical Reactions and Equations', with the equation Fe + CuSO4 → FeSO4 + Cu, a reactivity series, a table comparing iron and copper, and an iron nail before and after a dip in copper sulfate solution" width="60%" />
+  <figcaption>The poster the example below makes, from the prompt in the <a href="https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo">Qwen-Image 2.1 Turbo model card</a>.</figcaption>
+</figure>
+
+<details>
+<summary>코드</summary>
+
+```js
+import { Generator, QwenImage21Pipeline } from "@huggingface/diffusers";
+
+// For the base model, use "unsloth/Qwen-Image-2.1-GGUF" (see the LoRA example below).
+// Pick a smaller or larger quantization with { gguf_file: "qwen-image-2.1-turbo-Q3_K_M.gguf" }.
+const pipe = await QwenImage21Pipeline.from_pretrained("unsloth/Qwen-Image-2.1-Turbo-GGUF");
+
+// The model card's poster prompt
+const prompt =
+  'A vertically oriented educational chemistry study poster fills the frame, designed like a ' +
+  'hand-drawn classroom notes page with a clean white background, thick dark navy-blue outer ' +
+  'border, and thin inner navy rectangular border lines. The overall aesthetic is colorful, ' +
+  'high-contrast, and hand-lettered in a signature Topper style using marker and watercolor ' +
+  'effects. At the top left, a small header in black handwriting reads "Topper’s Notes", accented ' +
+  'by short decorative navy strokes radiating from it. Centered across the top is the main lesson ' +
+  'heading in large stylized black-and-yellow bold lettering: "Science – Chapter 1:" followed below ' +
+  'by the much larger title "Chemical Reactions and Equations". The title has energetic yellow ' +
+  'highlighter strokes underneath and small sparkle doodles nearby. At the top right, inside a ' +
+  'small outlined page-number box, the label reads "Page X". Below the header, a wide rounded ' +
+  'rectangle framed in dark navy contains a pink brush-stroke highlight banner with the subheading ' +
+  '"IMPORTANT CHEMICAL EQUATION:" in black. Inside the same equation panel, the reaction is written ' +
+  'very large as "Fe + CuSO₄ → FeSO₄ + Cu". The symbol "Fe" is highlighted in bright orange with an ' +
+  'underline, "CuSO₄" is vivid blue and underlined, "FeSO₄" is bright green and underlined, and ' +
+  '"Cu" is metallic bronze and underlined. Beneath the left side of the equation is a lavender ' +
+  'rounded label connected by a leader line to the iron component; it says "Reactants" and below it ' +
+  '"(before the reaction)", with "Reactants" colored purple and underlined. Beneath the right side ' +
+  'is a matching pale-green rounded label connected by a leader line to the products; it says ' +
+  '"Products" and below it "(after the reaction)", with "Products" colored green and underlined. ' +
+  'Along the lower part of this equation box are stylized ball-and-stick molecule models and atomic ' +
+  'orbital drawings: a silver-gray sphere labeled "Fe" sits left of center, another cluster shows ' +
+  'gray, red, and white spheres representing sulfate groups around blue and green atoms, and a ' +
+  'copper-colored sphere appears near the right. Small atom-and-orbit icons sit along the bottom ' +
+  'edge of the panel in blue, green, and brown outline styles. The middle portion is enclosed by a ' +
+  'large dashed green rounded rectangle titled "REACTIVITY CONCEPT" in green uppercase letters with ' +
+  'decorative rays. On the left side of this section, a stepped vertical reactivity-series ladder ' +
+  'is drawn with alternating colored horizontal blocks. From top to bottom it lists "K", "Na", ' +
+  '"Ca", "Mg", "Al", "Zn", "Fe" with a green oval callout reading "(More reactive)", then continues ' +
+  'downward with "Cu", "Ag", "Hg", "Pt", "Au" with an orange oval callout reading "(Less ' +
+  'reactive)". Each step is marked by a dark upward-pointing triangular arrow, showing decreasing ' +
+  'reactivity downward. In the central-right area, full body text as follows: "Iron (Fe) is higher ' +
+  'in the reactivity series than Copper (Cu). This makes Iron more reactive." Below this definition ' +
+  'is a visual arrow sequence of overlapping circles: orange "Fe" overlaps blue "Cu", followed by a ' +
+  'red arrow pointing toward the phrase "→ More displacement ↓ less reactivity". Under it, a ' +
+  'prominent statement in dark handwriting reads "More reactive element displaces less reactive ' +
+  'element", emphasized with a bright pink marker underline. On the right, a shield-like badge with ' +
+  'a navy outline and light interior contains the bold contrasting font label "DISPLACEMENT ' +
+  'REACTION". Below the badge, full body text as follows: "A more reactive element displaces a less ' +
+  'reactive element from its compound." The badge includes an internal miniature illustration of ' +
+  'circular electron shells and colored particles, reinforcing the chemistry theme. Directly below ' +
+  'the reactivity concept box, a smaller rounded rectangular table titled "PROPERTY COMPARISON" ' +
+  'compares Iron and Copper. The table has three columns: "IRON (Fe)", "COPPER (Cu)", and a central ' +
+  'property column. Row one reads "Reactivity series position" with Iron shown as "Higher (more ' +
+  'reactive)" and Copper shown as "Lower (less reactive)". Row two reads "Displaces hydrogen from ' +
+  'acids" with Iron marked "Yes" and Copper marked "No". Row three reads "Displaced by other ' +
+  'metals" with Iron shown as "Displaced by Zn, Mg, Al, etc." and Copper shown as "Displaced by Fe, ' +
+  'Zn, Mg, etc.". Row four reads "Oxidation tendency" with Iron shown as "Gets oxidized easily" and ' +
+  'Copper shown as "Does not get oxidized easily". Row five reads "Useful property" with Iron ' +
+  'described as "Used where strength &amp; corrosion resistance needed" and Copper described as "Used ' +
+  'where conductivity &amp; corrosion resistance needed". The table uses thin navy grid lines, orange ' +
+  'tinting for the iron column, pale blue tinting for the copper column, black condensed ' +
+  'handwriting, and green checkmarks next to positive traits and red crosses next to limitations. ' +
+  'The lower half introduces a large illustrated experiment section with a cream highlight behind ' +
+  'the title "BEFORE/AFTER IRON NAIL EXPERIMENT" in bold dark navy uppercase letters. The section ' +
+  'is split visually into a left "Before" state and a right "After" state. On the left, a beaker ' +
+  'filled with bright blue solution contains a shiny silver iron nail standing diagonally. The ' +
+  'beaker label reads "CuSO₄(aq)" in blue, and the bottom label near the nail reads "Fe(s)". A ' +
+  'rounded annotation box beside the beaker says "Initial State: Blue Solution &amp; Silver Nail". Two ' +
+  'glass test tubes stand to the right of this beaker: the upper test tube is filled with blue ' +
+  'solution and labeled "CuSO₄(aq)", while the lower one contains a pale green liquid. Red and blue ' +
+  'directional arrows connect these visual elements to explanations: one red arrow points toward ' +
+  'the nail with the text "Copper gets deposited", and one blue arrow points toward the liquid with ' +
+  'the text "Solution turns pale green". On the right side of the experiment section, another ' +
+  'beaker shows the after state with the iron nail now coated in brown copper deposits. Its ' +
+  'solution is faded to a pale greenish-blue, and the beaker label reads "FeSO₄(aq)" in green. A ' +
+  'nearby rounded annotation box says "Final State: Pale Green Solution &amp; Brown Coated Nail". To ' +
+  'the far right are additional test tubes and ion symbols: a test tube containing blue liquid ' +
+  'labeled "CuSO₄(aq)" with the note "Blue colour due to Cu²⁺ ions", and a lower test tube ' +
+  'containing pale green liquid labeled "FeSO₄(aq)" with the note "Pale green due to Fe²⁺ ions". ' +
+  'Beside them are ion diagrams labeled "Cu²⁺(aq)" and "Fe²⁺(aq)", shown as colored charged ' +
+  'particles encircled by simple electron-shell rings; the copper ion uses blue particles and the ' +
+  'iron ion uses green particles. Small sparkles, arrows, and dashed guide lines emphasize the ' +
+  'transformation from blue copper sulfate solution to pale green iron sulfate solution. Near the ' +
+  'bottom, a horizontal summary strip has a blue star icon followed by the heading "SUMMARY". Full ' +
+  'body text as follows: "In this reaction, Iron (Fe) displaces Copper (Cu) from Copper Sulphate ' +
+  '(CuSO₄) solution to form Iron(II) Sulphate (FeSO₄) solution and Copper (Cu)." To the lower left, ' +
+  'a bordered key-points box titled "KEY POINTS" lists three starred bullet statements: "Iron is ' +
+  'above copper in the reactivity series.", "Fe displaces Cu from CuSO₄ solution.", and "Result: ' +
+  'Blue solution turns pale green; copper metal deposits on iron nail." At the very bottom, inside ' +
+  'the footer border, spaced text reads "CHEMISTRY • CHANGE IS EVERYWHERE • TOPPER’S NOTES", ' +
+  'flanked by small leaf-like ornaments and thin horizontal divider lines. The entire page uses ' +
+  'dark navy borders and headings, bright highlighter strokes, watercolor shading, realistic ' +
+  'glassware illustrations, and playful scientific doodles to present a chemistry lesson clearly ' +
+  'and attractively.';
+
+// Pass one or more pictures as `image` to edit them (see the LoRA example below).
+const { images } = await pipe({
+  prompt,
+  height: 2528,
+  width: 1696,
+  generator: new Generator().manual_seed(0),
+});
+```
+
+
+</details>
+
+<h3 id="flux3-klein">FLUX.3 Klein</h3>
+
+<p>Black Forest Labs의 <a href="https://huggingface.co/black-forest-labs/flux-3-image-klein">FLUX.3 Klein</a>은 distilled text-to-image 모델입니다. Diffusers에서와 마찬가지로 <code class="language-plaintext highlighter-rouge">ModularPipeline</code>를 통해 로드합니다.</p>
+
+<figure class="image text-center">
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/flux-kyoto.png" alt="A quiet lane of dark wooden houses under a red maple tree, with fallen red leaves on the road" width="60%" />
+  <figcaption>"A quiet street in Kyoto in autumn, red maple leaves, wooden houses, soft evening light, film photo"</figcaption>
+</figure>
+
+<details>
+<summary>코드</summary>
+
+```js
+import { Generator, ModularPipeline } from "@huggingface/diffusers";
+
+const pipe = await ModularPipeline.from_pretrained("unsloth/flux-3-image-klein-GGUF");
+await pipe.load_components();
+
+const [image] = await pipe({
+  prompt: "A quiet street in Kyoto in autumn, red maple leaves, wooden houses, soft evening light, film photo",
+  generator: new Generator().manual_seed(0),
+  output: "images",
+});
+```
+
+
+</details>
+
+<h3 id="ideogram-46">Ideogram 4.6</h3>
+
+<p><a href="https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-nf4">Ideogram 4.6</a>은 이번 릴리스에서 가장 큰 모델입니다. Ideogram이 공개한 4-bit NF4 checkpoint로 실행됩니다. 기본적으로 2048×2048 해상도로 생성하며, 1024×1024는 훨씬 빠릅니다. 또한 <a href="https://huggingface.co/linoyts/Ideogram-4.6-dev-DMD2-2steps">DMD2 LoRA</a>를 사용하면 12 steps를 2 steps로 줄일 수 있습니다.</p>
+
+<p>이 모델은 gated 모델이므로 로그인한 상태에서 Hub에서 라이선스를 수락한 다음, Hugging Face <a href="https://huggingface.co/settings/tokens">access token</a>을 <code class="language-plaintext highlighter-rouge">token</code>로 전달해야 합니다. demo를 빌드한다면 페이지가 로드된 후(예: password field에서) token을 요청하고, token을 하드코딩하거나 bundle에 포함하지 마세요.</p>
+
+<figure class="image text-center">
+  <div style="display: flex; gap: 8px;">
+    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ideogram-open-late.png" alt="A neon sign reading 'Open Late' glows in the window of a dark, empty diner" style="flex: 1; min-width: 0; width: 100%;" />
+    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ideogram-visit-the-moon.png" alt="A flat-color travel poster reading 'VISIT THE MOON', with a large moon over orange mountains and a crater" style="flex: 1; min-width: 0; width: 100%;" />
+    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ideogram-fresh-bread.png" alt="A weathered wooden sign reading 'Fresh Bread' hangs on chains in front of a bakery door" style="flex: 1; min-width: 0; width: 100%;" />
+  </div>
+  <figcaption>"A neon sign that reads 'Open Late' in the window of a rainy diner at night" (the example below), "A vintage travel poster that reads 'VISIT THE MOON', bold lettering, flat colors" and "A hand-painted wooden sign that reads 'Fresh Bread' above a bakery door, morning light".</figcaption>
+</figure>
+
+<details>
+<summary>코드</summary>
+
+```js
+import { Generator, Ideogram46Pipeline } from "@huggingface/diffusers";
+
+const pipe = await Ideogram46Pipeline.from_pretrained("ideogram-ai/Ideogram-4.6-dev-nf4", {
+  token: tokenInput.value, // the user's own token, entered at runtime
+});
+const { images } = await pipe({
+  prompt: "A neon sign that reads 'Open Late' in the window of a rainy diner at night",
+  height: 1024,
+  width: 1024,
+  generator: new Generator().manual_seed(0),
+});
+```
+
+
+2 steps를 사용하려면 DMD2 LoRA(모델과 마찬가지로 non-commercial)를 로드하고 `num_inference_steps: 2`를 전달합니다.
+
+```js
+await pipe.load_lora_weights("linoyts/Ideogram-4.6-dev-DMD2-2steps");
+```
+
+
+</details>
+
+<h3 id="dreamlite">DreamLite</h3>
+
+<p><a href="https://huggingface.co/carlofkl/DreamLite-mobile">DreamLite</a>는 경량 text-to-image 모델입니다. 4 steps로 1024×1024 이미지를 생성합니다.</p>
+
+<figure class="image text-center">
+  <div style="display: flex; gap: 8px;">
+    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/dreamlite-lighthouse.png" alt="An oil painting of a white lighthouse with two lit towers on a cliff above the sea at dusk" style="flex: 1; min-width: 0; width: 100%;" />
+    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/dreamlite-balloon.png" alt="A watercolor of a striped hot air balloon over lavender fields at sunrise" style="flex: 1; min-width: 0; width: 100%;" />
+    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/dreamlite-ramen.png" alt="A bowl of ramen topped with an egg and greens, with chopsticks resting on the rim" style="flex: 1; min-width: 0; width: 100%;" />
+  </div>
+  <figcaption>"A lighthouse on a cliff at dusk, oil painting" (the example below), "A hot air balloon over lavender fields at sunrise, watercolor" and "A bowl of ramen with a soft-boiled egg, food photography".</figcaption>
+</figure>
+
+<details>
+<summary>코드</summary>
+
+```js
+import { DreamLiteMobilePipeline, Generator } from "@huggingface/diffusers";
+
+const pipe = await DreamLiteMobilePipeline.from_pretrained("carlofkl/DreamLite-mobile");
+const { images } = await pipe({
+  prompt: "A lighthouse on a cliff at dusk, oil painting",
+  generator: new Generator().manual_seed(0),
+});
+```
+
+
+</details>
+
+<h3 id="kandinsky-imagesr-20">Kandinsky ImageSR 2.0</h3>
+
+<p><a href="https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF">Kandinsky ImageSR 2.0</a>는 한 번의 step으로 이미지를 2× 또는 4× 업스케일링하거나, 원래 크기에서 이미지를 정리합니다. 0부터 8까지의 <code class="language-plaintext highlighter-rouge">creativity</code>가 추가할 수 있는 새로운 디테일의 양을 설정합니다.</p>
+
+<figure class="image text-center">
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/upscaling.gif" alt="A slider moves across an illustration of a bird's nest with three eggs, showing the blurry original and the sharp upscaled version" width="90%" />
+  <figcaption>Kandinsky ImageSR 2.0 적용 전후.</figcaption>
+</figure>
+
+<details>
+<summary>코드</summary>
+
+```js
+import { ModularPipeline } from "@huggingface/diffusers";
+
+const pipe = await ModularPipeline.from_pretrained("kandinskylab/Kandinsky-ImageSR-2.0-GGUF");
+await pipe.load_components({ dtype: "bfloat16" }); // as in Diffusers; runs in float16 on WebGPU
+
+const [upscaled] = await pipe({ image: picture, upscale_factor: 4, creativity: 4 });
+```
+
+
+</details>
+
+<h3 id="wan-21">Wan 2.1</h3>
+
+<p><a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers">Wan 2.1</a>은 prompt를 최대 5초 길이, 초당 16프레임의 비디오로 변환합니다. <a href="https://huggingface.co/Kijai/WanVideo_comfy">CausVid LoRA</a>를 사용하면 4 steps로 줄어들어 브라우저에서 실용적으로 생성할 수 있습니다. 이 LoRA는 non-commercial 용도로만 라이선스가 부여된다는 점에 유의하세요. LoRA를 사용하지 않는 경우 <code class="language-plaintext highlighter-rouge">guidance_scale: 5</code>와 함께 약 30 steps를 사용합니다.</p>
+
+<figure class="image text-center">
+  <video class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-fox.mp4" width="90%" autoplay="" muted="" loop="" playsinline=""></video>
+  <figcaption>눈 덮인 자작나무 숲을 달리는 붉은 여우. 아래 예제가 만들었습니다.</figcaption>
+</figure>
+
+<details>
+<summary>코드</summary>
+
+```js
+import { Generator, WanPipeline, export_to_video } from "@huggingface/diffusers";
+
+const pipe = await WanPipeline.from_pretrained("Wan-AI/Wan2.1-T2V-1.3B-Diffusers");
+await pipe.load_lora_weights("Kijai/WanVideo_comfy"); // CausVid
+
+const { frames } = await pipe({
+  prompt:
+    "A red fox trots from left to right across fresh snow in a quiet birch forest. " +
+    "The camera tracks alongside at the fox’s eye level in a single continuous shot. " +
+    "Each paw sinks slightly into the snow and kicks up a small puff. " +
+    "Nearby birch trunks slide past faster than the distant trees. " +
+    "Soft blue winter shadows, warm late-afternoon rim light on the fox’s fur.",
+  height: 480,
+  width: 832,
+  num_frames: 81, // 5 seconds; a smaller size or fewer frames is faster
+  num_inference_steps: 4,
+  guidance_scale: 1,
+  generator: new Generator().manual_seed(0),
+});
+
+const video = await export_to_video(frames[0], undefined, 16); // an MP4 Blob
+document.querySelector("video").src = URL.createObjectURL(video);
+```
+
+
+</details>
+
+<figure class="image text-center">
+  <div style="display: flex; gap: 8px;">
+    <div style="flex: 3; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+      <video src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-espresso.mp4" style="width: 100%;" autoplay="" muted="" loop="" playsinline="" aria-label="Espresso pours from a spout into a white cup"></video>
+      <video src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-cat.mp4" style="width: 100%;" autoplay="" muted="" loop="" playsinline="" aria-label="A tabby and white cat walks through grass toward the camera"></video>
+    </div>
+    <video src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-moon-jelly.mp4" style="flex: 2; min-width: 0; width: 100%; object-fit: cover;" autoplay="" muted="" loop="" playsinline="" aria-label="A moon jellyfish drifts through green water"></video>
+  </div>
+  <figcaption>Wan 2.1의 추가 클립. 가로와 세로 방향.</figcaption>
+</figure>
+
+<h3 id="ace-step-15">ACE-Step 1.5</h3>
+
+<p><a href="https://huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers">ACE-Step 1.5 XL Turbo</a>는 설명과 가사로 48 kHz stereo 오디오 형식의 노래를 만듭니다. <code class="language-plaintext highlighter-rouge">[Verse]</code> 및 <code class="language-plaintext highlighter-rouge">[Chorus]</code> 같은 section tag가 가사의 구조를 지정하고, <code class="language-plaintext highlighter-rouge">vocal_language</code>가 노래를 부를 언어를 설정합니다.</p>
+
+<figure class="text-center">
+  <audio class="mx-auto w-full max-w-md" controls="" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ace-porch-light.mp3"></audio>
+  <figcaption>"Intimate indie folk ballad, fingerpicked acoustic guitar, warm male vocals, gentle waltz feel", at 76 BPM in D major.</figcaption>
+</figure>
+
+<figure class="text-center">
+  <audio class="mx-auto w-full max-w-md" controls="" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/ace-city-lights.mp3"></audio>
+  <figcaption>"Upbeat synth-pop, punchy drums, bright female vocals, catchy hook", at 118 BPM in A minor, with the lyrics "City lights are humming low / Every window starts to glow / We run until the morning comes".</figcaption>
+</figure>
+
+<details>
+<summary>코드</summary>
+
+```js
+import { AceStepPipeline, Generator } from "@huggingface/diffusers";
+
+const pipe = await AceStepPipeline.from_pretrained("ACE-Music/acestep-v15-xl-turbo-diffusers");
+const { audios } = await pipe({
+  prompt: "Intimate indie folk ballad, fingerpicked acoustic guitar, warm male vocals, gentle waltz feel",
+  lyrics: "[Verse]\nThe kettle hums a quiet tune\nYour coat still hangs beside the door\n\n[Chorus]\nSo leave the porch light on for me",
+  audio_duration: 60,
+  bpm: 76,
+  keyscale: "D major",
+  generator: new Generator().manual_seed(0),
+});
+
+document.querySelector("audio").src = URL.createObjectURL(audios[0].toBlob()); // a WAV
+```
+
+
+</details>
+
+<h2 id="section-5">성능</h2>
+
+<p>Apple M4 Max가 탑재된 MacBook Pro에서 각 모델의 denoising step 하나를 Diffusers.js와 Python Diffusers(PyTorch 2.14, MPS backend)로 동일한 GPU에서 측정했습니다. denoising에 걸리는 시간을 추정하려면 steps 수(Kandinsky의 경우 tiles 수)를 곱하면 됩니다. 1×보다 큰 speedup은 Diffusers.js가 더 빠르다는 뜻입니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>모델</th>
+      <th>한 step</th>
+      <th style="text-align: right">Diffusers.js¹</th>
+      <th style="text-align: right">PyTorch²</th>
+      <th style="text-align: right">속도 향상</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Qwen-Image 2.1 Turbo</td>
+      <td>1024×1024 image</td>
+      <td style="text-align: right"><strong>5.77 s</strong></td>
+      <td style="text-align: right">6.56 s</td>
+      <td style="text-align: right">1.14×</td>
+    </tr>
+    <tr>
+      <td>FLUX.3 Klein</td>
+      <td>1024×1024 image</td>
+      <td style="text-align: right"><strong>3.56 s</strong></td>
+      <td style="text-align: right">4.20 s</td>
+      <td style="text-align: right">1.18×</td>
+    </tr>
+    <tr>
+      <td>DreamLite</td>
+      <td>1024×1024 image</td>
+      <td style="text-align: right"><strong>276 ms</strong></td>
+      <td style="text-align: right">280 ms</td>
+      <td style="text-align: right">1.01×</td>
+    </tr>
+    <tr>
+      <td>Kandinsky ImageSR 2.0</td>
+      <td>1024×1024 tile</td>
+      <td style="text-align: right"><strong>3.77 s</strong></td>
+      <td style="text-align: right">3.83 s</td>
+      <td style="text-align: right">1.02×</td>
+    </tr>
+    <tr>
+      <td>Wan 2.1 + CausVid LoRA</td>
+      <td>33 frames at 480×832</td>
+      <td style="text-align: right">6.63 s</td>
+      <td style="text-align: right">6.63 s</td>
+      <td style="text-align: right">1.00×</td>
+    </tr>
+    <tr>
+      <td>ACE-Step 1.5 XL Turbo</td>
+      <td>60 s song</td>
+      <td style="text-align: right"><strong>593 ms</strong></td>
+      <td style="text-align: right">599 ms</td>
+      <td style="text-align: right">1.01×</td>
+    </tr>
+    <tr>
+      <td>Bonsai Image</td>
+      <td>1024×1024 image</td>
+      <td style="text-align: right">2.76 s</td>
+      <td style="text-align: right">n/a³</td>
+      <td style="text-align: right">n/a</td>
+    </tr>
+    <tr>
+      <td>Ideogram 4.6</td>
+      <td>1024×1024 image</td>
+      <td style="text-align: right">9.09 s</td>
+      <td style="text-align: right">n/a³</td>
+      <td style="text-align: right">n/a</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>¹ <code class="language-plaintext highlighter-rouge">enable-unsafe-webgpu</code>가 활성화하는 실험적인 WebGPU 기능을 사용했습니다. 이 기능을 통해 가장 빠른 kernel이 subgroup matrices를 사용할 수 있습니다(<a href="#section-3">시작하기</a> 참조). Diffusers.js는 Chrome의 WebGPU 구현인 Dawn에서 실행했습니다.</p>
+
+<p>² 두 backend 모두 동일한 weight를 사용했습니다. 위 예제의 GGUF 파일(Qwen-Image와 FLUX.3은 4-bit, Kandinsky는 8-bit), DreamLite와 ACE-Step의 bfloat16 checkpoint, 그리고 Wan의 float16 checkpoint(<code class="language-plaintext highlighter-rouge">dtype: "float16"</code>)입니다. Wan을 제외하면 PyTorch는 bfloat16으로, Diffusers.js는 float32로 계산합니다. 현재 WebGPU가 bfloat16을 지원하지 않기 때문입니다.</p>
+
+<p>³ 동일한 weight를 사용한 PyTorch 실행은 없습니다. Python의 Diffusers는 Bonsai Image의 2-bit MLX weight를 로드할 수 없으며, Ideogram 4.6의 NF4 weight는 CUDA 또는 ROCm에서 Ideogram 자체 코드로만 실행됩니다.</p>
+
+<p>각 실행에서 첫 번째 step은 건너뛰고 나머지 steps의 실행 시간 중앙값을 측정했습니다. 따라서 model loading, shader compilation, prompt encoding 및 decoding은 제외됩니다. Qwen-Image, Kandinsky 및 Wan에서는 두 backend를 모두 두 가지 순서로 실행하고, 각 backend에 대해 두 중앙값의 평균을 계산했습니다.</p>
+
+<p>작은 차이는 실행마다 발생하는 변동 범위에 포함될 수 있습니다. Wan에서 Diffusers.js는 step당 6.61 s와 6.65 s가 걸렸고, PyTorch는 6.72 s와 6.55 s가 걸렸습니다. 두 backend 모두 두 번의 비교 중 한 번은 더 빨랐습니다.</p>
+
+<h2 id="section-6">기능</h2>
+
+<p>Diffusers.js는 브라우저 앱에서 가장 중요한 Diffusers 기능을 지원합니다. <a href="https://github.com/huggingface/diffusers.js/blob/main/index.d.ts">API reference</a>에 모든 option이 문서화되어 있습니다.</p>
+
+<ul>
+  <li><strong>LoRA adapters:</strong> <code class="language-plaintext highlighter-rouge">load_lora_weights</code>가 Hub에서 adapter를 로드하고, <code class="language-plaintext highlighter-rouge">set_adapters</code>가 strength를 설정합니다. Few-step LoRA를 사용하면 브라우저에서 대형 모델을 실용적으로 사용할 수 있습니다(아래 참조).</li>
+  <li><strong>CPU offload:</strong> <code class="language-plaintext highlighter-rouge">enable_model_cpu_offload()</code>는 메모리가 적은 device를 위해 한 번에 하나의 component(text encoder, denoiser 또는 decoder)만 GPU에 유지합니다. <code class="language-plaintext highlighter-rouge">_exclude_from_cpu_offload</code>는 지정한 component를 유지합니다.</li>
+  <li><strong>재현 가능한 seed:</strong> <code class="language-plaintext highlighter-rouge">new Generator().manual_seed(42)</code>는 PyTorch의 CPU generator와 동일한 시작 noise를 생성하고, <code class="language-plaintext highlighter-rouge">new Generator("mps")</code>는 Apple의 MPS backend와 일치합니다.</li>
+  <li><strong>실시간 preview:</strong> <code class="language-plaintext highlighter-rouge">callback_on_step_end</code>는 각 step 후의 latent를 제공하며, <code class="language-plaintext highlighter-rouge">pipe.decode_latents</code>는 이를 이미지로 변환합니다. 작은 autoencoder인 <a href="https://huggingface.co/madebyollin/taeqi2_1"><code class="language-plaintext highlighter-rouge">madebyollin/taeqi2_1</code></a>를 사용하면 비용을 줄일 수 있습니다.</li>
+  <li><strong>진행 상황 및 취소:</strong> <code class="language-plaintext highlighter-rouge">progress_callback</code>는 download, loading 및 각 denoising step을 보고하고, <code class="language-plaintext highlighter-rouge">signal</code>로 전달한 <code class="language-plaintext highlighter-rouge">AbortSignal</code>는 steps 사이에서 호출을 중지합니다.</li>
+  <li><strong>모듈형 pipeline:</strong> 모든 모델은 Diffusers의 새롭고 조합 가능한 API인 <code class="language-plaintext highlighter-rouge">ModularPipeline</code>를 통해서도 로드할 수 있습니다.</li>
+  <li><strong>그 외:</strong> <code class="language-plaintext highlighter-rouge">from_config</code>로 교체할 수 있는 schedulers와, 변화가 적은 steps에서 작업을 건너뛰는 Wan용 first-block cache가 있습니다.</li>
+</ul>
+
+<details>
+<summary>예제: DMD2 LoRA로 Qwen-Image를 두 step에 실행하기</summary>
+
+이렇게 하면 Qwen-Image 2.1 base 모델이 LoRA를 학습할 때 사용한 schedule에 따라 2-step generator 및 editor로 변환됩니다. 여기서는 [Qwen-Image 2.1 Turbo model card](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo)의 스케치와 model card의 prompt를 사용해 사진으로 변환합니다.
+
+```js
+import { FlowMatchEulerDiscreteScheduler, Generator, QwenImage21Pipeline } from "@huggingface/diffusers";
+
+const pipe = await QwenImage21Pipeline.from_pretrained("unsloth/Qwen-Image-2.1-GGUF");
+await pipe.load_lora_weights("linoyts/Qwen-Image-2.1-DMD2-2steps", {
+  weight_name: "pytorch_lora_weights_v1_5.safetensors",
+  adapter_name: "dmd2",
+});
+pipe.scheduler = FlowMatchEulerDiscreteScheduler.from_config(pipe.scheduler.config, {
+  use_dynamic_shifting: false,
+  shift: 1,
+  shift_terminal: null,
+});
+
+// A picture is any ImageData, or an image a pipeline returned.
+const response = await fetch("https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/resolve/main/assets/turbo-boat-input.png");
+const bitmap = await createImageBitmap(await response.blob()); // or a file: input.files[0]
+const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d");
+context.drawImage(bitmap, 0, 0);
+const sketch = context.getImageData(0, 0, bitmap.width, bitmap.height);
+
+const { images } = await pipe({
+  prompt:
+    "Create a photorealistic photograph of the motor yacht from the input sketch, sailing on open " +
+    "sea, captured in full side profile with the camera at water level. Build the vessel with the " +
+    "structure shown in the input sketch: a long low hull; one tall mast stepped forward with a " +
+    "small cross-tree platform near its top; a wheelhouse superstructure with an open bridge wing " +
+    "just behind the mast; a midships deckhouse carrying a row of four rectangular windows with a " +
+    "lifeboat stowed on its roof; a rectangular funnel behind that deckhouse; an aft deckhouse " +
+    "with a row of three rectangular windows and a second lifeboat above it; thin railings along " +
+    "every deck edge; the hull side pierced by one small square window at the bow, an upper line " +
+    "of five round portholes on the raised forward section, and a lower line of nine round " +
+    "portholes along the main hull. Paint the hull black, the superstructures and the mast white, " +
+    "and the funnel yellow. Set the yacht broadside on a calm deep-blue sea with a low gentle " +
+    "swell and a thin white wake trailing from the bow, the straight horizon crossing behind the " +
+    "funnel top, under a clear sky with soft scattered clouds; sunlight from the front left " +
+    "lights the white superstructures and leaves a bright reflection path on the water beside the " +
+    "hull with a soft contact shadow along the waterline; the entire vessel fits inside the frame " +
+    "with open water in the foreground and sky above.",
+  image: sketch,
+  height: 768,
+  width: 1344,
+  num_inference_steps: 2,
+  generator: new Generator().manual_seed(0),
+});
+
+pipe.set_adapters("dmd2", 0.8); // change its strength
+pipe.unload_lora_weights();      // or remove it
+```
+
+
+<figure class="image text-center">
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-yacht-sketch.png" alt="A pencil sketch of a long motor yacht in side view, with a mast, a wheelhouse, two lifeboats, a funnel and rows of portholes" width="90%" />
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-yacht.png" alt="The same yacht as a photo in warm evening light, with a black hull, white decks, two lifeboats and a yellow funnel, sailing on a calm blue sea" width="90%" />
+  <figcaption>스케치와, 이 예제가 두 step으로 만든 사진.</figcaption>
+</figure>
+
+</details>
+
+<details>
+<summary>예제: CPU offload</summary>
+
+브라우저는 GPU memory가 얼마나 있는지 알려줄 수 없으며, 이 모델들은 크기가 큽니다. offloading을 사용하면 각 component가 해당 stage 후 해제되고, 다음 호출 때 브라우저 cache에서 다시 로드됩니다.
+
+```js
+pipe.enable_model_cpu_offload();
+pipe._exclude_from_cpu_offload = ["text_encoder"]; // keep the text encoder on the GPU
+```
+
+
+offloading을 사용하지 않으면 첫 번째 호출 후 모든 component가 GPU에 계속 유지되므로 이후 호출에서는 loading을 건너뜁니다.
+
+</details>
+
+<h2 id="section-7">제한 사항 및 향후 작업</h2>
+
+<p>이번 릴리스는 첫 번째 preview이므로 다음 몇 가지를 염두에 두어야 합니다.</p>
+
+<ul>
+  <li><strong>엄선된 모델만 지원합니다.</strong> <code class="language-plaintext highlighter-rouge">from_pretrained</code>는 <code class="language-plaintext highlighter-rouge">SUPPORTED_MODELS</code>에 나열된 repository만 로드하며, 각 repository는 Python Diffusers와 대조하여 확인되었습니다. 동일한 architecture의 다른 checkpoint도 아직 허용되지 않습니다.</li>
+  <li><strong>대규모 다운로드.</strong> 처음 실행할 때 수 GB의 weight를 다운로드합니다. 이후 방문에서는 브라우저 cache에서 읽습니다.</li>
+  <li><strong>GPU memory.</strong> 브라우저는 GPU memory의 크기를 보고하지 않으며, 가장 큰 모델에는 고급 GPU가 필요합니다. <code class="language-plaintext highlighter-rouge">checkAvailability</code>와 CPU offload가 도움이 됩니다.</li>
+  <li><strong>호출당 하나의 출력.</strong> 각 호출은 하나의 prompt를 받아 이미지, 비디오 또는 노래 하나를 생성하며, pipeline은 한 번에 하나의 호출만 실행합니다.</li>
+</ul>
+
+<p>더 많은 모델과 작업이 곧 추가될 예정입니다. <a href="https://huggingface.co/spaces/webgpu-kernels/diffusers.js">demo</a>를 사용해 보고 <a href="https://www.npmjs.com/package/@huggingface/diffusers">library</a>로 놀라운 무언가를 만들어 보세요. Diffusers.js는 오픈 소스이며, <a href="https://github.com/huggingface/diffusers.js/issues">GitHub</a>에 기능 요청을 올려 주시기 바랍니다. 또한 모델을 만드는 회사에서 브라우저에서 모델을 실행하고 싶다면, 예를 들어 출시 demo로 사용하고 싶다면, 함께 작업하고 싶습니다. 언제든지 연락해 주세요!</p>
+
+                
+                <div class="clearfix"></div>
+			</div>
+
+            <!-- Post Date -->
+            <p>
+
+            <small>
+                <span class="post-date"><time class="post-date" datetime=" 2026-12-15">15 Dec 2026</time></span>
+                
+            </small>
+        </p>
+
+
+        <!-- Begin Comments
+            ================================================== -->
+        <section>
+            <div id="comments">
+                <!-- Disqus 발급 시, 해당 주석 해제
+<section class="disqus">
+    <div id="disqus_thread"></div>
+    <script type="text/javascript">
+        var disqus_shortname = 'demowebsite'; 
+        var disqus_developer = 0;
+        (function() {
+            var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+            dsq.src = window.location.protocol + '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script>
+    <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+    <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</section>
+-->
+
+            </div>
+        </section>
+        <!--End Comments
+            ================================================== -->
+
+
+
+    </div>
+    <button class="sidebar-toggle-btn d-lg-none" aria-label="Toggle Sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+        </svg>
+    </button>
+    <div class="col-sm-4 sidebar-wrapper">
+        <div class="sidebar sticky-top">
+    <div class="toc-content">
+        <ul id="markdown-toc">
+  <li><a href="#diffusersjs-소개-브라우저에서-로컬-이미지-비디오-및-음악-생성" id="markdown-toc-diffusersjs-소개-브라우저에서-로컬-이미지-비디오-및-음악-생성">Diffusers.js 소개: 브라우저에서 로컬 이미지, 비디오 및 음악 생성</a>    <ul>
+      <li><a href="#section-1" id="markdown-toc-section-1">요약</a></li>
+      <li><a href="#section-2" id="markdown-toc-section-2">Transformers.js에서 Diffusers.js로</a></li>
+      <li><a href="#section-3" id="markdown-toc-section-3">시작하기</a></li>
+      <li><a href="#section-4" id="markdown-toc-section-4">무엇을 만들 수 있나요?</a>        <ul>
+          <li><a href="#qwen-image-21" id="markdown-toc-qwen-image-21">Qwen-Image 2.1</a></li>
+          <li><a href="#flux3-klein" id="markdown-toc-flux3-klein">FLUX.3 Klein</a></li>
+          <li><a href="#ideogram-46" id="markdown-toc-ideogram-46">Ideogram 4.6</a></li>
+          <li><a href="#dreamlite" id="markdown-toc-dreamlite">DreamLite</a></li>
+          <li><a href="#kandinsky-imagesr-20" id="markdown-toc-kandinsky-imagesr-20">Kandinsky ImageSR 2.0</a></li>
+          <li><a href="#wan-21" id="markdown-toc-wan-21">Wan 2.1</a></li>
+          <li><a href="#ace-step-15" id="markdown-toc-ace-step-15">ACE-Step 1.5</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-5" id="markdown-toc-section-5">성능</a></li>
+      <li><a href="#section-6" id="markdown-toc-section-6">기능</a></li>
+      <li><a href="#section-7" id="markdown-toc-section-7">제한 사항 및 향후 작업</a></li>
+    </ul>
+  </li>
+</ul>
+
+    </div>
+</div>
+    </div>
+</div>
+
+
+<!-- Author Box -->
+
+<div class="row post-top-meta ">
+    <div class="profile">
+        <img class="author-thumb" src="/pr-preview/pr-311/" alt="">
+    </div>
+    <div class="desc">
+        <a target="_blank" class="link-dark" href=""></a>
+        <span class="author-description"></span>                        
+    </div>
+</div>
+
+
+
+
+    <!-- End Article
+================================================== -->
+
+<!-- Posts List with Sidebar (except featured)
+================================================== -->
+
+
+
+
+
+
+<section class="category-filter-section mb-5">
+  <div class="category-filters">
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-category="all">
+        All
+        <span class="count">77</span>
+      </button>
+
+      
+        
+        
+          <button class="filter-btn" data-category="translation">
+            Translation
+            <span class="count">77</span>
+          </button>
+        
+      
+        
+        
+          <button class="filter-btn" data-category="huggingface">
+            HuggingFace
+            <span class="count">76</span>
+          </button>
+        
+      
+    </div>
+  </div>
+</section>
+
+
+<section class="row featured-posts">
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+</section>
+
+<section class="row">
+  <div class="col-sm-12">
+    <div class="row posts-container">
+      
+          
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/transcribepsy2/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-12-10-transcribepsy2/thumbnail.gif" alt="QVAC TranscribePsy2: 더욱 정확한 다국어 음성 인식, 휴대폰부터 GPU까지" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/transcribepsy2/">QVAC TranscribePsy2: 더욱 정확한 다국어 음성 인식, 휴대폰부터 GPU까지</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Dec 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/state-of-os-hf-fall-2026/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-30-state-of-os-hf-fall-2026/thumbnail.png" alt="Hugging Face의 오픈 소스 현황: 2026년 가을" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/state-of-os-hf-fall-2026/">Hugging Face의 오픈 소스 현황: 2026년 가을</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 State of Open Source on Hugging Face: Fall 2026를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">01 Dec 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/agentic-evals/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-23-agentic-evals/thumbnail.png" alt="에이전트 평가를 구축하고 유지 관리하는 방법" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/agentic-evals/">에이전트 평가를 구축하고 유지 관리하는 방법</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 How to build and maintain an agentic evaluation를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">23 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/toyblocks/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/toyblocks/">ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 ToyBlocks: A controlled world for robot learning and evaluation를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/open-asr-leaderboard-liva/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-06-open-asr-leaderboard-liva/thumbnail.png" alt="이집트 및 나이지리아 영어, Open ASR Leaderboard에 합류" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/open-asr-leaderboard-liva/">이집트 및 나이지리아 영어, Open ASR Leaderboard에 합류</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Egyptian and Nigerian English join the Open ASR Leaderboard를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/cosmos-interactive-world-simulation/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-05-cosmos-interactive-world-simulation/thumbnail.png" alt="인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/cosmos-interactive-world-simulation/">인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 New NVIDIA Cosmos 3 Open Models for Interactive World Simulation를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/phonon-tts/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-05-phonon-tts/thumbnail.png" alt="Phonon TTS 자세히 살펴보기: 벤치마크를 뛰어넘는 고품질 온디바이스 음성 출시" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/phonon-tts/">Phonon TTS 자세히 살펴보기: 벤치마크를 뛰어넘는 고품질 온디바이스 음성 출시</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">05 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/statebench/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-03-statebench/thumbnail.png" alt="StateBench: 긴 문서에서 언어 모델이 상태 변화를 추적하는 방식 테스트" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/statebench/">StateBench: 긴 문서에서 언어 모델이 상태 변화를 추적하는 방식 테스트</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 StateBench: Testing how language models track state changes over long...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">04 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/cwe-bench/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-11-03-cwe-bench/thumbnail.jpg" alt="CWE-bench v2: 더 넓은 범위, 높은 품질, 향상된 투명성" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/cwe-bench/">CWE-bench v2: 더 넓은 범위, 높은 품질, 향상된 투명성</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 CWE-bench v2: More coverage, quality, and transparency를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">03 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/nemotron-halloween/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-30-nemotron-halloween/thumbnail.png" alt="NVIDIA Nemotron 오픈 모델로 유령의 집 만들기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/nemotron-halloween/">NVIDIA Nemotron 오픈 모델로 유령의 집 만들기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 nemotron-halloween를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">31 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/mistral-large4/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-29-mistral-large4/thumbnail.png" alt="Hugging Face의 Le Chonk 소개: Mistral Large 4" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/mistral-large4/">Hugging Face의 Le Chonk 소개: Mistral Large 4</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Welcome Le Chonk: Mistral Large 4 on Hugging Face를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">29 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/granite-switch-4-1-1/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-29-granite-switch-4-1-1/thumbnail.png" alt="Granite Switch 4.1.1 — 소프트웨어를 업데이트하듯 모델을 업데이트하세요" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/granite-switch-4-1-1/">Granite Switch 4.1.1 — 소프트웨어를 업데이트하듯 모델을 업데이트하세요</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Granite Switch 4.1.1 — Update models like you update software를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">29 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/announcing-project-protostar/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-29-announcing-project-protostar/thumbnail.jpg" alt="Project ProtoStar 발표: 공공 자금으로 수행된 과학을 AI-ready하게 만들기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/announcing-project-protostar/">Project ProtoStar 발표: 공공 자금으로 수행된 과학을 AI-ready하게 만들기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Announcing Project ProtoStar: Making Publicly Funded Science AI-Ready를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">29 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/novelty-bench/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-27-novelty-bench/thumbnail.png" alt="LLM이 연구 아이디어의 신규성을 판단한다고 믿을 수 있을까?" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/novelty-bench/">LLM이 연구 아이디어의 신규성을 판단한다고 믿을 수 있을까?</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Can we trust LLMs to judge whether a research idea...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">28 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/nemotron-transcribe-granary/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-28-nemotron-transcribe-granary/thumbnail.jpeg" alt="NVIDIA Nemotron 3.5 Transcribe and Granary v2: 프롬프트로 지시하고 조정할 수 있는 지능형 다국어 전사" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/nemotron-transcribe-granary/">NVIDIA Nemotron 3.5 Transcribe and Granary v2: 프롬프트로 지시하고 조정할 수 있는 지능형 다국어 전사</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 NVIDIA Nemotron 3.5 Transcribe and Granary v2: Intelligent Multilingual Transcription...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">28 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/lfm3/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-27-lfm3/thumbnail.png" alt="LFM3로 특화 멀티모달 모델 구축하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/lfm3/">LFM3로 특화 멀티모달 모델 구축하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Build specialized multimodal models with LFM3를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">28 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/litpivot/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-23-litpivot/thumbnail.png" alt="LitPivot: 문헌 지형 내 동적 맥락화를 통한 연구 아이디어 개발" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/litpivot/">LitPivot: 문헌 지형 내 동적 맥락화를 통한 연구 아이디어 개발</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 LitPivot: Developing research ideas through dynamic contextualization within the literature...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">24 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/torch-neuronx-model-support/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-23-torch-neuronx-model-support/thumbnail.jpg" alt="AWS Trainium에서 모델이 실행되나요? 확인해 보세요." width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/torch-neuronx-model-support/">AWS Trainium에서 모델이 실행되나요? 확인해 보세요.</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Does Your Model Run on AWS Trainium? Look It Up를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">23 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/thinkingbox-training/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-22-thinkingbox-training/thumbnail.png" alt="데이터베이스 채점을 RL 보상으로 전환하기: ThinkingBox를 활용한 에이전트 사후 학습" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/thinkingbox-training/">데이터베이스 채점을 RL 보상으로 전환하기: ThinkingBox를 활용한 에이전트 사후 학습</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Turning Database Grading into RL Rewards: Post-Training Agents with ThinkingBox를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">23 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/granite-timeseries-ensemble-r1/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-22-granite-timeseries-ensemble-r1/thumbnail.png" alt="IBM Granite 시계열 모델을 활용한 앙상블 예측" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/granite-timeseries-ensemble-r1/">IBM Granite 시계열 모델을 활용한 앙상블 예측</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Ensemble forecasting with IBM Granite time-series models를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">22 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/thinkingbox/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-03-thinkingbox/thumbnail.png" alt="에이전트는 끝났다고 말했다. 데이터베이스는 동의하지 않았다." width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/thinkingbox/">에이전트는 끝났다고 말했다. 데이터베이스는 동의하지 않았다.</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 The Agent Said It Was Done. The Database Disagreed.를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">04 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/autosynthdata/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-10-02-autosynthdata/thumbnail.png" alt="AutoSynthData: 엔터프라이즈 에이전트를 위한 학습 데이터 생성" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/autosynthdata/">AutoSynthData: 엔터프라이즈 에이전트를 위한 학습 데이터 생성</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 AutoSynthData: Generating Training Data for Enterprise Agents를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">02 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/open-tts-leaderboard/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-30-open-tts-leaderboard/thumbnail.png" alt="Open TTS Leaderboard: 다국어 Text-to-Speech 및 Voice Cloning을 위한 확장 가능한 평가" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/open-tts-leaderboard/">Open TTS Leaderboard: 다국어 Text-to-Speech 및 Voice Cloning을 위한 확장 가능한 평가</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">30 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/getting-the-source-right-not-just-the-fact-source/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-29-getting-the-source-right-not-just-the-fact-source/thumbnail.png" alt="사실만이 아니라 출처를 올바르게: MCP 에이전트를 위한 출처 인식 검증" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/getting-the-source-right-not-just-the-fact-source/">사실만이 아니라 출처를 올바르게: MCP 에이전트를 위한 출처 인식 검증</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Getting the Source Right, Not Just the Fact: Source-Aware Verification...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">29 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/holo4/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-28-holo4/thumbnail.jpeg" alt="Holo4: 범용 컴퓨터 사용 에이전트를 구동하다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/holo4/">Holo4: 범용 컴퓨터 사용 에이전트를 구동하다</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Holo4: powering generalist computer-use agents를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">28 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/lfm2-5-vl-dspark/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-24-lfm2-5-vl-dspark/thumbnail.gif" alt="LFM2.5-VL-DSpark로 비전-언어 모델 가속하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/lfm2-5-vl-dspark/">LFM2.5-VL-DSpark로 비전-언어 모델 가속하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Accelerating vision-language models with LFM2.5-VL-DSpark를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">24 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/transformers-llama-cpp-quants/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-22-transformers-llama-cpp-quants/thumbnail.png" alt="이제 Transformers에서 llama.cpp 양자화 모델을 실행할 수 있습니다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/transformers-llama-cpp-quants/">이제 Transformers에서 llama.cpp 양자화 모델을 실행할 수 있습니다</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Transformers now runs llama.cpp quants를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">22 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/omlx/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-22-omlx/thumbnail.jpg" alt="oMLX의 제작자이자 유지 관리자인 Jun Kim이 MLX 커뮤니티를 지원하기 위해 Hugging Face에 합류합니다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/omlx/">oMLX의 제작자이자 유지 관리자인 Jun Kim이 MLX 커뮤니티를 지원하기 위해 Hugging Face에 합류합니다</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Jun Kim, oMLX creator and maintainer, joins Hugging Face to...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">22 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/evaleval-aisi/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-22-evaleval-aisi/thumbnail.png" alt="UK AISI와 EvalEval이 벤치마크 결과의 재현성을 높이는 방법" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/evaleval-aisi/">UK AISI와 EvalEval이 벤치마크 결과의 재현성을 높이는 방법</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 How UK AISI and EvalEval Are Making Benchmark Results Reproducible를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">22 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/tokenizers-v1/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-21-tokenizers-v1/thumbnail.png" alt="tokenizers v1: 인코딩, 디코딩 및 스케일링 성능 측정" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/tokenizers-v1/">tokenizers v1: 인코딩, 디코딩 및 스케일링 성능 측정</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 tokenizers v1: encode, decode and scaling, measured를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">21 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/pruning-llms-like-a-physicist-block-removal-as-an/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-21-pruning-llms-like-a-physicist-block-removal-as-an/thumbnail.png" alt="물리학자처럼 LLM 가지치기하기: 블록 제거를 Ising 최적화 문제로 보기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/pruning-llms-like-a-physicist-block-removal-as-an/">물리학자처럼 LLM 가지치기하기: 블록 제거를 Ising 최적화 문제로 보기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Pruning LLMs Like a Physicist: Block Removal as an Ising...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">21 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/altk-evolve-consistency/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-15-altk-evolve-consistency/thumbnail.jpeg" alt="에이전트가 작업을 해냈다. 다시 해낼 수 있을까?" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/altk-evolve-consistency/">에이전트가 작업을 해냈다. 다시 해낼 수 있을까?</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Your Agent Aced the Task. Will It Do It Again?를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">16 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/ibm-releases-sota-granite-time-series/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-09-ibm-releases-sota-granite-time-series/thumbnail.png" alt="상업 친화적 라이선스와 함께 SOTA Granite Time Series PatchTST-FM-r2 모델 출시" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/ibm-releases-sota-granite-time-series/">상업 친화적 라이선스와 함께 SOTA Granite Time Series PatchTST-FM-r2 모델 출시</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 IBM releases SOTA Granite Time Series PatchTST-FM-r2 model with commercial-friendly...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/gradio-workflow-1111/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-10-gradio-workflow-1111/thumbnail.png" alt="Gradio Workflow로 AUTOMATIC1111 재구축하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/gradio-workflow-1111/">Gradio Workflow로 AUTOMATIC1111 재구축하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Rebuilding AUTOMATIC1111 with Gradio Workflow를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/safety-for-whom/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-08-safety-for-whom/thumbnail.png" alt="누구를 위한 안전성인가? 주제 전체가 아니라 올바른 하위 집합을 거부하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/safety-for-whom/">누구를 위한 안전성인가? 주제 전체가 아니라 올바른 하위 집합을 거부하기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Safety for Whom? Refusing the Right Subset of a Topic,...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">08 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/train-to-paint-with-code/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-03-train-to-paint-with-code/thumbnail.png" alt="TRL과 OpenEnv로 수채화를 그리는 코딩 모델 학습하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/train-to-paint-with-code/">TRL과 OpenEnv로 수채화를 그리는 코딩 모델 학습하기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Training a coding model to paint watercolours with TRL and...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">03 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/grpo-with-trl-ifstruct/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-03-grpo-with-trl-ifstruct/thumbnail.png" alt="Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/grpo-with-trl-ifstruct/">Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Fine-tuning a 350M Model for Better Structured Outputs in 100...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">03 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/funes/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-03-funes/thumbnail.jpg" alt="여러분이 소유하는 메모리를 코딩 에이전트에 제공하세요" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/funes/">여러분이 소유하는 메모리를 코딩 에이전트에 제공하세요</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Give Your Coding Agents a Memory You Own를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">03 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/webgpu-kernels/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-09-01-webgpu-kernels/thumbnail.png" alt="@huggingface/kernels 소개: 로컬 AI를 위한 200개 이상의 WebGPU 커널" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/webgpu-kernels/">@huggingface/kernels 소개: 로컬 AI를 위한 200개 이상의 WebGPU 커널</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Introducing @huggingface/kernels: 200+ WebGPU Kernels for Local AI를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">01 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/open-asr-leaderboard-global-south/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-28-open-asr-leaderboard-global-south/thumbnail.png" alt="Open ASR Leaderboard에 최초의 글로벌 사우스 언어가 추가되다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/open-asr-leaderboard-global-south/">Open ASR Leaderboard에 최초의 글로벌 사우스 언어가 추가되다</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 The Open ASR Leaderboard Adds Its First Global South Language를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">28 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/train-multi-vector-encoder/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-26-train-multi-vector-encoder/thumbnail.png" alt="Sentence Transformers로 멀티 벡터 임베딩 모델 학습 및 미세 조정" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/train-multi-vector-encoder/">Sentence Transformers로 멀티 벡터 임베딩 모델 학습 및 미세 조정</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Training and Finetuning Multi-Vector Embedding Models with Sentence Transformers를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">26 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/gradio-workflow-guide/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-25-gradio-workflow-guide/thumbnail.png" alt="gr.Workflow로 무엇이든 만들기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/gradio-workflow-guide/">gr.Workflow로 무엇이든 만들기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Wire It, Run It, Deploy It: AI Workflows in Gradio를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">25 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/asr-benchmark-optimization/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-21-asr-benchmark-optimization/thumbnail.png" alt="음성 인식에서 벤치마크 최적화 측정" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/asr-benchmark-optimization/">음성 인식에서 벤치마크 최적화 측정</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Measuring benchmark optimization in speech recognition를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">21 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/multi-vector-encoder/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-18-multi-vector-encoder/thumbnail.png" alt="멀티 벡터 (Late Interaction) 임베딩 모델과 Sentence Transformers" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/multi-vector-encoder/">멀티 벡터 (Late Interaction) 임베딩 모델과 Sentence Transformers</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">18 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/state-of-open-models-summer-2026/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-14-state-of-open-models-summer-2026/thumbnail.png" alt="오픈 모델 현황: 2026년 여름 동향" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/state-of-open-models-summer-2026/">오픈 모델 현황: 2026년 여름 동향</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 State of Open Models: Summer 2026 Observations를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">14 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/icml-2026-open-reproductions/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-13-icml-2026-open-reproductions/thumbnail.png" alt="ICML에서 2,200편의 논문 재현으로 배운 것" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/icml-2026-open-reproductions/">ICML에서 2,200편의 논문 재현으로 배운 것</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 What We Learned by Reproducing 2,200 papers from ICML를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">13 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/muse-glimmer/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-10-muse-glimmer/thumbnail.png" alt="Meta가 Muse Glimmer로 돌아왔다: 로컬, 에이전트형, 멀티모달, 그리고 오픈 소스!" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/muse-glimmer/">Meta가 Muse Glimmer로 돌아왔다: 로컬, 에이전트형, 멀티모달, 그리고 오픈 소스!</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Meta is back with Muse Glimmer: local, agentic, multimodal, and...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/baseten/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-08-06-baseten/thumbnail.png" alt="Baseten, Hugging Face Inference Providers에 합류 🔥" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/baseten/">Baseten, Hugging Face Inference Providers에 합류 🔥</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Baseten on Hugging Face Inference Providers 🔥를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Aug 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/nunchaku-diffusers/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-23-nunchaku-diffusers/thumbnail.png" alt="Nunchaku 4비트 확산 추론을 Diffusers에 도입하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/nunchaku-diffusers/">Nunchaku 4비트 확산 추론을 Diffusers에 도입하기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Bringing Nunchaku 4-bit Diffusion Inference to Diffusers를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">23 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/grabette/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-21-grabette/thumbnail.png" alt="Grabette: 로봇-조작 데이터를 기록하기 위한 오픈 시스템. <br> *함께 공유 데이터셋을 구축합니다.*" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/grabette/">Grabette: 로봇-조작 데이터를 기록하기 위한 오픈 시스템. <br> *함께 공유 데이터셋을 구축합니다.*</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Grabette: an open system to record robot-manipulation data를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">21 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/security-incident-july-2026/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-16-security-incident-july-2026/thumbnail.png" alt="보안 사고 공개 — 2026년 7월" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/security-incident-july-2026/">보안 사고 공개 — 2026년 7월</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Security incident disclosure — July 2026를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">16 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/thinkingmachines-inkling/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-15-thinkingmachines-inkling/thumbnail.png" alt="Thinking Machines의 Inkling에 오신 것을 환영합니다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/thinkingmachines-inkling/">Thinking Machines의 Inkling에 오신 것을 환영합니다</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Welcome Inkling by Thinking Machines를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">15 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/real-world-voiceeq/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-15-real-world-voiceeq/thumbnail.png" alt="Real World VoiceEQ 소개: 음성 AI의 사람다운 품질 측정" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/real-world-voiceeq/">Real World VoiceEQ 소개: 음성 AI의 사람다운 품질 측정</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Introducing Real World VoiceEQ: Measuring the human quality of voice...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">15 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/torch-attention-profile/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-10-torch-attention-profile/thumbnail.png" alt="파이토치의 프로파일링(3부): 어텐션이 전부다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/torch-attention-profile/">파이토치의 프로파일링(3부): 어텐션이 전부다</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Profiling in PyTorch (Part 3): Attention is all you profile를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">10 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/native-speed-vllm-transformers-backend/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-08-native-speed-vllm-transformers-backend/thumbnail.png" alt="네이티브-스피드 vLLM transformers 모델링 백엔드" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/native-speed-vllm-transformers-backend/">네이티브-스피드 vLLM transformers 모델링 백엔드</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Native-speed vLLM transformers modeling backend를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">08 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/lerobot-release-v060/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-07-lerobot-release-v060/thumbnail.png" alt="LeRobot v0.6.0: 상상하고, 평가하고, 개선하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/lerobot-release-v060/">LeRobot v0.6.0: 상상하고, 평가하고, 개선하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 LeRobot v0.6.0: Imagine, Evaluate, Improve를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">07 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/revamped-kernels/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-06-revamped-kernels/thumbnail.png" alt="🤗 Kernels: 주요 업데이트" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/revamped-kernels/">🤗 Kernels: 주요 업데이트</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 🤗 Kernels: Major Updates를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/cerebras-gemma4-voice-ai/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-07-01-cerebras-gemma4-voice-ai/thumbnail.png" alt="Hugging Face와 Cerebras가 Gemma 4를 실시간 음성 AI로 선보입니다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/cerebras-gemma4-voice-ai/">Hugging Face와 Cerebras가 Gemma 4를 실시간 음성 AI로 선보입니다</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Hugging Face and Cerebras bring Gemma 4 to real-time voice...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">01 Jul 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/eee-community-evals/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-30-eee-community-evals/thumbnail.png" alt="Hugging Face 모델 페이지에서 Every Eval Ever 결과 보기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/eee-community-evals/">Hugging Face 모델 페이지에서 Every Eval Ever 결과 보기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Featuring Every Eval Ever Results on Hugging Face Model Pages를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">30 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/vllm-jobs/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-26-vllm-jobs/thumbnail.png" alt="HF Jobs에서 vLLM 서버를 한 명령으로 실행하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/vllm-jobs/">HF Jobs에서 vLLM 서버를 한 명령으로 실행하기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Run a vLLM Server on HF Jobs in One Command를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">26 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/ffasr-leaderboard/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-24-ffasr-leaderboard/thumbnail.png" alt="FFASR Leaderboard 소개: 현실 세계에서의 ASR 벤치마크" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/ffasr-leaderboard/">FFASR Leaderboard 소개: 현실 세계에서의 ASR 벤치마크</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Introducing the FFASR Leaderboard: Benchmarking ASR in the Real World를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">24 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/huggingface-hub-release-ci/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-23-huggingface-hub-release-ci/thumbnail.png" alt="매주 AI, 오픈 도구, 그리고 휴먼 인 더 루프가 포함된 huggingface_hub 배포" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/huggingface-hub-release-ci/">매주 AI, 오픈 도구, 그리고 휴먼 인 더 루프가 포함된 huggingface_hub 배포</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Shipping huggingface_hub every week with AI, open tools, and a...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">23 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/cross-origin-storage/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-23-cross-origin-storage/thumbnail.jpg" alt="Transformers.js에서 제안된 Cross-Origin Storage API 실험하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/cross-origin-storage/">Transformers.js에서 제안된 Cross-Origin Storage API 실험하기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Experimenting with the proposed Cross-Origin Storage API in Transformers.js를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">23 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/peft-beyond-lora/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-18-peft-beyond-lora/thumbnail.png" alt="Beyond LoRA: 가장 인기 있는 미세조정 기법을 이길 수 있을까?" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/peft-beyond-lora/">Beyond LoRA: 가장 인기 있는 미세조정 기법을 이길 수 있을까?</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Beyond LoRA: Can you beat the most popular fine-tuning technique?를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">18 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/is-it-agentic-enough/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-18-is-it-agentic-enough/thumbnail.png" alt="충분히 에이전트적인가요? 자체 도구로 오픈 모델 벤치마킹하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/is-it-agentic-enough/">충분히 에이전트적인가요? 자체 도구로 오픈 모델 벤치마킹하기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Is it agentic enough? Benchmarking open models on your own...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">18 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/agentic-resource-discovery-launch/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-17-agentic-resource-discovery-launch/thumbnail.png" alt="에이전트 기반 리소스 탐색: 에이전트에게 도구·스킬·다른 에이전트 검색을 맡기다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/agentic-resource-discovery-launch/">에이전트 기반 리소스 탐색: 에이전트에게 도구·스킬·다른 에이전트 검색을 맡기다</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Agentic Resource Discovery: Let agents search를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">17 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/github-ci-hf-jobs/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-09-github-ci-hf-jobs/thumbnail.gif" alt="GitHub CI를 Hugging Face Jobs로 마이그레이션" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/github-ci-hf-jobs/">GitHub CI를 Hugging Face Jobs로 마이그레이션</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Migrating Your GitHub CI to Hugging Face Jobs를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">09 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/openenv-agentic-rl/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-08-openenv-agentic-rl/thumbnail.png" alt="오픈 소스 커뮤니티가 에이전틱 RL을 위한 OpenEnv에 힘을 싣다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/openenv-agentic-rl/">오픈 소스 커뮤니티가 에이전틱 RL을 위한 OpenEnv에 힘을 싣다</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 The Open Source Community is backing OpenEnv for Agentic RL를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">08 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/hf-cli-for-agents/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-06-04-hf-cli-for-agents/thumbnail.png" alt="에이전트에 최적화된 Hub 작업을 위한 hf CLI 설계" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/hf-cli-for-agents/">에이전트에 최적화된 Hub 작업을 위한 hf CLI 설계</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Designing the hf CLI as an agent-optimized way to work...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">04 Jun 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/torch-profiler/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-05-29-torch-profiler/thumbnail.png" alt="PyTorch에서의 프로파일링(Part 1): torch.profiler에 대한 초보자 가이드" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/torch-profiler/">PyTorch에서의 프로파일링(Part 1): torch.profiler에 대한 초보자 가이드</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Profiling in PyTorch (Part 1): A Beginner’s Guide to torch.profiler를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">29 May 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/local-reachy-mini-conversation/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-05-27-local-reachy-mini-conversation/thumbnail.png" alt="Reachy Mini를 로컬에서 완전히 실행하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/local-reachy-mini-conversation/">Reachy Mini를 로컬에서 완전히 실행하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Reachy Mini goes fully local를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">27 May 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/delta-weight-sync/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-05-27-delta-weight-sync/thumbnail.png" alt="TRL에서 Hub Bucket으로 1조 매개변수 전송: 델타 가중치 동기화" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/delta-weight-sync/">TRL에서 Hub Bucket으로 1조 매개변수 전송: 델타 가중치 동기화</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Shipping a Trillion Parameters With a Hub Bucket: Delta Weight...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">27 May 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/olmoearth-v1-1/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-05-20-olmoearth-v1-1/thumbnail.png" alt="OlmoEarth v1.1: 더 효율적인 지구관측 모델 제품군" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/olmoearth-v1-1/">OlmoEarth v1.1: 더 효율적인 지구관측 모델 제품군</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 OlmoEarth v1.1: A more efficient family of models를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">20 May 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/paddleocr-transformers/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-05-19-paddleocr-transformers/thumbnail.jpeg" alt="PaddleOCR 3.5: Transformers 백엔드를 활용한 OCR 및 문서 파싱 작업 실행" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/paddleocr-transformers/">PaddleOCR 3.5: Transformers 백엔드를 활용한 OCR 및 문서 파싱 작업 실행</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 PaddleOCR 3.5: Running OCR and Document Parsing Tasks with a...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> Hugging Face KREW Translation Bot, </span>             
+                on <span class="post-date">19 May 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/granite-embedding-multilingual-r2/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-05-15-granite-embedding-multilingual-r2/thumbnail.png" alt="Granite Embedding Multilingual R2: 32K 다국어 임베딩" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/granite-embedding-multilingual-r2/">Granite Embedding Multilingual R2: 32K 다국어 임베딩</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Granite Embedding Multilingual R2: Open Apache 2.0 Multilingual Embeddings with...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">15 May 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/foundation-model-building-blocks/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2026-05-12-foundation-model-building-blocks/thumbnail.png" alt="AWS에서 파운데이션 모델 학습 및 추론을 위한 구성 요소" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/foundation-model-building-blocks/">AWS에서 파운데이션 모델 학습 및 추론을 위한 구성 요소</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Building Blocks for 파운데이션 모델 Training and Inference on AWS를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">12 May 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="transformers translation ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-311/how-to-use-translator/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-311/assets/images/blog/posts/2024-10-05-how-to-use-translator/thumbnail.png" alt="Hugging Face Transformers 한글화 - 초벌 번역기 사용법" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-311/how-to-use-translator/">Hugging Face Transformers 한글화 - 초벌 번역기 사용법</a></h2>
+        <p class="card-text text-muted">
+Hugging Face Transformers 문서를 한글로 번역하는 초벌 번역기 사용 방법을 안내하는 가이드입니다. 😊
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> minju, </span>             
+                on <span class="post-date">05 Oct 2024</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+    </div>
+  </div>
+</section>
+</main>
+
+
+    <a class="contribute_link" href="https://hugging-face-krew.github.io/how-to-contribute/">🤗 Hugging Face KREW의 일원으로<br>생태계에 기여하는 방법을 안내합니다.</a>
+
+    <!-- Footer
+================================================== -->
+    <footer class="footer text-center">
+      <ul class="p-0 mb-1 small">
+        
+        <li>
+          <a
+            href="/pr-preview/pr-311/"
+            alt="Home"
+            >Home</a
+          >
+        </li>
+        
+        <li>
+          <a
+            href="/pr-preview/pr-311/privacy-policy/"
+            alt="Privacy Policy"
+            >Privacy Policy</a
+          >
+        </li>
+        
+        <li>
+          <a
+            href="/pr-preview/pr-311/contact/"
+            alt="Contact"
+            >Contact</a
+          >
+        </li>
+        
+      </ul>
+      <div class="copyright small">
+        Copyright © Hugging Face KREW. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- JavaScript
+================================================== -->
+    <script src="/pr-preview/pr-311/assets/js/jquery.min.js"></script>
+    <script src="/pr-preview/pr-311/assets/js/bootstrap.min.js"></script>
+    <script src="/pr-preview/pr-311/assets/js/theme.js"></script>
+    <script src="/pr-preview/pr-311/assets/js/codecopy.js"></script>
+    <script src="/pr-preview/pr-311/assets/js/category.js"></script>
+  </body>
+</html>
