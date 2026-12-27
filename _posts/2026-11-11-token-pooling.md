@@ -13,6 +13,8 @@ source_published_date: "2026-11-11"
 source_published_at: "2026-11-11T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
+description: "토큰 풀링으로 문서 벡터를 줄이면서 검색 품질을 유지하는 풀링 인식 학습 방법과 Sentence Transformers 구현 및 평가 결과를 설명합니다."
+deduplicate_title: true
 translator: "openai"
 ---
 
@@ -39,12 +41,12 @@ Review instructions:
 
 이 글에서는 풀링의 작동 방식과 Sentence Transformers를 사용해 압축 검색을 위한 모델을 학습하는 방법을 설명하고, 그 결과로 나타나는 품질과 저장공간 간의 trade-off를 살펴보겠습니다. `pool_factor=4`을 사용하면, 일반적으로 학습한 모델은 문서 벡터를 **4x** 줄이면서 풀링하지 않은 NanoBEIR nDCG@10의 94.6%를 유지합니다. 토큰 풀링 인식 학습을 사용하면 동일한 저장공간 예산에서 이 유지율을 97.8%까지 높일 수 있습니다! 방법을 살펴보겠습니다.
 
-> [!NOTE]
+> **참고:**
 > 이 글은 Stefan Josef의 [Learn to Pool](https://stefan-jo.github.io/learn-to-pool/downloads/paper.pdf)과 [LightOn의 pooling regularization study](https://huggingface.co/blog/lightonai/lateon-hpool-regularization)에서 연구된 풀링 인식 학습을 기반으로 합니다. 두 연구에서는 대상 지정 학습과 adaptive budget도 다룹니다. 여기서는 방법을 이해하고 짧고 재현 가능한 Sentence Transformers 예제로 적용하는 데 초점을 맞추겠습니다.
 
 ![Mean NanoBEIR nDCG@10 versus stored document vectors for pool factors 2, 3, 4, and 6 and unpooled retrieval, comparing ordinary and pooling-aware training.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/token-pooling/mve_token_pooling_results.png)
 
-<p align="center"><em><small>Pooling-aware training improves retrieval quality at the same vector budget. Details below.</small></em></p>
+<p align="center"><em><small>풀링 인식 학습은 동일한 벡터 예산에서 검색 품질을 향상시킵니다. 자세한 내용은 아래를 참조하세요.</small></em></p>
 
 ## 목차 {#section-1}
 
