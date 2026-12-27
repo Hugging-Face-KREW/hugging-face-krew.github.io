@@ -12,8 +12,10 @@ source_url: "https://huggingface.co/blog/recall-eval"
 source_published_date: "2026-12-09"
 source_published_at: "2026-12-09T00:00:00+00:00"
 locale: "ko"
+deduplicate_title: true
 translation_status: "draft"
 translator: "openai"
+description: "recall-eval은 실제 코딩 에이전트 transcript에서 메모리 도구가 답을 얼마나 잘 찾는지 측정하는 데이터셋으로, 세 언어 여섯 세트에 질문 676개와 메시지 수준 ground truth, 종속성 없는 scorer, baseline 메모리 도구를 포함합니다. BM25 baseline과 funes 1.14.0의 평가 결과를 함께 소개합니다."
 ---
 
 * TOC
@@ -37,7 +39,7 @@ Review instructions:
 
 [LongMemEval](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned)는 적합하지 않았습니다. 채팅 기록을 기반으로 만들어졌지만, 코딩 에이전트의 세션은 대부분 도구 호출과 도구 결과로 이루어져 있기 때문입니다.
 
-그래서 실제 코딩 에이전트 transcript에서 메모리 도구가 얼마나 잘 답을 찾는지 측정하기 위한 데이터셋 [`huggingface/recall-eval`](https://huggingface.co/datasets/huggingface/recall-eval)를 만들었습니다. 이 데이터셋에는 Parquet 형식의 표준 [세션 추적](https://huggingface.co/docs/hub/en/session-traces-format), 메시지 수준의 ground truth, 종속성이 전혀 없는 scorer, 그리고 [baseline 메모리 도구](#validating-recall-eval-with-a-one-command-baseline)가 포함되어 있어 누구나 자신의 솔루션을 평가할 수 있습니다.
+그래서 실제 코딩 에이전트 transcript에서 메모리 도구가 얼마나 잘 답을 찾는지 측정하기 위한 데이터셋 [`huggingface/recall-eval`](https://huggingface.co/datasets/huggingface/recall-eval)를 만들었습니다. 이 데이터셋에는 Parquet 형식의 표준 [세션 추적](https://huggingface.co/docs/hub/en/session-traces-format), 메시지 수준의 ground truth, 종속성이 전혀 없는 scorer, 그리고 [baseline 메모리 도구](#section-4)가 포함되어 있어 누구나 자신의 솔루션을 평가할 수 있습니다.
 
 ## 세 언어로 구성된 코딩 에이전트 및 채팅 transcript 여섯 세트 {#section-1}
 
@@ -135,7 +137,7 @@ reply size: median 15,656 chars
 
 ## one-command baseline으로 recall-eval 검증하기 {#section-4}
 
-데이터셋과 `score.py`를 검증하기 위해 `recall-eval`는 `baseline.py`에 간단한 메모리 도구를 제공합니다. 반환되는 각 hit는 하나의 메시지이며, 그 점수는 비교를 위한 baseline을 제공합니다.
+데이터셋과 `score.py`를 검증하기 위해 `recall-eval`은 `baseline.py`에 간단한 메모리 도구를 제공합니다. 반환되는 각 hit는 하나의 메시지이며, 그 점수는 비교를 위한 baseline을 제공합니다.
 
 - **BM25:** SQLite의 full-text index를 사용하는 키워드 검색으로, 상위 8개 메시지를 유지
 - **Reranked:** BM25의 상위 30개 메시지를 [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) cross-encoder로 rerank하고 상위 8개를 유지
@@ -150,7 +152,7 @@ uv run baseline.py
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/recall-eval/baseline-ceiling.svg" alt="Horizontal chart of the recall-eval baseline across all six sets: on sharegpt chat, BM25 and cross-encoder reranking reach 96 percent found@8 against a 97 percent top-30 ceiling, while on coding-agent transcripts BM25's top 30 contains no message with the answer for 19 to 33 percent of questions." width="95%">
   <figcaption style="text-align: center;">
-    <em>Single-message BM25 and cross-encoder reranking across the six sets.</em>
+    <em>여섯 세트 전체에 대한 단일 메시지 BM25와 cross-encoder reranking.</em>
   </figcaption>
 </figure>
 
@@ -167,7 +169,7 @@ uv run baseline.py
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/recall-eval/baseline-rerankers.svg" alt="Horizontal chart of five open cross-encoder rerankers on funes-memory, from 23M to 600M parameters: BM25 reaches 47 percent found@8 and the rerankers 54 to 58 percent against a 67 percent top-30 ceiling, with the best MRR (0.398) for gte-reranker-modernbert-base, the reranker funes uses." width="95%">
   <figcaption style="text-align: center;">
-    <em>Five open cross-encoders reranking BM25's top 30 messages on <code>funes-memory</code>.</em>
+    <em><code>funes-memory</code>에서 BM25 상위 30개 메시지를 rerank하는 다섯 개의 오픈 cross-encoder.</em>
   </figcaption>
 </figure>
 
@@ -180,7 +182,7 @@ uv run baseline.py
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/recall-eval/funes-vs-baseline.svg" alt="Comparison of BM25, reranked BM25, and funes 1.14.0 across all six sets on found@8, MRR, and median reply size: funes reaches 82 to 92 percent found@8 on the four coding-agent sets and 98 to 99 percent on sharegpt." width="95%">
   <figcaption style="text-align: center;">
-    <em><code>funes 1.14.0</code> at its default settings (8 hits reranked from 30 candidates) compared with the single-message baseline.</em>
+    <em>기본 설정(후보 30개에서 rerank한 hit 8개)의 <code>funes 1.14.0</code>과 단일 메시지 baseline 비교.</em>
   </figcaption>
 </figure>
 
@@ -189,14 +191,14 @@ uv run baseline.py
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/recall-eval/funes-ablations.svg" alt="Three-panel chart of funes 1.14.0 across all six sets: surrounding exchange turns add 15 to 30 percentage points of found@8 on coding-agent transcripts versus at most 1 point on sharegpt, the cross-encoder reranker raises hit@1 on five of six sets (from 26 to 48 percent on funes-memory and from 18 to 49 percent on English sharegpt), and equal block-type pool shares add 4 to 6 points of found@8 on funes-memory and thomasmustier-pi-sessions." width="95%">
   <figcaption style="text-align: center;">
-    <em>What exchange framing, cross-encoder reranking and block-type pool shares each add on <code>funes 1.14.0</code>.</em>
+    <em>exchange framing, cross-encoder reranking, 블록 유형별 pool 비중이 각각 <code>funes 1.14.0</code>에 더하는 것.</em>
   </figcaption>
 </figure>
 
-- **Hybrid semantic and keyword search.** 전체 메시지에 BM25를 실행하는 대신, funes는 각 블록을 chunk로 나누고 semantic search([`bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), 또는 `--multilingual`가 설정된 경우 [`multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small))와 BM25를 결합하여 30개 후보 pool을 채웁니다. 이를 통해 같은 개념을 다른 단어로 표현한 구절도 가져올 수 있습니다. reranker를 꺼도 funes는 exchange framing과 함께 네 코딩 에이전트 세트에서 이미 71%~86%의 `found@8`에 도달합니다.
-- **Exchange framing.** 검색 결과는 결정에 이르기까지의 논의나 확인 과정과 일치할 수 있지만, 답을 담은 메시지는 짧은 사용자 응답("두 번째 옵션으로 진행해")이거나 마무리 요약일 수 있습니다. 교환을 시작한 prompt, 어시스턴트의 마무리 메시지, 다음 prompt를 연결하면 코딩 에이전트 세트에서 `found@8`가 크게 향상됩니다(`sharegpt`에서는 거의 향상되지 않음). 동시에 중앙값 응답 크기도 관리할 수 있습니다.
-- **Local cross-encoder reranking.** hybrid search가 30개 후보 pool을 채운 뒤, `gte-reranker-modernbert-base`로 로컬에서 reranking하면 모든 세트에서 `found@8`가 향상되고, 여섯 세트 중 다섯 세트에서 `hit@1`도 높아집니다.
-- **Equal pool shares per block type.** 모든 블록이 하나의 pool에서 경쟁하면 reranker가 실행되기 전에 `tool_result` chunk가 대화를 밀어냅니다. 블록 유형별로 hybrid search를 한 번씩 실행하고(`text`, `thinking`, `tool_use`, `tool_result`), 각 유형에 pool의 동일한 비중을 할당하면 `funes-memory` 및 `thomasmustier-pi-sessions`에서 `found@8`가 향상됩니다. `swe-chat`에서는 변화가 거의 없고 텍스트만 사용하는 `sharegpt`에서는 변화가 없습니다.
+- **하이브리드 semantic·키워드 검색.** 전체 메시지에 BM25를 실행하는 대신, funes는 각 블록을 chunk로 나누고 semantic search([`bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), 또는 `--multilingual`가 설정된 경우 [`multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small))와 BM25를 결합하여 30개 후보 pool을 채웁니다. 이를 통해 같은 개념을 다른 단어로 표현한 구절도 가져올 수 있습니다. reranker를 꺼도 funes는 exchange framing과 함께 네 코딩 에이전트 세트에서 이미 71%~86%의 `found@8`에 도달합니다.
+- **교환 프레이밍(exchange framing).** 검색 결과는 결정에 이르기까지의 논의나 확인 과정과 일치할 수 있지만, 답을 담은 메시지는 짧은 사용자 응답("두 번째 옵션으로 진행해")이거나 마무리 요약일 수 있습니다. 교환을 시작한 prompt, 어시스턴트의 마무리 메시지, 다음 prompt를 연결하면 코딩 에이전트 세트에서 `found@8`가 크게 향상됩니다(`sharegpt`에서는 거의 향상되지 않음). 동시에 중앙값 응답 크기도 관리할 수 있습니다.
+- **로컬 cross-encoder reranking.** hybrid search가 30개 후보 pool을 채운 뒤, `gte-reranker-modernbert-base`로 로컬에서 reranking하면 모든 세트에서 `found@8`가 향상되고, 여섯 세트 중 다섯 세트에서 `hit@1`도 높아집니다.
+- **블록 유형별 동일한 pool 비중.** 모든 블록이 하나의 pool에서 경쟁하면 reranker가 실행되기 전에 `tool_result` chunk가 대화를 밀어냅니다. 블록 유형별로 hybrid search를 한 번씩 실행하고(`text`, `thinking`, `tool_use`, `tool_result`), 각 유형에 pool의 동일한 비중을 할당하면 `funes-memory` 및 `thomasmustier-pi-sessions`에서 `found@8`가 향상됩니다. `swe-chat`에서는 변화가 거의 없고 텍스트만 사용하는 `sharegpt`에서는 변화가 없습니다.
 
 ## 메모리 도구에서 recall-eval을 실행하거나 funes를 사용해 보세요 {#section-6}
 
