@@ -16,8 +16,8 @@ source_published_at: '2026-10-16T01:44:47+00:00'
 locale: ko
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Scaling Indic Pretraining:
-  2.8 Trillion Tokens and an Open Data Generation Pipeline](https://huggingface.'
+description: "NVIDIA와 AI4Bharat가 22개 인도 언어, 약 2.8조 토큰 규모의 Nemotron-pretraining-Indic-v1 코퍼스와 개방형 GPU 가속 데이터 생성 파이프라인을 소개합니다. 네이티브 스크립트와 로마자 표기 데이터 구성, 품질 평가·복구 워크플로, 계속된 사전 학습 결과를 다룹니다."
+deduplicate_title: true
 ---
 * TOC
 {:toc}
@@ -38,24 +38,24 @@ Review instructions:
 
 22개 언어의 네이티브 스크립트 데이터, 12개 언어의 로마자 표기 데이터, 그리고 번역·품질 평가·복구를 위한 재사용 가능한 GPU 가속 파이프라인.
 
-저자: AI4Bharat — Mohammed Safi Ur Rahman Khan, Mitesh Khapra, Anoop Kunchukuttan. NVIDIA — Niket Agarwal, Raviraj Joshi, Anusha Kamath, Markus Kliegl, Yev Meyer, Sriharsha Niverty, Kiran Praveen, Utkarsh Vaidya.
+저자: AI4Bharat — Sumanth Doddapaneni, Thanmay Jayakumar, Mohammed Safi Ur Rahman Khan, Mitesh Khapra, Anoop Kunchukuttan, Rudra Murthy, Ujjwal Sharma. NVIDIA — Niket Agarwal, Ramani Akkati, Mohammad Qazim Bhat, Aishwarya Chhabra, Shuoyang Ding, Raviraj Joshi, Anusha Kamath, Abhinav Khattar, Markus Kliegl, Vitaly Lavrukhin, Yev Meyer, Sriharsha Niverty, Brandon Norick, Sai Nishanth Padala, Mostofa Patwary, Kiran Praveen, Kanishk Singla, Rajpreet Thethy, Utkarsh Vaidya, Ameya Velingker.
 
-약 2.8조 개 토큰으로 구성된 22개 인도 언어 데이터셋 Nemotron-pretraining-Indic-v1을 소개하게 되어 기쁩니다. 이 데이터셋을 만드는 데 사용한 개방형 GPU 가속 데이터 생성 파이프라인도 곧 함께 공개될 예정입니다. 이 22개 언어는 인도 헌법에 명시된 언어로, 2011년 인구 조사 기준 인도인의 97%, 즉 약 12억 명에 해당하는 사람들이 처음 사용하는 언어입니다. NVIDIA가 [IIT Madras](https://www.iitm.ac.in/) 및 인도의 대표적인 공과대학인 [AI4Bharat](https://ai4bharat.iitm.ac.in/) 연구소와 함께 개발한 이번 공개는 Indic 사전 학습을 위한 새로운 대규모 리소스를 모델 개발자에게 제공합니다. 이 파이프라인은 프롬프트, LLM workflow, 품질 검사를 포함한 전체 생성 레시피를 담고 있어, 개발자가 이를 자체 소스 자료에 맞게 조정하고 필요에 따라 더 많은 데이터를 생성할 수 있습니다.
+약 2.8조 개 토큰으로 구성된 22개 인도 언어 데이터셋 Nemotron-pretraining-Indic-v1을 소개하게 되어 기쁩니다. 이 데이터셋을 만드는 데 사용한 개방형 GPU 가속 데이터 생성 파이프라인도 곧 함께 공개될 예정입니다. 이 22개 언어는 인도 헌법에 명시된 언어로, 2011년 인구 조사 기준 인도인의 97%, 즉 약 12억 명에 해당하는 사람들이 처음 사용하는 언어입니다. NVIDIA가 인도의 대표적인 공과대학인 [IIT Madras](https://www.iitm.ac.in/) 및 그 산하 연구소인 [AI4Bharat](https://ai4bharat.iitm.ac.in/)와 함께 개발한 이번 공개는 Indic 사전 학습을 위한 새로운 대규모 리소스를 모델 개발자에게 제공합니다. 이 파이프라인은 프롬프트, LLM workflow, 품질 검사를 포함한 전체 생성 레시피를 담고 있어, 개발자가 이를 자체 소스 자료에 맞게 조정하고 필요에 따라 더 많은 데이터를 생성할 수 있습니다.
 
 AI4Bharat는 IIT Madras의 인도 언어 연구소로, 인도 언어를 위한 오픈 소스 데이터셋과 모델을 구축합니다. 22개 인도 언어를 위한 개방형 사전 학습 코퍼스인 [Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha)과 같은 리소스는 개방형 Indic 언어 모델 연구의 기반을 마련하는 데 기여해 왔습니다. 이번 공동 오픈 소스 공개는 커뮤니티에서 활용할 수 있는 개방형 합성 Indic 학습 데이터의 규모를 크게 확장합니다. 수학, 코드, 질의응답 콘텐츠를 포함한 다양한 선별 영어 자료를 인도 언어로 제공하여, 팀이 해당 언어로 기술 개념을 설명하고 문제를 해결하며 질문에 답할 수 있는 모델을 구축하는 데 사용할 학습 자료를 늘립니다. 모든 레코드는 선별된 소스 문서로 추적할 수 있으며, 각 출력은 입력과 대조해 검사하므로 합성 텍스트가 실제 정보에 기반을 유지합니다.
 
-AI4Bharat를 이끌며 [2025 TIME100 AI list](https://time.com/collections/time100-ai-2025/7305866/mitesh-khapra/)을 만든 Mitesh Khapra는 핵심 문제를 다음과 같이 지적했습니다. 인도 언어 기술이 영어에 뒤처지는 이유는 "인도 언어를 위한 데이터가 충분하지 않기 때문"입니다. 우리는 더 많은 데이터와 더 많은 데이터를 생성할 수 있는 개방형 레시피로 이에 답하고 있습니다.
+AI4Bharat를 이끌며 [2025 TIME100 AI 목록](https://time.com/collections/time100-ai-2025/7305866/mitesh-khapra/)에 선정된 Mitesh Khapra는 핵심 문제를 다음과 같이 지적했습니다. 인도 언어 기술이 영어에 뒤처지는 이유는 "인도 언어를 위한 데이터가 충분하지 않기 때문"입니다. 우리는 더 많은 데이터와 더 많은 데이터를 생성할 수 있는 개방형 레시피로 이에 답하고 있습니다.
 
 이 코퍼스는 사람들이 글을 쓰는 방식도 반영합니다. 22개 언어 모두에 대한 네이티브 스크립트 데이터와 12개 언어에 대한 로마자 표기 텍스트를 포함하여, 총 34개의 언어-스크립트 구성을 다룹니다. workflow는 문서 단위 번역, 품질 평가, 대상별 복구를 결합하며, 수식·표·코드와 같은 콘텐츠를 보존하기 위한 검사를 포함합니다. 이 데이터는 지역 지식과 문화적 맥락에 필수적인, 자연적으로 작성된 Indic 텍스트를 보완합니다.
 
-커뮤니티가 데이터를 재현하는 데 그치지 않고 이 작업을 발전시킬 수 있도록 [open generation recipe](https://github.com/NVIDIA-NeMo/DataDesignerPlugins/tree/main/plugins/data-designer-nemotron-indic-translation)을 공유합니다. 팀은 코퍼스를 직접 사용하거나 프롬프트와 품질 검사를 조정하거나 자체 소스 문서를 workflow에 가져올 수 있습니다. 데이터와 프로세스를 모두 공개함으로써 대규모 Indic 데이터 생성을 더 쉽게 이용할 수 있도록 하고, 더 많은 개발자가 인도 언어 전반에서 더욱 강력한 모델을 만드는 데 기여할 수 있도록 하는 것이 우리의 목표입니다.
+커뮤니티가 데이터를 재현하는 데 그치지 않고 이 작업을 발전시킬 수 있도록 [개방형 생성 레시피](https://github.com/NVIDIA-NeMo/DataDesignerPlugins/tree/main/plugins/data-designer-nemotron-indic-translation)을 공유합니다. 팀은 코퍼스를 직접 사용하거나 프롬프트와 품질 검사를 조정하거나 자체 소스 문서를 workflow에 가져올 수 있습니다. 데이터와 프로세스를 모두 공개함으로써 대규모 Indic 데이터 생성을 더 쉽게 이용할 수 있도록 하고, 더 많은 개발자가 인도 언어 전반에서 더욱 강력한 모델을 만드는 데 기여할 수 있도록 하는 것이 우리의 목표입니다.
 
 [Nemotron 3.5 Super VL](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4)에 대한 계속된 사전 학습에는 이 코퍼스의 12개 언어 하위 집합과 자연 Indic 텍스트에서 추출한 100억 개의 Indic 토큰이 추가되었습니다. 모델에 대한 기술 보고서에서 전체 내용을 다룹니다. 향후 Nemotron 모델에서도 이 코퍼스를 기반으로 발전시켜 나갈 계획입니다.
 
 ## 코퍼스에는 무엇이 포함되어 있나요? {#section-1}
 
 [![Corpus composition by native-script and romanized token counts.](https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/VmVFMKjOsoNkEKfQ7cRnh.png)](https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/VmVFMKjOsoNkEKfQ7cRnh.png)
-그림 1. 코퍼스에는 2,601.0 billion개의 네이티브 스크립트 토큰과 224.6 billion개의 로마자 표기 토큰이 포함되어 있습니다. 개수는 Gemma-4 토크나이저를 사용해 계산했습니다. 문서 레코드에는 공유된 소스의 번역본과 스크립트 변형이 포함되며, 고유한 영어 문서의 개수가 아닙니다.
+그림 1. 코퍼스에는 2조 6,010억 개의 네이티브 스크립트 토큰과 2,246억 개의 로마자 표기 토큰이 포함되어 있습니다. 개수는 Gemma-4 토크나이저를 사용해 계산했습니다. 문서 레코드에는 공유된 소스의 번역본과 스크립트 변형이 포함되며, 고유한 영어 문서의 개수가 아닙니다.
 
 코퍼스에는 두 그룹의 언어 구성이 있습니다.
 
@@ -78,7 +78,7 @@ AI4Bharat를 이끌며 [2025 TIME100 AI list](https://time.com/collections/time1
 
 이 12개 언어의 경우 모델이 문단, 표, 수식 전반의 맥락을 활용할 수 있도록 문서를 전체 단위로 번역합니다. 완전한 문서를 대상으로 모델을 비교하고 번역 품질과 기술 콘텐츠 보존 여부를 확인하여 [Gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it)을 선정했습니다. 프롬프트는 번역할 산문과 보존할 콘텐츠를 구분하며, 코드·수식·URL·서식 등이 보존 대상에 포함됩니다.
 
-번역 후에는 동일한 모델을 사용해 각 출력을 영어 소스와 대조하여 평가합니다. 번역 오류를 유형과 심각도별로 분류하는 개방형 프레임워크인 [Multidimensional Quality Metrics](https://themqm.org/)(MQM)에서 영감을 받은 평가 기준은 의미, 유창성, 용어, 스타일, 서식을 다룹니다. 100점 만점에 75점 이상을 받은 출력만 유지합니다(이는 정확도 백분율이 아니라 평가 기준 점수입니다). 낮은 점수의 출력에는 평가 피드백을 활용해 복구를 유도한 뒤 동일한 기준으로 다시 평가합니다. 이 과정을 통해 네이티브 스크립트 및 로마자 표기 데이터에서 438.4 billion개의 토큰을 복구했으며, 이는 이미 코퍼스 총량에 포함되어 있습니다. 샘플링한 사람의 검토와 의도적으로 오류를 삽입한 테스트를 통해 누락과 잔존 영어를 파악했고, 이를 바탕으로 프롬프트와 검사를 개선했습니다.
+번역 후에는 동일한 모델을 사용해 각 출력을 영어 소스와 대조하여 평가합니다. 번역 오류를 유형과 심각도별로 분류하는 개방형 프레임워크인 [Multidimensional Quality Metrics](https://themqm.org/)(MQM)에서 영감을 받은 평가 기준은 의미, 유창성, 용어, 스타일, 서식을 다룹니다. 100점 만점에 75점 이상을 받은 출력만 유지합니다(이는 정확도 백분율이 아니라 평가 기준 점수입니다). 낮은 점수의 출력에는 평가 피드백을 활용해 복구를 유도한 뒤 동일한 기준으로 다시 평가합니다. 이 과정을 통해 네이티브 스크립트 및 로마자 표기 데이터에서 4,384억 개의 토큰을 복구했으며, 이는 이미 코퍼스 총량에 포함되어 있습니다. 샘플링한 사람의 검토와 의도적으로 오류를 삽입한 테스트를 통해 누락과 잔존 영어를 파악했고, 이를 바탕으로 프롬프트와 검사를 개선했습니다.
 
 허용된 네이티브 스크립트 번역은 로마자 표기 데이터의 출발점이기도 합니다. 그중 일부를 라틴 스크립트로 변환하고 각 결과를 네이티브 스크립트 입력과 대조해 검사합니다. 이를 통해 번역과 스크립트 변환을 분리합니다. 초기 사람 대상 비교에서 이 2단계 접근 방식은 영어에서 직접 로마자 표기 텍스트를 생성하는 것보다 환각으로 추가된 내용과 잔존 영어가 적었습니다.
 
@@ -88,7 +88,7 @@ AI4Bharat를 이끌며 [2025 TIME100 AI list](https://time.com/collections/time1
 
 ## Indic 계속된 사전 학습 이후 무엇이 달라졌나요? {#section-3}
 
-Nemotron 3.5 Super VL 기술 보고서는 Indic 계속된 사전 학습(CPT) 직전의 체크포인트와 해당 단계 이후의 체크포인트를 비교합니다. 설정된 예산은 학습 토큰 100 billion개였으며, 그중 10%(10 billion개 토큰)를 합성 및 자연 Indic 텍스트 혼합물에 할당했습니다. 나머지 90%는 이전 학습 혼합물의 상대적 비율을 유지했습니다.
+Nemotron 3.5 Super VL 기술 보고서는 Indic 계속된 사전 학습(CPT) 직전의 체크포인트와 해당 단계 이후의 체크포인트를 비교합니다. 설정된 예산은 학습 토큰 1,000억 개였으며, 그중 10%(100억 개 토큰)를 합성 및 자연 Indic 텍스트 혼합물에 할당했습니다. 나머지 90%는 이전 학습 혼합물의 상대적 비율을 유지했습니다.
 
 보고된 5개 Indic 지식 및 추론 benchmark인 MILU, Indic MMLU-Pro, Indic ARC-Challenge, Indic ARC-Easy, Indic GSM8K 모두에서 점수가 상승했습니다.
 
