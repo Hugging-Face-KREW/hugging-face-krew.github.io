@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "AnySpeechRecognizer와 AnyDecisionModel 소개: Apple 플랫폼을 위한 음성 및 의사 결정 오픈 모델"
+description: "Apple 플랫폼에서 음성 인식 엔진을 선택할 수 있는 AnySpeechRecognizer와, 확률로 의사 결정 질문에 답하는 AnyDecisionModel을 소개합니다. Parakeet·Qwen3-ASR, 6개 의사 결정 백엔드와 Emoji Magnet 데모를 다룹니다."
+deduplicate_title: true
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: /blog/assets/anydecisionmodel/banner.png
@@ -44,11 +46,9 @@ Review instructions:
 각 작업에 맞게 만들어진 모델이 있으며,
 이 모델이 더 뛰어나고 빠르며 비용도 적게 듭니다.
 
-지난 [AnyLanguageModel 1.0 recap](https://huggingface.co/blog/anylanguagemodel-1-0)에서는
+지난 [AnyLanguageModel 1.0 회고](https://huggingface.co/blog/anylanguagemodel-1-0)에서는
 Swift에서 로컬 및 호스팅 모델을 1년간 살펴봤습니다.
-이제 AnyLanguageModel과 swift-huggingface가 1.x 릴리스에 도달했으므로,
-같은 접근 방식을 음성 및 의사 결정으로 확장합니다.
-익숙한 Swift API와 모델 선택 기능을 제공합니다.
+이제 AnyLanguageModel과 swift-huggingface가 1.x 릴리스에 도달한 만큼, 같은 접근 방식을 음성 및 의사 결정에도 확장합니다. 익숙한 Swift API로 원하는 모델을 선택할 수 있습니다.
 
 오늘은 두 가지 패키지를 발표합니다.
 
@@ -89,11 +89,10 @@ AnySpeechRecognizer는 API를 그대로 유지하면서 엔진을 선택할 수 
 
 
 이 패키지는 `SpeechAnalyzer`, `SpeechTranscriber`, `DictationTranscriber`,
-`SpeechDetector`, `AssetInventory`를 동일하게 제공하며,
+`SpeechDetector`, `AssetInventory`를 그대로 본떠 제공하며,
 Apple의 Speech 프레임워크를 기본 엔진으로 사용합니다.
 코드가 이 공통 API를 사용한다면 import만 변경하면 됩니다.
-대신 Parakeet을 사용하려면
-transcriber를 생성하는 방법만 변경하면 됩니다.
+Parakeet을 사용하려면 transcriber를 생성하는 방법만 변경하면 됩니다:
 
 ```swift
 let transcriber = SpeechTranscriber(
@@ -107,25 +106,23 @@ let transcriber = SpeechTranscriber(
 
 에셋 설치, 분석기 실행,
 결과 읽기 단계는 그대로 유지됩니다.
-[README](https://github.com/mattt/AnySpeechRecognizer#transcribe-a-file)에는
-완전한 예제가 포함되어 있으며,
-Apple 프레임워크의 [lists the differences](https://github.com/mattt/AnySpeechRecognizer#differences-from-apples-speech-framework)도 제공합니다.
+[README](https://github.com/mattt/AnySpeechRecognizer#transcribe-a-file)에는 완전한 예제가 포함되어 있으며, [Apple 프레임워크와의 차이점](https://github.com/mattt/AnySpeechRecognizer#differences-from-apples-speech-framework)도 정리되어 있습니다.
 
-### 모델 만나 보기
+### 모델 소개
 
 **Parakeet v3**는 NVIDIA의 [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)입니다.
 다국어 모델로,
 유럽의 25개 언어를 인식하고 어떤 언어가 들리는지도 판별하므로
 로캘을 전달할 필요가 없습니다.
 
-**Parakeet Ultra**는 Moondream의 [post-trained take on v3](https://huggingface.co/moondream/parakeet-ultra)입니다.
+**Parakeet Ultra**는 Moondream의 [v3를 후속 학습한 버전](https://huggingface.co/moondream/parakeet-ultra)입니다.
 대부분의 측정에서 더 정확했습니다.
 
 **Parakeet Unified**는 NVIDIA의
-[English-only Parakeet](https://huggingface.co/nvidia/parakeet-unified-en-0.6b)입니다.
+[영어 전용 Parakeet](https://huggingface.co/nvidia/parakeet-unified-en-0.6b)입니다.
 
 세 Parakeet 모델 모두 패키지 자체의 Core ML 런타임에서 실행되며,
-파일 및 라이브 입력, 휘발성 결과, 단어 타이밍,
+파일 및 라이브 입력, 임시 결과, 단어 타이밍,
 단어 신뢰도를 지원합니다.
 
 **Qwen3-ASR**은 Alibaba의 음성 모델로,
@@ -145,13 +142,13 @@ let transcriber = SpeechTranscriber(
 
 
 Qwen3-ASR은 최대 40초 길이의 각 세그먼트에 대해 최종 결과 하나를 제공하며,
-휘발성 결과, 단어 타이밍 또는 신뢰도는 제공하지 않습니다.
+임시 결과, 단어 타이밍 또는 신뢰도는 제공하지 않습니다.
 GPU에서 실행되며 Parakeet보다 느리므로,
 라이브 입력보다는 파일 전사에 더 적합합니다.
 
-다른 엔진을 추가하려면 해당 구성에 대해 `SpeechRecognitionModel`를,
+다른 엔진을 추가하려면 해당 구성에 대해 `SpeechRecognitionModel`을,
 하나의 모듈 세션에 대해 `SpeechRecognitionExecutor`를 구현합니다.
-README에는 시작을 돕기 위해 자리표시자 텍스트를 보고하는 [small provider](https://github.com/mattt/AnySpeechRecognizer#custom-providers)가 포함되어 있습니다.
+README에는 시작을 돕기 위해 자리표시자 텍스트를 보고하는 [소규모 프로바이더](https://github.com/mattt/AnySpeechRecognizer#custom-providers)가 포함되어 있습니다.
 
 ### Hub의 Core ML 모델
 
@@ -173,14 +170,11 @@ Core ML로 변환하고 Hub에 게시했습니다.
 패키지는 이를 고정된 리비전에 고정합니다.
 Parakeet 저장소에는 라이브 입력을 위한 8초 인코더도 추가되어 있으며,
 다소 높은 단어 오류율을 감수하는 대신
-라이브 분석 시간을 약 3분의 1로 줄입니다.
-저장소에는 변환 워크플로도 포함되어 있고,
-대부분 FluidInference의 [mobius](https://github.com/FluidInference/mobius) 스크립트를 따르며,
-각 변환을 원본 모델과 대조해 확인합니다.
+라이브 분석 시간을 약 3분의 1만큼 줄입니다.
+저장소에는 변환 워크플로도 포함되어 있습니다. 이 워크플로 대부분은 FluidInference의 [mobius](https://github.com/FluidInference/mobius) 스크립트를 따르며, 각 변환 결과를 원본 모델과 대조해 확인합니다.
 
 다운로드는 앱이 요청할 때만 이루어집니다.
-각 Parakeet은 약 600MB, 라이브 인코더는 약 590MB,
-Qwen3-ASR은 0.9~2.4GB, Sortformer는 약 250MB입니다.
+각 Parakeet은 약 600 MB, 라이브 인코더는 약 590 MB, Qwen3-ASR은 0.9~2.4 GB, Sortformer는 약 250 MB입니다.
 파일은 표준 Hugging Face 캐시에 저장되므로,
 샌드박스 외부의 Mac 앱은 Python 및 다른 Hugging Face 도구와 이를 공유합니다.
 
@@ -188,7 +182,7 @@ Qwen3-ASR은 0.9~2.4GB, Sortformer는 약 250MB입니다.
 
 대화를 전사할 때는
 누가 무엇을 말했는지 알고 싶은 경우가 많습니다.
-이를 화자 분리라고 하며,
+이를 화자 분리(speaker diarization)라고 하며,
 Apple의 Speech 프레임워크에는 이를 위한 모듈이 없으므로
 AnySpeechRecognizer가 하나를 추가합니다.
 `SpeakerDiarizer`는 NVIDIA의
@@ -207,16 +201,13 @@ let analyzer = SpeechAnalyzer(modules: [transcriber, diarizer])
 ```
 
 
-화자 분리기는 서로 겹쳐서 말하는 경우에도
-최대 네 명의 화자를 추적합니다.
-`SpeakerTimeline`가 결과를 수집하고
-각 시간 지정 단어를 화자에게 귀속하므로,
+화자 분리기는 서로 겹쳐서 말하는 경우에도 최대 네 명의 화자를 추적합니다. `SpeakerTimeline`이 결과를 수집하고 타임스탬프가 있는 각 단어를 해당 화자에게 할당하므로,
 화자별 발화 순서로 전사문을 출력할 수 있습니다.
 이는 AnyLanguageModel의 이미지 지원과 마찬가지로,
 현재 Apple API가 제공하는 범위를 넘어섭니다.
 
 화자 분리기는 기본적으로 Sortformer v2를 사용합니다.
-[v2.1](https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1)를 선택할 수도 있습니다.
+[v2.1](https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1)을 선택할 수도 있습니다.
 NVIDIA가 더 많은 회의 데이터로 학습한 모델이며,
 측정 결과 회의 데이터에서도 더 정확했습니다.
 
@@ -234,22 +225,20 @@ macOS 27.0.1이 실행되는 M4 Max Mac Studio에서
 | Parakeet Ultra, 라이브 | 2.65% | 3.28% |
 | Parakeet Unified, 파일 | 1.43% | 2.19% |
 | Parakeet Unified, 라이브 | 1.45% | 2.42% |
-| Apple의 transcriber, 파일 | 2.12% | 3.97% |
+| Apple 전사기, 파일 | 2.12% | 3.97% |
 
 Parakeet은 파일에서 한 시간 분량의 오디오를
 약 20~40초 만에 전사하며,
 라이브 입력에서는 약 1.5~2.5분이 걸립니다.
-Core ML이 모델 컴파일을 마친 뒤에는 메모리를 약 100MB 사용합니다.
+Core ML이 모델 컴파일을 마친 뒤에는 메모리를 약 100 MB 사용합니다.
 Qwen3-ASR은 훨씬 느리고 수 기가바이트의 메모리가 필요합니다.
 회의는 누구에게나 어렵습니다.
 사람들이 서로 겹쳐 말하는 AMI 녹음에서는
 테스트한 모든 엔진의 단어 오류율이 23%를 넘었습니다.
 
 이 수치는 한 대의 기기와 일부 데이터셋에서 얻은 것이므로,
-자신의 하드웨어와 오디오로 측정해야 합니다.
-`hear evaluate`는 자체 파일에서 작동하며,
-저장소의 `natural-speech-eval.py` 도구는
-[reproduces these measurements](https://github.com/mattt/AnySpeechRecognizer#accuracy-and-performance).
+자신의 하드웨어와 오디오로 측정해 보세요.
+`hear evaluate`는 자체 파일에서 작동하며, 저장소의 `natural-speech-eval.py` 도구로 [이러한 측정 결과를 재현할 수 있습니다](https://github.com/mattt/AnySpeechRecognizer#accuracy-and-performance).
 지금까지는 macOS 27에서만 테스트했으며 iPhone에서는 테스트하지 않았습니다.
 
 다음으로는 macOS 27 및 iOS 27의 Core AI를 포함해
@@ -258,16 +247,16 @@ Qwen3-ASR은 훨씬 느리고 수 기가바이트의 메모리가 필요합니�
 ## AnyDecisionModel {#section-2}
 
 AnyDecisionModel은 이야기가 다릅니다.
-대응시킬 Apple 프레임워크가 없으며,
+대응하는 Apple 프레임워크가 없으며,
 의사 결정 모델이 완전히 새로운 것도 아닙니다.
 
 > 프랑스의 Décision 지역에서 나온 경우에만 의사 결정 모델입니다.
-> 그렇지 않으면 반짝이는 제로샷 분류일 뿐입니다.
+> 그렇지 않으면 스파클링 제로샷 분류일 뿐입니다.
 
-새로운 점은 이름과 많은 홍보,
+새로운 점은 이름과 큰 화제성,
 그리고 의사 결정을 내리도록 학습된 여러 모델이 등장했다는 것입니다.
 우리는 이것이 앞으로 나아갈 방향이라고 생각하며,
-이 모델들을 바로 사용할 수 있는 Swift API를 만들고자 했습니다.
+이 모델들을 지원할 준비가 된 Swift API를 만들고자 했습니다.
 
 앱은 종종 언어 모델에 의사 결정을 요청합니다.
 _이 메시지는 긴급한가?_
@@ -302,14 +291,14 @@ let anger = try await session.score(
 
 
 `urgent`는 `Double`입니다.
-`team`는 선택된 케이스, 각 옵션의 확률, 신뢰도 값을 포함하는 `Choice<Department>`입니다.
-`anger`는 예상 수준, 각 수준의 확률, 신뢰도 값을 포함하는 `Score`입니다.
+`team`은 선택된 케이스, 각 옵션의 확률, 신뢰도 값을 포함하는 `Choice<Department>`입니다.
+`anger`는 기대 수준, 각 수준의 확률, 신뢰도 값을 포함하는 `Score`입니다.
 `Department`는 `Choosable`을 준수하므로,
-`team.value`는 완전한 `switch`에서 사용할 수 있는 `Department`입니다.
+`team.value`는 모든 경우를 처리하는 `switch`에서 사용할 수 있는 `Department`입니다.
 
 Foundation Models 또는 AnyLanguageModel을 사용해 본 적이 있다면,
 모델과 세션 패턴이 익숙하게 느껴질 것입니다.
-`DecisionSession`는 텍스트 또는 JSON일 수 있는 단일 상태를 보유하며,
+`DecisionSession`은 텍스트 또는 JSON일 수 있는 단일 상태를 보유하며,
 모든 질문은 이 상태에 관한 것입니다.
 질문은 독립적이므로
 한 질문의 답이 이후 질문의 입력이 되지 않습니다.
@@ -332,7 +321,7 @@ Emoji Magnet은 343개의 이모지 더미 위에 텍스트 필드가 있는 mac
 
 앱에는 내장 키워드 규칙이 없습니다.
 모델이 추론 시점에 모든 것을 결정합니다.
-입력을 잠시 멈추면 모델에 각 이모지에 대해 예/아니요 질문 하나를 요청합니다.
+입력이 잠시 멈추면, 각 이모지마다 모델에 예/아니요 질문을 하나씩 합니다.
 예를 들면 다음과 같습니다.
 
 ```
@@ -360,7 +349,7 @@ Emoji Magnet은 [AnyDecisionModel-Examples](https://github.com/mattt/AnyDecision
 Cloudflare의 [Clef](https://huggingface.co/Cloudflare/clef) 모델은
 더 새로운 접근 방식의 한 예입니다.
 학습된 의사 결정 헤드를 가진 모델이
-상태와 타입이 지정된 질문 스키마를 의사 결정으로 변환하고,
+상태와 타입이 지정된 질문 스키마를 입력으로 받아 의사 결정을 내리고,
 한 번의 순전파에서 질문 전체의 허용된 모든 옵션에 대한 확률을 반환합니다.
 [Clef-Flash](https://huggingface.co/Cloudflare/clef-flash)는 9B 변형입니다.
 
@@ -375,24 +364,20 @@ let model = MLXHeadDecisionModel(
 
 
 동일한 세션과 질문을 사용하지만,
-`MLXHeadDecisionModel`는 다음 토큰 확률 대신 Clef의 학습된 의사 결정 헤드에서 각 의사 결정을 읽습니다.
-[4-bit model](https://huggingface.co/mlx-community/clef-flash-4bit)는 6.2GB 다운로드이며,
-모델 카드에서는 최소 16GB 메모리를 갖춘 Mac을 권장합니다.
-Clef는 이미지와 동영상을 읽을 수 있지만,
+`MLXHeadDecisionModel`은 다음 토큰 확률 대신 Clef의 학습된 의사 결정 헤드에서 각 의사 결정을 읽습니다.
+[4비트 모델](https://huggingface.co/mlx-community/clef-flash-4bit)은 6.2 GB 다운로드이며, 모델 카드에서는 최소 16 GB 메모리를 갖춘 Mac을 권장합니다.
+Clef은 이미지와 동영상을 읽을 수 있지만,
 이 백엔드는 텍스트 및 JSON 상태만 허용합니다.
 
 ### 확률 보정 및 확인
 
 언어 모델의 원시 확률은 과도하게 확신하는 경우가 많습니다.
-로컬 백엔드는 `Calibration`를 허용하며,
-이는 모든 답에 온도를 적용하고 예/아니요 답에는 편향을 적용합니다.
-별도의 데이터셋을 사용해 보정을 맞추고 결과를 평가하세요.
+로컬 백엔드는 `Calibration`을 허용하며, 이는 모든 답변의 온도를 조정하고 예/아니요 답변에는 편향을 적용합니다. 별도의 데이터셋을 사용해 보정값을 학습하고 결과를 평가하세요.
 
 언어 모델은 목록에서의 위치 때문에 특정 옵션을 선호할 수도 있습니다.
 MLX, Core AI, llama.cpp의 다음 토큰 백엔드에서는
-`rotationDebiasing`를 켜서
-선택지의 순열마다 선택 질문을 한 번씩 요청하고 확률을 평균낼 수 있습니다.
-순열마다 프롬프트 평가 한 번의 비용이 발생합니다.
+`rotationDebiasing`을 켜서
+선택지를 한 칸씩 회전시킬 때마다 선택 질문을 한 번씩 요청하고 확률을 평균낼 수 있습니다. 회전마다 프롬프트 평가 한 번의 비용이 발생합니다.
 
 각 로컬 선택 및 점수에는 확률의 엔트로피를 기반으로 한
 신뢰도 값도 포함됩니다.
@@ -410,7 +395,7 @@ AnyDecisionModel에는 여섯 가지 백엔드가 있습니다.
 - **MLX**는 Apple silicon에서 소형 언어 모델을 실행하며
   [mlx-swift-lm](https://github.com/ml-explore/mlx-swift-lm)를 사용해
   Hub에서 모델을 다운로드합니다.
-- **MLX decision heads**는 Clef와 같이 자체 학습된 의사 결정 헤드를 가진 모델을 실행합니다.
+- **MLX 의사 결정 헤드**는 Clef와 같이 자체 학습된 의사 결정 헤드를 가진 모델을 실행합니다.
 - **Core AI**는 macOS 27 및 iOS 27에서 Core AI 모델을 사용해 MLX와 동일한 작업을 수행합니다.
 - **llama.cpp**는 [llama.swift](https://github.com/mattt/llama.swift)를 통해
   로컬 GGUF 모델에서 의사 결정을 읽습니다.
@@ -424,11 +409,11 @@ AnyDecisionModel에는 여섯 가지 백엔드가 있습니다.
 선택지는 최대 26개, 점수는 최대 10개 수준까지 가능합니다.
 의사 결정 헤드에는 이러한 제한이 없습니다.
 
-AnyLanguageModel과 마찬가지로 이 패키지는 Swift 패키지 traits를 사용합니다.
-trait가 없으면 서드파티 의존성이 없습니다.
+AnyLanguageModel과 마찬가지로 이 패키지는 Swift 패키지 traits을 사용합니다.
+trait이 없으면 서드파티 의존성이 없습니다.
 핵심 타입과 Jev 및 Ollama 백엔드를 사용할 수 있으며,
 이 백엔드는 Linux에서도 빌드됩니다.
-로컬 백엔드에는 `MLX`, `CoreAI` 또는 `Llama` trait를 활성화하세요.
+로컬 백엔드에는 `MLX`, `CoreAI` 또는 `Llama` trait을 활성화하세요.
 
 ## 시작하기 {#section-3}
 
@@ -451,13 +436,13 @@ dependencies: [
 ```
 
 
-현재 AnyDecisionModel의 `CoreAI` trait는 AnySpeechRecognizer와 함께 사용할 수 없습니다.
+현재 AnyDecisionModel의 `CoreAI` trait은 AnySpeechRecognizer와 함께 사용할 수 없습니다.
 coreai-kit 0.7.3은 swift-huggingface 1.0 미만을 요구하는 반면,
 AnySpeechRecognizer는 1.x를 요구하기 때문입니다.
 
 각 README에는 요구 사항과 백엔드에 관한 더 많은 예제와 세부 정보가 있습니다.
 AnySpeechRecognizer에는 명령줄 도구 `hear`도 포함되어 있으며,
-이 도구는 로컬 파일을 전사하고 화자를 표시하며 결과를 평가합니다.
+이 도구는 로컬 파일을 전사하고 화자를 구분해 표시하며 결과를 평가합니다.
 모든 `hear` 명령에는 `--backend apple`, `--backend parakeet` 또는 `--backend qwen`가 필요합니다.
 분석 전에 동일한 백엔드와 모델 옵션으로 `hear prepare`를 실행해
 필요한 에셋을 설치하세요.
@@ -467,14 +452,14 @@ AnySpeechRecognizer에는 명령줄 도구 `hear`도 포함되어 있으며,
 
 ## 링크 {#section-4}
 
-- [AnySpeechRecognizer on GitHub](https://github.com/mattt/AnySpeechRecognizer)
-- [AnyDecisionModel on GitHub](https://github.com/mattt/AnyDecisionModel)
-- [AnyDecisionModel-Examples on GitHub](https://github.com/mattt/AnyDecisionModel-Examples)
-- [AnyLanguageModel on GitHub](https://github.com/huggingface/AnyLanguageModel)
-- [swift-huggingface on GitHub](https://github.com/huggingface/swift-huggingface)
+- [GitHub의 AnySpeechRecognizer](https://github.com/mattt/AnySpeechRecognizer)
+- [GitHub의 AnyDecisionModel](https://github.com/mattt/AnyDecisionModel)
+- [GitHub의 AnyDecisionModel-Examples](https://github.com/mattt/AnyDecisionModel-Examples)
+- [GitHub의 AnyLanguageModel](https://github.com/huggingface/AnyLanguageModel)
+- [GitHub의 swift-huggingface](https://github.com/huggingface/swift-huggingface)
 
 _Parakeet, Sortformer, NeMo를 제공한 NVIDIA,
 Parakeet Ultra를 제공한 Moondream,
 Parakeet 런타임과 Core ML 변환이 따르는 규칙을 문서화한 FluidInference의 FluidAudio 및 mobius 프로젝트,
 Clef를 제공한 Cloudflare,
-그리고 두 패키지가 그 패턴을 차용한 AnyLanguageModel에 기여한 모든 분께 감사드립니다._
+그리고 그 패턴을 두 패키지가 차용한 AnyLanguageModel에 기여한 모든 분께 감사드립니다._
