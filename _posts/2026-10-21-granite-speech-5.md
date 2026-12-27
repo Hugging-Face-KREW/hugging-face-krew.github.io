@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "Granite Speech 5.0: 더 정확하고 빠른 전사, 번역 및 귀속"
+description: "IBM Granite Speech의 세 가지 업데이트를 소개합니다. 정확도와 강건성이 향상된 granite-speech-5.0-2b, 다국어를 지원하는 Turbo CTC, 화자 귀속과 타임스탬프가 개선된 4.1-2b-plus를 다룹니다."
+deduplicate_title: true
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: https://cdn-uploads.huggingface.co/production/uploads/653fb52cbfd890805461d691/M_JJyIOBOWVzHXdy7CVVG.png
@@ -65,7 +67,7 @@ IBM의 Granite Speech 컬렉션에 대한 세 가지 업데이트를 공유하�
 
 ## Granite Speech 5.0 Turbo CTC: 이제 다국어를 지원하고 더 강건하며 더욱 빠르게 {#section-2}
 
-처음 [introduced Turbo CTC in August](https://huggingface.co/blog/ibm-granite/granite-speech-5-0-470m-turboctc)했을 때 이 모델은 속도를 위해 설계된 영어 전용 470M 파라미터 인코더였습니다. 이번 개정판은 동일한 규모를 유지하면서 사용자들이 가장 많이 요청한 세 가지 기능을 추가했습니다:
+처음 [8월에 Turbo CTC를 소개](https://huggingface.co/blog/ibm-granite/granite-speech-5-0-470m-turboctc)했을 때 이 모델은 속도를 위해 설계된 영어 전용 470M 파라미터 인코더였습니다. 이번 개정판은 동일한 규모를 유지하면서 사용자들이 가장 많이 요청한 세 가지 기능을 추가했습니다:
 
 - 다국어 전사: 영어, 일본어, 스페인어, 독일어, 프랑스어, 이탈리아어 및 포르투갈어.
 
@@ -98,15 +100,15 @@ IBM의 Granite Speech 컬렉션에 대한 세 가지 업데이트를 공유하�
 | 화자 귀속 | WDER | 4.40 | 4.10 |
 | 화자 귀속 전사 | cpWER | 30.50 | 28.48 |
 
-표 1: 모든 지표는 오류율이므로 낮을수록 좋습니다. 더 자세한 결과는 [model card](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus)를 참조하세요.
+표 1: 모든 지표는 오류율이므로 낮을수록 좋습니다. 더 자세한 결과는 [모델 카드](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus)를 참조하세요.
 
 ## 시작하기 {#section-4}
 
 어떤 모델을 선택해야 할지 잘 모르겠나요? 다음과 같이 시작해 보세요:
 
-- 높은 전사 정확도, 번역 또는 키워드 편향이 필요한가요? [granite-speech-5.0-2b](https://huggingface.co/ibm-granite/granite-speech-5.0-2b)를 사용하세요.
+- 높은 전사 정확도, 번역 또는 키워드 편향이 필요한가요? [granite-speech-5.0-2b](https://huggingface.co/ibm-granite/granite-speech-5.0-2b)를 사용하고 WebGPU 데모로 시험해 보세요.
 
-- 원시 속도 또는 온디바이스 전사가 필요한가요? [granite-speech-5.0-470m-turboctc](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)를 사용하고, [WebGPU streaming demo](/blog/ibm-granite/DEMO_URL)를 통해 브라우저에서 사용해 보세요.
+- 원시 속도 또는 온디바이스 전사가 필요한가요? [granite-speech-5.0-470m-turboctc](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)를 사용하고, WebGPU 스트리밍 데모를 통해 브라우저에서 사용해 보세요.
 
 - 회의 또는 다화자 통화를 처리하나요? [granite-speech-4.1-2b-plus](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus)를 사용하세요.
 
