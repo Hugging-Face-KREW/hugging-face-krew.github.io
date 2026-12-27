@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "NVIDIA Warp와 MjWarp를 사용해 로보틱스 시뮬레이션 및 학습 워크플로 가속하기"
+description: "NVIDIA Warp와 MuJoCo Warp(MJWarp)로 SO-101 로봇 시뮬레이션을 CPU 월드 하나에서 최대 2,048개의 병렬 GPU 환경으로 확장하는 방법을 소개합니다. 배치 크기, 접촉·제약 용량, 패리티 검증과 처리량 측정 방법을 다룹니다."
+deduplicate_title: true
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/rQ6tGCJEaH16bQQ8X4M8b.png
@@ -37,7 +39,7 @@ Review instructions:
 
 [MuJoCo Warp (MJWarp)](https://mujoco.readthedocs.io/en/latest/mjwarp/)은 [NVIDIA Warp](https://developer.nvidia.com/warp-python)을 기반으로 하며, 호환되는 MuJoCo 모델을 GPU 규모의 실행 영역으로 가져옵니다. 이 글에서는 SO-101 follower arm을 익숙한 MuJoCo 워크플로에서 최대 2,048개의 병렬 MJWarp 환경으로 옮기고, 이러한 전환을 가능하게 하는 기술과 검증 단계를 살펴봅니다.
 
-[![image1](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/8SmNNsqLiBHC0W31zT4cf.png)](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/8SmNNsqLiBHC0W31zT4cf.png)
+[![MJWarp가 Python을 GPU 시뮬레이션에 연결하는 방식 다이어그램](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/8SmNNsqLiBHC0W31zT4cf.png)](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/8SmNNsqLiBHC0W31zT4cf.png)
 그림 1. MJWarp가 Python을 GPU 시뮬레이션에 연결하는 방식. MuJoCo는 MJCF 모델을 로드하고 컴파일하며, MJWarp는 NVIDIA Warp에서 물리 연산을 구현하고 CUDA 커널을 컴파일하여 NVIDIA GPU에서 시뮬레이션 상태를 진행합니다.
 
 이 글은 Physical AI를 위한 시뮬레이션의 현황 시리즈의 두 번째 글입니다. 첫 번째 글에서는 로봇 시뮬레이션 생태계를 살펴보았습니다. 여기서는 시뮬레이션 환경을 준비하고 확장하며, 정책을 학습하지는 않습니다. 이후 Newton 및 Isaac Lab 글에서 다음 통합 계층을 다룹니다.
@@ -48,7 +50,7 @@ Review instructions:
 | --- | --- |
 | NVIDIA Warp | Python 커널 언어: 단일 명령, 다중 스레드(SIMT), autodiff, PyTorch/JAX interop |
 | MJWarp | Warp에서 실행되는 MuJoCo 물리: 동일한 MJCF, 배치 GPU 처리량 |
-| 사용자의 scene (SO-101) | 익숙한 Menagerie / Robot Studio asset + task geometry |
+| 사용자의 장면 (SO-101) | 익숙한 Menagerie / Robot Studio 애셋 + 태스크 지오메트리 |
 | 다음 단계 (Newton / Isaac Lab) | 멀티 솔버 API, USD, 센서, 매니저, 학습 루프 |
 
 선택을 위한 간단한 기준:
@@ -143,7 +145,7 @@ MJWarp의 가치는 반드시 하나의 월드에서 더 빠른 step을 제공�
 
 - 총 처리량은 측정된 wall-clock 1초 동안 완료되는 전체 world-step 수입니다.
 
-### 기본 사용법: structs, batch sizes, minimal step
+### 기본 사용법: 구조체, 배치 크기, 최소 스텝
 
 - 핵심 API 전환은 간단합니다.
 
@@ -196,7 +198,7 @@ MJWarp 물리에서 정책을 학습하려면 다음을 사용합니다.
 
 Scene. 아직 MJWarp에 특화된 내용은 없습니다. 일반적인 MJCF로 작성한 SO-101 arm, table, stack할 두 개의 cube입니다.
 
-[![image2](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/Tn07F7pRaVdJXRnB7jSV1.png)](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/Tn07F7pRaVdJXRnB7jSV1.png)
+[![MuJoCo CPU 시뮬레이션에서 렌더링한 SO-101 pick-and-place 장면](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/Tn07F7pRaVdJXRnB7jSV1.png)](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/Tn07F7pRaVdJXRnB7jSV1.png)
 
 그림 2. MuJoCo CPU 시뮬레이션에서 렌더링한 SO-101 pick-and-place scene. task는 빨간색 44 mm cube를 집어 파란색 cube 위에 쌓는 것이며, 동일한 robot과 scene을 MJWarp 검증에 사용합니다.
 
@@ -276,8 +278,7 @@ cd blogs/tutorials/sim2real-blogs/notebooks/mujoco
 uv venv --python 3.12 && source .venv/bin/activate
 uv pip install -r requirements.txt
 
-cd /tutorials/sim2real-blogs/notebooks/mujoco
-python solutions/so101_pick_place_solution.py --headless-steps 600 --debug
+python part1/solutions/so101_pick_place_solution.py --headless-steps 600 --debug
 ```
 
 
@@ -362,7 +363,7 @@ np.tile은 모든 world에 동일한 시작 상태를 제공하며, 이는 처�
 
 CUDA Graphs는 여기서 캡처한 model과 data buffer를 재사용합니다. replay 사이에는 d.ctrl을 제자리에서 업데이트하고, buffer를 교체하거나 nworld를 변경하거나 model을 다시 빌드한 후에는 새 graph를 캡처하세요. Graph capture에는 CUDA가 필요합니다.
 
-[![image3](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/UMuh1gwUTiT1VKcO6E6w1.png)](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/UMuh1gwUTiT1VKcO6E6w1.png)
+[![SO-101 태스크를 CPU 월드 하나에서 2,048개의 GPU 상태로 확장하는 개념도](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/UMuh1gwUTiT1VKcO6E6w1.png)](https://cdn-uploads.huggingface.co/production/uploads/6994dc99f850a10f03fd0b21/UMuh1gwUTiT1VKcO6E6w1.png)
 
 그림 3. 동일하게 호환되는 model을 사용해 SO-101 task를 하나의 CPU world에서 2,048개의 독립적인 GPU state로 확장하는 모습. 하나의 MJWarp step이 전체 batch를 진행합니다. 이 개념도는 wall-clock 1초당 world-step 수로 측정한 총 처리량을 강조합니다.
 
@@ -391,7 +392,7 @@ batch size와 함께 총 world-steps per second와 batched step당 밀리초를 
 사용 중인 hardware에서 해당 curve를 확인하려면 scaling_study.py가 batch size를 순회하며 ms/step과 처리량 및 speedup을 함께 출력합니다.
 
 ```
-cd /tutorials/sim2real-blogs/notebooks/mujoco/part2
+cd part2
 python solutions/so101_mjwarp_solution.py --headless-steps 600     # parity, needs CUDA
 python scaling_study.py --worlds 1 64 1024 2048 8192 --steps 100
 ```
