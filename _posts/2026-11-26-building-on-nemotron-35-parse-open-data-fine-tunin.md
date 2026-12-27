@@ -14,6 +14,8 @@ source_published_at: "2026-11-26T05:05:36+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "Nemotron 3.5 Parse의 공개 학습 데이터, SFT·RLVR 학습 방법, DFlash2를 이용한 추론 가속 결과를 소개합니다."
 ---
 
 * TOC
@@ -39,7 +41,7 @@ Review instructions:
 
 ## Parse 3.5가 생성하는 결과 {#section-1}
 
-Parse는 문서 페이지에서 콘텐츠를 추출해 reading order로 정렬하고, 제목, 문단, 표, 차트와 같은 content class를 할당하며, 콘텐츠의 위치를 나타내는 bounding box를 반환합니다. 표와 차트는 후속 문서 처리 애플리케이션에서 사용할 수 있는 구조화된 레코드로 변환됩니다.
+Parse는 문서 페이지에서 콘텐츠를 추출해 읽기 순서로 정렬하고, 제목, 문단, 표, 차트와 같은 콘텐츠 클래스를 할당하며, 콘텐츠의 위치를 나타내는 바운딩 박스를 반환합니다. 표와 차트는 후속 문서 처리 애플리케이션에서 사용할 수 있는 구조화된 레코드로 변환됩니다.
 
 [![An operations brief with predicted regions on the left and its structured extraction on the right.](https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png)](https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png)
 
@@ -49,11 +51,11 @@ Parse의 이번 최신 버전은 특히 더 어렵고 모호한 경우에 차트
 
 Parse 3.5 학습에 사용한 세 가지 데이터셋을 오픈 소스로 공개합니다.
 
-- [Synthetic Charts V1 — 9.98M examples](https://huggingface.co/datasets/nvidia/Synthetic-Charts-V1): 카테고리, 시리즈, 수치 값을 학습하기 위한 렌더링된 차트와 구조화된 주석입니다.
+- [Synthetic Charts V1 — 예제 9.98M개](https://huggingface.co/datasets/nvidia/Synthetic-Charts-V1): 카테고리, 시리즈, 수치 값을 학습하기 위한 렌더링된 차트와 구조화된 주석입니다.
 
-- [Synthetic Tables V1 — 1M examples](https://huggingface.co/datasets/nvidia/Synthetic-Tables-V1): 행, 열, 헤더, 셀 간 관계를 보존하는 target이 포함된 렌더링된 HTML 표입니다.
+- [Synthetic Tables V1 — 예제 1M개](https://huggingface.co/datasets/nvidia/Synthetic-Tables-V1): 행, 열, 헤더, 셀 간 관계를 보존하는 target이 포함된 렌더링된 HTML 표입니다.
 
-- [OCR Synthetic Multilingual v2 — 7.9M examples](https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v2): 다양한 글꼴과 레이아웃에 걸쳐 Parse 형식의 target을 포함하는 합성 문서 페이지로, 다국어 OCR 및 구조화된 페이지 읽기를 위한 데이터입니다.
+- [OCR Synthetic Multilingual v2 — 예제 7.9M개](https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v2): 다양한 글꼴과 레이아웃에 걸쳐 Parse 형식의 target을 포함하는 합성 문서 페이지로, 다국어 OCR 및 구조화된 페이지 읽기를 위한 데이터입니다.
 
 각 릴리스에는 이미지, 주석, 생성 문서, 학습 형식이 포함됩니다. 이 쌍을 사용해 문서 모델을 미세 조정하거나, 대상 문서 유형 또는 언어에 맞는 새로운 변형을 만들 수 있습니다.
 
@@ -108,11 +110,11 @@ H200 한 대에서 BF16으로 수행한 native single-pass benchmark에서 DFlas
 
 그림 5. 추가 단계는 어려운 영역에 연산을 집중합니다. 여러 crop을 사용하면 여러 요청이 필요할 수 있습니다.
 
-공개된 reference evaluation에서 double pass와 triple pass는 single pass보다 ParseBench 점수를 각각 2.18점과 2.46점 높였습니다. 추가 작업을 통해 애플리케이션은 throughput 일부를 더 나은 어려운 영역 추출과 교환할 수 있습니다. [Reference results and serving measurements](https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass).
+공개된 reference evaluation에서 double pass와 triple pass는 single pass보다 ParseBench 점수를 각각 2.18점과 2.46점 높였습니다. 추가 작업을 통해 애플리케이션은 throughput 일부를 더 나은 어려운 영역 추출과 교환할 수 있습니다. [참고 결과 및 서빙 측정값](https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass).
 
 ## 동일한 SFT/RLVR 접근 방식을 문서에 적용하기 {#section-4}
 
-개발자가 paired data generation, NeMo Automodel SFT, NeMo RL GRPO를 단계별로 수행할 수 있는 [Parse fine-tuning recipe](https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/index.md)를 공유합니다. 이 과정에서는 vLLM을 사용해 후보 답변을 생성합니다.
+개발자가 paired data generation, NeMo Automodel SFT, NeMo RL GRPO를 단계별로 수행할 수 있는 [Parse 미세 조정 레시피](https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/index.md)를 공유합니다. 이 과정에서는 vLLM을 사용해 후보 답변을 생성합니다.
 
 예제에서는 odontogram이 포함된 합성 치과 양식을 사용합니다. odontogram은 치아, 예정된 시술, 영향을 받은 치아 표면을 보여주는 차트입니다. 적응 전 Parse는 인쇄된 치아 번호는 읽지만 예정된 시술 표를 놓칩니다. SFT는 각 표시된 치아를 시술 및 치아에서의 위치와 연결하도록 학습합니다.
 
@@ -126,8 +128,8 @@ H200 한 대에서 BF16으로 수행한 native single-pass benchmark에서 DFlas
 
 그림 7. 동일한 합성 생성기에서 만든 보류 양식 256개에 대해 페이지당 8개의 샘플로 수행한 동일 조건 평가입니다. 성공하려면 자연스러운 완료, 정확한 차트 콘텐츠, 오류 없는 정규화된 페이지 텍스트가 필요합니다. [평가 프로토콜](https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/workflow.md#evaluation-and-dental-example-results).
 
-이 레시피를 적용하려면 자체 image/label 쌍과 verifier를 제공하면 됩니다. verifier는 추출 결과가 올바른지 판단하는 검사입니다. 포함된 [document reward components](https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards)는 텍스트 충실도, bounding box, 표, 차트 정보, 완료를 다룹니다. 작업과 관련된 구성 요소를 결합하고, schema 검사와 함께 completion 및 repetition 검사를 추가해 루프나 미완성 출력을 억제할 수 있습니다.
+이 레시피를 적용하려면 자체 image/label 쌍과 verifier를 제공하면 됩니다. verifier는 추출 결과가 올바른지 판단하는 검사입니다. 포함된 [문서 보상 구성 요소](https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards)는 텍스트 충실도, bounding box, 표, 차트 정보, 완료를 다룹니다. 작업과 관련된 구성 요소를 결합하고, schema 검사와 함께 completion 및 repetition 검사를 추가해 루프나 미완성 출력을 억제할 수 있습니다.
 
-이미 커뮤니티가 [Thai](https://huggingface.co/iapp/OpenThai2.1-OCR-Markdown-20261118), [Persian/Farsi](https://huggingface.co/Reza2kn/Bina-0.4-Koochik), [Arabic](https://huggingface.co/g3ida/absir-arabic-ocr-mini)에 맞게 Parse를 확장하고 개선했다는 점을 기쁘게 생각합니다. 이러한 추가 데이터셋과 미세 조정 레시피가 이러한 노력과 향후 모델 개발을 촉진하는 데 도움이 되기를 바랍니다.
+이미 커뮤니티가 [태국어](https://huggingface.co/iapp/OpenThai2.1-OCR-Markdown-20261118), [페르시아어/파르시](https://huggingface.co/Reza2kn/Bina-0.4-Koochik), [아랍어](https://huggingface.co/g3ida/absir-arabic-ocr-mini)에 맞게 Parse를 확장하고 개선했다는 점을 기쁘게 생각합니다. 이러한 추가 데이터셋과 미세 조정 레시피가 이러한 노력과 향후 모델 개발을 촉진하는 데 도움이 되기를 바랍니다.
 
 vLLM 통합과 독립적인 성능 검증을 수행한 Denis Ovchinnikov, 미세 조정 레시피의 런타임 설정과 재현성을 개선한 Oliver Holworthy, 기술 검토를 맡은 Bo Liu에게 감사드립니다.
