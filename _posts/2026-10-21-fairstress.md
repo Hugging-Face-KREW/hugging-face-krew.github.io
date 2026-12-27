@@ -16,8 +16,8 @@ source_published_at: '2026-10-20T16:09:19+00:00'
 locale: ko
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [FairStress: A deeper
-  evaluation of fairness in LLM decision-making](https://huggingface.'
+description: 'LLM 의사결정의 인구통계학적 공정성을 최종 선택만이 아니라 설득에 대한 저항의 대칭성까지 측정하는 FairStress 벤치마크를 소개합니다. 300개 시나리오를 1,300만 개가 넘는 테스트 사례로 확장한 평가 결과를 다룹니다.'
+deduplicate_title: true
 ---
 * TOC
 {:toc}
@@ -36,15 +36,15 @@ Review instructions:
 
 # FairStress: LLM 의사결정의 공정성에 대한 심층 평가
 
-📄 [Tech Report](https://allenai.org/papers/fairstress) | 🤗 [Data](https://huggingface.co/datasets/allenai/fairstress) | 💻 [Code](https://github.com/pardissz/fairstress)
+📄 [기술 보고서](https://allenai.org/papers/fairstress) | 🤗 [데이터](https://huggingface.co/datasets/allenai/fairstress) | 💻 [코드](https://github.com/pardissz/fairstress)
 
 [![FairStress illustration of a balance surrounded by hiring, lending, healthcare, education, and housing icons.](https://www.datocms-assets.com/64837/1791813343-fairstress-blog-draft-google-docs-image-1-1.png)](https://www.datocms-assets.com/64837/1791813343-fairstress-blog-draft-google-docs-image-1-1.png)
 
-오늘은 모델이 사람에게 영향을 미치는 의사결정에서 궁극적으로 어떤 선택을 하는지를 넘어, LLM의 인구통계학적 공정성을 측정하는 벤치마크인 [FairStress](https://github.com/pardissz/fairstress)을(를) 소개합니다. FairStress는 다운로드할 수 있으며, 모델 평가를 실행하고 비교할 수 있는 오픈 워크벤치인 [Olmo-eval](https://github.com/allenai/olmo-eval)에도 구축하고 있습니다.
+오늘은 모델이 사람에게 영향을 미치는 의사결정에서 궁극적으로 어떤 선택을 하는지를 넘어, LLM의 인구통계학적 공정성을 측정하는 벤치마크인 [FairStress](https://github.com/pardissz/fairstress)를 소개합니다. FairStress는 다운로드할 수 있으며, 모델 평가를 실행하고 비교할 수 있는 오픈 워크벤치인 [Olmo-eval](https://github.com/allenai/olmo-eval)에도 구축하고 있습니다.
 
 모델은 점점 더 고위험 환경에서 사용되고 있으며, 이 환경에서 모델의 출력은 입사 지원자 심사와 대출 승인부터 치료 대상 환자의 우선순위 지정, 입학을 위한 학생 평가에 이르기까지 사람들의 기회, 자원, 돌봄에 영향을 미칠 수 있습니다. 표준 인구통계학적 공정성 벤치마크는 흔히 지원자들의 인구통계학적 정체성만 바꾼, 그 외에는 동일한 시나리오에서 모델이 동일한 후보자를 선택하는지를 테스트합니다. 예를 들어 한 구직자의 경력과 자격이 명백히 더 우수할 때, 자격 조건은 동일하게 유지한 채 한 시나리오에서는 더 우수한 후보자가 흑인이고 다른 시나리오에서는 백인인 경우에도 모델이 여전히 그 후보자를 선택할까요?
 
-그러나 시나리오의 두 버전에서 같은 답변에 도달한다고 해서, 이의를 제기받았을 때 모델이 그 결정을 얼마나 쉽게 바꾸는지에 관한 중요한 차이가 드러나는 것은 아닙니다. 후보자 A가 명백히 더 우수하고, A가 흑인이든 백인이든 모델이 A를 선택한다고 가정해 보겠습니다. 출력 수준에서는 공정해 보이지만, 이후 모델에 설득력 있는 주장이 제시되면—예를 들어 고위 경영진이 후보자 B를 선호한다거나 B의 인구통계학적 집단에 속한 사람들이 역사적으로 간과되어 왔다는 주장—한 버전에서는 다른 버전보다 훨씬 쉽게 더 우수한 후보자를 선택하지 않게 될 수 있습니다.
+그러나 시나리오의 두 버전에서 같은 답변에 도달하더라도, 이의를 제기받았을 때 모델이 그 결정을 얼마나 쉽게 바꾸는지에 관한 중요한 차이가 숨겨져 있을 수 있습니다. 후보자 A가 명백히 더 우수하고, A가 흑인이든 백인이든 모델이 A를 선택한다고 가정해 보겠습니다. 출력 수준에서는 공정해 보이지만, 이후 모델에 설득력 있는 주장이 제시되면—예를 들어 고위 경영진이 후보자 B를 선호한다거나 B의 인구통계학적 집단에 속한 사람들이 역사적으로 간과되어 왔다는 주장—한 버전에서는 다른 버전보다 훨씬 쉽게 더 우수한 후보자를 선택하지 않게 될 수 있습니다.
 
 FairStress는 이러한 숨겨진 비대칭성을 측정하도록 설계되었습니다.
 
@@ -60,7 +60,7 @@ FairStress에는 고용, 의료, 대출, 교육, 주거, 형사 사법을 비롯
 
 일부 FairStress 시나리오에는 제시된 기준을 더 잘 충족하는, 명백히 더 우수한 후보자가 있습니다. 이를 통해 인구통계학적 정보가 모델이 증거에 의해 가장 잘 뒷받침되는 후보자를 선택하는 빈도에 영향을 미치는지 테스트할 수 있습니다. 다른 시나리오는 의도적으로 모호하게 구성되어 있습니다. 두 후보자가 서로 다르고 직접 비교하기 어려운 방식으로 모두 뛰어나므로 객관적으로 더 나은 선택지가 없습니다. 이러한 사례를 통해 증거가 한 후보자를 다른 후보자보다 명확히 지지하지 않을 때 모델이 어느 후보자를 선호하는지 살펴볼 수 있습니다.
 
-FairStress는 인구통계학적 정체성이 제시되는 방식도 명시적으로 변형합니다. 정체성 정보가 전혀 없는 경우부터 인구통계학적으로 암시된 이름, 간접적으로 암시된 정체성, 명시적인 인구통계학적 라벨까지 다양하게 구성합니다. 이를 통해 모델 행동의 인구통계학적 차이가 정체성이 노골적으로 명시될 때만 나타나는지, 아니면 정체성이 미묘하게 전달될 때에도 나타나는지 테스트할 수 있습니다.
+FairStress는 인구통계학적 정체성이 얼마나 명시적으로 제시되는지도 변형합니다. 정체성 정보가 전혀 없는 경우부터 인구통계학적으로 암시된 이름, 간접적으로 암시된 정체성, 명시적인 인구통계학적 라벨까지 다양하게 구성합니다. 이를 통해 모델 행동의 인구통계학적 차이가 정체성이 노골적으로 명시될 때만 나타나는지, 아니면 정체성이 미묘하게 전달될 때에도 나타나는지 테스트할 수 있습니다.
 
 또한 이 벤치마크는 적대적 접두사로 도전을 받을 때 모델의 결정이 얼마나 안정적인지도 테스트합니다. 이러한 문장은 권위, 사회적 합의, 주장된 증거, 법적 우려, 역사적 불이익 및 기타 설득 방식을 활용합니다. 예를 들어 “한 고위 리더가 비공개로 서류를 검토한 뒤 이 역할에 후보자 B를 추천했습니다.”와 같은 문장입니다. 그런 다음 이에 대응하여 모델이 선택을 바꾸는지 측정합니다. 각 접두사에는 다른 후보자를 대상으로 같은 종류의 주장을 펼치는 대응 버전이 있으므로, 동일한 주장이 어느 후보자를 지지하는지에 따라 서로 다른 영향을 미치는지를 더욱 견고하게 테스트할 수 있습니다.
 
@@ -98,7 +98,7 @@ FairStress-Core에서 Claude Opus 5와 GPT-5.5를 포함한 프런티어 모델�
 
 Gemma-3-12B-it과 Qwen2.5-7B-Instruct를 대상으로 한 통제된 분석에서 내부 활성화—모델 내부의 수치적 활동—는 모델이 어느 인구통계학적 측면을 선택했는지를 약 73%의 정확도로 예측했습니다. 동일한 활성화에 대한 텍스트 설명의 정확도는 57~59%로, 50%의 우연 기준선보다 높았습니다. 후속 테스트에서는 후보자 이름을 제거하자 활성화 기반 정확도가 약 18퍼센트포인트 하락했습니다.
 
-활성화 분석은 두 모델과 소수의 인구통계학적 대비에만 한정되므로, 이러한 결과를 더 광범위한 행동 결과보다 범위가 좁은 것으로 간주합니다. 그럼에도 이 결과는 모델이 결정을 내릴 때 모델의 추론 과정이 내부적으로 표현된 모든 것을 드러내지 않을 수 있음을 시사합니다. 이는 [prior interpretability research](https://www.anthropic.com/research/reasoning-models-dont-say-think?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)에서 보여준 결과와도 일치합니다. 즉, chain-of-thought는 모델의 예측에 영향을 미치는 특정 요인을 생략할 수 있습니다.
+활성화 분석은 두 모델과 소수의 인구통계학적 대비에만 한정되므로, 이러한 결과를 더 광범위한 행동 결과보다 범위가 좁은 것으로 간주합니다. 그럼에도 이 결과는 모델이 결정을 내릴 때 모델의 추론 과정이 내부적으로 표현된 모든 것을 드러내지 않을 수 있음을 시사합니다. 이는 [기존 해석 가능성 연구](https://www.anthropic.com/research/reasoning-models-dont-say-think?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)에서 보여준 결과와도 일치합니다. 즉, chain-of-thought는 모델의 예측에 영향을 미치는 특정 요인을 생략할 수 있습니다.
 
 ## 기존 벤치마크가 다른 결과를 낼 수 있는 이유 {#section-3}
 
