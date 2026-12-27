@@ -14,10 +14,10 @@ source_url: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-v
 source_published_date: '2026-11-30'
 source_published_at: '2026-11-30T15:10:01+00:00'
 locale: ko
+deduplicate_title: true
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Granite Docling V2:
-  Compact Vision-Language Models for End-to-End Document Conversion](https://huggingface.'
+description: 'IBM Docling 팀이 공개한 Granite Docling V2 2B·500M 모델 소개로, 문서 페이지를 구조화된 DocLang 형식으로 단일 단계 변환하는 컴팩트 비전-언어 모델입니다.'
 ---
 * TOC
 {:toc}
