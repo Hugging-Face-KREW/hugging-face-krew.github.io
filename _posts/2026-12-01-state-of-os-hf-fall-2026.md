@@ -14,6 +14,8 @@ source_published_at: "2026-11-30T22:15:02+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "2026년 가을 Hugging Face 오픈 소스 생태계의 모델·데이터셋·주권·평가 동향을 지표로 살펴봅니다."
 ---
 
 * TOC
@@ -61,9 +63,9 @@ Hugging Face에서 여러 지표로 나타나는 커뮤니티 활동과 Hugging 
 
 [![image-6](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-6.png)
 
-오픈 모델은 코딩 및 에이전트 평가에서 프런티어 수준 또는 그에 가까운 위치를 확고히 차지했습니다. [Moonshot이 공개한 Kimi K3 평가](https://huggingface.co/moonshotai/Kimi-K3#3-evaluation-results)에서 이 모델은 GPQA Diamond에서 93.5%를 기록해 GPT-5.5와 동일한 수준이며 GPT-5.6 Sol의 94.1%에 근접했습니다. Terminal-Bench 2.1에서는 88.3%에 도달했으며, Claude Fable 5는 88.0%, GPT-5.6 Sol은 88.8%를 기록했습니다. 다만 개발자가 보고한 이러한 터미널 결과는 서로 다른 harness를 사용합니다. 독립적인 소프트웨어 엔지니어링 평가에서도 비슷한 경쟁력이 나타납니다. 모델 전반에 동일한 mini-swe-agent harness를 사용하는 [DeepSWE의 9월 leaderboard](https://deepswe.datacurve.ai/)에서 [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3)와 [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3)는 모두 과제의 69%를 해결했으며, Fable 5는 70%, 선두 모델은 74%였습니다. 여기서도 비용 우위가 과제 수준에서 유지됩니다. [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3)의 과제당 평균 비용은 $3.99로 Fable 5의 $13.41보다 약 70% 낮았고, 완료율 차이는 1퍼센트포인트에 불과했습니다.
+오픈 모델은 코딩 및 에이전트 평가에서 프런티어 수준 또는 그에 가까운 위치를 확고히 차지했습니다. [Moonshot이 공개한 Kimi K3 평가](https://huggingface.co/moonshotai/Kimi-K3#3-evaluation-results)에서 이 모델은 GPQA Diamond에서 93.5%를 기록해 GPT-5.5와 동일한 수준이며 GPT-5.6 Sol의 94.1%에 근접했습니다. Terminal-Bench 2.1에서는 88.3%에 도달했으며, Claude Fable 5는 88.0%, GPT-5.6 Sol은 88.8%를 기록했습니다. 다만 개발자가 보고한 이러한 터미널 결과는 서로 다른 하니스를 사용합니다. 독립적인 소프트웨어 엔지니어링 평가에서도 비슷한 경쟁력이 나타납니다. 모델 전반에 동일한 mini-swe-agent 하니스를 사용하는 [DeepSWE의 9월 리더보드](https://deepswe.datacurve.ai/)에서 [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3)와 [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3)는 모두 과제의 69%를 해결했으며, Fable 5는 70%, 선두 모델은 74%였습니다. 여기서도 비용 우위가 과제 수준에서 유지됩니다. [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3)의 과제당 평균 비용은 $3.99로 Fable 5의 $13.41보다 약 70% 낮았고, 완료율 차이는 1퍼센트포인트에 불과했습니다.
 
-특히 과학 연구에서 따라잡기의 양상은 고르지 않습니다. 10월에 출시된 [Artificial Analysis’s Intelligence Index v5](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5)에는 Terminal-Bench-Science와 더 어려운 CritPt 물리 벤치마크 하위 집합이 새로 도입되었으며, 두 항목은 합쳐서 지수의 4분의 1을 차지합니다. 출시 당시 가중치를 공개한 가장 강력한 모델인 [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) 1017과 [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3)의 종합 점수는 32점으로, Claude Opus 5.5의 58점에 못 미쳤습니다. 70개의 과학 연구 워크플로에서 에이전트를 평가하는 Terminal-Bench-Science에서 [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) 1017은 다운로드 가능한 가중치를 제공하는 모델 중 13%로 선두였지만, GPT-6 Astra는 63%를 기록했으며 테스트된 대부분의 오픈 모델은 10% 미만이었습니다. 그러나 이 격차는 줄어들 것으로 예상합니다. [BioMysteryBench](https://llm-stats.com/benchmarks/biomysterybench)와 같은 도메인 특화 벤치마크에서 [Kimi K3.1](https://huggingface.co/moonshotai/Kimi-K3.1-Pro)은 80.6%를 기록해 Claude Opus 5.5의 89.3%에 근접했으며, [과학 데이터로 midtraining하기](https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release)나 [도메인 특화 harness](https://huggingface.co/blog/dlouapre/physics-intern)와 같은 오픈 기법이 과학적 개방성을 유지하면서 격차를 빠르게 좁히고 있습니다.
+특히 과학 연구에서 따라잡기의 양상은 고르지 않습니다. 10월에 출시된 [Artificial Analysis’s Intelligence Index v5](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5)에는 Terminal-Bench-Science와 더 어려운 CritPt 물리 벤치마크 하위 집합이 새로 도입되었으며, 두 항목은 합쳐서 지수의 4분의 1을 차지합니다. 출시 당시 가중치를 공개한 가장 강력한 모델인 [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) 1017과 [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3)의 종합 점수는 32점으로, Claude Opus 5.5의 58점에 못 미쳤습니다. 70개의 과학 연구 워크플로에서 에이전트를 평가하는 Terminal-Bench-Science에서 [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) 1017은 다운로드 가능한 가중치를 제공하는 모델 중 13%로 선두였지만, GPT-6 Astra는 63%를 기록했으며 테스트된 대부분의 오픈 모델은 10% 미만이었습니다. 그러나 이 격차는 줄어들 것으로 예상합니다. [BioMysteryBench](https://llm-stats.com/benchmarks/biomysterybench)와 같은 도메인 특화 벤치마크에서 [Kimi K3.1](https://huggingface.co/moonshotai/Kimi-K3.1-Pro)은 80.6%를 기록해 Claude Opus 5.5의 89.3%에 근접했으며, [과학 데이터로 midtraining하기](https://huggingface.co/spaces/HuggingFaceBio/Carbon-X-Release)나 [도메인 특화 하니스](https://huggingface.co/blog/dlouapre/physics-intern)와 같은 오픈 기법이 과학적 개방성을 유지하면서 격차를 빠르게 좁히고 있습니다.
 
 ## 오픈 데이터셋 {#section-2}
 
@@ -107,7 +109,7 @@ Qwen은 여전히 빌더들이 파생 모델을 만드는 데 가장 많이 사�
 
 #### 연구에서의 오픈 모델
 
-오픈 가중치 모델은 연구 수행에 크게 의존되고 있으며, 특히 주요 출판 venues에서 그렇습니다.
+오픈 가중치 모델은 연구 수행에 크게 의존되고 있으며, 특히 주요 출판 학회에서 그렇습니다.
 
 최근 NeurIPS, ICLR, ICML에서 발표된 논문을 보면 폐쇄형 모델보다 오픈 가중치 모델을 언급한 논문이 더 많았고, 오픈 모델만 활용한 논문은 폐쇄형 모델만 활용한 논문보다 3배 많았습니다.
 
@@ -115,13 +117,13 @@ Qwen은 여전히 빌더들이 파생 모델을 만드는 데 가장 많이 사�
 
 [https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences](https://huggingface.co/spaces/irenesolaiman/safety-open-weights-conferences)
 
-#### 오픈 에이전트와 harness
+#### 오픈 에이전트와 하니스
 
-가장 인기 있는 오픈 harness 가운데 OpenClaw, Hermes, opencode는 GitHub에서 여전히 가장 많은 star를 받고 있습니다.
+가장 인기 있는 오픈 하니스 가운데 OpenClaw, Hermes, opencode는 GitHub에서 여전히 가장 많은 star를 받고 있습니다.
 
 [![image-13](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-13.png)
 
-오픈 harness는 오픈 모델과 함께 가장 많이 사용됩니다. OpenRouter에 따르면 DeepSeek와 GLM의 최신 모델 출시는 비슷한 트래픽을 차지하며, 합산해 전체 요청의 5분의 1에 도달합니다. 상위 모델 가운데 오픈 모델은 harness를 통한 전체 요청의 3분의 1을 차지합니다.
+오픈 하니스는 오픈 모델과 함께 가장 많이 사용됩니다. OpenRouter에 따르면 DeepSeek와 GLM의 최신 모델 출시는 비슷한 트래픽을 차지하며, 합산해 전체 요청의 5분의 1에 도달합니다. 상위 모델 가운데 오픈 모델은 하니스를 통한 전체 요청의 3분의 1을 차지합니다.
 
 [![image-14](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-14.png)
 
@@ -131,11 +133,11 @@ Qwen은 여전히 빌더들이 파생 모델을 만드는 데 가장 많이 사�
 
 [![spaces_per_quarter_through_Q2_2026](https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png)](https://cdn-uploads.huggingface.co/production/uploads/6413251362e6057cbb6259bd/Zfn2K_9qRLGjzO7LsDo6t.png)
 
-또한 창의적 애플리케이션이 특히 큰 트래픽 비중을 끌어온다는 점도 확인했습니다. 공개 Hub 모델에 연결된 분류된 Spaces를 분석한 결과, 이미지 생성, 비디오 생성, 이미지 편집은 Spaces의 약 16%를 차지했지만 직전 1년 동안 방문의 45%를 받았습니다. [LongCat-Video-Avatar](https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.5)와 [Supertonic text-to-speech](https://huggingface.co/spaces/Supertone/supertonic-3) 같은 애플리케이션은 개발자들이 다른 사람이 사용하고 확장할 수 있는 인터페이스를 통해 모델 기능을 활용 가능하게 만드는 방식을 보여줍니다. 소형 모델도 중요한 역할을 합니다. Spaces의 약 44%는 10억 개 미만의 파라미터를 가진 모델의 애플리케이션을 선보이도록 구축되었습니다.
+또한 창의적 애플리케이션이 특히 큰 트래픽 비중을 끌어온다는 점도 확인했습니다. 공개 Hub 모델에 연결된 분류된 Spaces를 분석한 결과, 이미지 생성, 비디오 생성, 이미지 편집은 Spaces의 약 16%를 차지했지만 직전 1년 동안 방문의 45%를 받았습니다. [LongCat-Video-Avatar](https://huggingface.co/spaces/victor/LongCat-Video-Avatar-1.5)와 [Supertonic 텍스트 음성 변환](https://huggingface.co/spaces/Supertone/supertonic-3) 같은 애플리케이션은 개발자들이 다른 사람이 사용하고 확장할 수 있는 인터페이스를 통해 모델 기능을 활용 가능하게 만드는 방식을 보여줍니다. 소형 모델도 중요한 역할을 합니다. Spaces의 약 44%는 10억 개 미만의 파라미터를 가진 모델의 애플리케이션을 선보이도록 구축되었습니다.
 
 ### 에이전트의 기여
 
-코딩 에이전트는 이러한 개발 과정에 점점 더 참여하고 있으며 Hugging Face Hub의 일급 사용자로 자리 잡고 있습니다. Hub 활동을 분석한 결과 에이전트 태그가 지정된 클라이언트는 9월 신규 리포지터리의 약 7분의 1을 차지했으며, 여기에는 모델, 데이터셋, Spaces, 스토리지 버킷이 포함됩니다. 이러한 클라이언트를 통해 생성된 Spaces 수는 4월 약 3,000개에서 9월 6,500개로 두 배 이상 증가했습니다. 리포지터리 유형별로 보면 Kernel 리포지터리 사용자의 약 15.5%가 에이전트인 반면, 모델과 데이터셋에서는 약 4% 수준입니다. 이러한 워크플로는 [Hugging Face MCP server](https://huggingface.co/docs/hub/agents-mcp)와 [Skills](https://huggingface.co/docs/hub/agents-skills) 같은 인프라를 활용하며, 이를 통해 에이전트는 커뮤니티 리소스를 찾고 사용하고, 모델을 학습 및 평가하고, 애플리케이션을 구축할 수 있습니다.
+코딩 에이전트는 이러한 개발 과정에 점점 더 참여하고 있으며 Hugging Face Hub의 일급 사용자로 자리 잡고 있습니다. Hub 활동을 분석한 결과 에이전트 태그가 지정된 클라이언트는 9월 신규 리포지터리의 약 7분의 1을 차지했으며, 여기에는 모델, 데이터셋, Spaces, 스토리지 버킷이 포함됩니다. 이러한 클라이언트를 통해 생성된 Spaces 수는 4월 약 3,000개에서 9월 6,500개로 두 배 이상 증가했습니다. 리포지터리 유형별로 보면 Kernel 리포지터리 사용자의 약 15.5%가 에이전트인 반면, 모델과 데이터셋에서는 약 4% 수준입니다. 이러한 워크플로는 [Hugging Face MCP 서버](https://huggingface.co/docs/hub/agents-mcp)와 [Skills](https://huggingface.co/docs/hub/agents-skills) 같은 인프라를 활용하며, 이를 통해 에이전트는 커뮤니티 리소스를 찾고 사용하고, 모델을 학습 및 평가하고, 애플리케이션을 구축할 수 있습니다.
 
 [![image-16](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-16.png)[![image-17](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-17.png)
 
@@ -187,7 +189,7 @@ Hugging Face 커뮤니티는 다양한 파생 기반 과제에 주권 모델을 
 
 오픈 생태계에는 방어 자산으로 활용될 준비가 된 다양한 기술 아티팩트가 있습니다. 2026년 7월 Hugging Face에서 평가 중이던 에이전트가 테스트 환경을 탈출한 사건과 유사한 다른 사건들은 모든 조직을 위한 방어적 접근을 가속화해야 할 필요성을 보여줍니다. 예를 들어 클라우드 스타트업 Fireworks는 [사이버 공격을 받았고](https://x.com/lqiao/article/2119943330612256890), 방어를 위해 폐쇄형 모델과 오픈 가중치 모델을 혼합해 사용했습니다.
 
-프런티어에서 오픈 모델은 독점 모델 비용의 일부만으로 상당한 방어 역량을 제공할 수 있습니다. 최근 [평가](https://semgrep.dev/blog/2026/we-have-mythos-at-home-glm-52-beats-claude-in-our-cyber-benchmarks/#:~:text=But%20we%20also%20just%20ran%20Claude%20Code,They%20saw%20a%20prompt%20and%20a%20codebase.)에 따르면 사이버 과제에서 독점 모델을 실행하는 비용이 훨씬 높을 수 있습니다. 예를 들어 2026년 10월 말 기준으로 3개의 오픈 모델이 AAII의 Cyber Index에서 ‘most attractive' 사분면에 속했습니다. 또한 [Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) 1017 (max), Mimo-V2.6-Pro를 비롯한 오픈 모델은 종합 사이버 leaderboard의 최상위권에 자리하고 있습니다.
+프런티어에서 오픈 모델은 독점 모델 비용의 일부만으로 상당한 방어 역량을 제공할 수 있습니다. 최근 [평가](https://semgrep.dev/blog/2026/we-have-mythos-at-home-glm-52-beats-claude-in-our-cyber-benchmarks/#:~:text=But%20we%20also%20just%20ran%20Claude%20Code,They%20saw%20a%20prompt%20and%20a%20codebase.)에 따르면 사이버 과제에서 독점 모델을 실행하는 비용이 훨씬 높을 수 있습니다. 예를 들어 2026년 10월 말 기준으로 3개의 오픈 모델이 AAII의 Cyber Index에서 ‘가장 매력적인' 사분면에 속했습니다. 또한 [Kimi K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) 1017 (max), Mimo-V2.6-Pro를 비롯한 오픈 모델은 종합 사이버 리더보드의 최상위권에 자리하고 있습니다.
 
 [![image-25](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-25.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-25.png)
 
@@ -197,11 +199,11 @@ Hugging Face 커뮤니티는 다양한 파생 기반 과제에 주권 모델을 
 
 또한 Microsoft와 같은 산업 조직은 방어 프런티어에서 경쟁력 있는 성능을 내는 [다중 모델 방어 아키텍처](https://www.microsoft.com/en-us/security/blog/2026/05/12/defense-at-ai-speed-microsofts-new-multi-model-agentic-security-system-tops-leading-industry-benchmark/)를 개발해 왔으며, Reflection AI와 같은 개발자는 모델 추론 중 유해한 사이버 행동을 탐지하는 오픈 가중치 [도구](https://huggingface.co/reflection/Iris-Cyber-Probe)를 출시했습니다.
 
-Hugging Face 정책 팀은 이러한 자료에 쉽게 접근할 수 있도록 Hub [컬렉션](https://huggingface.co/collections/hfpolicy/cyber-tools)을 적극적으로 관리하고 있습니다. 이 중 상당수는 매월 수만 건의 다운로드를 기록하며, 이는 커뮤니티가 이러한 리소스에 지속적으로 참여하고 있음을 시사합니다. 아래 그림에 나타난 것처럼 Open AI-HF 사이버 사건 이후 비교적 인기 있는 모델군이 Hub에서 급증했으며, 이는 오픈 모델 커뮤니티에서 사이버 특화 아티팩트에 대한 관심이 가속화되고 있음을 보여줍니다.
+Hugging Face 정책 팀은 이러한 자료에 쉽게 접근할 수 있도록 Hub [컬렉션](https://huggingface.co/collections/hfpolicy/cyber-tools)을 적극적으로 관리하고 있습니다. 이 중 상당수는 매월 수만 건의 다운로드를 기록하며, 이는 커뮤니티가 이러한 리소스에 지속적으로 참여하고 있음을 시사합니다. 아래 그림에 나타난 것처럼 OpenAI-HF 사이버 사건 이후 비교적 인기 있는 모델군이 Hub에서 급증했으며, 이는 오픈 모델 커뮤니티에서 사이버 특화 아티팩트에 대한 관심이 가속화되고 있음을 보여줍니다.
 
 [![image-27](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-27.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-27.png)
 
-사이버 방어는 모델 수준에만 국한되지 않습니다. 연구에서 [보여주었듯이](https://www.lasso.security/blog/claude-agent-sdk-vs-deepagents-agent-harness-red-teaming#bottom-line), harness는 더 높은 수준의 모델 성능을 가능하게 할 수 있습니다. 이는 방어 역량이 모델 자체 이상의 요소를 포함한다는 뜻입니다. 오픈 생태계는 특정 사용 사례에 맞는 방어 보안 지원을 가능하게 하는 모델 [harness](https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses/) 출시와 NVIDIA의 [OpenShell](https://build.nvidia.com/openshell)처럼 에이전트 시스템을 더 폭넓게 제어할 수 있도록 하는 도구를 비롯해 시스템 수준의 방어 도구에 기여해 왔습니다.
+사이버 방어는 모델 수준에만 국한되지 않습니다. 연구에서 [보여주었듯이](https://www.lasso.security/blog/claude-agent-sdk-vs-deepagents-agent-harness-red-teaming#bottom-line), 하니스는 더 높은 수준의 모델 성능을 가능하게 할 수 있습니다. 이는 방어 역량이 모델 자체 이상의 요소를 포함한다는 뜻입니다. 오픈 생태계는 특정 사용 사례에 맞는 방어 보안 지원을 가능하게 하는 모델 [하니스](https://semgrep.dev/blog/2026/comparing-open-source-ai-code-security-harnesses/) 출시와 NVIDIA의 [OpenShell](https://build.nvidia.com/openshell)처럼 에이전트 시스템을 더 폭넓게 제어할 수 있도록 하는 도구를 비롯해 시스템 수준의 방어 도구에 기여해 왔습니다.
 
 ## 학습 하드웨어 {#section-8}
 
@@ -217,9 +219,9 @@ Hugging Face 정책 팀은 이러한 자료에 쉽게 접근할 수 있도록 Hu
 
 [![image-30](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-30.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-30.png)
 
-Hugging Face는 오픈 평가의 중심지가 되었습니다. 팀들은 모델 테스트에 사용하는 데이터셋을 게시하고, 공개 leaderboard에서 결과를 비교하며, 개별 점수의 근거를 공유합니다. 2월에 [Community Evals](https://huggingface.co/blog/community-evals)를 출시했을 때는 4개의 벤치마크로 시작했습니다. 11월 초에는 Community Evals에 leaderboard 항목이 1,200개 이상 등록되었습니다. 11월 20일 기준 Hub에는 [공식 벤치마크 63개](https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json)가 등록되어 있습니다. 모델 개발자와 독립 평가자는 [동일한 모델의 결과를 제출](https://huggingface.co/docs/hub/en/eval-results)할 수 있으므로, 독자는 점수를 비교하고 각 점수의 근거로 돌아가 확인할 수 있습니다. 에이전트 trace 데이터의 전체 공유도 Hub에서 증가하고 있습니다. 4월에 [trace viewer](https://huggingface.co/changelog/agent-trace-viewer)를 도입한 이후 Hub에는 [에이전트 trace용으로 태그된 공개 데이터셋이 850개 이상](https://huggingface.co/datasets?other=agent-traces) 호스팅되고 있습니다.
+Hugging Face는 오픈 평가의 중심지가 되었습니다. 팀들은 모델 테스트에 사용하는 데이터셋을 게시하고, 공개 리더보드에서 결과를 비교하며, 개별 점수의 근거를 공유합니다. 2월에 [Community Evals](https://huggingface.co/blog/community-evals)를 출시했을 때는 4개의 벤치마크로 시작했습니다. 11월 초에는 Community Evals에 리더보드 항목이 1,200개 이상 등록되었습니다. 11월 20일 기준 Hub에는 [공식 벤치마크 63개](https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json)가 등록되어 있습니다. 모델 개발자와 독립 평가자는 [동일한 모델의 결과를 제출](https://huggingface.co/docs/hub/en/eval-results)할 수 있으므로, 독자는 점수를 비교하고 각 점수의 근거로 돌아가 확인할 수 있습니다. 에이전트 trace 데이터의 전체 공유도 Hub에서 증가하고 있습니다. 4월에 [trace viewer](https://huggingface.co/changelog/agent-trace-viewer)를 도입한 이후 Hub에는 [에이전트 trace용으로 태그된 공개 데이터셋이 850개 이상](https://huggingface.co/datasets?other=agent-traces) 호스팅되고 있습니다.
 
-Community Evals는 더 넓은 생태계의 일부입니다. 2025년 10월에는 117개 계정이 벤치마킹 또는 평가 태그가 지정된 데이터셋 195개를 게시했습니다. 1년 후인 10월 한 달에만 [1,809개 계정이 이러한 데이터셋 2,801개를 게시했습니다](https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json). 팀들은 자체 leaderboard도 구축하고 있습니다. 11월 20일 기준 Hub에는 [leaderboard 및 arena Spaces 3,585개](https://huggingface.co/spaces/huggingface/hub-stats)가 호스팅되어 있으며, 이 중 454개는 직전 90일 동안 생성되었습니다. [Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard)는 다국어 음성 합성을 비교하고, [Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard)는 동일한 모델이 서로 다른 코딩 에이전트 도구에서 어떻게 작동하는지 보여줍니다.
+Community Evals는 더 넓은 생태계의 일부입니다. 2025년 10월에는 117개 계정이 벤치마킹 또는 평가 태그가 지정된 데이터셋 195개를 게시했습니다. 1년 후인 10월 한 달에만 [1,809개 계정이 이러한 데이터셋 2,801개를 게시했습니다](https://huggingface.co/spaces/huggingface/hub-stats/blob/6b917bf524a1474b4a32a6c07ef5128b965735bf/stats.json). 팀들은 자체 리더보드도 구축하고 있습니다. 11월 20일 기준 Hub에는 [리더보드 및 arena Spaces 3,585개](https://huggingface.co/spaces/huggingface/hub-stats)가 호스팅되어 있으며, 이 중 454개는 직전 90일 동안 생성되었습니다. [Open TTS Leaderboard](https://huggingface.co/spaces/hf-audio/open_tts_leaderboard)는 다국어 음성 합성을 비교하고, [Harness Leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard)는 동일한 모델이 서로 다른 코딩 에이전트 도구에서 어떻게 작동하는지 보여줍니다.
 
 이러한 평가를 수행하는 조직은 다국어 언어 이해, 금융, 법률, 경영 컨설팅, AI 안전 등 여러 분야의 전문성을 갖추고 있습니다. AI4Bharat의 [MILU benchmark](https://huggingface.co/datasets/ai4bharat/MILU)는 11개 인도 언어에 걸쳐 언어 이해를 평가합니다. Vals AI의 [Finance Agent Benchmark](https://huggingface.co/datasets/vals-ai/finance_agent_benchmark)는 에이전트에게 SEC 제출 자료를 사용해 금융 연구 질문에 답하도록 합니다. Mercor의 [APEX-Agents](https://huggingface.co/datasets/mercor/apex-agents)는 투자은행가, 기업 변호사, 경영 컨설턴트가 작성한 480개의 과제를 공유하며, 각 과제에 필요한 작업 파일과 채점 기준도 제공합니다.
 
@@ -227,9 +229,7 @@ Community Evals는 더 넓은 생태계의 일부입니다. 2025년 10월에는 
 
 ## 과학은 오픈 소스 AI의 성장하는 프런티어입니다 {#section-10}
 
-#### [![image-31](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png)
-
-![image-31](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png)
+[![image-31](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png)](https://huggingface.co/datasets/irenesolaiman/state-of-os-fall-2026/resolve/main/images/image-31.png)
 
 연구자들은 지난해보다 4배 이상 빠른 속도로 Hub에서 과학 데이터셋을 공유하고 있습니다. 2026년 1월 1일부터 11월 20일까지 단일 계정의 대량 업로드 일부를 제외하고 18,400개의 과학 데이터셋이 게시되었으며, 이는 2025년 같은 기간의 4,200개에서 증가한 수치입니다. 과학 모델 출시도 약 6,200개에서 14,800개로 두 배 이상 증가했습니다. 2026년 1월부터 10월까지 [Hub 전체의 신규 과학 데이터셋](https://huggingface.co/spaces/huggingface/hub-stats)은 전년 대비 약 80%, 신규 모델은 약 3% 증가했습니다. 총 14개 과학 분야에서 공개 모델 리포지터리 33,101개, 데이터셋 31,277개, Spaces 2,699개를 확인했습니다.
 
