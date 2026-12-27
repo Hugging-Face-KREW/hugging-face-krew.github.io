@@ -14,6 +14,8 @@ source_published_at: "2026-10-20T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "AnyLanguageModel 1.0과 swift-huggingface 1.0, swift-xet 1.0의 동시 공개를 소개합니다. Foundation Models API를 그대로 쓰면서 로컬·호스팅 모델을 선택하는 방법과 호스팅 provider 지원, 작은 open-weight 모델 현황을 다룹니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -179,7 +181,7 @@ dependencies: [
 
 커뮤니티의 피드백과 기여는 여러 주요 기능을 형성하는 데 중요한 역할을 했습니다.
 AnyLanguageModel을 앱 개발자에게 더욱 유용하게 만드는 데 도움을 주신
-[everyone who contributed](https://github.com/huggingface/AnyLanguageModel/graphs/contributors)께 감사드립니다.
+[기여해 주신 모든 분](https://github.com/huggingface/AnyLanguageModel/graphs/contributors)께 감사드립니다.
 
 ## 앞으로의 계획 {#section-5}
 
@@ -191,8 +193,8 @@ AnyLanguageModel을 앱 개발자에게 더욱 유용하게 만드는 데 도움
 
 ## 링크 {#section-6}
 
-- [AnyLanguageModel on GitHub](https://github.com/huggingface/AnyLanguageModel)
-- [swift-huggingface on GitHub](https://github.com/huggingface/swift-huggingface)
-- [swift-xet on GitHub](https://github.com/huggingface/swift-xet)
-- [Introducing AnyLanguageModel](https://huggingface.co/blog/anylanguagemodel)
-- [Introducing swift-huggingface](https://huggingface.co/blog/swift-huggingface)
+- [GitHub의 AnyLanguageModel](https://github.com/huggingface/AnyLanguageModel)
+- [GitHub의 swift-huggingface](https://github.com/huggingface/swift-huggingface)
+- [GitHub의 swift-xet](https://github.com/huggingface/swift-xet)
+- [AnyLanguageModel 소개](https://huggingface.co/blog/anylanguagemodel)
+- [swift-huggingface 소개](https://huggingface.co/blog/swift-huggingface)
