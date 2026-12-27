@@ -12,8 +12,10 @@ source_url: "https://huggingface.co/blog/phonon-15-languages"
 source_published_date: "2026-12-10"
 source_published_at: "2026-12-10T00:00:00+00:00"
 locale: "ko"
+deduplicate_title: true
 translation_status: "draft"
 translator: "openai"
+description: "온디바이스 TTS 모델 Phonon에 아랍어·네덜란드어·핀란드어·힌디어·이탈리아어·일본어·한국어·노르웨이어·폴란드어·스웨덴어 10개 언어가 추가되어 총 15개 언어를 지원합니다. 원어민 블라인드 테스트와 Open TTS 리더보드 결과, Transformers와 ptts에서의 사용법을 소개합니다."
 ---
 
 * TOC
@@ -35,7 +37,7 @@ Review instructions:
 
 <video src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-15-languages/hero.mp4" controls autoplay muted loop playsinline width="100%"></video>
 
-올해 10월 초, [Phonon을 출시했습니다](https://huggingface.co/blog/phonon-tts). Phonon은 자체 기기에서 실행되는 소형 텍스트 음성 변환(TTS) 모델입니다. 그 후 [Phonon 모델](https://huggingface.co/collections/gradium/phonon)은 Hugging Face에서 100만 회 이상의 다운로드를 기록했습니다.
+올해 10월, [Phonon을 출시했습니다](https://huggingface.co/blog/phonon-tts). Phonon은 자체 기기에서 실행되는 소형 텍스트 음성 변환(TTS) 모델입니다. 그 후 [Phonon 모델](https://huggingface.co/collections/gradium/phonon)은 Hugging Face에서 100만 회 이상의 다운로드를 기록했습니다.
 
 <iframe src="https://eustlb-phonon-on-the-hub.static.hf.space" width="100%" height="320" frameborder="0" scrolling="no"></iframe>
 
@@ -80,7 +82,7 @@ Review instructions:
 
 ## 🤗 Transformers에서 사용하는 Phonon {#section-4}
 
-물론 새 체크포인트는 첫날부터 Transformers에서 작동합니다. `model_id`을(를) 사용하려는 언어의 모델로 지정하고 해당 언어의 텍스트를 입력하면 됩니다.
+물론 새 체크포인트는 첫날부터 Transformers에서 작동합니다. `model_id`를 사용하려는 언어의 모델로 지정하고 해당 언어의 텍스트를 입력하면 됩니다.
 
 ```bash
 pip install -U "transformers>=5.21"
@@ -138,7 +140,7 @@ uvx ptts --lang it --model hf://gradium/phonon-40m-it \
 ```
 
 
-다른 언어를 사용하려면 `--lang`(ar, nl, fi, hi, it, ja, ko, no, pl, sv)와 `--model`을(를) 변경하세요.
+다른 언어를 사용하려면 `--lang`(ar, nl, fi, hi, it, ja, ko, no, pl, sv)와 `--model`을 변경하세요.
 
 Python에서는 `pip install ptts` 후 다음을 실행합니다.
 
