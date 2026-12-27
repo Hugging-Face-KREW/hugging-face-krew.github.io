@@ -14,6 +14,8 @@ source_published_at: "2026-12-15T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "서버와 네트워크 없이 실행되는 오픈 소스 TTS Phonon의 소형 모델 3종(4.5M·6.8M·13M)을 공개합니다. 코덱까지 포함해 11.5MB부터 시작하며, 13M 모델은 기존 31M보다 단어 오류율이 낮고 더 자연스럽게 들립니다."
+deduplicate_title: true
 ---
 
 * TOC
