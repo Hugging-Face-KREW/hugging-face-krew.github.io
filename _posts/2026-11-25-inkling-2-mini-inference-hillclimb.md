@@ -14,6 +14,8 @@ source_published_at: "2026-11-25T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "RTX PRO 6000 한 대에서 Inkling 2 Mini 추론을 코딩 에이전트로 튜닝해 단일 사용자 디코드를 136에서 190.6 tok/s로 높인 과정을 정리합니다."
 ---
 
 * TOC
@@ -33,7 +35,7 @@ Review instructions:
 
 # RTX PRO 6000 한 대에서 Inkling 2 Mini 추론 힐 클라이밍
 
-[Inkling 2 Mini](https://huggingface.co/blog/inkling2mini)는 지난주 출시되었으며 로컬 AI와 소형 오픈 소스 모델의 새로운 최고 수준을 제시합니다. 총 파라미터 수는 \~26B(토큰당 활성 파라미터 3B)이고 멀티모달 입력과 1M 토큰 컨텍스트 윈도우를 지원합니다. [Artificial Analysis Intelligence Index v5](https://artificialanalysis.ai/models/open-source)에서 동급 파라미터 규모의 모델 중 선두를 차지했으며, Gemma 4 31B와 Qwen3.8-27B 같은 모델을 상대로 48개 벤치마크 중 32개에서 앞서 코딩, 도구 사용, 추론에 강력한 오픈 옵션이 되었습니다. Hugging Face 생태계에서 이를 사용하는 방법에 대한 자세한 블로그 글은 [여기](https://huggingface.co/blog/inkling2mini)에 작성했습니다.
+[Inkling 2 Mini](https://huggingface.co/blog/inkling2mini)는 지난주 출시되었으며 로컬 AI와 소형 오픈 소스 모델의 새로운 최고 수준을 제시합니다. 총 파라미터 수는 \~26B(토큰당 활성 파라미터 3B)이고 멀티모달 입력과 1M 토큰 컨텍스트 윈도우를 지원합니다. [Artificial Analysis Intelligence Index v5](https://artificialanalysis.ai/models/open-source)에서 동급 파라미터 규모의 모델 중 선두를 차지했으며, Gemma 4 31B와 Qwen3.8-27B 같은 모델을 상대로 48개 벤치마크 중 32개에서 앞서 적당한 하드웨어에서도 코딩, 도구 사용, 추론에 강력한 오픈 옵션이 되었습니다. Hugging Face 생태계에서 이를 사용하는 방법에 대한 자세한 블로그 글은 [여기](https://huggingface.co/blog/inkling2mini)에 작성했습니다.
 
 Inkling 2 Mini의 뛰어난 성능을 설명할 수 있는 흥미로운 요소 중 하나는 독특한 아키텍처입니다. Inkling 2 Mini는 물리적 레이어 24개로 구성된 루프형 [Mixture-of-Experts (MoE)](https://huggingface.co/blog/moe) 모델이며, 가운데 12개 레이어가 세 번 실행되므로 각 토큰은 48개 레이어를 통과합니다. 체크포인트는 mixed NVFP4와 MXFP8 형식으로 제공되며 speculative decoding을 위한 DSpark drafter가 포함되어 있습니다. LLM 추론의 대표적인 프레임워크인 vLLM과 SGLang은 모두 nightly 빌드에서 이를 지원하지만, 공개된 서빙 레시피는 NVIDIA B200 및 GB300 GPU를 대상으로 합니다(`sm100`). 따라서 NVIDIA RTX PRO 6000 같은 `sm120` 카드는 제외되어 있으며, 이 경우 커널 호환성이 달라질 수 있습니다.
 
@@ -70,14 +72,14 @@ _단일 사용자 디코드 속도(12개 요청의 중앙값). vLLM + DSpark는 
 |---|---:|---:|---:|---:|
 | SGLang, speculation 없음(baseline) | 134–139 | 543–598 | 18.7–19.1K / 16.9–19.1K | 41–114 ms |
 | vLLM, speculation 없음 | 157.0 | 638 | 20.7K / 20.7K | 33 ms |
-| SGLang + DSpark(초안 8개) | 166.6 | — ¹ | 18.0–19.5K / 18.9–19.1K | 38–51 ms |
-| **vLLM + DSpark(초안 7개)** | **190.6** | **716** | 20.7K / 20.6K | 40 ms |
+| SGLang + DSpark(초안 토큰 8개) | 166.6 | — ¹ | 18.0–19.5K / 18.9–19.1K | 38–51 ms |
+| **vLLM + DSpark(초안 토큰 7개)** | **190.6** | **716** | 20.7K / 20.6K | 40 ms |
 | 배포된 endpoint(인터넷 경유) | 194.9 | 673 | 11.7K / 19.2K ² | 198 ms ² |
 
 ¹ SGLang의 RTX PRO 6000 DSpark 레시피는 `--max-running-requests`을 4로 제한합니다. 이를 8로 늘리면 660 tok/s에 도달하지만 여전히 vLLM보다 느립니다.
 ² 클라이언트에서 endpoint까지의 네트워크 왕복 시간 약 160 ms를 포함합니다.
 
-전체 속도 향상은 vLLM nightly로 전환한 것(추측 실행이 없는 SGLang 대비 +15%, 136 → 157 tok/s), 7개의 초안과 확률적 초안 샘플링으로 DSpark를 활성화한 것(추가로 +21%, 네 번의 실행에서 157 → 190.6 tok/s: 189.3, 190.4, 191.1, 190.7), 그리고 vLLM의 DSpark 구성이 96 GB에서 실제로 시작되도록 메모리 플래그 두 개를 추가한 것에서 비롯되었습니다.
+전체 속도 향상은 vLLM nightly로 전환한 것(추측 실행이 없는 SGLang 대비 +15%, 136 → 157 tok/s), 초안 토큰 7개와 확률적 초안 샘플링으로 DSpark를 활성화한 것(추가로 +21%, 네 번의 실행에서 157 → 190.6 tok/s: 189.3, 190.4, 191.1, 190.7), 그리고 vLLM의 DSpark 구성이 96 GB에서 실제로 시작되도록 메모리 플래그 두 개를 추가한 것에서 비롯되었습니다.
 
 ```bash
 vllm serve thinkingmachines/Inkling-2-Mini \
@@ -90,7 +92,7 @@ vllm serve thinkingmachines/Inkling-2-Mini \
 ```
 
 
-`num_speculative_tokens: 7`와 `draft_sample_method: "probabilistic"`은 모두 직접 검증했습니다. 더 짧은 초안 수(예: 5)는 두 엔진이 체크포인트의 고정 블록 크기를 적용하기 때문에 시작 시 거부되며, `greedy` draft sampling으로 전환하면 temperature 1.0에서 vLLM 디코드 속도가 11% 감소했습니다([제대로 작동하지 않은 것](#what-didnt-work) 참조).
+`num_speculative_tokens: 7`와 `draft_sample_method: "probabilistic"`은 모두 직접 검증했습니다. 더 짧은 초안 수(예: 5)는 두 엔진이 체크포인트의 고정 블록 크기를 적용하기 때문에 시작 시 거부되며, `greedy` draft sampling으로 전환하면 temperature 1.0에서 vLLM 디코드 속도가 11% 감소했습니다([제대로 작동하지 않은 것](#section-3) 참조).
 
 ### 약 190 tok/s에서 멈추는 이유
 
