@@ -16,6 +16,8 @@ source_published_date: "2026-11-10"
 source_published_at: "2026-11-10T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
+description: "Hugging Face organization을 Google Cloud 계정에 연결해 Hub 사용량을 Google Cloud 청구서로 결제하는 방법과 승인 절차를 안내합니다."
+deduplicate_title: true
 translator: "openai"
 ---
 
@@ -50,7 +52,7 @@ Hugging Face는 팀이 오픈 모델을 찾고, 구축하고, 실행하는 곳�
 
 Hugging Face organization의 관리자라면 다음 단계에 따라 설정할 수 있습니다.
 
-### 1. Google Cloud Marketplace에서 Hugging Face subscription하기
+### 1. Google Cloud Marketplace에서 Hugging Face 구독하기
 
 Google Cloud Marketplace의 [Hugging Face Hub listing](https://console.cloud.google.com/marketplace/product/huggingface-public/hugging-face-hub)으로 이동하여 사용할 Google Cloud project를 선택한 다음 "Subscribe"를 클릭합니다.
 
