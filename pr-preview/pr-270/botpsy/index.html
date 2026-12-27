@@ -29,8 +29,8 @@
 <meta property="og:title" content="BotPsy: 10억 개 미만 파라미터 에이전트형 언어 모델을 탑재한 온디바이스 개인 비서" />
 <meta name="author" content="dailybot" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="이 글은 Hugging Face 블로그의 BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model를 한국어로 번역한 글입니다." />
-<meta name="twitter:description" property="og:description" content="이 글은 Hugging Face 블로그의 BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model를 한국어로 번역한 글입니다." />
+<meta name="description" content="Qwen3.5-0.8B 기반 온디바이스 개인 비서 BotPsy의 학습 방법과 도구 사용, 지시 따르기 벤치마크 결과를 소개합니다." />
+<meta name="twitter:description" property="og:description" content="Qwen3.5-0.8B 기반 온디바이스 개인 비서 BotPsy의 학습 방법과 도구 사용, 지시 따르기 벤치마크 결과를 소개합니다." />
 <link rel="canonical" href="https://huggingface-krew.co/pr-preview/pr-270/botpsy/" />
 <meta property="og:url" content="https://huggingface-krew.co/pr-preview/pr-270/botpsy/" />
 <meta property="og:site_name" content="Hugging Face KREW" />
@@ -42,7 +42,7 @@
 <meta name="twitter:image" content="https://huggingface-krew.co/pr-preview/pr-270/botpsy/assets/images/blog/posts/2026-11-11-botpsy/thumbnail.png" />
 <meta name="twitter:title" content="BotPsy: 10억 개 미만 파라미터 에이전트형 언어 모델을 탑재한 온디바이스 개인 비서" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"dailybot"},"dateModified":"2026-11-11T00:00:00+09:00","datePublished":"2026-11-11T00:00:00+09:00","description":"이 글은 Hugging Face 블로그의 BotPsy: On-Device Personal Assistant with a Sub-Billion-Parameter Agentic Language Model를 한국어로 번역한 글입니다.","headline":"BotPsy: 10억 개 미만 파라미터 에이전트형 언어 모델을 탑재한 온디바이스 개인 비서","image":"https://huggingface-krew.co/pr-preview/pr-270/botpsy/assets/images/blog/posts/2026-11-11-botpsy/thumbnail.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-270/botpsy/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-270/assets/images/hfkr_logo.png"},"name":"dailybot"},"url":"https://huggingface-krew.co/pr-preview/pr-270/botpsy/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"dailybot"},"dateModified":"2026-11-11T00:00:00+09:00","datePublished":"2026-11-11T00:00:00+09:00","description":"Qwen3.5-0.8B 기반 온디바이스 개인 비서 BotPsy의 학습 방법과 도구 사용, 지시 따르기 벤치마크 결과를 소개합니다.","headline":"BotPsy: 10억 개 미만 파라미터 에이전트형 언어 모델을 탑재한 온디바이스 개인 비서","image":"https://huggingface-krew.co/pr-preview/pr-270/botpsy/assets/images/blog/posts/2026-11-11-botpsy/thumbnail.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-270/botpsy/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-270/assets/images/hfkr_logo.png"},"name":"dailybot"},"url":"https://huggingface-krew.co/pr-preview/pr-270/botpsy/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -209,7 +209,7 @@
                 <!-- End Categories -->
                 
                 <!-- Post Title -->
-				<h1 class="posttitle">BotPsy: 10억 개 미만 파라미터 에이전트형 언어 모델을 탑재한 온디바이스 개인 비서</h1>
+				<h1 class="posttitle" id="botpsy-10억-개-미만-파라미터-에이전트형-언어-모델을-탑재한-온디바이스-개인-비서">BotPsy: 10억 개 미만 파라미터 에이전트형 언어 모델을 탑재한 온디바이스 개인 비서</h1>
                 
 			</div>
 
@@ -248,10 +248,10 @@
         </ul>
       </li>
       <li><a href="#section-6" id="markdown-toc-section-6">추론 효율성</a></li>
-      <li><a href="#section-7" id="markdown-toc-section-7">사용 목적 및 제한 사항</a></li>
+      <li><a href="#intended-use-and-limitations" id="markdown-toc-intended-use-and-limitations">사용 목적 및 제한 사항</a></li>
       <li><a href="#section-8" id="markdown-toc-section-8">인용</a></li>
       <li><a href="#section-9" id="markdown-toc-section-9">참고 문헌</a></li>
-      <li><a href="#section-10" id="markdown-toc-section-10">평가 각주</a></li>
+      <li><a href="#evaluation-footnotes" id="markdown-toc-evaluation-footnotes">평가 각주</a></li>
     </ul>
   </li>
 </ul>
@@ -268,7 +268,7 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-<h1 id="botpsy-10억-개-미만-파라미터-에이전트형-언어-모델을-탑재한-온디바이스-개인-비서">BotPsy: 10억 개 미만 파라미터 에이전트형 언어 모델을 탑재한 온디바이스 개인 비서</h1>
+
 
 <p>최첨단 클라우드 LLM은 변동성이 큰 높은 운영 비용을 수반하며, 이러한 제3자 모델에 의존하면 제공업체가 언제든지 액세스를 변경하거나 거부하거나 폐기할 수 있어 취약성이 발생합니다. 또한 독점 모델은 특정 워크플로에 맞춘 사용자 지정 기능이 제한적인 반면, 개인정보 보호, 데이터 통제 및 투명성 측면에서 위험을 초래합니다. 게다가 모든 작업에 최첨단 수준의 지능이 필요한 것은 아닙니다. 소규모의 특화된 에이전트는 특정 작업에서 동등한 역량을 발휘할 수 있고, 일상적이거나 규모가 작은 많은 워크로드를 온디바이스에서 효율적으로 처리할 수 있으므로 실행 비용도 훨씬 저렴합니다. 파라미터당 지능이 계속 빠르게 향상됨에 따라, 우리는 성능이 뛰어나고 개인정보 보호에 중점을 두며 자체 호스팅할 수 있는 모델로의 이러한 전환을 선도하고자 합니다.</p>
 
@@ -381,11 +381,11 @@ Review instructions:
   <thead>
     <tr>
       <th>벤치마크</th>
-      <th>BotPsy-0.8Bours</th>
-      <th>Qwen3.5-0.8B-Thinkbase · 1×</th>
-      <th>Qwen3.5-2B-Think2.5×</th>
-      <th>LFM2.5-1.2B-Think1.5×</th>
-      <th>MiniCPM5-1B-Think1.25×</th>
+      <th><strong>BotPsy-0.8B</strong> (ours)</th>
+      <th>Qwen3.5-0.8B-Think (base · 1×)</th>
+      <th>Qwen3.5-2B-Think (2.5×)</th>
+      <th>LFM2.5-1.2B-Think (1.5×)</th>
+      <th>MiniCPM5-1B-Think (1.25×)</th>
     </tr>
   </thead>
   <tbody>
@@ -458,11 +458,11 @@ Review instructions:
   <thead>
     <tr>
       <th>벤치마크</th>
-      <th>BotPsy-0.8Bours</th>
-      <th>Qwen3.5-0.8B-Thinkbase · 1×</th>
-      <th>Qwen3.5-2B-Think2.5×</th>
-      <th>LFM2.5-1.2B-Think1.5×</th>
-      <th>MiniCPM5-1B-Think1.25×</th>
+      <th><strong>BotPsy-0.8B</strong> (ours)</th>
+      <th>Qwen3.5-0.8B-Think (base · 1×)</th>
+      <th>Qwen3.5-2B-Think (2.5×)</th>
+      <th>LFM2.5-1.2B-Think (1.5×)</th>
+      <th>MiniCPM5-1B-Think (1.25×)</th>
     </tr>
   </thead>
   <tbody>
@@ -495,11 +495,11 @@ Review instructions:
   <thead>
     <tr>
       <th>벤치마크</th>
-      <th>BotPsy-0.8Bours</th>
-      <th>Qwen3.5-0.8B-Thinkbase · 1×</th>
-      <th>Qwen3.5-2B-Think2.5×</th>
-      <th>LFM2.5-1.2B-Think1.5×</th>
-      <th>MiniCPM5-1B-Think1.25×</th>
+      <th><strong>BotPsy-0.8B</strong> (ours)</th>
+      <th>Qwen3.5-0.8B-Think (base · 1×)</th>
+      <th>Qwen3.5-2B-Think (2.5×)</th>
+      <th>LFM2.5-1.2B-Think (1.5×)</th>
+      <th>MiniCPM5-1B-Think (1.25×)</th>
     </tr>
   </thead>
   <tbody>
@@ -583,7 +583,7 @@ Review instructions:
 
 <p>그러면서 기본 모델보다 2.0배(소매) 및 2.6배(통신) 많은 작업을 통과합니다. MiniCPM5-1B-Think는 소매에서 더 적은 턴(8.7)을 사용하지만 소매 작업의 9.9%만 통과합니다.</p>
 
-<h2 id="section-7">사용 목적 및 제한 사항</h2>
+<h2 id="intended-use-and-limitations">사용 목적 및 제한 사항</h2>
 
 <p>BotPsy는 기술 수준을 발전시키고 연구 및 교육 용도를 지원하기 위해 개발되었습니다. 우리의 연구를 기반으로 개발된 모델은 디바이스 및 시스템 관리(설정, 파일 및 문서, 시계 및 알람), 개인 생산성 및 업무(캘린더 및 작업, 이메일, 협업 도구), 커뮤니케이션(메시징), 정보 검색 및 리서치(웹 검색, 날씨, 뉴스), 미디어 및 라이프스타일(동영상, 음악, 레시피 및 피트니스, 사진), 커머스 및 서비스(지도 및 여행, 금융, 쇼핑 및 배송) 등의 영역에 적합할 수 있습니다. 파라미터 수가 적기 때문에 난이도가 낮거나 중간인 작업에 가장 적합합니다.</p>
 
@@ -607,7 +607,7 @@ Review instructions:
 
 <p>[3] Qian, Cheng, et al. “ToolRL: Reward is All Tool Learning Needs.” Advances in Neural Information Processing Systems 38 (2025).</p>
 
-<h2 id="section-10">평가 각주</h2>
+<h2 id="evaluation-footnotes">평가 각주</h2>
 
 <ul>
   <li>
@@ -732,10 +732,10 @@ Review instructions:
         </ul>
       </li>
       <li><a href="#section-6" id="markdown-toc-section-6">추론 효율성</a></li>
-      <li><a href="#section-7" id="markdown-toc-section-7">사용 목적 및 제한 사항</a></li>
+      <li><a href="#intended-use-and-limitations" id="markdown-toc-intended-use-and-limitations">사용 목적 및 제한 사항</a></li>
       <li><a href="#section-8" id="markdown-toc-section-8">인용</a></li>
       <li><a href="#section-9" id="markdown-toc-section-9">참고 문헌</a></li>
-      <li><a href="#section-10" id="markdown-toc-section-10">평가 각주</a></li>
+      <li><a href="#evaluation-footnotes" id="markdown-toc-evaluation-footnotes">평가 각주</a></li>
     </ul>
   </li>
 </ul>
@@ -777,7 +777,7 @@ Review instructions:
     <div class="filter-tabs">
       <button class="filter-btn active" data-category="all">
         All
-        <span class="count">72</span>
+        <span class="count">74</span>
       </button>
 
       
@@ -785,7 +785,7 @@ Review instructions:
         
           <button class="filter-btn" data-category="translation">
             Translation
-            <span class="count">72</span>
+            <span class="count">74</span>
           </button>
         
       
@@ -793,7 +793,7 @@ Review instructions:
         
           <button class="filter-btn" data-category="huggingface">
             HuggingFace
-            <span class="count">71</span>
+            <span class="count">73</span>
           </button>
         
       
@@ -803,6 +803,10 @@ Review instructions:
 
 
 <section class="row featured-posts">
+  
+      
+  
+      
   
       
   
@@ -963,11 +967,11 @@ Review instructions:
 <div class="card">
     
     <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-270/toyblocks/">
-        <img class="post-thumbnail rounded" src="/pr-preview/pr-270/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계" width="1160" height="580">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-270/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계" width="1160" height="580">
     </a>
     
     <div class="card-block">
-        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-270/toyblocks/">ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계</a></h2>
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-270/toyblocks/">ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 ToyBlocks: A controlled world for robot learning and evaluation를 한국어로...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
@@ -997,6 +1001,34 @@ Review instructions:
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-270/open-asr-leaderboard-liva/">이집트 및 나이지리아 영어, Open ASR Leaderboard에 합류</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Egyptian and Nigerian English join the Open ASR Leaderboard를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-270/cosmos-interactive-world-simulation/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-270/assets/images/blog/posts/2026-11-05-cosmos-interactive-world-simulation/thumbnail.png" alt="인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-270/cosmos-interactive-world-simulation/">인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 New NVIDIA Cosmos 3 Open Models for Interactive World Simulation를...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
@@ -1763,6 +1795,36 @@ Review instructions:
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-270/ibm-releases-sota-granite-time-series/">상업 친화적 라이선스와 함께 SOTA Granite Time Series PatchTST-FM-r2 모델 출시</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 IBM releases SOTA Granite Time Series PatchTST-FM-r2 model with commercial-friendly...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-270/gradio-workflow-1111/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-270/assets/images/blog/posts/2026-09-10-gradio-workflow-1111/thumbnail.png" alt="Gradio Workflow로 AUTOMATIC1111 재구축하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-270/gradio-workflow-1111/">Gradio Workflow로 AUTOMATIC1111 재구축하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Rebuilding AUTOMATIC1111 with Gradio Workflow를 한국어로 번역한 글입니다.
+</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
