@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "존재하지 않던 모델을 직접 만들다"
+description: "ML Intern에 원하는 모델을 설명해 감귤 질병 진단, Huggy LoRA, 카메라 앵글·Doodle-in LoRA, Pocket Rewriter, Agate 4-step 등 여섯 가지 모델을 만든 과정을 소개합니다. 프롬프트 작성법과 프로젝트별 컴퓨팅 비용도 다룹니다."
+deduplicate_title: true
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: /blog/assets/building-with-ml-intern/thumbnail.png
@@ -38,7 +40,7 @@ Review instructions:
 <video controls autoplay loop muted playsinline src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/building-with-ml-intern/ml_intern_intro_noaudio_cropped.mp4" width="400" ></video>
 </p>
 
-지난주, Qwen-Image 2.1에 포함된 [prompt rewriter](https://huggingface.co/Qwen/Qwen-Image-2.1-PE-T2I)의 작은 버전을 원했다. 공식 모델은 9B 모델로, 약 20 GB의 메모리가 필요하고 단락 하나를 쓰기 전에 수천 개의 토큰을 사용해 사고한다. Hub에서 찾을 수 있었던 것은 같은 9B 모델의 압축 버전뿐이었다. 그래서 원하는 것을 [ML Intern](https://huggingface.co/chat/?mode=ml-intern)에 설명했고, 다음 날에는 CPU에서 실행되는 [0.8B version](https://huggingface.co/ML-Intern-lab/Qwen-Image-2.1-PE-T2I-Pocket-0.8B)를 갖게 되었다. 이 모델은 99.7%의 확률로 유효한 출력을 반환하며 teacher 모델 토큰의 약 4분의 1을 사용한다. 9B 모델이 예시 요청 8,797개에 라벨을 지정한 작업을 포함해 프로젝트 전체에 사용한 컴퓨팅 비용은 USD 16이었다.
+지난주, Qwen-Image 2.1에 포함된 [프롬프트 리라이터(prompt rewriter)](https://huggingface.co/Qwen/Qwen-Image-2.1-PE-T2I)의 작은 버전을 원했다. 공식 모델은 9B 모델로, 약 20 GB의 메모리가 필요하고 단락 하나를 쓰기 전에 수천 개의 토큰을 사용해 사고한다. Hub에서 찾을 수 있었던 것은 같은 9B 모델의 압축 버전뿐이었다. 그래서 원하는 것을 [ML Intern](https://huggingface.co/chat/?mode=ml-intern)에 설명했고, 다음 날에는 CPU에서 실행되는 [0.8B 버전](https://huggingface.co/ML-Intern-lab/Qwen-Image-2.1-PE-T2I-Pocket-0.8B)을 갖게 되었다. 이 모델은 99.7%의 확률로 유효한 출력을 반환하며 teacher 모델 토큰의 약 4분의 1을 사용한다. 9B 모델이 예시 요청 8,797개에 라벨을 지정한 작업을 포함해 프로젝트 전체에 사용한 컴퓨팅 비용은 USD 16이었다.
 
 그 후 며칠 동안 같은 방식으로 모델을 다섯 개 더 만들었다. 각각은 ML-intern을 켠 HuggingChat의 메시지로 시작했고, 모델 카드에 평가가 포함된 공개 모델로 Hub에 게시되며 끝났다. ML-intern은 작업을 계획하고, 비용을 사용하기 전에 예산을 요청하며, 실제 작업 전에 소규모 테스트를 실행한 다음 Hugging Face 하드웨어에서 학습하고 평가한 뒤 게시한다.
 
@@ -48,13 +50,13 @@ Review instructions:
 
 내가 가장 많은 노력을 들이는 부분은 첫 번째 메시지다. 아래에서 공유한 *citrus* 모델을 위한 첫 프롬프트는 약 450단어였다. 6번째 프로젝트에 이르러서는 다음 프로젝트에 반영하고 싶은 것을 각 프로젝트에서 배웠기 때문에 2,000단어에 가까워졌다. 일곱 개의 프롬프트는 모두 내가 작성한 그대로 [yvrjsharma/ml-intern-prompts](https://github.com/yvrjsharma/ml-intern-prompts)의 GitHub에 올라와 있다.
 
-프롬프트는 아이디어를 한 줄로 설명하고 내가 그것을 원하는 이유를 밝히는 것으로 시작한다. 그런 다음 데이터셋, base model, training script 등 정확한 구성 요소를 지정한다. 이미 확인한 내용은 무엇이든 "Verified facts, do not re-derive"라고 적힌 제목 아래에 둔다. 그러면 에이전트가 내가 이미 알고 있는 사실을 다시 발견하는 대신 예산을 실제 작업에 사용할 수 있다. 카메라 앵글 LoRA에서는 이 섹션에 투명 이미지 지원을 막 추가한 trainer와, 대체 trainer를 위험하게 만드는 공개 GitHub 이슈를 명시했다.
+프롬프트는 아이디어를 한 줄로 설명하고 내가 그것을 원하는 이유를 밝히는 것으로 시작한다. 그런 다음 데이터셋, base model, training script 등 정확한 구성 요소를 지정한다. 이미 확인한 내용은 무엇이든 "Verified facts, do not re-derive"라고 적힌 제목 아래에 둔다. 그러면 에이전트가 내가 이미 알고 있는 사실을 다시 발견하는 대신 예산을 실제 작업에 사용할 수 있다. 카메라 앵글 LoRA에서는 이 섹션에 투명 이미지 지원을 막 추가한 trainer와, 대체 트레이너를 위험하게 만드는 아직 열려 있는 GitHub 이슈를 명시했다.
 
-**프롬프트에서 중요한 두 줄**이 있다. **첫 번째**는 학습 전에 baseline을 요청하는 내용이다. 예를 들어 _citrus prompt_에는 다음과 같이 적혀 있다. "또한 학습 전에 동일한 metric으로 base model의 zero-shot score를 보고하여 성능 향상을 확인할 수 있게 해 주세요." 이 내용이 없으면 학습된 모델은 얻을 수 있지만, 시작점보다 나아졌는지 알 수 없다. **두 번째**는 검사 항목이 포함된 smoke test다. 이미지 LoRA에서는 50 training steps를 실행한 다음, 전체 작업 비용을 지불하기 전에 저장된 weights가 실제로 변경되었는지 확인하도록 요청했다.
+**프롬프트에서 중요한 두 줄**이 있다. **첫 번째**는 학습 전에 기준선(baseline)을 요청하는 내용이다. 예를 들어 _citrus prompt_에는 다음과 같이 적혀 있다. "또한 학습 전에 동일한 metric으로 base model의 zero-shot score를 보고하여 성능 향상을 확인할 수 있게 해 주세요." 이 내용이 없으면 학습된 모델은 얻을 수 있지만, 시작점보다 나아졌는지 알 수 없다. **두 번째**는 검사 항목이 포함된 smoke test다. 이미지 LoRA에서는 50 training steps를 실행한 다음, 전체 작업 비용을 지불하기 전에 저장된 weights가 실제로 변경되었는지 확인하도록 요청했다.
 
-프롬프트의 마지막에는 예상 deliverables를 정리하고 비용을 제한한다. 모델 카드에 무엇을 포함할지 정의하고 다음과 같은 지시를 넣는다. "총 지출을 USD 12로 제한하고, 이를 초과하기 전에 나에게 물어보세요." ML-intern은 모든 작업을 0달러 예산으로 시작하고 비용이 발생하는 작업을 실행하기 전에 승인을 받아야 하므로 이 지출 한도는 엄격하게 적용된다. 예산을 지정하지 않으면 에이전트는 프로젝트 규모에 따라 몇 가지 경로를 제안하고 어느 경로를 선호하는지 묻는다.
+프롬프트의 마지막에는 예상 결과물(deliverables)을 정리하고 비용을 제한한다. 모델 카드에 무엇을 포함할지 정의하고 다음과 같은 지시를 넣는다. "총 지출을 USD 12로 제한하고, 이를 초과하기 전에 나에게 물어보세요." ML-intern은 모든 작업을 0달러 예산으로 시작하고 비용이 발생하는 작업을 실행하기 전에 승인을 받아야 하므로 이 지출 한도는 엄격하게 적용된다. 예산을 지정하지 않으면 에이전트는 프로젝트 규모에 따라 몇 가지 경로를 제안하고 어느 경로를 선호하는지 묻는다.
 
-첫 시도부터 이 모든 내용을 반드시 포함할 필요는 없다. 예를 들어 _citrus_ brief에는 *verified-facts* 섹션이 없었지만, ML Intern은 [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) 모델보다 [tripled the accuracy](https://huggingface.co/ML-Intern-lab/citrus-disease-vlm#results) 이상인 모델을 그래도 만들어냈다. 며칠 만에 Ml-Intern과 함께 만든 6가지 결과를 소개하겠다.
+첫 시도부터 이 모든 내용을 반드시 포함할 필요는 없다. 예를 들어 _citrus_ brief에는 *verified-facts* 섹션이 없었지만, ML Intern은 [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) 모델의 정확도를 3배 이상 높인 [모델](https://huggingface.co/ML-Intern-lab/citrus-disease-vlm#results)을 그래도 만들어냈다. 며칠 만에 ML Intern과 함께 만든 6가지 결과를 소개하겠다.
 
 ## 1. 여러분의 분야를 아는 모델 {#section-2}
 
@@ -124,7 +126,7 @@ ML-intern은 [Google Scanned Objects](https://huggingface.co/datasets/suvadityam
 
 ## 비용 {#section-6}
 
-| 모델 | Base model | 컴퓨팅 비용 |
+| 모델 | 기본 모델 | 컴퓨팅 비용 |
 |---|---|---|
 | Citrus Doctor | Qwen3.5-2B | USD 1.90 |
 | Huggy LoRA | FLUX.2 klein base 4B | USD 7.60 |
@@ -138,6 +140,6 @@ ML-intern은 [Google Scanned Objects](https://huggingface.co/datasets/suvadityam
 
 ## 직접 만들어 보세요 {#section-7}
 
-ML-intern은 [HuggingChat](https://huggingface.co/chat/)에 있다. ML-intern 모드를 켜고 프롬프트를 붙여 넣는다. 시작점이 필요하다면 [my example prompts](https://github.com/yvrjsharma/ml-intern-prompts)을 무료로 복사해 사용할 수 있다. 존재했으면 하는 모델과 이미 가지고 있는 데이터셋 또는 설명할 수 있는 데이터셋에서 시작한다. 작은 예산을 지정하고, baseline과 smoke test를 요청한 다음, 한도를 높이기 전에 결과를 읽어 본다.
+ML-intern은 [HuggingChat](https://huggingface.co/chat/)에 있다. ML-intern 모드를 켜고 프롬프트를 붙여 넣는다. 시작점이 필요하다면 [내 예시 프롬프트](https://github.com/yvrjsharma/ml-intern-prompts)를 자유롭게 복사해 사용할 수 있다. 존재했으면 하는 모델과 이미 가지고 있는 데이터셋 또는 설명할 수 있는 데이터셋에서 시작한다. 작은 예산을 지정하고, baseline과 smoke test를 요청한 다음, 한도를 높이기 전에 결과를 읽어 본다.
 
-이를 사용해 무언가를 만들었다면 X에서 공유하고 [@Gradio](https://x.com/Gradio) 및 [@HuggingFace](https://x.com/huggingface)을 tag해 주세요. 다른 사람이라면 여러분을 위해 만들 생각조차 하지 못했을 모델을 여러분이 만드는 모습을 보고 싶습니다.
+이를 사용해 무언가를 만들었다면 X에서 공유하고 [@Gradio](https://x.com/Gradio) 및 [@HuggingFace](https://x.com/huggingface)을 tag해 주세요. 다른 누구도 여러분을 위해 만들어 줄 생각을 하지 못했을 모델을 여러분이 직접 만드는 모습을 보고 싶습니다.
