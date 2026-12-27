@@ -14,6 +14,8 @@ source_published_at: "2026-10-20T15:19:48+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "GPT-4.1 에이전트가 학습된 가이드라인 플레이북만으로 τ²-bench 리테일에서 Pass^4 67.5%를 기록해 리더보드 정상에 오른 ALTK-Evolve 결과를 소개합니다. 항공 도메인과 frontier 모델에서의 향상도 함께 다룹니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -41,7 +43,7 @@ ALTK-Evolve는 GPT-4.1을 사용해 플레이북을 학습하고 적용하며, �
 
 [ALTK-Evolve](https://github.com/AgentToolkit/altk-evolve)는 GPT-4.1을 사용해 해당 플레이북을 구축합니다. 에이전트의 학습 작업 시도 결과를 분석하고, 모델을 사용해 성공과 실패를 짧은 행동 규칙으로 정리합니다. 예를 들어 고객을 인증하는 방법, 거래를 확인하는 방법, 반품을 처리하는 방법 등이 이에 해당합니다. 그런 다음 이러한 가이드라인을 에이전트의 프롬프트에 추가해 이후 대화에 사용합니다. 가이드라인 추출과 에이전트 모두 동일한 모델이 담당하며, 가중치 업데이트나 사람의 주석은 필요하지 않습니다.
 
-저희의 [previous work](https://huggingface.co/blog/ibm-research/altk-evolve-sldd)에서는 코딩 에이전트를 대상으로 이 접근 방식을 시연했습니다. 여기서는 도메인 정책을 따르고, 고객의 요청을 이해하며, 올바른 도구 작업을 실행해야 성공할 수 있는 고객 서비스에 이를 적용해 테스트합니다.
+저희의 [이전 연구](https://huggingface.co/blog/ibm-research/altk-evolve-sldd)에서는 코딩 에이전트를 대상으로 이 접근 방식을 시연했습니다. 여기서는 도메인 정책을 따르고, 고객의 요청을 이해하며, 올바른 도구 작업을 실행해야 성공할 수 있는 고객 서비스에 이를 적용해 테스트합니다.
 
 ## τ²-bench는 정책 제약이 있는 고객 서비스를 테스트한다 {#section-2}
 
@@ -77,7 +79,7 @@ As a retail agent, you can help users:
 
 ## 가이드라인은 역량과 신뢰성을 향상한다 {#section-3}
 
-[prior post](https://huggingface.co/blog/ibm-research/altk-evolve-hmm)에서 서로 다른 모델과 작업에는 서로 다른 수준의 가이드가 필요하다는 점을 다뤘습니다. 이와 같은 관점에서 모델에 제공하는 가이드라인의 양도 다양하게 평가합니다.
+[이전 글](https://huggingface.co/blog/ibm-research/altk-evolve-hmm)에서 서로 다른 모델과 작업에는 서로 다른 수준의 가이드가 필요하다는 점을 다뤘습니다. 이와 같은 관점에서 모델에 제공하는 가이드라인의 양도 다양하게 평가합니다.
 
 각 가이드라인에는 지원 횟수가 있습니다. 이는 해당 가이드라인이 추출된 서로 다른 학습 작업의 수를 의미하므로, 지원 횟수가 높을수록 일회성 규칙이 아니라 더 많은 작업에 일반화된 규칙임을 뜻합니다. 세 가지 구성을 비교합니다. baseline(가이드라인 없음), sup3(지원 횟수 ≥ 3인 가이드라인만 유지 — 작고 높은 신뢰도의 핵심 세트), lossless(통합 후 유지되는 모든 가이드라인, 즉 지원 횟수 ≥ 1 유지)입니다.
 
@@ -112,11 +114,11 @@ As a retail agent, you can help users:
 |   | sup3 | 60.0% (+2.5) | 45.0% (+10.0) |
 |   | lossless | 65.0% (+7.5) | 40.0% (+5.0) |
 
-평균 정확도는 두 도메인 모두에서 상승합니다. 리테일에서는 +4.4포인트(78.1 → 82.5), 항공에서는 +7.5포인트(57.5 → 65.0) 상승합니다. 신뢰성은 더 크게 향상됩니다. 엄격한 Pass^4는 리테일에서 +10포인트(57.5 → 67.5), 항공에서 +10포인트(35.0 → 45.0) 상승합니다. 그리고 이러한 향상은 더 긴 대화가 아니라 더 충분한 정보를 바탕으로 한 호출에서 비롯됩니다. 아래 [Better performance costs more tokens, not more turns](#better-performance-costs-more-tokens-not-more-turns)에서 대화 길이를 직접 살펴봅니다.
+평균 정확도는 두 도메인 모두에서 상승합니다. 리테일에서는 +4.4포인트(78.1 → 82.5), 항공에서는 +7.5포인트(57.5 → 65.0) 상승합니다. 신뢰성은 더 크게 향상됩니다. 엄격한 Pass^4는 리테일에서 +10포인트(57.5 → 67.5), 항공에서 +10포인트(35.0 → 45.0) 상승합니다. 그리고 이러한 향상은 더 긴 대화가 아니라 더 충분한 정보를 바탕으로 한 호출에서 비롯됩니다. 아래 [더 나은 성능에는 더 많은 턴이 아니라 더 많은 토큰이 든다](#section-4)에서 대화 길이를 직접 살펴봅니다.
 
 ### 최적의 가이드 양은 도메인에 따라 다르다
 
-두 도메인은 어느 정도의 가이드가 효과적인지에 대해 서로 다른 결과를 보입니다. 리테일에서는 모든 지표에서 많을수록 좋습니다. 작은 sup3 핵심 세트는 정확도에서 baseline을 거의 앞서지 못하며, 실질적인 상승을 얻으려면 전체 lossless 세트가 필요합니다. 항공에서는 신뢰성 측면에서 결과가 뒤집힙니다. lossless는 정확도에서 앞서지만(65% 대 60%), 더 작은 sup3 핵심 세트(가이드라인 14개)가 더 높은 신뢰성을 보여 Pass^4를 45%로 끌어올립니다. 이는 [delivery is a dial, not a constant](https://huggingface.co/blog/ibm-research/altk-evolve-hmm)라는 앞선 결과와도 일치합니다. 지원 횟수는 도메인별로 조정할 가치가 있는 조절 변수이지, 하드코딩할 값이 아닙니다.
+두 도메인은 어느 정도의 가이드가 효과적인지에 대해 서로 다른 결과를 보입니다. 리테일에서는 모든 지표에서 많을수록 좋습니다. 작은 sup3 핵심 세트는 정확도에서 baseline을 거의 앞서지 못하며, 실질적인 상승을 얻으려면 전체 lossless 세트가 필요합니다. 항공에서는 신뢰성 측면에서 결과가 뒤집힙니다. lossless는 정확도에서 앞서지만(65% 대 60%), 더 작은 sup3 핵심 세트(가이드라인 14개)가 더 높은 신뢰성을 보여 Pass^4를 45%로 끌어올립니다. 이는 [전달량은 고정값이 아니라 조절 다이얼이라는](https://huggingface.co/blog/ibm-research/altk-evolve-hmm)라는 앞선 결과와도 일치합니다. 지원 횟수는 도메인별로 조정할 가치가 있는 조절 변수이지, 하드코딩할 값이 아닙니다.
 
 ## 더 나은 성능에는 더 많은 턴이 아니라 더 많은 토큰이 든다 {#section-4}
 
@@ -170,9 +172,9 @@ As a retail agent, you can help users:
 
 출품작은 τ²-bench의 요구 사항에 따라 전체 base split(train ∪ test)에서 평가되며 Pass^4로 보고됩니다. 이는 보류된 테스트 분할이 아니라 전체 작업 세트를 포함하므로, 위에서 보고한 테스트 작업 수치와는 다릅니다. 실질적인 의미가 드러나는 지점은 바로 여기입니다. 프롬프트 수준의 메모리가 각 기반 모델을 사용하는 에이전트를 현재 frontier 모델 수준으로 끌어올리거나 그 이상으로 향상합니다.
 
-- [Retail: #1](https://github.com/sierra-research/tau2-bench/pull/542). base split에서 학습된 가이드라인을 사용하는 에이전트는 Pass^4 = 67.5%에 도달해 모든 frontier 모델과 합성 τ²-bench 리테일 데이터로 미세 조정된 모델인 RAFT-30B-A3B(61.4%)를 앞섭니다. 기본 `gpt-4.1`과 프롬프트에 추가한 플레이북만 사용해 해당 미세 조정 시스템보다 +6.1포인트 높은 성능을 냅니다.
+- [리테일: 1위](https://github.com/sierra-research/tau2-bench/pull/542). base split에서 학습된 가이드라인을 사용하는 에이전트는 Pass^4 = 67.5%에 도달해 모든 frontier 모델과 합성 τ²-bench 리테일 데이터로 미세 조정된 모델인 RAFT-30B-A3B(61.4%)를 앞섭니다. 기본 `gpt-4.1`과 프롬프트에 추가한 플레이북만 사용해 해당 미세 조정 시스템보다 +6.1포인트 높은 성능을 냅니다.
 
-- [Airline: #1](https://github.com/sierra-research/tau2-bench/pull/551) using `gpt-5.5`, #8 using `gpt-4.1` 공개된 리더보드와 비교하면, 간결한 sup3 핵심 세트를 사용한 에이전트는 `gpt-4.1`에서 Pass^4 = 44%를 기록해 8위를 차지하며 GPT-5.2(추론 없음)를 앞서고 Claude Sonnet 4.5에 거의 근접합니다. 더 강력한 기반 모델로 교체하면 동일한 접근 방식이 전체 분야에서 정상에 오릅니다. `gpt-5.5`을 사용하는 에이전트는 82.0%에 도달해 모든 frontier 출품작(66~72%)을 넘어섭니다.
+- [항공: `gpt-5.5` 사용 시 1위](https://github.com/sierra-research/tau2-bench/pull/551), `gpt-4.1` 사용 시 8위. 공개된 리더보드와 비교하면, 간결한 sup3 핵심 세트를 사용한 에이전트는 `gpt-4.1`에서 Pass^4 = 44%를 기록해 8위를 차지하며 GPT-5.2(추론 없음)를 앞서고 Claude Sonnet 4.5에 거의 근접합니다. 더 강력한 기반 모델로 교체하면 동일한 접근 방식이 전체 분야에서 정상에 오릅니다. `gpt-5.5`을 사용하는 에이전트는 82.0%에 도달해 모든 frontier 출품작(66~72%)을 넘어섭니다.
 
 [![Saved Pass^4 leaderboard comparison for Retail and Airline, highlighting ALTK-Evolve runs at 67.5% in Retail and 82.0% and 44.0% in Airline.](https://cdn-uploads.huggingface.co/production/uploads/6435a1131860001f144239ea/iOmv6o938CgNfFlULP-VV.png)](https://cdn-uploads.huggingface.co/production/uploads/6435a1131860001f144239ea/iOmv6o938CgNfFlULP-VV.png)
 
