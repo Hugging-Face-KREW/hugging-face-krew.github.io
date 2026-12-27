@@ -16,6 +16,8 @@ source_published_at: "2026-10-16T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "Reflection의 Beam은 501B 파라미터(토큰당 23B 활성), 100만 토큰 컨텍스트를 지원하는 Apache 2.0 오픈 MoE 모델입니다. 아키텍처와 벤치마크, 하드웨어 요구 사항, Transformers·vLLM·SGLang 추론 및 사후 학습 레시피를 소개합니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -122,7 +124,7 @@ Hybrid attention은 긴 컨텍스트에서 효과적입니다. 각 레이어는 
 
 이 수치는 transformers dynamic cache를 사용하는 BF16 기준 시퀀스당 수치입니다.
 
-## Benchmark Results {#section-3}
+## 벤치마크 결과 {#section-3}
 
 다음은 Reflection 팀이 제공한 다양한 정밀도 수준에서의 벤치마크 결과입니다.
 
@@ -156,13 +158,13 @@ Hybrid attention은 긴 컨텍스트에서 효과적입니다. 각 레이어는 
 | IFBench | 79.6% | 80.7% | 79.2% |
 | AA Omniscience (index) \- public split only | 10.8 | 8.8 | 9.8 |
 
-## Hardware Requirements {#section-4}
+## 하드웨어 요구 사항 {#section-4}
 
 모델을 제공하는 가장 실용적인 방법은 bf16 체크포인트의 품질 대부분을 유지하는 NVFP4 체크포인트를 사용하는 것입니다. NVFP4는 일부 가중치를 4비트로 저장하므로 BF16에서 1 TB였던 501B 파라미터를 \~280 GB로 줄입니다. Blackwell GPU는 NVFP4를 네이티브로 실행하지만 H200처럼 Blackwell보다 오래된 GPU에서는 실행할 수 없습니다. FP8 체크포인트는 Blackwell보다 오래된 GPU에 적합합니다.
 
 B200 하나에는 180 GB의 HBM3e가 있으므로, 두 개(360 GB)면 Beam 가중치를 저장할 수 있지만 활성값과 KV 캐시를 위한 여유 공간은 거의 남지 않습니다. 장시간 컨텍스트와 동시 요청을 위한 충분한 공간을 확보하려면 B200 4개(720 GB)를 계획하세요. 8xB200 전체 노드에서 제공하거나, 각각 288 GB인 B300 2개 또는 8xRTX Pro 6000에서도 제공할 수 있습니다. Blackwell 하드웨어가 없다면 Inference Providers(서버리스)를 사용해 Reflection을 테스트하세요.
 
-## Inference Support {#section-5}
+## 추론 지원 {#section-5}
 
 Beam은 transformers, SGLang, vLLM에서 day-0 지원을 제공합니다.
 
@@ -394,14 +396,14 @@ print(completion.choices[0].message)
 
 ### Inference Endpoints
 
-[FP8](https://endpoints.huggingface.co/new/reflection/Beam-1.0-501B-A23B-FP8) 또는 [NVFP4](https://endpoints.huggingface.co/new/reflection/Beam-1.0-501B-A23B-NVFP4)의 카탈로그에서 Inference Endpoints에 원클릭으로 배포하거나, `hf` cli로 다음과 같이 설치할 수 있도록 Beam 레시피를 준비했습니다.
+[FP8](https://endpoints.huggingface.co/new/reflection/Beam-1.0-501B-A23B-FP8) 또는 [NVFP4](https://endpoints.huggingface.co/new/reflection/Beam-1.0-501B-A23B-NVFP4)의 카탈로그에서 Inference Endpoints에 원클릭으로 배포하거나, `hf` CLI로 다음과 같이 배포할 수 있도록 Beam 레시피를 준비했습니다.
 
 ```sh
 hf endpoints catalog deploy --repo reflection/Beam-1.0-501B-A23B --name beam
 ```
 
 
-## What we tested {#section-6}
+## 테스트한 내용 {#section-6}
 
 Reflection 플랫폼을 통해 다섯 가지 작업에서 Reflection Beam-501B-A23B의 vibe evals를 공유합니다. 각 작업은 낮은 추론 노력과 높은 추론 노력으로 한 번씩 실행했습니다. 이는 벤치마크가 아닌 vibe evals입니다. Beam 사용을 계획하고 있다면 특정 사용 사례에서 어떻게 동작하는지, 그리고 중요한 점으로 어디에서 강점과 약점을 보이는지 확인해 볼 수 있는 좋은 방법입니다.
 
@@ -417,11 +419,11 @@ Reflection 플랫폼을 통해 다섯 가지 작업에서 Reflection Beam-501B-A
 
 *\* 낮은 추론의 긴 컨텍스트 응답은 모든 코드 동작과 여섯 개의 소스 인용을 정확히 맞혔습니다. 하지만 응답이 parser 형식과 일치하지 않았으므로, 이는 부분적으로 프롬프트의 모호성 때문입니다.*
 
-† 낮은 추론은 정답을 반환했지만 요청된 근거를 생략했습니다. 높은 추론은 독립적으로 검토된 올바른 unity roots 증명을 제시했습니다.
+† 낮은 추론은 정답을 반환했지만 요청된 근거를 생략했습니다. 높은 추론은 독립적으로 검토된 올바른 단위근(unity roots) 증명을 제시했습니다.
 
 우리의 말만 믿지 마세요. [bucket](https://huggingface.co/buckets/burtenshaw/beam-vibe-evals-2026-10-12)을 자세히 살펴보고, 여러분의 사용 사례나 프로젝트에 맞게 다시 작성해 Beam을 한계까지 밀어붙여 보세요.
 
-## Post-training Beam {#section-7}
+## Beam 사후 학습 {#section-7}
 
 Beam을 자체 사용 사례에 맞게 파인튜닝할 수 있습니다. 여기에서는 지도 파인튜닝과 강화학습을 시작할 수 있도록 TRL과 Miles를 사용하는 몇 가지 예제를 공유합니다.
 
@@ -447,7 +449,7 @@ Reflection과 RadixArk는 BF16에서 Miles로 GRPO를 사용해 모델을 학습
 | 추론 / 평가, BF16 | 엔진당 16x H200 |
 | 전체 파라미터 GRPO, BF16(Miles) | 96x H200: 학습 64개, rollout 32개. 또는 colocated 64x H200. |
 | LoRA GRPO, BF16(Miles) | 32x H200: 학습 16개, rollout 16개. |
-| 전체 파라미터 GRPO, BF16, 128토큰 컨텍스트(Miles) | 48x H200: 학습 32개, rollout 16개. Reflection과 RadixArk가 실제 체크포인트에서 처음 검증한 설정입니다. |
+| 전체 파라미터 GRPO, BF16, 128K 토큰 컨텍스트(Miles) | 48x H200: 학습 32개, rollout 16개. Reflection과 RadixArk가 실제 체크포인트에서 처음 검증한 설정입니다. |
 
 이 레시피는 DAPO-Math-17K에서 GRPO를 실행하고 AIME25에서 평가합니다. 이미지를 빌드하고 데이터를 다운로드한 다음, 8x H200 노드 12개로 구성된 Ray 클러스터에 작업을 제출하세요.
 
@@ -503,7 +505,7 @@ python scripts/run_beam_lora.py execute \
 
 <img src="https://huggingface.co/buckets/huggingface/Beam-blog-assets/resolve/images/miles-lora-grpo-aime2025.png" alt="LoRA GRPO evaluation on AIME 2025: accuracy rises from 42.9% to 64.2% while mean output length falls from 3,188 to 2,197 tokens." width="624" style="max-width: 100%; height: auto; background-color: white;">
 
-## Build with Beam: Demos {#section-8}
+## Beam으로 구축하기: 데모 {#section-8}
 
 Beam으로 무언가를 구축했다면 Hub에서 공유하고 $10,000를 받을 기회를 얻어 보세요. Space, 모델 또는 데이터셋 저장소를 구축해 [model’s repo page](https://huggingface.co/reflection/Beam-1.0-501B-A23B/discussions/5)에서 공유하기만 하면 됩니다. 영감을 얻을 수 있도록 저희가 구축한 몇 가지를 소개합니다.
 
@@ -565,6 +567,6 @@ Decision model은 많은 사용 사례에서 매우 빠르고 실용적이기 �
 
 이 실험을 직접 시도해 보려면 데이터, 코드, 체크포인트, 결과가 포함된 [artifact bucket](https://huggingface.co/buckets/burtenshaw/qwen35-incident-triage-reproduction)을 확인하세요.
 
-## Wrapping Up {#section-9}
+## 마무리 {#section-9}
 
 Beam은 자체 하드웨어에서 실행하고 변경할 수 있는 501B 오픈 모델입니다. [**BF16**](https://huggingface.co/reflection/Beam-1.0-501B-A23B) 체크포인트로 시작하거나 [**FP8**](https://huggingface.co/reflection/Beam-1.0-501B-A23B-FP8)**,** [**NVFP4**](https://huggingface.co/reflection/Beam-1.0-501B-A23B-NVFP4) 중 하나를 사용해 보세요. Beam으로 무언가를 구축했다면 [discussions tab](https://huggingface.co/reflection/Beam-1.0-501B-A23B/discussions)에서 공유해 주세요.
