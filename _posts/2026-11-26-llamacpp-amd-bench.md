@@ -14,10 +14,10 @@ source_url: https://huggingface.co/blog/ggml-org/llamacpp-amd-bench
 source_published_date: '2026-11-26'
 source_published_at: '2026-11-26T11:37:17+00:00'
 locale: ko
+deduplicate_title: true
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Introducing the llama.cpp
-  benchmark dashboard for AMD Ryzen and Radeon](https://huggingface.'
+description: 'AMD Ryzen 및 Radeon 하드웨어에서 llama.cpp 빌드·모델·양자화에 따른 추론 성능을 추적하는 벤치마크 대시보드를 소개합니다.'
 ---
 * TOC
 {:toc}
