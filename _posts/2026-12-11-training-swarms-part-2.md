@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Swarms, Solos, Messageboards, and Artifactory: 스웜이 대화하도록 하면 언제 도움이 될까?"
+title: "스웜, 솔로, 메시지보드, 아티팩토리: 스웜이 대화하도록 하면 언제 도움이 될까?"
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: /blog/assets/training-swarms-part-2/thumbnail.png
@@ -13,8 +13,10 @@ source_url: "https://huggingface.co/blog/training-swarms-part-2"
 source_published_date: "2026-12-11"
 source_published_at: "2026-12-11T00:00:00+00:00"
 locale: "ko"
+deduplicate_title: true
 translation_status: "draft"
 translator: "openai"
+description: "동일한 토큰 예산에서 에이전트 팀의 소통이 독립 시도 투표와 pass@n을 이기는지 평가 사다리로 측정하고, HiddenBench와 노트북 실습(60개 질문)에서 facts-only 메시지 보드의 효과를 검증합니다. 분할된 단서와 공유된 단서 모두에서 보드가 independent vote를 앞섰습니다."
 ---
 
 * TOC
@@ -32,7 +34,7 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-# Swarms, Solos, Messageboards, and Artifactory: 스웜이 대화하도록 하면 언제 도움이 될까?
+# 스웜, 솔로, 메시지보드, 아티팩토리: 스웜이 대화하도록 하면 언제 도움이 될까?
 
 *스크래치부터 Agent Swarms를 구축하는 방법을 다루는 블로그 시리즈의 2부입니다. [1부 읽기](https://huggingface.co/blog/training-swarms#our-first-experiment-four-agents-ordering-numbers).*
 
@@ -64,7 +66,7 @@ Review instructions:
 
 네 에이전트가 어떤 질문에 독립적으로 답해 **B, A, A, A**를 제시했는데 정답이 B라고 해봅시다. 한 에이전트는 혼자서 정답을 맞혔지만, 다수결은 A를 선택합니다. 에이전트들이 대화할 수 있다면 B를 선택한 에이전트가 자신의 답을 뒷받침하는 근거를 공유할 수 있습니다. 다른 두 에이전트가 B로 바꾸면 팀은 정답을 맞힙니다. 우리는 **근거를 공유하는 것이 독립적인 시도에 투표하는 것보다 더 나은 답으로 이어지는 빈도**를 측정하고자 합니다.
 
-| **Metric** | **읽는 방법** |
+| **지표** | **읽는 방법** |
 | --- | --- |
 | **Solo accuracy (pass@1)** | 독립적인 한 번의 시도가 맞힌 질문의 비율입니다. |
 | **Majority vote (Maj@n)** | 가장 많이 나온 독립 답변이 맞힌 질문의 비율입니다. |
@@ -76,7 +78,7 @@ Review instructions:
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/evaluation-ladder.png" alt="Three levels of collective intelligence, from beating a single independent attempt to beating the vote and pass@n at the matched budget" width="100%">
-  <figcaption>The equal-budget evaluation ladder. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 2</a>.</figcaption>
+  <figcaption>동일 예산 평가 사다리. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 2</a>.</figcaption>
 </figure>
 
 예를 들어 일반적인 solo 시도 여섯 번과 같은 수의 토큰을 생성하는 팀은 maj@6 및 pass@6과 맞서게 됩니다. 아래의 실용 예제에서는 Serial solo가 한 번의 시도로 전체 팀 생성 상한을 사용합니다. 네 개의 독립 답변에서 pass@4를 계산하여 정답이 얼마나 자주 존재했는지 확인합니다.
@@ -91,24 +93,24 @@ Select@4는 네 번의 독립 시도를 사용하는 또 다른 방법입니다.
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/hiddenbench-protocols.png" alt="HiddenBench accuracy margins over token-matched pass@n for debate and evidence-sharing protocols, with 95% intervals" width="75%">
-  <figcaption>HiddenBench communication protocols. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 5(b)</a>.</figcaption>
+  <figcaption>HiddenBench 소통 프로토콜. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 5(b)</a>.</figcaption>
 </figure>
 
 이러한 결정 전반에서 에이전트가 메시지를 보내는 일반적인 블랙보드는 **36.9%**를 기록했습니다. 이는 independent vote를 능가하기에 충분했습니다. 여러 에이전트가 같은 미끼 답을 선택하면 예상보다 훨씬 쉬운 상대가 됩니다. fact-forwarding 프로토콜에서는 사실이 나뉘어 있다고 알려주고 각자 자신의 근거를 전달하도록 했습니다. 이들은 **95.9%**를 기록했으며, 독립적인 pass@n보다 약 31 percentage points 높았고, 독립 시도 6.2회의 equivalent를 사용했습니다. 일반 보드는 8.6을 사용했습니다. 또 다른 비교 기준으로, 동일한 예산에서 *모든* 사실을 제공받은 단일 에이전트는 94.2%를 기록했습니다.
 
 [Table 2](https://huggingface.co/papers/2611.32606). 소통 프로토콜별 HiddenBench 결과
 
-| Protocol | Accuracy | n<sub>B</sub> | Margin | Level |
+| 프로토콜 | 정확도 | n<sub>B</sub> | 마진 | 레벨 |
 | --- | ---: | ---: | ---: | ---: |
-| *Debate: 구성원이 답변과 근거를 교환* |  |  |  |  |
+| *토론: 구성원이 답변과 근거를 교환* |  |  |  |  |
 | Blackboard | 0.369 | 8.6 | −0.331 | 2 |
 | Debate, 2 rounds | 0.688 | 8.8 | −0.015 | 2 |
 | Debate, 3 rounds + hint | 0.841 | 11.1 | +0.109 | 3 |
-| *Evidence: 구성원이 자신의 사실을 전달* |  |  |  |  |
+| *근거: 구성원이 자신의 사실을 전달* |  |  |  |  |
 | Shared context | 0.881 | 7.9 | +0.190 | 3 |
 | Fact forwarding | 0.959 | 6.2 | +0.310 | 3 |
 | Shared context + forwarding | **0.972** | 6.0 | **+0.328** | 3 |
-| *Full-information agent, equal budget* | *0.942* |  |  |  |
+| *전체 정보를 가진 에이전트, 동일 예산* | *0.942* |  |  |  |
 
 **facts-only blackboard**는 소프트웨어에서 이 규칙을 강제합니다. 에이전트는 근거 한 줄을 공유 보드에 복사할 수 있습니다. 추천을 추가하면 호스트가 게시물을 거부합니다. 에이전트는 여전히 비공개로 Lunar Base를 주장하는 데 토큰을 사용할 수 있습니다. 보드는 그 주장이 다른 세 에이전트의 컨텍스트에 들어가지 않도록 하며, 각 에이전트가 같은 잘못된 단서를 따라 더 많은 토큰을 쓰는 일을 막습니다.
 
@@ -124,7 +126,7 @@ He et al.은 자체 그룹 대화의 턴으로 9B 모델도 학습시켰습니�
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/avalon-aime.png" alt="AIME 2026 accuracy versus derived latency for a single agent, extended thinking, and an organisation with up to eight hires" width="75%">
-  <figcaption>AIME 2026 in the preliminary Avalon-M1 release. <a href="https://www.gr.inc/avalonm1.pdf#page=21">General Reasoning, Figure 6</a>.</figcaption>
+  <figcaption>예비 Avalon-M1 릴리스의 AIME 2026. <a href="https://www.gr.inc/avalonm1.pdf#page=21">General Reasoning, Figure 6</a>.</figcaption>
 </figure>
 
 일반적인 Solo 실행은 약 5분 만에 끝났지만 점수는 더 낮았습니다. Serial solo는 조직의 토큰 예산을 사용해 약 32분이 걸렸습니다. 조직은 약 10분 만에 동일한 점수에 도달했습니다. 이 속도 향상 중 소통에서 비롯된 부분을 확인하려면 병렬로 실행되는 독립 에이전트와 결과를 선택하는 데 필요한 시간도 함께 비교해야 합니다.
