@@ -16,8 +16,8 @@ source_published_at: '2026-12-08T00:00:00+00:00'
 locale: ko
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Post-quantum SSH on
-  the Hub](https://huggingface.co/blog/ssh-post-quantum)를 한국어로 번역한 글입니다._'
+deduplicate_title: true
+description: '2026년 12월 9일 hf.co, ssh.hf.space, ssh.hf.jobs의 SSH 호스트 키가 포스트 퀀텀 키를 포함해 교체됩니다. 새 지문과 known_hosts 설정 방법을 안내합니다.'
 ---
 * TOC
 {:toc}
@@ -68,7 +68,7 @@ Ed25519, ECDSA 및 RSA 키는 계속 작동합니다.
 
 ## 해야 할 일 {#section-3}
 
-### 컴퓨터에서
+### 컴퓨터에서 {#on-your-machine}
 
 교체 후 SSH를 통한 다음 `git pull` 또는 `git push`, 혹은 Space 또는 Job에 대한 다음 SSH 연결이 다음 메시지와 함께 중단됩니다.
 
@@ -102,7 +102,7 @@ ssh -o StrictHostKeyChecking=yes -T git@hf.co
 
 다른 `known_hosts` 파일을 사용하는 경우 `-f <file>`을 `ssh-keygen -R`에 추가하세요. `~/.ssh/config`의 별칭을 통해 연결하거나 사용자 지정 포트를 사용하는 경우 `known_hosts` 파일에 있는 이름을 사용하세요.
 
-SSH가 요청할 때 키를 수락하는 방식을 선호한다면, 키 유형과 전체 SHA256 지문을 [아래 목록](#new-host-key-fingerprints)과 비교하세요. 일치하지 않는 항목이 하나라도 있으면 중단하고 security@huggingface.co로 문의하세요.
+SSH가 요청할 때 키를 수락하는 방식을 선호한다면, 키 유형과 전체 SHA256 지문을 [아래 목록](#section-4)과 비교하세요. 일치하지 않는 항목이 하나라도 있으면 중단하고 security@huggingface.co로 문의하세요.
 
 ### CI 및 자동화에서
 
@@ -172,7 +172,7 @@ ssh-keygen -l -F hf.co
 ```
 
 
-### known_hosts 줄
+### known_hosts 줄 {#known_hosts-lines}
 
 ```
 hf.co ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGNYgm/8BnQtYUvEuKYVv0k7zbhdJO7P+EdZMOlMqVVb
@@ -188,7 +188,6 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 
 `hf.co` 줄의 `ssh-rsa`은 SHA-1 서명 알고리즘이 아니라 공개 키의 유형입니다.
 
-> [!WARNING]
 > 클라이언트가 지원하는 경우에만 `ssh-mldsa44-ed25519` 줄을 추가하세요. `ssh -Q key | grep -x ssh-mldsa44-ed25519`은 OpenSSH 10.6 이상에서 유형을 출력합니다. 이전 클라이언트도 파일에 이 줄이 있으면 연결할 수 있지만, `ssh-keygen -R` 및 `ssh-keygen -H`는 모든 호스트에 대해 파일 전체를 거부하고 변경하지 않은 상태로 둡니다. 이미 이런 일이 발생했다면 `known_hosts` 파일에서 `ssh-mldsa44-ed25519` 줄을 제거하세요.
 
 ## 포스트 퀀텀 SSH를 사용하는 이유와 지금인 이유 {#section-5}
