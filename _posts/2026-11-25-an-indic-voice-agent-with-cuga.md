@@ -14,11 +14,10 @@ source_url: https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-c
 source_published_date: '2026-11-25'
 source_published_at: '2026-11-25T10:22:09+00:00'
 locale: ko
+deduplicate_title: true
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [An Indic Voice Agent
-  with CUGA](https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga)를
-  한국어로 번역한 글입니다_.'
+description: 'CUGA 에이전트 하니스로 만든 인도 지역 언어 음성 에이전트와 다국어 검색에서 얻은 교훈을 소개합니다.'
 ---
 * TOC
 {:toc}
