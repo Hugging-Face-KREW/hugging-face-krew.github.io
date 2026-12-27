@@ -14,6 +14,8 @@ source_published_at: "2026-11-18T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "Apache 2.0으로 공개된 0.5B 파라미터 음성 인식 모델 Rumble-2-Flash는 40개 이상의 언어를 지원합니다. 온폴리시 증류와 GOLD로 학습해 다국어 평균 오류율 6.96%, 7,000 RTFx를 넘는 속도를 기록했습니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -44,7 +46,7 @@ Review instructions:
 ## 빠른 시작 {#section-1}
 
 <details>
-<summary>Transcribe with 🤗 Transformers</summary>
+<summary>🤗 Transformers로 전사하기</summary>
 
 ```bash
 uv pip install torch transformers accelerate
@@ -84,7 +86,7 @@ Rumble-2-Flash는 출시 즉시 지원을 위해 Qwen3-ASR 아키텍처를 사�
 <figure class="image text-center">
   <img class="block dark:hidden" src="https://huggingface.co/datasets/Reson8/public-media/resolve/main/blog/rumble-2-flash/gold.png" alt="On-policy distillation with GOLD: the student transcribes, the teacher scores every token, and GOLD aligns the two tokenizers">
   <img class="hidden dark:block" src="https://huggingface.co/datasets/Reson8/public-media/resolve/main/blog/rumble-2-flash/gold-dark.png" alt="On-policy distillation with GOLD: the student transcribes, the teacher scores every token, and GOLD aligns the two tokenizers">
-  <figcaption>On-policy distillation with GOLD</figcaption>
+  <figcaption>GOLD를 사용한 온폴리시 증류</figcaption>
 </figure>
 
 ## 결과 {#section-3}
@@ -96,7 +98,7 @@ Open ASR Leaderboard의 [다국어](https://huggingface.co/spaces/hf-audio/open_
 <figure class="image text-center">
   <img class="block dark:hidden" src="https://huggingface.co/datasets/Reson8/public-media/resolve/main/blog/rumble-2-flash/size-vs-wer-en.png" alt="Average error rate against model size for open-weight models on the Open ASR Leaderboard multilingual track, including English">
   <img class="hidden dark:block" src="https://huggingface.co/datasets/Reson8/public-media/resolve/main/blog/rumble-2-flash/size-vs-wer-en-dark.png" alt="Average error rate against model size for open-weight models on the Open ASR Leaderboard multilingual track, including English">
-  <figcaption>The best score for its size</figcaption>
+  <figcaption>모델 크기 대비 최고 점수</figcaption>
 </figure>
 
 ### 속도
@@ -110,7 +112,7 @@ Rumble-2-Flash는 속도도 빠릅니다. 처리량은 배치가 얼마나 채�
 <figure class="image text-center">
   <img class="block dark:hidden" src="https://huggingface.co/datasets/Reson8/public-media/resolve/main/blog/rumble-2-flash/apptek.png" alt="WER on the AppTek call-centre benchmark">
   <img class="hidden dark:block" src="https://huggingface.co/datasets/Reson8/public-media/resolve/main/blog/rumble-2-flash/apptek-dark.png" alt="WER on the AppTek call-centre benchmark">
-  <figcaption>Real phone calls, 14 English accents</figcaption>
+  <figcaption>실제 전화 통화, 영어 억양 14종</figcaption>
 </figure>
 
 ## 사용해 보기 {#section-4}
