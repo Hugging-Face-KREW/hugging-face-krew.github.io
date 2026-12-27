@@ -14,6 +14,8 @@ source_published_at: "2026-12-03T05:01:31+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "온디바이스 VLM VisionPsy2-850M·490M의 벤치마크, 사후 학습, 프루닝 기법과 모바일 하드웨어 성능을 소개합니다."
 ---
 
 * TOC
@@ -39,7 +41,7 @@ Review instructions:
 
 VisionPsy2는 엣지 실행을 위해 특별히 설계된 두 가지 state-of-the-art 모델을 선보입니다. 플래그십 모델인 VisionPsy2-850M과 새롭게 압축된 초소형 모델 VisionPsy2-490M입니다. 광범위하게 개선된 사후 학습 및 실패 분석 파이프라인에 원칙에 기반한 기하학적 depth 및 vocabulary pruning을 결합한 이 모델들은 parameter당 지능에 대한 새로운 기준을 제시합니다.
 
-| Resource | What it is | Link |
+| 자료 | 설명 | 링크 |
 | --- | --- | --- |
 | 🏆 VisionPsy2-850M | 품질 중심의 약 850M 플래그십 모델. 평가한 4B 미만 모든 VLM에서 종합 #1 rank | [모델 카드 열기](https://huggingface.co/qvac/VisionPsy2-850M) |
 | ⚡ VisionPsy2-490M | 2-Sign Test depth pruning, MLP width pruning, vocabulary surgery로 제작된 초소형 약 490M 모델. sub-0.5B cohort에서 #1 | [모델 카드 열기](https://huggingface.co/qvac/VisionPsy2-490M) |
@@ -78,17 +80,17 @@ VisionPsy2를 기반으로 Tether Data, S.A. de C.V.(“Tether AI Research”, �
 
 [![image5](https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png)](https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/vGU3H2a5ByPAPd_kUlT1E.png)
 
-Figure 1: 26개 vision-language 벤치마크에서의 모델 크기와 종합 score. VisionPsy2는 공격적인 새로운 Pareto frontier를 구축하여, 기존 architecture의 최대 4B 구간을 나타내던 녹색 음영 envelope를 확장합니다.
+그림 1: 26개 비전-언어 벤치마크에서의 모델 크기와 종합 score. VisionPsy2는 공격적인 새로운 Pareto frontier를 구축하여, 기존 architecture의 최대 4B 구간을 나타내던 녹색 음영 envelope를 확장합니다.
 
 [![image6](https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png)](https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/QoEYf7fnmy3zUq2HuEonR.png)
 
-Figure 2: 26개 멀티모달 벤치마크의 평균 score. 표시된 더 큰 모든 모델은 VisionPsy2-850M보다 낮은 score를 기록합니다.
+그림 2: 26개 멀티모달 벤치마크의 평균 점수. 표시된 더 큰 모든 모델은 VisionPsy2-850M보다 낮은 score를 기록합니다.
 
 # VisionPsy2가 앞서는 분야: 핵심 역량 영역
 
 실제 멀티모달 역량을 세밀하고 엄격하게 평가하기 위해, 확장된 평가 suite를 26개 표준화 벤치마크에 걸친 네 가지 핵심 domain으로 구성했습니다. (1) Document Understanding & OCR, (2) Visual Perception, (3) Reasoning & Knowledge, (4) Instruction Following & Reliability입니다. 모든 벤치마크는 통합 VLMEvalKit pipeline을 사용해 동일하게 평가했으며, open-ended question의 judge로 Qwen3.6-27B를 사용했습니다.
 
-| Capability Area | Evaluated Benchmarks | VisionPsy2-850M | VisionPsy2-490M | Qwen3.5-2B | Qwen3.5-0.8B |
+| 역량 영역 | 평가 벤치마크 | VisionPsy2-850M | VisionPsy2-490M | Qwen3.5-2B | Qwen3.5-0.8B |
 | --- | --- | --- | --- | --- | --- |
 | Document Understanding & OCR | TextVQA, DocVQA, InfoVQA, ChartQA, OCRBench, OCRBench_v2, OmniDoc, CCOCR | 77.8 | 68.1 | 77.3 | 70.1 |
 | Visual Perception | MMBench v1.1, MME-P, SEEDBench, RealWorldQA, BLINK, MME-RealWorld, MUIRBench, MMIU | 67.5 | 61.5 | 66.3 | 57.8 |
@@ -96,7 +98,7 @@ Figure 2: 26개 멀티모달 벤치마크의 평균 score. 표시된 더 큰 모
 | Instruction Following & Reliability | MM-IFEval, POPE (F1) | 73.2 | 67.6 | 70.4 | 62.7 |
 | Overall Normalized Average | 26개 평가 벤치마크 전체의 평균 | 69.30 | 60.98 | 69.25 | 59.70 |
 
-Table 1: 핵심 domain 전반의 normalized capability score(0–100 scale). VisionPsy2-850M은 사후 학습에 사용한 base model family의 더 큰 2B tier인 Qwen3.5-2B보다 Document Understanding & OCR, Visual Perception, Instruction Following & Reliability에서 모두 높은 성능을 보입니다. 전체 평균 계산 시 MME Perception과 MME Cognition은 하나의 MME score로 평균화됩니다.
+표 1: 핵심 도메인 전반의 정규화된 역량 점수(0–100 척도). VisionPsy2-850M은 사후 학습에 사용한 base model family의 더 큰 2B tier인 Qwen3.5-2B보다 Document Understanding & OCR, Visual Perception, Instruction Following & Reliability에서 모두 높은 성능을 보입니다. 전체 평균 계산 시 MME Perception과 MME Cognition은 하나의 MME score로 평균화됩니다.
 
 26개 public benchmark 전체에 대한 exhaustive benchmark별 분석은 [qvac/VisionPsy2-850M](https://huggingface.co/qvac/VisionPsy2-850M) 및 [qvac/VisionPsy2-490M](https://huggingface.co/qvac/VisionPsy2-490M)의 모델 카드를 참조하세요.
 
@@ -108,7 +110,7 @@ Figure 3: 약 0.45B–0.5B 엣지 cohort를 대상으로 한 초소형 VisionPsy
 
 26개 벤치마크 평가 suite를 엄격하게 분석한 결과, VisionPsy2가 parameter 규모에 비해 이처럼 효과적으로 작동하는 이유를 설명하는 몇 가지 뚜렷한 기술적 이점을 확인했습니다.
 
-## 1. Document Understanding & Dense OCR: 온디바이스에서의 클라우드 수준 충실도 {#section-4}
+## 1. 문서 이해와 밀도 높은 OCR: 온디바이스에서의 클라우드 수준 충실도 {#section-4}
 
 소형 모델은 역사적으로 밀도 높은 문서 스캔, 복잡한 영수증, 기술 차트 및 임의의 인포그래픽을 입력받으면 크게 무너졌습니다. VisionPsy2-850M은 Document Understanding & OCR에서 77.78의 놀라운 capability average를 기록하며, 4B parameter 미만의 모든 모델을 앞섭니다. 주요 결과는 다음과 같습니다.
 
@@ -120,7 +122,7 @@ Figure 3: 약 0.45B–0.5B 엣지 cohort를 대상으로 한 초소형 VisionPsy
 
 · OCRBench (87.50%): OCRBench에서 87.50%(OCRBench_v2에서는 49.43%)를 기록하여 저대비, 회전 및 기울어진 텍스트를 안정적으로 읽을 수 있음을 보여 줍니다.
 
-## 2. Scientific Reasoning & Knowledge Grounding {#section-5}
+## 2. 과학적 추론과 지식 그라운딩 {#section-5}
 
 시각적 reasoning에는 외부 world knowledge와 정밀한 공간 및 diagrammatic grounding을 통합하는 능력이 필요합니다. VisionPsy2-850M은 Reasoning & Knowledge에서 전례 없는 63.55 capability score를 기록해 0.8B–1B peer 모델을 크게 앞섭니다.
 
@@ -130,7 +132,7 @@ Figure 3: 약 0.45B–0.5B 엣지 cohort를 대상으로 한 초소형 VisionPsy
 
 · AI2D Diagram Reasoning (79.27%): AI2D science diagram reasoning에서 79.27%를 기록해 Qwen3.5-0.8B (66.71%)보다 +12.56 points 높습니다.
 
-## 3. Visual Perception & Fine-Grained Object Grounding {#section-6}
+## 3. 시각 지각과 세밀한 객체 그라운딩 {#section-6}
 
 Compact VLM은 객체의 존재를 환각하거나 미묘한 공간 관계를 잘못 식별하는 경우가 많습니다. Visual Perception(67.49 average)에서 VisionPsy2-850M은 Qwen3.5-2B (66.33), MiniCPM-V-4.7-1B (65.03), InternVL3.5-1B (55.8)을 앞섭니다.
 
@@ -140,11 +142,11 @@ Compact VLM은 객체의 존재를 환각하거나 미묘한 공간 관계를 �
 
 · POPE (88.07 F1): 높은 POPE score(88.07 F1)는 적대적 시각 query에서 객체 hallucination에 대한 극도의 내성을 보여 줍니다.
 
-## 4. Instruction Following & Output Reliability {#section-7}
+## 4. 지시 따르기와 출력 신뢰성 {#section-7}
 
 다중 부분, 부정형 및 구조화된 formatting 제약(예: 'reply in JSON only', 'limit response to exactly two sentences', 'start with word X')의 준수 여부를 엄격하게 평가하는 MM-IFEval에서 VisionPsy2-850M은 58.35%를 기록합니다. 이는 Qwen3.5-2B (52.10%), InternVL3.5-2B (44.73%), AndesVL-2B (34.29%)를 포함한 더 큰 모델보다 확실히 높습니다. 이 모델은 출력 장황화, JSON truncation, 반복적인 doom-loop와 같은 흔한 엣지 실패 모드를 피합니다.
 
-# Standard SFT를 넘어: VisionPsy2의 사후 학습 pipeline
+# Standard SFT를 넘어: VisionPsy2의 사후 학습 파이프라인
 
 VisionPsy2-850M과 VisionPsy2-490M은 모두 Qwen3.5-0.8B foundation을 기반으로 하며, 동일한 image preprocessing, visual-token budget 및 chat template을 사용하는 non-thinking mode로 실행됩니다. 26개 벤치마크 suite에서 +9.6-point jump를 달성해 VisionPsy2-850M을 69.30으로 끌어올리고(parameter가 절반도 되지 않으면서 Qwen3.5-2B의 69.25를 능가), 초소형 VisionPsy2-490M을 60.98로 향상시키려면(pruning하지 않은 Qwen3.5-0.8B baseline의 59.70을 앞섬) standard supervised fine-tuning을 넘어설 필요가 있었습니다.
 
@@ -178,7 +180,7 @@ VisionPsy2-490M 사후 학습은 아래 structural compression pipeline으로 �
 
 - Light-Touch On-Policy Alignment with Capability Anchors: 멀티모달 accuracy를 훼손하지 않고 490M 모델을 정렬하기 위해 490M checkpoint에서 prompt당 4개의 response를 sampling하고 [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B)가 최선의 candidate를 judge하고 가볍게 polish하도록 하여 약 10.5k개의 on-policy preference pair를 생성했습니다. document-to-Markdown parsing을 보존하고 yes/no bias를 방지하기 위해 이러한 preference example을 capability anchor row(NLL term을 통해 모델을 이전 answer에 anchor) 및 balanced yes/no anchor pool과 결합했습니다. 최종 light alignment pass는 AlignScore를 33.1에서 45.0으로 높여 stock Qwen3.5-0.8B(43.0)를 능가했으며, 평균 benchmark score에서는 약 0.2점만 비용으로 지불했습니다. 그 결과 공개된 VisionPsy2-490M은 26개 benchmark에서 60.98을 기록합니다.
 
-## Pruning & Compression: VisionPsy2-490M 설계 {#section-10}
+## 프루닝과 압축: VisionPsy2-490M 설계 {#section-10}
 
 이번 release의 주요 breakthrough 중 하나는 VisionPsy2-490M입니다. under-capacity representation을 초래하는 경우가 많은 방식인 수십억 token으로 sub-0.5B model을 처음부터 학습하는 대신, 수학적 원칙에 기반한 multi-stage pipeline을 사용해 Qwen3.5-0.8B를 압축하여 VisionPsy2-490M을 만들었습니다. 이 pipeline은 2-Sign Test를 통한 progressive geometric depth pruning, structured MLP-only width pruning, vocabulary surgery로 구성되며, staged logit 및 hidden-state recovery distillation으로 안정화했습니다.
 
@@ -186,19 +188,19 @@ VisionPsy2-490M 사후 학습은 아래 structural compression pipeline으로 �
 
 기존 depth-pruning 방법은 residual stream을 가장 적게 변화시키는 'idle' layer를 찾습니다. 대규모 3B–13B 모델에는 near-identity layer가 많이 존재하지만, 성능이 뛰어난 sub-1B 모델은 idle computation이 적습니다. 모든 layer가 representation을 능동적으로 변환하며, 한 layer가 앞으로 나아가고 다음 layer가 이를 보정하거나 억제하는 결합된 'push-pull' pair로 작동하는 경우가 많습니다. 보정 layer를 제거하면 이후의 모든 block에 대한 trajectory의 균형이 무너집니다.
 
-Pre-Norm decoder(LayerNorm/RMSNorm)에서 각 block은 hi+1=hi+Δih_{i+1} = h_i + \Delta_ihi+1​=hi​+Δi​에 따라 residual stream을 update합니다. 여기서 vector Δi\Delta_iΔi​는 layer iii가 기여하는 방향성 update('step')를 나타냅니다. normalization은 양의 scale λ>0\lambda > 0λ>0에 대해 N(λh)=N(h)N(\lambda h) = N(h)N(λh)=N(h)를 만족하므로 이후 block은 stream의 길이가 아니라 방향(h^i=hi/∥hi∥)(\hat{h}_i = h_i / \Vert h_i \Vert)(h^i​=hi​/∥hi​∥)만 확인합니다. transformation size를 측정하는 대신 selection rule은 단일 forward pass에서 visual token 전반에 걸쳐 parameter-free인 두 가지 geometric condition을 평가합니다.
+Pre-Norm decoder(LayerNorm/RMSNorm)에서 각 블록은 h_{i+1} = h_i + Δ_i에 따라 residual stream을 업데이트합니다. 여기서 벡터 Δ_i는 레이어 i가 기여하는 방향성 업데이트('step')를 나타냅니다. 정규화는 양의 스케일 λ>0에 대해 N(λh)=N(h)를 만족하므로 이후 블록은 stream의 길이가 아니라 방향(ĥ_i = h_i/∥h_i∥)만 확인합니다. transformation size를 측정하는 대신 selection rule은 단일 forward pass에서 visual token 전반에 걸쳐 parameter-free인 두 가지 geometric condition을 평가합니다.
 
-- Test A (Trajectory Curvature & Reversal): layer iii가 layer i−1i-1i−1이 취한 step에 반하여 되돌아서는가? 연속된 update 사이의 directional alignment를 측정합니다: cos⁡(Δi−1,Δi)<0\cos(\Delta_{i-1}, \Delta_i) < 0cos(Δi−1​,Δi​)<0. If consecutive updates share a heading (cos⁡>0)(\cos > 0)(cos>0)이면 인접 layer가 step을 늘려 제거된 block을 흡수할 수 있습니다. update가 반대 방향을 가리키면(cos⁡<0)(\cos < 0)(cos<0)), 두 layer는 분리할 수 없는 step-and-correction unit으로 작동하며 correction을 삭제하면 모든 downstream layer에 대해 이전 step이 보정되지 않은 상태로 남습니다.
+- Test A (Trajectory Curvature & Reversal): layer iii가 layer i−1i-1i−1이 취한 step에 반하여 되돌아서는가? 연속된 update 사이의 directional alignment를 측정합니다: cos⁡(Δi−1,Δi)<0\cos(\Delta_{i-1}, \Delta_i) < 0cos(Δi−1​,Δi​)<0. 연속된 업데이트가 같은 방향을 공유하면(cos>0) 인접 레이어가 step을 늘려 제거된 블록을 흡수할 수 있습니다. update가 반대 방향을 가리키면(cos⁡<0)(\cos < 0)(cos<0)), 두 layer는 분리할 수 없는 step-and-correction unit으로 작동하며 correction을 삭제하면 모든 downstream layer에 대해 이전 step이 보정되지 않은 상태로 남습니다.
 
 - Test B (Radial Stream Cancellation): layer iii가 stream에 이미 누적된 정보를 취소하는가? normalized stream을 따라 update를 projection하면(Δi⋅h^i)(\Delta_i \cdot \hat{h}_i)(Δi​⋅h^i​), 누적된 feature를 강화하는지 차감하는지 알 수 있습니다. 양수이면 layer가 이전 representation을 기반으로 구축됩니다. 음수이면(rˉi<0)(\bar{r}_i < 0)(rˉi​<0)), layer가 이전 layer 또는 vision encoder가 기록한 feature를 능동적으로 취소하며, 이를 제거하면 원치 않는 representation이 최종 readout까지 남게 됩니다.
 
 두 test 모두에서 zero cosine은 자연스럽고 threshold가 필요 없는 경계입니다. violation이 zero인 layer(vi=0)(v_i = 0)(vi​=0)는 free layer로 지정됩니다. predecessor를 reverse하지도 않고 누적된 stream content를 cancel하지도 않으므로 안전하게 제거할 수 있습니다. target pruning이 free layer budget을 초과하면 candidate layer를 (vi,bi,−rˉi)(v_i, b_i, -\bar{r}_i)(vi​,bi​,−rˉi​)에 따라 사전식으로 ranking하여 local step reversal보다 global stream cancellation을 피하는 것을 우선합니다. calibration은 gradient computation 없이 2,000개 sample에 대해 단일 forward pass로 실행됩니다. pruning은 단계적인 ladder로 점진적으로 실행됩니다: 24L → 20L → 18L → 16L. 각 중간 단계에서 network를 recovery합니다.
 
-## 2. Width Pruning: MLP-Only Intermediate Compression {#section-12}
+## 2. 너비 프루닝: MLP 전용 중간 차원 압축 {#section-12}
 
 depth pruning을 넘어 network를 압축하기 위해 feed-forward MLP의 intermediate dimension에 대해서만 structured width pruning을 수행하며, multi-head attention과 Gated DeltaNet linear-attention head는 완전히 그대로 둡니다. MLP block은 decoder parameter의 약 53%를 포함하므로(각 layer당 3×dintermediate×dhidden3 \times d_{\text{intermediate}} \times d_{\text{hidden}}3×dintermediate​×dhidden​), intermediate neuron을 pruning하면 multi-head attention routing과 token interaction을 온전히 유지하면서 parameter를 크게 줄일 수 있습니다.
 
-## 3. Vocabulary Surgery: Embedding Bloat 제거 {#section-13}
+## 3. 어휘 수술: 임베딩 비대화 제거 {#section-13}
 
 현대의 소형 VLM에서 language backbone tokenizer는 universal web-scale multilingual coverage를 위해 설계된 방대한 vocabulary(예: 152k~248k token)를 할당하는 경우가 많습니다. 1B parameter 미만 모델에서는 이렇게 oversized embedding 및 LM-head matrix가 전체 weight의 놀라운 비율(전체 parameter count의 30–45%인 경우가 많음)을 차지합니다.
 
@@ -222,9 +224,9 @@ Figure 4: Samsung Galaxy S26+(512×512 resolution)에서 answer까지 걸리는 
 
 Table 2: flagship smartphone에서의 on-device mobile benchmark. VisionPsy2-490M은 sub-1GB memory로 작동하여 background app과 안정적으로 공존할 수 있습니다.
 
-# Model Architecture & Technical Specifications
+# 모델 아키텍처와 기술 사양
 
-| Property | VisionPsy2-850M | VisionPsy2-490M |
+| 속성 | VisionPsy2-850M | VisionPsy2-490M |
 | --- | --- | --- |
 | Developer / Lab | Tether AI Research* | Tether AI Research* |
 | Parameters | 총 ~850 Million | 총 ~490 Million (Depth + Width + Vocab Pruned) |
@@ -234,7 +236,7 @@ Table 2: flagship smartphone에서의 on-device mobile benchmark. VisionPsy2-490
 
 * Tether AI Research에 대한 references는 Tether Data, S.A. de C.V.를 가리킵니다.
 
-# Quickstart & Deployment Guide
+# 빠른 시작과 배포 가이드
 
 VisionPsy2-850M과 VisionPsy2-490M은 모두 표준 Hugging Face Transformers API에서 직접 작동합니다. `transformers`, vLLM, `llama.cpp` 또는 QVAC SDK를 사용하는 상세 inference script와 requirements는 [qvac-visionpsy2 Github repository](https://github.com/tether-ai-research/qvac-visionpsy2)를 참조하세요.
 
@@ -260,15 +262,15 @@ print(processor.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_token
 ```
 
 
-## Intended Use {#section-14}
+## 의도된 사용 {#section-14}
 
 VisionPsy2 model은 효율적인 edge vision-language system에 대한 연구 및 교육적 탐구를 위해 공개되었습니다. 연구자와 학생이 제한된 hardware budget에서 on-device multimodal task를 연구할 수 있도록 하는 것이 목적이며, local visual question answering, camera-based assistive perception, dense document 및 chart understanding, private edge robotics 등이 포함됩니다.
 
-## Limitations {#section-15}
+## 한계 {#section-15}
 
 · Safety-critical disclaimer: 인간의 검증 없이 자율적인 safety-critical medical diagnosis 또는 high-stakes legal automation에 사용하도록 설계되지 않았습니다.
 
-## Citation {#section-16}
+## 인용 {#section-16}
 
 ```
 @misc{visionpsy2_2026,
@@ -280,7 +282,7 @@ VisionPsy2 model은 효율적인 edge vision-language system에 대한 연구 �
 ```
 
 
-## References {#section-17}
+## 참고문헌 {#section-17}
 
 [1] Yadav, P., Tam, D., Choshen, L., Raffel, C., and Bansal, M. "TIES-Merging: Resolving Interference When Merging Models." Advances in Neural Information Processing Systems 36 (NeurIPS 2023), 2023. [https://arxiv.org/abs/2306.01708](https://arxiv.org/abs/2306.01708)
 
@@ -292,7 +294,7 @@ VisionPsy2 model은 효율적인 edge vision-language system에 대한 연구 �
 
 [5] Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., and Finn, C. "Direct Preference Optimization: Your Language Model Is Secretly a Reward Model." Advances in Neural Information Processing Systems 36 (NeurIPS 2023), 2023. [https://arxiv.org/abs/2305.18290](https://arxiv.org/abs/2305.18290)
 
-## Evaluation Footnotes {#section-18}
+## 평가 각주 {#section-18}
 
 - ¹ 모든 model은 동일한 harness, prompt 및 setting을 사용해 사내에서 non-thinking mode로 평가했습니다. In-class 비교에는 각 model family의 최신 release를 사용했습니다. overall average에서는 MME-Perception과 MME-Cognition에 각각 절반의 weight를 적용합니다.
 
