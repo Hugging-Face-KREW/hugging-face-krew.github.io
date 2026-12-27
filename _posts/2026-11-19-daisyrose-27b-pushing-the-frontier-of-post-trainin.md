@@ -14,6 +14,8 @@ source_published_at: "2026-11-18T19:54:56+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "RadixArk의 첫 모델 DaisyRose-27B는 Qwen3.8-27B를 Miles 강화 학습으로 사후 학습한 모델입니다. 엄선한 1,200개 작업으로 18일간 144 H200에서 학습해 Terminal-Bench 4.1 pass@1을 5.6%에서 12.0%로 높였습니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -87,13 +89,13 @@ print(response.choices[0].message.content)
 
 | 벤치마크 | Qwen3.8-27B | DaisyRose-27B |
 | --- | --- | --- |
-| Terminal Bench 4.1 | 5.6 | 12.0 |
-| Terminal Bench 2.1 | 73.0 | 75.5 |
-| DeepSWE v1.1 | 42.2 | 46.2 |
-| SWE Bench Pro v2 | 91.3 | 94.7 |
-| HLE (text-only) | 33.9 | 34.3 |
-| IFBench | 79.5 | 82.4 |
-| GPQA Diamond | 89.2 | 90.7 |
+| Terminal Bench 4.1 | 5.6 | **12.0** |
+| Terminal Bench 2.1 | 73.0 | **75.5** |
+| DeepSWE v1.1 | 42.2 | **46.2** |
+| SWE Bench Pro v2 | 91.3 | **94.7** |
+| HLE (text-only) | 33.9 | **34.3** |
+| IFBench | 79.5 | **82.4** |
+| GPQA Diamond | 89.2 | **90.7** |
 
 DaisyRose-27B는 위의 모든 벤치마크에서 기존 Qwen3.8-27B 모델보다 높은 점수를 기록합니다. 가장 큰 향상은 Terminal Bench 4.1에서 나타났으며, pass@1이 5.6%에서 12.0%로 상승했습니다.
 
