@@ -14,6 +14,8 @@ source_published_at: "2026-11-18T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "Transformers에 MoE 전문가 스트리밍 오프로딩을 구현해 32GB Mac에서 180B급 Qwen3.8-Flash-Next를 실행한 실험기입니다. 최종 디코드는 13.9 tok/s로 Strata(14.8 tok/s)의 약 6% 이내까지 따라갔습니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -48,7 +50,7 @@ Orthrus는 Windows 11에서 실행한다. 아이들이 늘 게임을 하기 때�
 
 ## Strata란 무엇인가? {#section-1}
 
-Strata는 Qwen 같은 MoE 모델을 위한 추론 엔진이다. 활성 상태인 전문가만 VRAM에 남고, 나머지는 RAM으로, 또는 디스크로 이동한다. 전문가는 MoE 모델 가중치의 90% 이상을 차지하므로, 이 모델처럼 180B인 모델도 훨씬 적은 메모리의 GPU에서 실행할 수 있다. 내 RTX 4090처럼 말이다!
+Strata는 Qwen 같은 MoE 모델을 위한 추론 엔진이다. 자주 쓰이는 전문가만 VRAM에 남고, 나머지는 RAM으로, 또는 디스크로 이동한다. 전문가는 MoE 모델 가중치의 90% 이상을 차지하므로, 이 모델처럼 180B인 모델도 훨씬 적은 메모리의 GPU에서 실행할 수 있다. 내 RTX 4090처럼 말이다!
 
 노트북에서도 작동한다. 정확히 그렇게 하는 [이 블로그 게시물](https://modelfit.io/blog/strata-qwen38-flash-next-mac/)을 우연히 발견했는데, 32 GB Mac M4에서 Qwen3.8-Flash-Next를 [llama.cpp](https://github.com/ggml-org/llama.cpp)보다 빠른 13.5 tok/s로 실행한다.
 
