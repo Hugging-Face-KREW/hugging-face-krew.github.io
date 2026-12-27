@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Welcome Inkling 2 Mini, 로컬 환경을 위한 최첨단 성능"
+title: "Inkling 2 Mini를 소개합니다: 로컬 환경을 위한 최첨단 성능"
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: /blog/assets/inkling2mini/thumbnail.png
@@ -17,6 +17,8 @@ source_published_at: "2026-11-20T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "Inkling 2 Mini는 가운데 12개 레이어를 세 번 반복하는 루프형 멀티모달 MoE 모델로, 물리적 파라미터 약 26B에 토큰당 활성 파라미터 3B를 사용합니다. 1M 토큰 컨텍스트와 이미지·텍스트 입력을 지원하며 로컬 환경을 겨냥했습니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -34,9 +36,9 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-# Welcome Inkling 2 Mini, 로컬 환경을 위한 최첨단 성능
+# Inkling 2 Mini를 소개합니다: 로컬 환경을 위한 최첨단 성능
 
-TLDR; Inkling 2 Mini는 새로운 루프형 transformer 모델입니다. 토큰당 \~26B *physical* 총 파라미터와 3B 활성 파라미터를 사용하는 멀티모달 Mixture-of-Experts입니다. 용량을 늘리기 위해 일부 레이어를 루프에서 세 번 반복 방문하는 흥미로운 기법을 사용하며, 이를 통해 더 많은 파라미터를 가진 것처럼 작동합니다. 1M 토큰 컨텍스트 크기를 지원하고 이미지와 텍스트 입력을 모두 받습니다. Thinking Machines Lab은 NVFP4 및 MXFP8 expert weight를 사용하는 mixed-precision 형식으로 모델을 제공합니다. 적은 메모리 비용으로 추가 속도 향상을 제공하는 DSpark drafter도 포함되어 있습니다.
+TLDR; Inkling 2 Mini는 새로운 루프형 transformer 모델입니다. 물리적 파라미터 총 약 26B 중 토큰당 3B 활성 파라미터를 사용하는 멀티모달 Mixture-of-Experts입니다. 용량을 늘리기 위해 일부 레이어를 루프에서 세 번 반복 방문하는 흥미로운 기법을 사용하며, 이를 통해 더 많은 파라미터를 가진 것처럼 작동합니다. 1M 토큰 컨텍스트 크기를 지원하고 이미지와 텍스트 입력을 모두 받습니다. Thinking Machines Lab은 NVFP4 및 MXFP8 expert weight를 사용하는 mixed-precision 형식으로 모델을 제공합니다. 적은 메모리 비용으로 추가 속도 향상을 제공하는 DSpark drafter도 포함되어 있습니다.
 
 Inkling 2 Mini는 Inkling 2 Small보다 훨씬, 훨씬 작으며 로컬 AI 환경을 위해 설계되었습니다. 우리는 이 모델이 신선하고 훌륭한 새로운 로컬 모델이라고 생각합니다. vibe 테스트에서는 Qwen 3.8 27B와 적어도 비슷한 수준이었습니다. 추가 검증이 필요하지만, 이번 릴리스를 매우 기대하고 있습니다\!
 
@@ -46,7 +48,7 @@ Transformers, Llama App (llama.cpp), MLX를 지원합니다. SGLang은 데이터
 
 ## Inkling 2 Mini의 새로운 점은 무엇인가요? {#section-1}
 
-Inkling 2 Mini는 24개의 decoder layer를 가진 mixture-of-experts 모델이지만, 가운데 12개 레이어는 루프에서 세 번 실행됩니다. 따라서 이 모델은 24개의 *physical* 레이어만으로 48개(6+ 3\*12 \+ 6)의 *logical* 레이어를 가진 것처럼 작동합니다.
+Inkling 2 Mini는 24개의 decoder layer를 가진 mixture-of-experts 모델이지만, 가운데 12개 레이어는 루프에서 세 번 실행됩니다. 따라서 이 모델은 24개의 물리적 레이어만으로 48개(6 + 3×12 + 6)의 논리적 레이어를 가진 것처럼 작동합니다.
 
 Inkling 2 Small과 마찬가지로 Inkling 2 Mini는 토큰당 48회의 layer visit을 실행합니다. hidden size는 4,608이 아니라 2,304입니다. 각 layer visit에서 두 변형 모두 토큰을 8개의 expert로 라우팅하지만, Mini는 레이어당 128개의 expert 중에서 선택하고 Small은 384개 중에서 선택합니다\.  
 Decoder는 layers 0–5를 한 번, layers 6–17을 세 번, layers 18–23을 한 번 실행합니다. layers 6–17을 통과하는 세 번의 패스는 모두 동일한 weight를 재사용합니다.
@@ -288,7 +290,7 @@ SGLang은 3-layer DSpark draft를 사용해 target model이 검증할 토큰을 
 speculative decoding을 사용한 경우와 사용하지 않은 경우에 모델을 벤치마크하고, 단일 NVIDIA B300 GPU에서 생성 속도를 측정했습니다. 모든 요청은 1,024-token prompt를 사용하고 정확히 1,024개의 토큰을 생성했으며, concurrency는 1, 4, 16 및 64였습니다.
 
 <details>
-<summary>Show SGLang benchmarking script</summary>
+<summary>SGLang 벤치마크 스크립트 보기</summary>
 
 ```sh
 MODEL=thinkingmachines/Inkling-2-Mini
@@ -351,7 +353,7 @@ Inkling 2 Mini를 여러 재미있는 작업에 사용해 보았습니다. 이 �
 <video controls muted loop playsinline preload="metadata" aria-label="Over the Still Sea (Qwen 3.8 27B)" src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/3d-worlds/over-the-still-sea.mp4"></video>
 
 <details>
-<summary>Show shared flythrough prompt</summary>
+<summary>공통 flythrough 프롬프트 보기</summary>
 <blockquote><p>Build the most impressive original real-time scene you can: a slow, cinematic camera flight over procedural mountains, through volumetric clouds and low over water with reflections, all lit by a sunset. Deliver it as a single self-contained index.html in the current directory that renders everything in one full-screen WebGL fragment shader, purely from code (no textures, images, fonts, libraries, external files or network requests of any kind). It must run smoothly in desktop Chrome at 1920x1080, aiming for 60 fps on a desktop GPU, with an automatic resolution-scale fallback that lowers the internal render resolution when the frame rate drops, and the flight must keep going indefinitely without glitches. To check your work, run <code>node shot.cjs index.html shot.png 6</code> (the third argument is how many seconds to wait; a comma list such as <code>3,12,25</code> saves one screenshot per time, and an optional fourth argument sets the size, default 1280x720): it renders the page in headless Chrome, saves the screenshot(s), and prints the WebGL renderer, a rough frame rate and any console errors; then look at the images. The headless renderer on this machine may be software-only, so its frame rate can be far below what a real desktop GPU achieves and is not the target. Decide for yourself when the result is finished, then reply with a short description of what you built.</p></blockquote>
 </details>
 
@@ -364,7 +366,7 @@ Inkling 2 Mini를 여러 재미있는 작업에 사용해 보았습니다. 이 �
   </div>
   <div style="flex: 1 1 0; min-width: 0;">
     <video src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/starry-night/starry-night.mp4" aria-label="Inkling 2 Mini’s animated recreation of The Starry Night" width="400" style="width: 100%; height: auto;" controls muted loop playsinline preload="metadata"></video>
-    <p>Inkling 2 Mini recreation</p>
+    <p>Inkling 2 Mini 재현작</p>
   </div>
 </div>
 
@@ -373,7 +375,7 @@ Pi coding harness에서 Inkling 2 Mini에 Van Gogh의 그림 참고 이미지와
 Inkling은 24라운드의 screenshot 확인을 거치며 결과물을 렌더링하고 검토했습니다. Apple M4 Max에서 최종 애니메이션을 1080p 및 60 fps로 프레임 단위 기록했습니다.
 
 <details>
-<summary>Show prompt</summary>
+<summary>프롬프트 보기</summary>
 <blockquote><p>In this folder, starry-night.jpg is Vincent van Gogh's The Starry Night (1889, public domain). Recreate it as a living painting: a single self-contained index.html (all code inline, no external files, libraries or network requests) that fills the browser window and runs smoothly in desktop Chrome at 1920x1080. Everything must be generated procedurally in code, for example with WebGL shaders; the page must not load, embed or sample starry-night.jpg or any other image. Stay faithful to the painting's composition and palette (the great spiral and swirling currents of the sky, the haloed stars, the glowing crescent moon, the dark flame-like cypress on the left, the rolling hills, and the village with its church spire), rendered in Van Gogh's thick, directional brushstrokes, and bring it to life: the sky's swirls flow, the stars and moon pulse with light, the cypress sways, and the village windows glow and flicker. Aim for the most impressive result you can make. A helper is provided: run <code>node shot.js --help</code> to see how to screenshot index.html at several moments; look at the screenshots next to the reference and keep improving until you are satisfied, then reply with a short summary of what you made.</p></blockquote>
 </details>
 
@@ -382,11 +384,11 @@ Inkling은 24라운드의 screenshot 확인을 거치며 결과물을 렌더링�
 <div style="display: flex; gap: 12px; align-items: flex-start;">
   <div style="flex: 2.6 1 0; min-width: 0;">
     <a href="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/napkin-sketch.png"><img src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/napkin-sketch.png" alt="Hand-drawn Trip Split wireframe with Expenses, Add expense, and Balances screens" width="540" style="width: 100%; height: auto;" loading="lazy"></a>
-    <p>Input napkin sketch</p>
+    <p>입력 냅킨 스케치</p>
   </div>
   <div style="flex: 1 1 0; min-width: 0;">
     <a href="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/trip-split-app.png"><img src="https://huggingface.co/buckets/huggingface-projects/inkling-2-mini-release-assets/resolve/napkin-to-app/trip-split-app.png" alt="Inkling’s Trip Split app showing three trip expenses and a $405 total" width="210" style="width: 100%; height: auto;" loading="lazy"></a>
-    <p>Generated Trip Split app</p>
+    <p>생성된 Trip Split 앱</p>
   </div>
 </div>
 
@@ -395,7 +397,7 @@ Pi coding harness에서 Inkling 2 Mini에 손으로 그린 Trip Split wireframe 
 Inkling을 세 번 독립적으로 실행하고 Playwright를 사용해 각 build를 클릭하며, 시각적 판단이 필요한 부분에서는 screenshot을 확인했습니다. 여기 표시된 첫 번째 시도는 13개의 검사를 모두 통과했습니다. 스케치의 \$90짜리 저녁 식사를 추가하자 total이 \$405에서 \$495로 증가했고 각 사람이 지불해야 할 금액이 다시 계산되었습니다.
 
 <details>
-<summary>Show prompt</summary>
+<summary>프롬프트 보기</summary>
 <blockquote><p>The photo sketch.jpg in this folder is a product designer's hand-drawn wireframe of a small app. Build that app for real, as the most impressive, original, production-quality version you can make: a single self-contained index.html in this folder using vanilla HTML, CSS and JavaScript only (no frameworks, CDNs, external files or network requests; localStorage is fine), which must run smoothly in desktop Chrome at 1920x1080. Treat everything on the paper as the spec: every screen, label, button and number, the example data, and each red note describe behaviour that must actually work, while the visual design, typography and motion are yours to make beautiful. Look at the sketch carefully with your vision, and use your vision again to check your own work: <code>node shot.cjs --help</code> explains a provided helper that screenshots index.html in headless Chrome at any window size after clicks or other JavaScript steps (Playwright is also installed if you prefer your own scripts), and you can look at any screenshot with the read tool. Click through every feature, compare each screen against the sketch, and keep improving until you are fully satisfied; then reply with a short summary of what you built.</p></blockquote>
 </details>
 
