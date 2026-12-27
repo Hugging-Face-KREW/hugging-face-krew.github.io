@@ -16,6 +16,8 @@ source_published_at: "2026-11-27T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "Trainium3 머신 절반으로 LTX-2.5 동영상·사운드 클립을 22~23초에 생성하기까지의 병렬화와 호스트 최적화를 정리합니다."
 ---
 
 * TOC
@@ -51,7 +53,7 @@ AWS와의 파트너십 덕분에 한 달 동안 Trainium3 머신([trn3.48xlarge]
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/seal.mp4"
   ></video>
   <figcaption style="text-align: center;">
-    <em>A seal dreams of warm sand. Generated entirely on Trainium3.</em>
+    <em>물개가 따뜻한 모래를 꿈꿉니다. 전부 Trainium3에서 생성했습니다.</em>
   </figcaption>
 </figure>
 
@@ -91,7 +93,7 @@ CUDA와 비교할 만한 실제 수치는 찾지 못했습니다. 유일한 수�
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/shot-chain-diagram.svg" alt="Diagram of the seal film's four shots: dream stands alone, nap ends on the first 9 frames of iceberg, and shake starts from the last 25 frames of iceberg." width="90%">
-  <figcaption>The seal film's shot chain. <code>iceberg</code>, the payoff, is made first; <code>nap</code> ends on its first 9 frames and <code>shake</code> starts from its last 25, so the seal, the floe and the iceberg stay the same.</figcaption>
+  <figcaption>물개 영화의 쇼트 연결. 페이오프인 <code>iceberg</code>를 먼저 만들고, <code>nap</code>은 그 첫 9개 프레임에서 끝나며 <code>shake</code>는 마지막 25개 프레임에서 시작하므로 물개와 빙원, 빙산이 같은 모습으로 유지됩니다.</figcaption>
 </figure>
 
 diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5-Diffusers)의 모델을 공유합니다. `LTX2Pipeline`는 프롬프트만으로 쇼트를 만들고, `LTX2ConditionPipeline`는 다른 쇼트의 프레임에서 시작하거나 끝나는 쇼트를 만듭니다. 이 두 파이프라인은 모델 카드에 설명된 2단계 증류 레시피를 따릅니다. 먼저 8단계를 수행하고, 세 번째 파이프라인인 `LTX2LatentUpsamplePipeline`가 최종 3단계를 수행하기 전에 latent를 ×2로 업스케일합니다.
@@ -108,7 +110,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/fox.mp4"
   ></video>
   <figcaption style="text-align: center;">
-    <em>The fox film: a walk in the snow, made "straight ahead": each shot continues the one before.</em>
+    <em>여우 영화: 눈 속 산책. 스트레이트 어헤드 방식으로 만들어 각 쇼트가 앞 쇼트를 이어 갑니다.</em>
   </figcaption>
 </figure>
 
@@ -122,7 +124,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/goat.mp4"
   ></video>
   <figcaption style="text-align: center;">
-    <em>The goat film: two trimmed shots, and a caption drawn over the payoff.</em>
+    <em>염소 영화: 잘라 낸 두 쇼트와 페이오프 위에 표시한 캡션.</em>
   </figcaption>
 </figure>
 
@@ -141,7 +143,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/parallelism-layout.svg" alt="Layout of the 32 NeuronCores that make one clip: the clip split in 8 stretches of time, one per chip (sequence parallelism); each core also keeps one band of every layer's weight table (tensor parallelism). Each core holds a quarter of the weights and an eighth of the tokens." width="90%">
-  <figcaption>TP-4 × SP-8: 32 cores on one clip. The weights split 4 ways, one band of every layer per core; the video tokens split 8 ways, one stretch of the clip per chip.</figcaption>
+  <figcaption>TP-4 × SP-8: 클립 하나에 코어 32개. 가중치는 4방향으로 나뉘어 코어마다 각 레이어의 한 구간을 맡고, 비디오 토큰은 8방향으로 나뉘어 칩마다 클립의 한 구간을 맡습니다.</figcaption>
 </figure>
 
 아래 수정 사항의 대부분은 디바이스에서 이루어졌고, 대부분의 노력도 그쪽에 들어갔습니다. 엔드투엔드 기준으로 가장 크게 시간을 줄인 부분은 호스트였습니다. 낭비가 발생한 곳이 분명히 호스트였기 때문에, 가장 쉽게 개선할 수 있는 부분이기도 했습니다.
@@ -171,7 +173,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
 
 세 가지 문제는 끝내 설명하지 못했습니다. transformer를 하나의 그래프로 컴파일하면 특정 크기에서 NaN을 반환했고, 새 프로세스에서 첫 번째 키프레임 종료 쇼트가 느렸으며(모든 그래프가 캐시에 있어도 마찬가지였습니다), latent upsampler는 transformer 옆에서 로드되지 않아 CPU에 남아 있습니다.
 
-이 문제 중 일부는 upstream에서 수정되고 있습니다. [diffusers#15420](https://github.com/huggingface/diffusers/pull/15420)(open)은 LTX-2 파이프라인을 수정하며, 이를 통해 위의 두 번째 해결 방법은 필요 없어집니다. [diffusers#14725](https://github.com/huggingface/diffusers/pull/14725)(still open)은 텐서 병렬 처리와 컨텍스트 병렬 처리를 하나의 `ParallelConfig`로 통합하며, LTX-2.5를 위한 `_tp_plan`도 계획되어 있습니다.
+이 문제 중 일부는 upstream에서 수정되고 있습니다. [diffusers#15420](https://github.com/huggingface/diffusers/pull/15420)(열려 있음)은 LTX-2 파이프라인을 수정하며, 이를 통해 위의 두 번째 해결 방법은 필요 없어집니다. [diffusers#14725](https://github.com/huggingface/diffusers/pull/14725)(아직 열려 있음)은 텐서 병렬 처리와 컨텍스트 병렬 처리를 하나의 `ParallelConfig`로 통합하며, LTX-2.5를 위한 `_tp_plan`도 계획되어 있습니다.
 
 ## 배운 점 {#section-4}
 
@@ -211,7 +213,7 @@ LTX는 LTX-2.5를 월드 모델이라고 부르며, 로보틱스를 새로운 �
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/robotics/gr1-orange/happened-side-by-side.mp4"
   ></video>
   <figcaption style="text-align: center;">
-    <em>Real footage from the head camera of a GR1-T2 humanoid, next to the continuation LTX-2.5 invented from its first second.</em>
+    <em>GR1-T2 휴머노이드 헤드 카메라의 실제 영상과, 첫 1초에서 LTX-2.5가 만들어 낸 이어지는 장면.</em>
   </figcaption>
 </figure>
 
@@ -227,7 +229,7 @@ LTX는 LTX-2.5를 월드 모델이라고 부르며, 로보틱스를 새로운 �
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/robotics/gr1-orange/human-side-by-side.mp4"
   ></video>
   <figcaption style="text-align: center;">
-    <em>The real clip, then five generated takes of a person helping the robot carry the orange.</em>
+    <em>실제 클립에 이어, 사람이 로봇의 오렌지 운반을 돕는 생성 테이크 다섯 개.</em>
   </figcaption>
 </figure>
 
