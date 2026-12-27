@@ -14,6 +14,8 @@ source_published_at: "2026-12-01T15:50:26+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "모델을 바꾸지 않고 CUGA 하니스 구성 세 가지를 개선해 VAKRA 멀티홉 성공률을 19%에서 52.8%로 높인 사례를 소개합니다."
 ---
 
 * TOC
@@ -49,13 +51,13 @@ VAKRA는 엔터프라이즈 에이전트를 네 가지 capability로 평가합�
 
 ## VAKRA가 알려준 것 {#section-3}
 
-서로 거의 똑같아 보이는 수백 개의 도구 중에서 모델이 선택하도록 할 수는 없습니다. VAKRA는 에이전트에 대규모 API 카탈로그를 제공하며, 그중 상당수는 이름과 스키마가 비슷합니다. 이들을 모두 프롬프트에 넣으면 모델은 잘못된 도구를 선택하거나 인자를 지어냅니다. 모델이 카탈로그를 보기 전에 도구 선택을 별도의 단계로 수행해야 합니다.
+**서로 거의 똑같아 보이는 수백 개의 도구 중에서 모델이 선택하도록 할 수는 없습니다.** VAKRA는 에이전트에 대규모 API 카탈로그를 제공하며, 그중 상당수는 이름과 스키마가 비슷합니다. 이들을 모두 프롬프트에 넣으면 모델은 잘못된 도구를 선택하거나 인자를 지어냅니다. 모델이 카탈로그를 보기 전에 도구 선택을 별도의 단계로 수행해야 합니다.
 
-코드 우선 실행은 결과를 하나라도 보기 전에 전체 도구 호출 체인을 확정합니다. 기본적으로 CUGA는 여러 도구를 순서대로 호출하는 짧은 Python 스크립트를 작성합니다. 단계가 서로 독립적일 때는 잘 작동합니다. 멀티홉 작업에서는 각 단계가 이전 단계의 출력을 필요로 하므로, 모델이 미리 작성한 스크립트는 잘못된 값을 사용하는 경우가 많습니다. 이러한 작업에서는 다음 단계를 수행하기 전에 에이전트가 각 결과를 확인해야 합니다.
+**코드 우선 실행은 결과를 하나라도 보기 전에 전체 도구 호출 체인을 확정합니다.** 기본적으로 CUGA는 여러 도구를 순서대로 호출하는 짧은 Python 스크립트를 작성합니다. 단계가 서로 독립적일 때는 잘 작동합니다. 멀티홉 작업에서는 각 단계가 이전 단계의 출력을 필요로 하므로, 모델이 미리 작성한 스크립트는 잘못된 값을 사용하는 경우가 많습니다. 이러한 작업에서는 다음 단계를 수행하기 전에 에이전트가 각 결과를 확인해야 합니다.
 
 다음은 VAKRA 학습 세트의 실제 작업입니다. "Harvard University가 위치한 국가에서 2016년 여성 대학생의 비율은 얼마인가?" 이 작업에는 두 개의 순차적인 도구가 필요합니다. 하나는 대학의 국가를 식별하고, 다른 하나는 해당 국가와 연도의 비율을 조회합니다. 코드 우선 모드에서 CUGA는 중간 결과를 확인하지 않고 두 도구를 모두 호출했습니다. 첫 번째 도구는 `{"country_name": "United States of America"}`를 반환했지만, CUGA는 국가 이름을 추출하는 대신 전체 레코드를 두 번째 도구에 전달했습니다. 조회가 실패했습니다.
 
-답변은 모델이 실제로 본 데이터에서 나와야 합니다. 일부 실행에서는 올바른 데이터를 찾고도 잘못된 형식으로 답하거나, 데이터가 뒷받침하지 않는 답변을 제공했습니다. 실행 도중 실패하면 에이전트가 채점 가능한 답변을 전혀 반환하지 않는 경우도 있었습니다.
+**답변은 모델이 실제로 본 데이터에서 나와야 합니다.** 일부 실행에서는 올바른 데이터를 찾고도 잘못된 형식으로 답하거나, 데이터가 뒷받침하지 않는 답변을 제공했습니다. 실행 도중 실패하면 에이전트가 채점 가능한 답변을 전혀 반환하지 않는 경우도 있었습니다.
 
 ## 세 가지 새로운 구성 지점 {#section-4}
 
@@ -115,7 +117,7 @@ Capability 4는 실제 엔터프라이즈 업무에 가장 가깝습니다. 여�
 
 * capability 1과 4의 첫 번째 실행 점수는 추정치입니다.
 
-LangGraph ReAct reference agent와 비교했을 때 가장 큰 향상은 멀티홉 작업(+24.9 percentage points)에서 나타났고, 그다음은 Tool Selection(+17.5 points)과 정책을 적용한 멀티홉 작업(+14.7 points)이었습니다. BI APIs의 향상 폭은 가장 작았습니다(+5.3 points).
+LangGraph ReAct reference agent와 비교했을 때 가장 큰 향상은 멀티홉 작업(+24.9퍼센트포인트)에서 나타났고, 그다음은 Tool Selection(+17.5포인트)과 정책을 적용한 멀티홉 작업(+14.7포인트)이었습니다. BI API의 향상 폭은 가장 작았습니다(+5.3포인트).
 
 [![vakra-results](https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png)](https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png)
 
@@ -147,11 +149,11 @@ CUGA의 핵심에는 VAKRA에 특화된 코드가 없습니다. 모든 작업은
 
 ### CUGA 관련
 
-- [CUGA 소개: 엔터프라이즈에 바로 사용할 수 있는 구성 가능한 generalist agent(IBM Research blog)](https://research.ibm.com/blog/cuga-agent-framework)
+- [CUGA 소개: 엔터프라이즈에 바로 사용할 수 있는 구성 가능한 범용 에이전트(IBM Research 블로그)](https://research.ibm.com/blog/cuga-agent-framework)
 
 - [Hugging Face의 CUGA: 구성 가능한 AI 에이전트의 대중화](https://huggingface.co/blog/ibm-research/cuga-on-hugging-face): 데모 Space와 함께 Hugging Face에 공개된 CUGA
 
-- [CUGA를 사용해 실제 agentic 앱 구축하기: 경량 하니스에서 작동하는 24개의 예제](https://huggingface.co/blog/ibm-research/cuga-apps)
+- [CUGA를 사용해 실제 에이전트 앱 구축하기: 경량 하니스에서 작동하는 24개의 예제](https://huggingface.co/blog/ibm-research/cuga-apps)
 
 - [동일한 모델, 다른 하니스: CUGA, Hermes, Deep Agents — 언제 CUGA를 선택해야 할까?](https://huggingface.co/blog/ibm-research/cuga-harness): 하나의 오픈 웨이트 모델을 사용해 AppWorld에서 동일한 하니스 문제를 살펴봅니다.
 
@@ -159,11 +161,11 @@ CUGA의 핵심에는 VAKRA에 특화된 코드가 없습니다. 모든 작업은
 
 ### VAKRA 관련
 
-- [VAKRA 소개(IBM announcement)](https://www.ibm.com/new/announcements/introducing-vakra-benchmark)
+- [VAKRA 소개(IBM 발표)](https://www.ibm.com/new/announcements/introducing-vakra-benchmark)
 
 - [VAKRA 내부 살펴보기: 에이전트의 추론, 도구 사용, 실패 모드](https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis): VAKRA 팀의 오류 분석으로, 여기서 설명한 실패 사례를 보완하는 유용한 자료입니다.
 
-- VAKRA에서 다른 에이전트를 실행한다면 결과를 보고 싶습니다. [SemEval 2027에서 VAKRA shared task 등록하기](https://sites.google.com/view/vakrasemeval2027)
+- VAKRA에서 다른 에이전트를 실행한다면 결과를 보고 싶습니다. [SemEval 2027에서 VAKRA 공유 태스크 등록하기](https://sites.google.com/view/vakrasemeval2027)
 
 ## 감사의 말 {#section-10}
 
