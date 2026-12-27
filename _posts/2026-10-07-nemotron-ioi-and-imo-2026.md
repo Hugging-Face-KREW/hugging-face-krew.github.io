@@ -1,6 +1,6 @@
 ---
 layout: post
-title: '하나의 모델 패밀리, 두 개의 금메달급 결과: IOI와 IMO를 위한 Nemotron 미세 조정'
+title: '하나의 모델 패밀리, 두 개의 금메달급 결과: IOI와 IMO를 위한 Nemotron 미세 조정(fine-tuning)'
 author: dailybot
 categories:
 - Translation
@@ -16,8 +16,8 @@ source_published_at: '2026-10-07T12:45:31+00:00'
 locale: ko
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [One Model Family, Two
-  Gold-Level Results: Fine-Tuning Nemotron for IOI and IMO](https://huggingface.'
+description: 'Nemotron 파운데이션 모델을 SFT·RL·추론 루프로 전문화해 IOI 2026(535.4/600점)과 IMO 2026(30/42점)에서 금메달 수준을 달성한 과정을 소개합니다. 체크포인트·데이터셋·Nemotron-IMO-Bench·재현 가이드를 Hugging Face에서 공개합니다.'
+deduplicate_title: true
 ---
 * TOC
 {:toc}
@@ -45,7 +45,7 @@ Review instructions:
 | 대회 | Nemotron 전문화 | 결과 |
 | --- | --- | --- |
 | IOI 2026 | SFT와 GenCorrect를 적용한 Nemotron-3-Ultra-CC | 535.4/600점으로, 361.12의 금메달 기준과 인간 최고 점수인 498.27을 상회 |
-| IMO 2026 | 생성-검증-개선 시스템에 사용된 Nemotron 3 Ultra 일반, SFT 및 RL 체크포인트 | 30/42점으로, 공식 금메달 기준인 29점을 상회 |
+| IMO 2026 | 생성-검증-개선 시스템에 사용된 Nemotron 3 Ultra 일반, SFT 및 RL 체크포인트(checkpoint) | 30/42점으로, 공식 금메달 기준인 29점을 상회 |
 
 IOI 결과는 인간 참가자와 동일한 시간, 인터넷 액세스 및 제출 제약 아래에서 실제 대회 방식으로 사전에 수행한 결과입니다. 이는 비공식 비감독 벤치마크였으며 공식 IOI 순위에는 포함되지 않았습니다. IMO 시스템이 제출한 증명은 공식 IMO 채점관이 채점했습니다.
 
@@ -73,7 +73,7 @@ IOI 2025에서의 진행 과정은 전문화의 가치를 명확하게 보여줍
 
 [![주요 능력 발전 진행도 차트](https://cdn-uploads.huggingface.co/production/uploads/67b8b0096c3182e96bf6cea1/GptKxXbYlSsm2ksIJqZzE.png)](https://cdn-uploads.huggingface.co/production/uploads/67b8b0096c3182e96bf6cea1/GptKxXbYlSsm2ksIJqZzE.png)
 
-이 실험은 또한 모든 규모에서 적응 방식이 동일할 필요는 없다는 점을 보여주었습니다. Nano에서는 SFT가 대부분의 성능 향상을 이끌었고, RL은 더 작지만 일관된 추가 향상을 가져왔습니다. 더 강력한 Ultra 모델에서는 한 번의 SFT epoch만으로도 IOI, ICPC, LiveCodeBench Pro 전반에서 완전한 사후 학습을 거친 Nano 모델을 능가하기에 충분했습니다. 이 결과를 바탕으로 IOI 2026에 사용된 대회 특화 Ultra-CC 시스템을 구성했으며, 이 시스템은 600점 만점에 535.4점을 기록했습니다.
+이 실험은 또한 모든 규모에서 적응 방식이 동일할 필요는 없다는 점을 보여주었습니다. Nano에서는 SFT가 대부분의 성능 향상을 이끌었고, RL은 더 작지만 일관된 추가 향상을 가져왔습니다. 더 강력한 Ultra 모델에서는 한 번의 SFT 에포크(epoch)만으로도 IOI, ICPC, LiveCodeBench Pro 전반에서 완전한 사후 학습을 거친 Nano 모델을 능가하기에 충분했습니다. 이 결과를 바탕으로 IOI 2026에 사용된 대회 특화 Ultra-CC 시스템을 구성했으며, 이 시스템은 600점 만점에 535.4점을 기록했습니다.
 
 ## Nemotron에게 증명하고, 검증하고, 수정하는 방법 가르치기 {#section-3}
 
