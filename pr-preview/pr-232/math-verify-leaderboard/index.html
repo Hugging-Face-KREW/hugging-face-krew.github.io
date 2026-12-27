@@ -23,8 +23,6 @@
     />
     <link rel="icon" href="/pr-preview/pr-232/assets/images/favicon.ico" />
 
-    <title>Math-Verify로 Open LLM 리더보드 바로잡기 | Hugging Face KREW</title>
-
     <!-- Begin Jekyll SEO tag v2.9.1 -->
 <title>Math-Verify로 Open LLM 리더보드 바로잡기 | Hugging Face KREW</title>
 <meta name="generator" content="Jekyll v4.4.1" />
@@ -33,16 +31,18 @@
 <meta property="og:locale" content="en_us" />
 <meta name="description" content="이 글은 Hugging Face 블로그의 Fixing Open LLM Leaderboard with Math-Verify를 한국어로 번역한 글입니다." />
 <meta name="twitter:description" property="og:description" content="이 글은 Hugging Face 블로그의 Fixing Open LLM Leaderboard with Math-Verify를 한국어로 번역한 글입니다." />
+<link rel="canonical" href="https://huggingface-krew.co/pr-preview/pr-232/math-verify-leaderboard/" />
+<meta property="og:url" content="https://huggingface-krew.co/pr-preview/pr-232/math-verify-leaderboard/" />
 <meta property="og:site_name" content="Hugging Face KREW" />
-<meta property="og:image" content="/pr-preview/pr-232/math-verify-leaderboard/assets/images/blog/posts/2025-12-01-math-verify-leaderboard/thumbnail.png" />
+<meta property="og:image" content="https://huggingface-krew.co/pr-preview/pr-232/math-verify-leaderboard/assets/images/blog/posts/2025-12-01-math-verify-leaderboard/thumbnail.png" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2025-12-01T00:00:00+09:00" />
 <meta property="article:modified_time" content="2025-12-01T00:00:00+09:00" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="/pr-preview/pr-232/math-verify-leaderboard/assets/images/blog/posts/2025-12-01-math-verify-leaderboard/thumbnail.png" />
+<meta name="twitter:image" content="https://huggingface-krew.co/pr-preview/pr-232/math-verify-leaderboard/assets/images/blog/posts/2025-12-01-math-verify-leaderboard/thumbnail.png" />
 <meta name="twitter:title" content="Math-Verify로 Open LLM 리더보드 바로잡기" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jimin"},"dateModified":"2025-12-01T00:00:00+09:00","datePublished":"2025-12-01T00:00:00+09:00","description":"이 글은 Hugging Face 블로그의 Fixing Open LLM Leaderboard with Math-Verify를 한국어로 번역한 글입니다.","headline":"Math-Verify로 Open LLM 리더보드 바로잡기","image":"/pr-preview/pr-232/math-verify-leaderboard/assets/images/blog/posts/2025-12-01-math-verify-leaderboard/thumbnail.png","mainEntityOfPage":{"@type":"WebPage","@id":"/pr-preview/pr-232/math-verify-leaderboard/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/pr-preview/pr-232/assets/images/hfkr_logo.png"},"name":"Jimin"},"url":"/pr-preview/pr-232/math-verify-leaderboard/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jimin"},"dateModified":"2025-12-01T00:00:00+09:00","datePublished":"2025-12-01T00:00:00+09:00","description":"이 글은 Hugging Face 블로그의 Fixing Open LLM Leaderboard with Math-Verify를 한국어로 번역한 글입니다.","headline":"Math-Verify로 Open LLM 리더보드 바로잡기","image":"https://huggingface-krew.co/pr-preview/pr-232/math-verify-leaderboard/assets/images/blog/posts/2025-12-01-math-verify-leaderboard/thumbnail.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-232/math-verify-leaderboard/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-232/assets/images/hfkr_logo.png"},"name":"Jimin"},"url":"https://huggingface-krew.co/pr-preview/pr-232/math-verify-leaderboard/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -209,7 +209,7 @@
                 <!-- End Categories -->
                 
                 <!-- Post Title -->
-				<h1 class="posttitle">Math-Verify로 Open LLM 리더보드 바로잡기</h1>
+				<h1 class="posttitle" id="math-verify로-open-llm-리더보드-바로잡기">Math-Verify로 Open LLM 리더보드 바로잡기</h1>
                 
 			</div>
 
@@ -237,7 +237,7 @@
 
 <hr />
 
-<h1 id="math-verify로-open-llm-리더보드-바로잡기">Math-Verify로 Open LLM 리더보드 바로잡기</h1>
+
 
 <p>3주 전, 우리는 LLM이 수학 문제를 제대로 풀었는지 정확하게 평가하는 일이 얼마나 어려운지를 보여주었고, 이를 해결할 더 나은 방법으로 <a href="https://github.com/huggingface/Math-Verify">Math-Verify</a>를 소개했습니다 (자세한 내용은 <a href="https://x.com/HKydlicek/status/1881734376696041659">공지</a>에서 확인할 수 있어요)!</p>
 
