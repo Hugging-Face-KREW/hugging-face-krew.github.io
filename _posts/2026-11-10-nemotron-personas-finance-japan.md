@@ -13,6 +13,8 @@ source_published_date: "2026-11-09"
 source_published_at: "2026-11-09T15:05:57+00:00"
 locale: "ko"
 translation_status: "draft"
+description: "일본 공식 통계와 가계 금융 데이터를 반영한 900만 개 합성 페르소나 데이터셋 Nemotron-Personas-Finance-Japan의 구성과 활용법을 소개합니다."
+deduplicate_title: true
 translator: "openai"
 ---
 
@@ -49,7 +51,7 @@ Review instructions:
 
 [![image2](https://cdn-uploads.huggingface.co/production/uploads/604ad59e2fad27aca4515dab/qEMManizZ8vV73X4Ynh1P.png)](https://cdn-uploads.huggingface.co/production/uploads/604ad59e2fad27aca4515dab/qEMManizZ8vV73X4Ynh1P.png)
 
-- 총 900만 개 페르소나(페르소나당 100만 건의 레코드 x 9개), 자연스러운 일본어로 작성
+- 총 900만 개 페르소나(레코드 100만 건 × 레코드당 페르소나 9개), 자연스러운 일본어로 작성
 
 - 레코드당 50개 필드: 페르소나 필드 9개, 페르소나 속성 11개, 공식 인구 통계 및 노동 통계를 기반으로 한 맥락 필드 30개
 
