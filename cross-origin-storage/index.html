@@ -379,14 +379,14 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
 <span class="p">};</span>
 
 <span class="k">try</span> <span class="p">{</span>
-  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">requestFileHandle</span><span class="p">(</span><span class="nx">hash</span><span class="p">);</span>
+  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">getFileHandle</span><span class="p">(</span><span class="nx">hash</span><span class="p">);</span>
   <span class="c1">// Cache hit! Get the file as a Blob and use it directly.</span>
   <span class="kd">const</span> <span class="nx">fileBlob</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">handle</span><span class="p">.</span><span class="nf">getFile</span><span class="p">();</span>
 <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span>
   <span class="c1">// Cache miss. Download from network, then store for next time.</span>
   <span class="kd">const</span> <span class="nx">fileBlob</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span><span class="dl">'</span><span class="s1">https://cdn.jsdelivr.net/.../ort-wasm-simd-threaded.asyncify.wasm</span><span class="dl">'</span><span class="p">)</span>
     <span class="p">.</span><span class="nf">then</span><span class="p">(</span><span class="nx">r</span> <span class="o">=&gt;</span> <span class="nx">r</span><span class="p">.</span><span class="nf">blob</span><span class="p">());</span>
-  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">requestFileHandle</span><span class="p">(</span>
+  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">getFileHandle</span><span class="p">(</span>
     <span class="nx">hash</span><span class="p">,</span>
     <span class="p">{</span> <span class="na">create</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span> <span class="na">origins</span><span class="p">:</span> <span class="dl">'</span><span class="s1">*</span><span class="dl">'</span> <span class="p">},</span>
   <span class="p">);</span>
@@ -410,7 +410,7 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
   <li><code class="language-plaintext highlighter-rouge">origins</code>를 완전히 생략하면 파일은 오직 <strong><a href="https://web.dev/articles/same-site-same-origin#same-site-cross-site">same-site</a> 오리진</strong>에서만 사용할 수 있습니다. 이는 조직의 모든 하위 도메인 간에 공유되는 리소스에 대한 합리적인 기본값이지만, 조직 경계를 넘지 않도록 의도된 경우가 많습니다.</li>
 </ul>
 
-<p>하나 중요한 규칙: 가시성은 상향은 가능하지만 하향은 불가능합니다. 파일이 이미 전역적으로 공유 가능하면, 나중에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장하려는 시도는 묵시적으로 무시됩니다. 이는 악의적인 행위자가 공개 리소스를 재저장하고 가용성을 축소하는 것을 방지합니다. 반대로도 가능합니다: 처음에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장된 파일은 나중에 더 관대하게 설정될 수 있습니다. 어떤 사이트든, 원래 저장자뿐 아니라, 같은 해시(<code class="language-plaintext highlighter-rouge">requestFileHandle()</code>)에 대해 같은 해시를 가진 리소스에 대해 더 넓은 <code class="language-plaintext highlighter-rouge">origins</code> 값을 갖고 호출할 수 있으며, 브라우저가 해시가 일치하는지 확인하면 그 리소스는 그 시점부터 더 넓은 대중에게 제공됩니다. 업그레이드가 이루어져도 반환된 핸들을 통해 전체 파일을 여전히 써야 한다는 점에 주의하십시오. 이 요건은 COS에 특정 파일이 이미 저장되어 있는지 여부를 악용하려는 사이드 채널을 방지하기 위해 존재합니다.</p>
+<p>하나 중요한 규칙: 가시성은 상향은 가능하지만 하향은 불가능합니다. 파일이 이미 전역적으로 공유 가능하면, 나중에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장하려는 시도는 묵시적으로 무시됩니다. 이는 악의적인 행위자가 공개 리소스를 재저장하고 가용성을 축소하는 것을 방지합니다. 반대로도 가능합니다: 처음에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장된 파일은 나중에 더 관대하게 설정될 수 있습니다. 어떤 사이트든, 원래 저장자뿐 아니라, 같은 해시(<code class="language-plaintext highlighter-rouge">getFileHandle()</code>)에 대해 같은 해시를 가진 리소스에 대해 더 넓은 <code class="language-plaintext highlighter-rouge">origins</code> 값을 갖고 호출할 수 있으며, 브라우저가 해시가 일치하는지 확인하면 그 리소스는 그 시점부터 더 넓은 대중에게 제공됩니다. 업그레이드가 이루어져도 반환된 핸들을 통해 전체 파일을 여전히 써야 한다는 점에 주의하십시오. 이 요건은 COS에 특정 파일이 이미 저장되어 있는지 여부를 악용하려는 사이드 채널을 방지하기 위해 존재합니다.</p>
 
 <h3 id="integrity-by-design">Integrity by design</h3>
 
