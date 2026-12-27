@@ -14,6 +14,8 @@ source_published_at: "2026-12-21T17:08:49+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "Isaac Sim에서 Microduck의 네이티브 API로 로봇 애플리케이션을 빌드하고 테스트하는 방법을 소개합니다. Jetson Orin Nano에서 Cosmos와 Nemotron 3.5 Bolt를 사용하는 Hermes 에이전트로 장면 이해와 내비게이션을 실제 로봇과 같은 인터페이스로 제어합니다."
+deduplicate_title: true
 ---
 
 * TOC
