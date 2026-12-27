@@ -14,10 +14,10 @@ source_url: https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-rob
 source_published_date: '2026-12-04'
 source_published_at: '2026-12-04T15:30:06+00:00'
 locale: ko
+deduplicate_title: true
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Ash: a leading Physical
-  AI model built for the edge](https://huggingface.'
+description: 'Multiverse Computing이 π0.5를 약 60% 압축한 소형 VLA Ash-Droid·Ash-Libero를 소개하며, 공개 벤치마크 성능과 엣지 하드웨어에서의 지연 시간·메모리를 측정한 글입니다.'
 ---
 * TOC
 {:toc}
@@ -42,7 +42,7 @@ Review instructions:
 
 ## 한눈에 보기 {#section-1}
 
-|   | π0.5, original | Ash-Droid | Ash-Libero |
+|   | π0.5, 원본 | Ash-Droid | Ash-Libero |
 | --- | --- | --- | --- |
 | 역할 |   | 범용, 실제 로봇 데이터 | 전문, 시뮬레이션 테이블탑 |
 | 파라미터 | 3.62B | 1.51B (58.3% 적음) | 1.46B (59.7% 적음) |
@@ -120,12 +120,12 @@ LIBERO-PRO는 표준 LIBERO 작업에서 한 번에 한 가지씩만 변경합�
 
 공식 코드와 동일한 설정으로 원본과 Ash-Libero를 각각 10,000개 에피소드에 대해 직접 실행했습니다.
 
-LIBERO-PRO, 20개 제품군의 평균: Ash-Libero(1.46B 파라미터) 58.1%, 원본(3.62B) 53.7%.
+LIBERO-PRO, 20개 스위트의 평균: Ash-Libero(1.46B 파라미터) 58.1%, 원본(3.62B) 53.7%.
 이는 원본보다 4.4포인트 높은 수치이며, 크기는 원본의 40%입니다. 그 차이는 평가 노이즈의 범위를 벗어납니다. 95% 구간은 +3.4~+5.4포인트입니다.
 
 [![Paired bars comparing the original and Ash-Libero for five kinds of change in LIBERO-PRO](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png)
 
-그림 3. 변경 유형별 성공률로, 각 막대는 네 개 LIBERO 제품군의 평균입니다. *로 표시된 두 열은 공식 프로토콜에 따라 원본 지시문으로 실행되므로, 문구 변경이나 새로운 작업을 측정하지 않습니다.
+그림 3. 변경 유형별 성공률로, 각 막대는 네 개 LIBERO 스위트의 평균입니다. *로 표시된 두 열은 공식 프로토콜에 따라 원본 지시문으로 실행되므로, 문구 변경이나 새로운 작업을 측정하지 않습니다.
 
 * 작업 열에서는 목표가 바뀌어도 원본 지시문을 사용하므로, 어떤 모델이든 성공률이 거의 0에 가까울 것으로 예상됩니다.
 
@@ -133,13 +133,13 @@ LIBERO-PRO, 20개 제품군의 평균: Ash-Libero(1.46B 파라미터) 58.1%, 원
 
 [![Model size against LIBERO-PRO score, with Ash-Libero above the original, OpenVLA, pi0, X-VLA and MolmoAct](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)
 
-그림 4. 모델 크기와 LIBERO-PRO 점수의 비교입니다. 다른 모델의 점수는 vlaleaderboard.com에서 가져왔습니다. *로 표시된 모델은 20개 제품군 중 16개에서 평가되었습니다. 오른쪽의 두 에이전트 시스템은 다른 프로토콜을 사용하므로 직접 비교할 수 없습니다.
+그림 4. 모델 크기와 LIBERO-PRO 점수의 비교입니다. 다른 모델의 점수는 vlaleaderboard.com에서 가져왔습니다. *로 표시된 모델은 20개 스위트 중 16개에서 평가되었습니다. 오른쪽의 두 에이전트 시스템은 다른 프로토콜을 사용하므로 직접 비교할 수 없습니다.
 
 ## 시간은 절반, 메모리도 절반, 엣지에 탑재 가능 {#section-6}
 
 세 번째 질문은 이 작업을 시작하게 한 핵심 질문입니다. 더 작은 모델은 실제 하드웨어에서 무엇을 제공할까요? 데이터 센터 GPU, 데스크톱 GPU, 그리고 로봇 내부에 탑재되는 종류의 소형 8 GB 컴퓨터인 NVIDIA Jetson Orin Nano Super, 세 대의 컴퓨터에서 두 Ash 모델과 두 원본 모델을 모두 측정했습니다.
 
-NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본이 실행되지 않았습니다. 두 Ash 모델은 실행됩니다. 전체 정밀도에서 원본 π0.5는 PyTorch와 TensorRT 모두에서 메모리가 부족했습니다. TensorRT에서 Ash-Droid는 결정당 230 ms, Ash-Libero는 221 ms가 걸렸으며, 메모리는 약 2.9 GB를 사용했습니다. 보드 전체 소비 전력은 약 21 W이므로, 결정 하나에 약 5줄이 소요됩니다.
+NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본이 실행되지 않았습니다. 두 Ash 모델은 실행됩니다. 전체 정밀도에서 원본 π0.5는 PyTorch와 TensorRT 모두에서 메모리가 부족했습니다. TensorRT에서 Ash-Droid는 결정당 230 ms, Ash-Libero는 221 ms가 걸렸으며, 메모리는 약 2.9 GB를 사용했습니다. 보드 전체 소비 전력은 약 21 W이므로, 결정 하나에 약 5 J가 소요됩니다.
 
 아래의 모든 수치는 배치 크기 1에서 하나의 결정을 내리는 데 필요한 시간입니다. `224×224` 카메라 이미지 두 장과 64토큰 지시문을 복사하고, 10회의 디노이징 단계를 실행한 뒤, 액션 청크를 반환합니다(DROID는 15단계, LIBERO는 10단계). 모든 모델은 양자화 없이 `bfloat16`에서 실행했으며, eager PyTorch(`torch.compile` 제외)와 CUDA 그래프를 사용하는 TensorRT 방식 모두를 측정했습니다. 중앙값을 보고합니다.
 
@@ -165,7 +165,7 @@ NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본�
 
 엣지 보드에서는 양자화 없이 TensorRT를 사용했을 때 두 Ash 모델 모두 초당 약 네 번의 결정을 내립니다. 가속기가 없는 Raspberry Pi 5에서는 원본이 fp32로 실행되지 않습니다. 두 모델에 동일하게 INT8 + SmoothQuant 양자화를 적용하면 Ash-Droid는 결정당 7.1초가 걸리는 반면 원본은 16.9초가 걸립니다. 즉 2.4× 빠르며, 메모리는 원본의 5.3 GB 대비 3.8 GB를 사용합니다.
 
-[![ash_droid_rtx5080_mvc_light](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/ jFQ9rKneJpPb_6N3-VWS4.gif)](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif)
+[![ash_droid_rtx5080_mvc_light](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif)](https://cdn-uploads.huggingface.co/production/uploads/68aea9113e6515ab6246bc1a/jFQ9rKneJpPb_6N3-VWS4.gif)
 
 그림 5. TensorRT를 사용하는 NVIDIA RTX 5080에서 동일한 206 ms 동안 완료한 결정 수: Ash-Droid 8회, 원본 3.8회.
 
@@ -173,7 +173,7 @@ NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본�
 
 - 양쪽에 동일한 하네스 사용. π0.5와 비교하는 모든 결과는 해당 원본 체크포인트(`pi05_libero` 또는 `pi05_droid_jointpos`)를 우리가 직접 실행한 것이며, Ash와 동일한 코드와 설정을 사용했습니다. 우리의 실행에서 원본은 LIBERO-PRO에서 53.7%(공개 항목 53.0%), MolmoSpaces에서 20.5%(공개 항목 17.8%는 표준 `pi05_droid`를 AI2의 래퍼를 통해 실행), RoboLab에서 30.6%(공개 항목 28.0%)를 기록했습니다. 차트의 다른 모델은 맥락 제공을 위해 공개 리더보드에서 가져왔습니다.
 
-- 공개 벤치마크와 공식 코드. LIBERO-PRO는 500개 에피소드로 구성된 20개 제품군을 포함합니다. MolmoSpaces는 기본 리더보드 화면에서 9개 작업을 제공하며, 작업당 약 1,000개의 에피소드로 구성됩니다: Pick, Pick classic, Pick filament, Pick with randomized cameras, Pick and Place, Next-To, Color, Open and Close. RoboLab은 NVIDIA Isaac Sim에서 120개 조작 작업을 제공하며, 작업당 10개 에피소드를 사용합니다.
+- 공개 벤치마크와 공식 코드. LIBERO-PRO는 500개 에피소드로 구성된 20개 스위트를 포함합니다. MolmoSpaces는 기본 리더보드 화면에서 9개 작업을 제공하며, 작업당 약 1,000개의 에피소드로 구성됩니다: Pick, Pick classic, Pick filament, Pick with randomized cameras, Pick and Place, Next-To, Color, Open and Close. RoboLab은 NVIDIA Isaac Sim에서 120개 조작 작업을 제공하며, 작업당 10개 에피소드를 사용합니다.
 
 - 동일한 조건끼리 비교. MolmoSpaces에서 Ash-Droid는 MolmoSpaces 데이터로 학습하지 않은 모델과만 비교했습니다. 이는 리더보드 자체가 사용하는 구분입니다. 두 Ash 모델은 압축 후 미세 조정했으며, 사용한 데이터는 모델 카드에 기재되어 있습니다. Ash-Droid와 원본 모두 MolmoSpaces 또는 RoboLab 데이터로 학습하지 않았습니다.
 
