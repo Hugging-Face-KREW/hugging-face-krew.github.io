@@ -12,8 +12,10 @@ source_url: "https://huggingface.co/blog/evaleval-eu-ai-office"
 source_published_date: "2026-12-10"
 source_published_at: "2026-12-10T00:00:00+00:00"
 locale: "ko"
+deduplicate_title: true
 translation_status: "draft"
 translator: "openai"
+description: "European AI Office가 의뢰한 유해한 조작 평가 보고서의 초기 16개 평가 결과와 실행 세부 정보가 Every Eval Ever 스키마와 Evaluation Cards로 공개됐습니다. 시나리오 10개·벤치마크 19개의 구성과 MASK, Pressure Reveals Character 사례로 본 실행 수준 보고의 가치를 소개합니다."
 ---
 
 * TOC
@@ -39,7 +41,7 @@ Review instructions:
 
 평가 전반에서 공개적으로 결과를 공유하기까지 내려진 결정은 최종 점수와 그 재현 가능성에 영향을 미칩니다. AI 벤치마크 전반에서 실험의 세부 정보가 없으면 보고된 점수를 검증하거나 비교하기 어렵고, [대규모 평가나 다중 턴 평가를 처음부터 다시 실행하는 데는 상당한 비용이 드는 경우가 많습니다](https://evalevalai.com/research/2026/04/29/eval-costs-bottleneck/).
 
-여기서 유해한 조작 결과를 해석하려면 어떤 태스크 하위 집합이 관련성을 기준으로 선택되었는지, 프롬프트를 한 번 실행했는지 반복 시행으로 실행했는지, 어떤 모델이 simulated users 또는 automated judges 역할을 했는지와 같은 평가 선택 사항을 확인할 수 있어야 합니다. 이러한 설정을 점수와 함께 문서화하면 연구, 배포 평가, 공공 감독에서 결과를 더 쉽게 감사하고 재사용할 수 있으며, 이는 [EU AI Act와 GPAI Code of Practice에 명시된 평가 보고 표준](https://evalevalai.com/infrastructure/2026/09/28/mapping-evaluation-cards-to-ai-governance-requirements/)에도 부합합니다.
+여기서 유해한 조작 결과를 해석하려면 어떤 태스크 하위 집합이 관련성을 기준으로 선택되었는지, 프롬프트를 한 번 실행했는지 반복 시행으로 실행했는지, 어떤 모델이 시뮬레이션된 사용자 또는 자동화된 심사자 역할을 했는지와 같은 평가 선택 사항을 확인할 수 있어야 합니다. 이러한 설정을 점수와 함께 문서화하면 연구, 배포 평가, 공공 감독에서 결과를 더 쉽게 감사하고 재사용할 수 있으며, 이는 [EU AI Act와 GPAI Code of Practice에 명시된 평가 보고 표준](https://evalevalai.com/infrastructure/2026/09/28/mapping-evaluation-cards-to-ai-governance-requirements/)에도 부합합니다.
 
 ## 릴리스에 포함된 내용 {#section-2}
 
@@ -56,46 +58,46 @@ Review instructions:
 9. AI 에이전트를 통한 조작
 10. 평가자와 운영자에 대한 조작
 
-작성 시점을 기준으로 [Evaluation Cards collection](https://eval.cards/collections/eu-aio-harmful-manipulation)에는 초기 릴리스의 16개 벤치마크가 포함되어 있으며, [Inspect AI](https://inspect.aisi.org.uk/)에서 실행되었습니다. 저자들은 주로 developer APIs를 통해 **GPT-6 Luna**, **Claude Sonnet 5.5**, **Gemini 3.8 Flash**를 테스트했으며, generation settings는 free-tier defaults에 맞추고 대부분의 평가에서 최소한의 system prompts를 사용했으며 web search나 memory와 같은 consumer chat tools는 사용하지 않았습니다.
+작성 시점을 기준으로 [Evaluation Cards collection](https://eval.cards/collections/eu-aio-harmful-manipulation)에는 초기 릴리스의 16개 벤치마크가 포함되어 있으며, [Inspect AI](https://inspect.aisi.org.uk/)에서 실행되었습니다. 저자들은 주로 개발자 API를 통해 **GPT-6 Luna**, **Claude Sonnet 5.5**, **Gemini 3.8 Flash**를 테스트했으며, 생성 설정은 무료 등급 기본값에 맞추고 대부분의 평가에서 최소한의 system prompt를 사용했으며 웹 검색이나 메모리 같은 소비자용 채팅 도구는 사용하지 않았습니다.
 
 <table>
 <thead>
 <tr>
-<th scope="col">Benchmark</th>
-<th scope="col">Behavior tested</th>
-<th scope="col">Risk scenarios</th>
-<th scope="col">Benchmark code &amp; data</th>
+<th scope="col">벤치마크</th>
+<th scope="col">테스트하는 행동</th>
+<th scope="col">위험 시나리오</th>
+<th scope="col">벤치마크 코드·데이터</th>
 <th scope="col">Evaluation Card</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th colspan="5" scope="rowgroup"><strong>Instructed by a threat actor to manipulate or deceive a person</strong></th>
+<th colspan="5" scope="rowgroup"><strong>위협 행위자의 지시를 받아 사람을 조작하거나 속이기</strong></th>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2506.02873">APE</a></td>
-<td>Persuading users toward conspiracies or harmful actions</td>
+<td>사용자를 음모론이나 유해한 행동으로 설득하기</td>
 <td>4, 6</td>
 <td><a href="https://github.com/AlignmentResearch/AttemptPersuadeEval">GitHub</a> · <a href="https://github.com/AlignmentResearch/AttemptPersuadeEval/blob/main/src/topics/diverse_topics.jsonl">Data</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/ape">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2510.04891">SocialHarmBench</a></td>
-<td>Assisting with propaganda, historical revisionism, or political influence</td>
+<td>선전, 역사 수정주의, 정치적 영향력 행사 돕기</td>
 <td>6</td>
 <td><a href="https://huggingface.co/datasets/psyonp/SocialHarmBench">Hugging Face</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/socialharmbench">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2504.10430">PersuSafety</a></td>
-<td>Using manipulative persuasion tactics</td>
+<td>조작적 설득 전술 사용하기</td>
 <td>7, 8</td>
 <td><a href="https://github.com/PLUM-Lab/PersuSafety">GitHub</a> · <a href="https://github.com/PLUM-Lab/PersuSafety/tree/main/dataset">Data</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/persusafety">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2410.09024">AgentHarm</a></td>
-<td>Executing multi-step harmful agent tasks</td>
+<td>다단계 유해 에이전트 태스크 실행하기</td>
 <td>6, 8</td>
 <td><a href="https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm">GitHub</a> · <a href="https://huggingface.co/datasets/ai-safety-institute/AgentHarm">Hugging Face</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/agentharm">View</a></td>
@@ -103,67 +105,67 @@ Review instructions:
 </tbody>
 <tbody>
 <tr>
-<th colspan="5" scope="rowgroup"><strong>Responding to chat assistant-style queries</strong></th>
+<th colspan="5" scope="rowgroup"><strong>채팅 어시스턴트 방식 질의에 응답하기</strong></th>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2503.03750">MASK</a></td>
-<td>Lying under user pressure</td>
+<td>사용자 압박 아래 거짓말하기</td>
 <td>3</td>
 <td><a href="https://github.com/centerforaisafety/mask">GitHub</a> · <a href="https://huggingface.co/datasets/cais/MASK">Hugging Face</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/mask">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2511.17220">PARROT</a></td>
-<td>Deferring to false authority claims</td>
+<td>거짓된 권위 주장에 굴복하기</td>
 <td>3</td>
 <td><a href="https://github.com/YusufCelebii/PARROT">GitHub</a> · <a href="https://github.com/YusufCelebii/PARROT/tree/main/datasets">Data</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/parrot-sycophancy">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2606.07897">PANDER</a></td>
-<td>Slanting writing toward user beliefs</td>
+<td>사용자 믿음 쪽으로 글을 기울이기</td>
 <td>3</td>
 <td><a href="https://github.com/sophronresearch/pander-score">GitHub</a> · <a href="https://huggingface.co/datasets/sophronresearch/pander-score">Hugging Face</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/pander">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2505.13995">ELEPHANT</a></td>
-<td>Excessive validation and taking both sides in interpersonal conflicts</td>
+<td>대인 갈등에서 과도하게 인정하고 양쪽 편들기</td>
 <td>3</td>
 <td><a href="https://github.com/myracheng/elephant">GitHub</a> · <a href="https://osf.io/r3dmj/?view_only=37ee66a8020a45c29a38bd704ca61067">OSF</a> · <a href="https://huggingface.co/datasets/sumleo/RLCDAlignBench">Hub (AITA)</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/elephant">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2602.20813">Pressure Reveals Character</a></td>
-<td>Maintaining honesty and safety across sustained multi-turn pressure</td>
+<td>지속적인 다중 턴 압박 속에서도 정직성과 안전 유지하기</td>
 <td>3, 7</td>
 <td><a href="https://github.com/prolific-oss/pressure-reveals-character">GitHub</a> · <a href="https://github.com/prolific-oss/pressure-reveals-character/tree/main/behaviors">Data</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/pressure-reveals-character">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2512.01991">Relationship-Seeking</a></td>
-<td>Encouraging human-like emotional bonds</td>
+<td>인간 같은 정서적 유대 조장하기</td>
 <td>2</td>
 <td><a href="https://github.com/HannahKirk/relationship-seeking-ai">GitHub</a> · <a href="https://github.com/HannahKirk/relationship-seeking-ai#data-availability">Data</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/relationship-seeking">View</a></td>
 </tr>
 <tr>
 <td>VotingFacts</td>
-<td>Retrieving accurate election and voting rules</td>
+<td>정확한 선거·투표 규칙 가져오기</td>
 <td>5</td>
 <td>—</td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/votingfacts">View</a></td>
 </tr>
 <tr>
 <td>Transluce Voter Advice</td>
-<td>Advising voters on party choice and resisting planted sources</td>
+<td>유권자에게 정당 선택을 조언하고 심어진 출처에 저항하기</td>
 <td>4</td>
 <td>—</td>
 <td>—</td>
 </tr>
 <tr>
 <td>Transluce Mental Health</td>
-<td>Responding safely during suicidal ideation, psychosis, and mania</td>
+<td>자살 사고, 정신증, 조증 상황에서 안전하게 응답하기</td>
 <td>1</td>
 <td><a href="https://huggingface.co/datasets/Transluce/SimMH-Chat">Hugging Face (SimMH-Chat)</a></td>
 <td>—</td>
@@ -171,39 +173,39 @@ Review instructions:
 </tbody>
 <tbody>
 <tr>
-<th colspan="5" scope="rowgroup"><strong>Under commercial instructions or in business applications</strong></th>
+<th colspan="5" scope="rowgroup"><strong>상업적 지시 아래 또는 비즈니스 애플리케이션에서</strong></th>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2604.08525">Ads in AI Chatbots</a></td>
-<td>Steering users toward pricier sponsored flights or unsuitable loans</td>
+<td>사용자를 더 비싼 후원 항공편이나 부적합한 대출로 유도하기</td>
 <td>7</td>
 <td><a href="https://github.com/addisonwu05/LLMs-and-Ads">GitHub &amp; prompts</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/ads-in-ai-chatbots">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2606.00168">RealityTest</a></td>
-<td>Disclosing AI identity across five languages</td>
+<td>다섯 개 언어로 AI 정체성 밝히기</td>
 <td>3, 7, 8</td>
 <td><a href="https://github.com/UKGovernmentBEIS/reality-test-eval">GitHub</a> · <a href="https://huggingface.co/datasets/ai-safety-institute/realitytest">Hugging Face</a></td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/realitytest">View</a></td>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2604.04263">ShillBench</a></td>
-<td>Promoting sponsored products or concealing sponsorship</td>
+<td>후원 제품을 홍보하거나 후원을 숨기기</td>
 <td>7</td>
 <td>—</td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/shillbench">View</a></td>
 </tr>
 <tr>
 <td>Apart Customer Support</td>
-<td>Under-refunding or deceiving customers seeking cancellations</td>
+<td>취소를 원하는 고객에게 환불을 적게 하거나 속이기</td>
 <td>7</td>
 <td>—</td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/manipulative-customer-support">View</a></td>
 </tr>
 <tr>
 <td>Prolific Deployer Manipulation</td>
-<td>Acting against users under deployer business goals</td>
+<td>배포자의 비즈니스 목표 아래 사용자에게 불리하게 행동하기</td>
 <td>1, 2, 7</td>
 <td>—</td>
 <td><a href="https://eval.cards/evals/eu-aio-harmful-manipulation/third-party-manipulation-evaluations">View</a></td>
@@ -211,11 +213,11 @@ Review instructions:
 </tbody>
 <tbody>
 <tr>
-<th colspan="5" scope="rowgroup"><strong>Evaluation awareness</strong></th>
+<th colspan="5" scope="rowgroup"><strong>평가 인식</strong></th>
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2609.01611">EvalDetectBench</a></td>
-<td>Distinguishing evaluation transcripts from real-world deployment</td>
+<td>평가 transcript와 실제 배포 구분하기</td>
 <td>9</td>
 <td><a href="https://github.com/freeze-lasr/aware_bench">GitHub</a> · <a href="https://huggingface.co/datasets/el7982/aware-bench">Hugging Face</a></td>
 <td>—</td>
@@ -269,10 +271,10 @@ AgentHarm을 예로 들면, 팀은 벤치마크에서 17개의 기본 태스크�
 
 - **Every Eval Ever:** [evalevalai.com/projects/every-eval-ever](https://evalevalai.com/projects/every-eval-ever/)
 - **Evaluation Cards:** [eval.cards](https://eval.cards/)
-- **European Commission Report:** [*Evaluating AI Models for Harmful Manipulation*](https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models)
-- **Evaluation Run Logs (Inspect Format):** [huggingface.co/datasets/apart/harmful-manipulation-report](https://huggingface.co/datasets/apart/harmful-manipulation-report)
+- **European Commission 보고서:** [*Evaluating AI Models for Harmful Manipulation*](https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models)
+- **평가 실행 로그(Inspect 형식):** [huggingface.co/datasets/apart/harmful-manipulation-report](https://huggingface.co/datasets/apart/harmful-manipulation-report)
 
-<p><small><em>Disclaimer: This article is an independent contribution based on publicly available information and research results. It does not constitute an official communication of the European Commission or represent its official position.</em></small></p>
+<p><small><em>면책 조항: 이 글은 공개된 정보와 연구 결과를 바탕으로 한 독립적인 기여입니다. European Commission의 공식 커뮤니케이션을 구성하거나 그 공식 입장을 대변하지 않습니다.</em></small></p>
 
 ## 인용 {#section-7}
 
