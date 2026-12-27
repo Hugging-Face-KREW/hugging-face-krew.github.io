@@ -209,7 +209,7 @@
                 <!-- End Categories -->
                 
                 <!-- Post Title -->
-				<h1 class="posttitle">Transformers.js에서 제안된 Cross-Origin Storage API 실험하기</h1>
+				<h1 class="posttitle" id="transformersjs에서-제안된-cross-origin-storage-api-실험하기">Transformers.js에서 제안된 Cross-Origin Storage API 실험하기</h1>
                 
 			</div>
 
@@ -256,7 +256,7 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-<h1 id="transformersjs에서-제안된-cross-origin-storage-api-실험하기">Transformers.js에서 제안된 Cross-Origin Storage API 실험하기</h1>
+
 
 <p>(구글의 Chrome 팀에서 온 개발자 관계 엔지니어 <a href="https://blog.tomayac.com/">Thomas Steiner</a>의 게스트 포스트입니다.)</p>
 
@@ -379,14 +379,14 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
 <span class="p">};</span>
 
 <span class="k">try</span> <span class="p">{</span>
-  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">requestFileHandle</span><span class="p">(</span><span class="nx">hash</span><span class="p">);</span>
+  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">getFileHandle</span><span class="p">(</span><span class="nx">hash</span><span class="p">);</span>
   <span class="c1">// Cache hit! Get the file as a Blob and use it directly.</span>
   <span class="kd">const</span> <span class="nx">fileBlob</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">handle</span><span class="p">.</span><span class="nf">getFile</span><span class="p">();</span>
 <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span> <span class="p">{</span>
   <span class="c1">// Cache miss. Download from network, then store for next time.</span>
   <span class="kd">const</span> <span class="nx">fileBlob</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">fetch</span><span class="p">(</span><span class="dl">'</span><span class="s1">https://cdn.jsdelivr.net/.../ort-wasm-simd-threaded.asyncify.wasm</span><span class="dl">'</span><span class="p">)</span>
     <span class="p">.</span><span class="nf">then</span><span class="p">(</span><span class="nx">r</span> <span class="o">=&gt;</span> <span class="nx">r</span><span class="p">.</span><span class="nf">blob</span><span class="p">());</span>
-  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">requestFileHandle</span><span class="p">(</span>
+  <span class="kd">const</span> <span class="nx">handle</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">navigator</span><span class="p">.</span><span class="nx">crossOriginStorage</span><span class="p">.</span><span class="nf">getFileHandle</span><span class="p">(</span>
     <span class="nx">hash</span><span class="p">,</span>
     <span class="p">{</span> <span class="na">create</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span> <span class="na">origins</span><span class="p">:</span> <span class="dl">'</span><span class="s1">*</span><span class="dl">'</span> <span class="p">},</span>
   <span class="p">);</span>
@@ -410,7 +410,7 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
   <li><code class="language-plaintext highlighter-rouge">origins</code>를 완전히 생략하면 파일은 오직 <strong><a href="https://web.dev/articles/same-site-same-origin#same-site-cross-site">same-site</a> 오리진</strong>에서만 사용할 수 있습니다. 이는 조직의 모든 하위 도메인 간에 공유되는 리소스에 대한 합리적인 기본값이지만, 조직 경계를 넘지 않도록 의도된 경우가 많습니다.</li>
 </ul>
 
-<p>하나 중요한 규칙: 가시성은 상향은 가능하지만 하향은 불가능합니다. 파일이 이미 전역적으로 공유 가능하면, 나중에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장하려는 시도는 묵시적으로 무시됩니다. 이는 악의적인 행위자가 공개 리소스를 재저장하고 가용성을 축소하는 것을 방지합니다. 반대로도 가능합니다: 처음에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장된 파일은 나중에 더 관대하게 설정될 수 있습니다. 어떤 사이트든, 원래 저장자뿐 아니라, 같은 해시(<code class="language-plaintext highlighter-rouge">requestFileHandle()</code>)에 대해 같은 해시를 가진 리소스에 대해 더 넓은 <code class="language-plaintext highlighter-rouge">origins</code> 값을 갖고 호출할 수 있으며, 브라우저가 해시가 일치하는지 확인하면 그 리소스는 그 시점부터 더 넓은 대중에게 제공됩니다. 업그레이드가 이루어져도 반환된 핸들을 통해 전체 파일을 여전히 써야 한다는 점에 주의하십시오. 이 요건은 COS에 특정 파일이 이미 저장되어 있는지 여부를 악용하려는 사이드 채널을 방지하기 위해 존재합니다.</p>
+<p>하나 중요한 규칙: 가시성은 상향은 가능하지만 하향은 불가능합니다. 파일이 이미 전역적으로 공유 가능하면, 나중에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장하려는 시도는 묵시적으로 무시됩니다. 이는 악의적인 행위자가 공개 리소스를 재저장하고 가용성을 축소하는 것을 방지합니다. 반대로도 가능합니다: 처음에 제한된 <code class="language-plaintext highlighter-rouge">origins</code> 목록으로 저장된 파일은 나중에 더 관대하게 설정될 수 있습니다. 어떤 사이트든, 원래 저장자뿐 아니라, 같은 해시(<code class="language-plaintext highlighter-rouge">getFileHandle()</code>)에 대해 같은 해시를 가진 리소스에 대해 더 넓은 <code class="language-plaintext highlighter-rouge">origins</code> 값을 갖고 호출할 수 있으며, 브라우저가 해시가 일치하는지 확인하면 그 리소스는 그 시점부터 더 넓은 대중에게 제공됩니다. 업그레이드가 이루어져도 반환된 핸들을 통해 전체 파일을 여전히 써야 한다는 점에 주의하십시오. 이 요건은 COS에 특정 파일이 이미 저장되어 있는지 여부를 악용하려는 사이드 채널을 방지하기 위해 존재합니다.</p>
 
 <h3 id="integrity-by-design">Integrity by design</h3>
 
@@ -584,7 +584,7 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
     <div class="filter-tabs">
       <button class="filter-btn active" data-category="all">
         All
-        <span class="count">72</span>
+        <span class="count">74</span>
       </button>
 
       
@@ -592,7 +592,7 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
         
           <button class="filter-btn" data-category="translation">
             Translation
-            <span class="count">72</span>
+            <span class="count">74</span>
           </button>
         
       
@@ -600,7 +600,7 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
         
           <button class="filter-btn" data-category="huggingface">
             HuggingFace
-            <span class="count">71</span>
+            <span class="count">73</span>
           </button>
         
       
@@ -610,6 +610,10 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
 
 
 <section class="row featured-posts">
+  
+      
+  
+      
   
       
   
@@ -798,11 +802,11 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
 <div class="card">
     
     <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-271/toyblocks/">
-        <img class="post-thumbnail rounded" src="/pr-preview/pr-271/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계" width="1160" height="580">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-271/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계" width="1160" height="580">
     </a>
     
     <div class="card-block">
-        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-271/toyblocks/">ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계</a></h2>
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-271/toyblocks/">ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 ToyBlocks: A controlled world for robot learning and evaluation를 한국어로...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
@@ -832,6 +836,34 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-271/open-asr-leaderboard-liva/">이집트 및 나이지리아 영어, Open ASR Leaderboard에 합류</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Egyptian and Nigerian English join the Open ASR Leaderboard를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-271/cosmos-interactive-world-simulation/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-271/assets/images/blog/posts/2026-11-05-cosmos-interactive-world-simulation/thumbnail.png" alt="인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-271/cosmos-interactive-world-simulation/">인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 New NVIDIA Cosmos 3 Open Models for Interactive World Simulation를...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
@@ -1598,6 +1630,36 @@ https://cdn.jsdelivr.net/npm/onnxruntime-web@1.26.0-dev.20260416-b7804b056c/dist
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-271/ibm-releases-sota-granite-time-series/">상업 친화적 라이선스와 함께 SOTA Granite Time Series PatchTST-FM-r2 모델 출시</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 IBM releases SOTA Granite Time Series PatchTST-FM-r2 model with commercial-friendly...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-271/gradio-workflow-1111/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-271/assets/images/blog/posts/2026-09-10-gradio-workflow-1111/thumbnail.png" alt="Gradio Workflow로 AUTOMATIC1111 재구축하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-271/gradio-workflow-1111/">Gradio Workflow로 AUTOMATIC1111 재구축하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Rebuilding AUTOMATIC1111 with Gradio Workflow를 한국어로 번역한 글입니다.
+</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
