@@ -29,8 +29,8 @@
 <meta property="og:title" content="Google Cloud 계정으로 Hugging Face Hub 결제하기" />
 <meta name="author" content="dailybot" />
 <meta property="og:locale" content="ko" />
-<meta name="description" content="이 글은 Hugging Face 블로그의 Pay for Hugging Face Hub with your Google Cloud Account를 한국어로 번역한 글입니다." />
-<meta name="twitter:description" property="og:description" content="이 글은 Hugging Face 블로그의 Pay for Hugging Face Hub with your Google Cloud Account를 한국어로 번역한 글입니다." />
+<meta name="description" content="Hugging Face organization을 Google Cloud 계정에 연결해 Hub 사용량을 Google Cloud 청구서로 결제하는 방법과 승인 절차를 안내합니다." />
+<meta name="twitter:description" property="og:description" content="Hugging Face organization을 Google Cloud 계정에 연결해 Hub 사용량을 Google Cloud 청구서로 결제하는 방법과 승인 절차를 안내합니다." />
 <link rel="canonical" href="https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/" />
 <meta property="og:url" content="https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/" />
 <meta property="og:site_name" content="Hugging Face KREW" />
@@ -42,7 +42,7 @@
 <meta name="twitter:image" content="https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/assets/images/blog/posts/2026-11-10-hub-gcp-marketplace/thumbnail.jpg" />
 <meta name="twitter:title" content="Google Cloud 계정으로 Hugging Face Hub 결제하기" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"dailybot"},"dateModified":"2026-11-10T00:00:00+09:00","datePublished":"2026-11-10T00:00:00+09:00","description":"이 글은 Hugging Face 블로그의 Pay for Hugging Face Hub with your Google Cloud Account를 한국어로 번역한 글입니다.","headline":"Google Cloud 계정으로 Hugging Face Hub 결제하기","image":"https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/assets/images/blog/posts/2026-11-10-hub-gcp-marketplace/thumbnail.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-267/assets/images/hfkr_logo.png"},"name":"dailybot"},"url":"https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"dailybot"},"dateModified":"2026-11-10T00:00:00+09:00","datePublished":"2026-11-10T00:00:00+09:00","description":"Hugging Face organization을 Google Cloud 계정에 연결해 Hub 사용량을 Google Cloud 청구서로 결제하는 방법과 승인 절차를 안내합니다.","headline":"Google Cloud 계정으로 Hugging Face Hub 결제하기","image":"https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/assets/images/blog/posts/2026-11-10-hub-gcp-marketplace/thumbnail.jpg","mainEntityOfPage":{"@type":"WebPage","@id":"https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://huggingface-krew.co/pr-preview/pr-267/assets/images/hfkr_logo.png"},"name":"dailybot"},"url":"https://huggingface-krew.co/pr-preview/pr-267/hub-gcp-marketplace/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -209,7 +209,7 @@
                 <!-- End Categories -->
                 
                 <!-- Post Title -->
-				<h1 class="posttitle">Google Cloud 계정으로 Hugging Face Hub 결제하기</h1>
+				<h1 class="posttitle" id="google-cloud-계정으로-hugging-face-hub-결제하기">Google Cloud 계정으로 Hugging Face Hub 결제하기</h1>
                 
 			</div>
 
@@ -221,7 +221,7 @@
                     <ul id="markdown-toc">
   <li><a href="#google-cloud-계정으로-hugging-face-hub-결제하기" id="markdown-toc-google-cloud-계정으로-hugging-face-hub-결제하기">Google Cloud 계정으로 Hugging Face Hub 결제하기</a>    <ul>
       <li><a href="#section-1" id="markdown-toc-section-1">Google Cloud를 통해 결제하는 이유</a>        <ul>
-          <li><a href="#1-google-cloud-marketplace에서-hugging-face-subscription하기" id="markdown-toc-1-google-cloud-marketplace에서-hugging-face-subscription하기">1. Google Cloud Marketplace에서 Hugging Face subscription하기</a></li>
+          <li><a href="#1-google-cloud-marketplace에서-hugging-face-구독하기" id="markdown-toc-1-google-cloud-marketplace에서-hugging-face-구독하기">1. Google Cloud Marketplace에서 Hugging Face 구독하기</a></li>
           <li><a href="#2-hugging-face-organization-연결하기" id="markdown-toc-2-hugging-face-organization-연결하기">2. Hugging Face organization 연결하기</a></li>
           <li><a href="#3-subscription-승인" id="markdown-toc-3-subscription-승인">3. Subscription 승인</a></li>
           <li><a href="#축하합니다" id="markdown-toc-축하합니다">축하합니다!</a></li>
@@ -243,7 +243,7 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-<h1 id="google-cloud-계정으로-hugging-face-hub-결제하기">Google Cloud 계정으로 Hugging Face Hub 결제하기</h1>
+
 
 <p>이제 Hugging Face organization을 Google Cloud 계정에 연결하여 Hugging Face 사용량이 신용 카드로 청구되는 대신 Google Cloud 청구서에 표시되도록 할 수 있습니다. <a href="https://console.cloud.google.com/marketplace/product/huggingface-public/hugging-face-hub">Google Cloud Marketplace에서</a> 시작하세요.</p>
 
@@ -261,7 +261,7 @@ Review instructions:
 
 <p>Hugging Face organization의 관리자라면 다음 단계에 따라 설정할 수 있습니다.</p>
 
-<h3 id="1-google-cloud-marketplace에서-hugging-face-subscription하기">1. Google Cloud Marketplace에서 Hugging Face subscription하기</h3>
+<h3 id="1-google-cloud-marketplace에서-hugging-face-구독하기">1. Google Cloud Marketplace에서 Hugging Face 구독하기</h3>
 
 <p>Google Cloud Marketplace의 <a href="https://console.cloud.google.com/marketplace/product/huggingface-public/hugging-face-hub">Hugging Face Hub listing</a>으로 이동하여 사용할 Google Cloud project를 선택한 다음 “Subscribe”를 클릭합니다.</p>
 
@@ -368,7 +368,7 @@ Review instructions:
         <ul id="markdown-toc">
   <li><a href="#google-cloud-계정으로-hugging-face-hub-결제하기" id="markdown-toc-google-cloud-계정으로-hugging-face-hub-결제하기">Google Cloud 계정으로 Hugging Face Hub 결제하기</a>    <ul>
       <li><a href="#section-1" id="markdown-toc-section-1">Google Cloud를 통해 결제하는 이유</a>        <ul>
-          <li><a href="#1-google-cloud-marketplace에서-hugging-face-subscription하기" id="markdown-toc-1-google-cloud-marketplace에서-hugging-face-subscription하기">1. Google Cloud Marketplace에서 Hugging Face subscription하기</a></li>
+          <li><a href="#1-google-cloud-marketplace에서-hugging-face-구독하기" id="markdown-toc-1-google-cloud-marketplace에서-hugging-face-구독하기">1. Google Cloud Marketplace에서 Hugging Face 구독하기</a></li>
           <li><a href="#2-hugging-face-organization-연결하기" id="markdown-toc-2-hugging-face-organization-연결하기">2. Hugging Face organization 연결하기</a></li>
           <li><a href="#3-subscription-승인" id="markdown-toc-3-subscription-승인">3. Subscription 승인</a></li>
           <li><a href="#축하합니다" id="markdown-toc-축하합니다">축하합니다!</a></li>
@@ -415,7 +415,7 @@ Review instructions:
     <div class="filter-tabs">
       <button class="filter-btn active" data-category="all">
         All
-        <span class="count">72</span>
+        <span class="count">74</span>
       </button>
 
       
@@ -423,7 +423,7 @@ Review instructions:
         
           <button class="filter-btn" data-category="translation">
             Translation
-            <span class="count">72</span>
+            <span class="count">74</span>
           </button>
         
       
@@ -431,7 +431,7 @@ Review instructions:
         
           <button class="filter-btn" data-category="huggingface">
             HuggingFace
-            <span class="count">71</span>
+            <span class="count">73</span>
           </button>
         
       
@@ -441,6 +441,10 @@ Review instructions:
 
 
 <section class="row featured-posts">
+  
+      
+  
+      
   
       
   
@@ -601,11 +605,11 @@ Review instructions:
 <div class="card">
     
     <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-267/toyblocks/">
-        <img class="post-thumbnail rounded" src="/pr-preview/pr-267/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계" width="1160" height="580">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-267/assets/images/blog/posts/2026-11-06-toyblocks/thumbnail.jpeg" alt="ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계" width="1160" height="580">
     </a>
     
     <div class="card-block">
-        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-267/toyblocks/">ToyBlocks: 로봿 학습과 평가를 위한 통제된 세계</a></h2>
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-267/toyblocks/">ToyBlocks: 로봇 학습과 평가를 위한 통제된 세계</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 ToyBlocks: A controlled world for robot learning and evaluation를 한국어로...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
@@ -635,6 +639,34 @@ Review instructions:
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-267/open-asr-leaderboard-liva/">이집트 및 나이지리아 영어, Open ASR Leaderboard에 합류</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Egyptian and Nigerian English join the Open ASR Leaderboard를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">06 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-267/cosmos-interactive-world-simulation/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-267/assets/images/blog/posts/2026-11-05-cosmos-interactive-world-simulation/thumbnail.png" alt="인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-267/cosmos-interactive-world-simulation/">인터랙티브 월드 시뮬레이션을 위한 새로운 NVIDIA Cosmos 3 오픈 모델</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 New NVIDIA Cosmos 3 Open Models for Interactive World Simulation를...</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
@@ -1401,6 +1433,36 @@ Review instructions:
     <div class="card-block">
         <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-267/ibm-releases-sota-granite-time-series/">상업 친화적 라이선스와 함께 SOTA Granite Time Series PatchTST-FM-r2 모델 출시</a></h2>
         <p class="card-text text-muted">이 글은 Hugging Face 블로그의 IBM releases SOTA Granite Time Series PatchTST-FM-r2 model with commercial-friendly...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">10 Sep 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-267/gradio-workflow-1111/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-267/assets/images/blog/posts/2026-09-10-gradio-workflow-1111/thumbnail.png" alt="Gradio Workflow로 AUTOMATIC1111 재구축하기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-267/gradio-workflow-1111/">Gradio Workflow로 AUTOMATIC1111 재구축하기</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Rebuilding AUTOMATIC1111 with Gradio Workflow를 한국어로 번역한 글입니다.
+</p>
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
