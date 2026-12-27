@@ -13,6 +13,8 @@ source_published_date: "2026-11-13"
 source_published_at: "2026-11-13T18:00:39+00:00"
 locale: "ko"
 translation_status: "draft"
+description: "SimReady 자산인 UR17G arm, Robotiq 2F-140 gripper, 음료 캔으로 Isaac Sim에서 pick-and-place 시뮬레이션을 구축하고 검증하는 과정을 안내합니다."
+deduplicate_title: true
 translator: "openai"
 ---
 
