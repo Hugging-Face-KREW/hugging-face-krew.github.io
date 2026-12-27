@@ -1,6 +1,8 @@
 ---
 layout: post
-title: "Transformers Model Integration Contracts"
+title: "Transformers 모델 통합 계약"
+description: "축소된 fixture 모델과 사용 경로, 기준 출력으로 구성된 Model Integration Contract(MIC)로 Transformers 회귀를 PR 단계에서 잡는 방법을 소개합니다. UMT5 버그를 두 달간 감지한 사례와 모델 축소 레시피를 다룹니다."
+deduplicate_title: true
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: /blog/assets/transformers-mic/mic-logo.png
@@ -31,11 +33,9 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-# Transformers Model Integration Contracts
+# Transformers 모델 통합 계약
 
-2026년 7월 30일, Transformers는 T5에 PyTorch의 scaled dot-product attention
-(SDPA)을 활성화했습니다. 그 부작용으로 UMT5의 decoder가 미래 토큰을 참조할 수
-있게 되었습니다. 학습 중에 예측해야 할 정답을 미리 엿볼 수 있었던 것입니다.
+2026년 7월 30일, Transformers는 T5에 PyTorch의 스케일드 닷 프로덕트 어텐션(SDPA)을 활성화했습니다. 그 부작용으로 UMT5의 디코더가 미래 토큰을 참조할 수 있게 되었습니다. 학습 중에 예측해야 할 정답을 미리 엿볼 수 있었던 것입니다.
 아무것도 충돌하지 않았고, 이 버그는 거의 두 달 동안 main에 남아 있었습니다.
 
 나중에 해당 커밋들을 다시 실행했을 때, CPU에서 실행되는 작은 UMT5 모델이 매번
@@ -47,26 +47,23 @@ Review instructions:
 [Transformers](https://github.com/huggingface/transformers)는 750개가 넘는
 모델 유형을 지원하며, 테스트 스위트도 큽니다. **main에는 88,000개 이상의 CPU
 테스트가 있고, 매일 실행되는 작업에는 200,000개 이상의 GPU 테스트가 있습니다.**
-모델 테스트는 그 일부에 불과합니다. 파이프라인, 학습, 분산 실행, 양자화 및
-attention kernel도 테스트합니다.
+모델 테스트는 그 일부에 불과합니다. 파이프라인, 학습, 분산 실행, 양자화(quantization) 및 어텐션 커널도 테스트합니다.
 
-![Transformers testing: 88,000+ CPU tests on main and 200,000+ GPU tests daily. Hardware includes CPUs, NVIDIA GPUs, AMD GPUs, Intel XPUs and Gaudi 3. PRs run selected tests.](/blog/assets/transformers-mic/ci-test-suite.svg)
+![Transformers 테스트: main에서 88,000개 이상의 CPU 테스트, 매일 200,000개 이상의 GPU 테스트. 하드웨어는 CPU, NVIDIA GPU, AMD GPU, Intel XPU, Gaudi 3를 포함하며, PR에서는 선별된 테스트를 실행한다.](https://huggingface.co/blog/assets/transformers-mic/ci-test-suite.svg)
 
-통합 테스트는 실제 체크포인트를 로드하고 실제 하드웨어에서 모델의 API를
+통합 테스트는 실제 체크포인트(checkpoint)를 로드하고 실제 하드웨어에서 모델의 API를
 실행합니다. 이 모든 작업을 모든 PR마다 실행하려면 하루 종일 많은 GPU를 계속
 사용해야 하므로 현실적이지 않습니다. 예약된 실행이 회귀를 발견할 때쯤이면
 이미 main에 들어가 있을 수 있습니다.
 
 대신 모델을 축소하는 방법을 사용합니다. **fixture**를 만듭니다. 이는 실제
-체크포인트의 configuration으로 만든 작은 모델로, 레이어 수와 너비는 줄이되
-모델이 가진 모든 종류의 레이어를 포함하며 tokenizer와 processor 파일은
-변경하지 않습니다. 한 번 게시한 뒤 재사용합니다. 저렴한 CPU runner에서 이를
-대상으로 "fast integration tests"를 실행합니다. 우리의
+체크포인트의 configuration으로 만든 작은 모델로, 레이어 수와 각 레이어의 차원은 줄이되
+모델이 가진 모든 종류의 레이어를 포함하며 토크나이저와 프로세서 파일은
+변경하지 않습니다. 한 번 게시한 뒤 재사용합니다. 저렴한 CPU 실행 환경에서 이 모델을 대상으로 "빠른 통합 테스트"를 실행합니다. 우리의
 [CPU 연구](https://github.com/huggingface/transformers-mic/blob/main/docs/evidence.md#on-cpu)에서 실험용 UMT5 fixture는 66 MB의 가중치를 사용했으며,
 원본 체크포인트는 1,227 MB였습니다.
 
-이 방법은 매우 큰 모델에도 적용됩니다. 일부 모델은 표준 GPU runner에 들어가지
-않지만, 해당 fixture는 CPU에서 실행됩니다.
+이 방법은 매우 큰 모델에도 적용됩니다. 일부 모델은 표준 GPU 러너에 들어가지 않지만, 해당 fixture는 CPU에서 실행됩니다.
 
 모델 통합 담당자들은 이미 작은 테스트 모델(Transformers의 `tiny-random-*`
 체크포인트)을 만들고 있습니다. 우리는 공통된 레시피와 모델을 로드하고
@@ -90,14 +87,14 @@ fixture가 전체 통합 테스트를 대체하지는 않지만, PR에서는 버
 fixture에서 usage path를 실행했을 때에도 baselines가 계속 생성되면 해당
 contract가 유효합니다.
 
-contract는 단일 체크포인트가 아니라 architecture와 usage path를 다룹니다.
+contract는 단일 체크포인트가 아니라 아키텍처와 usage path를 다룹니다.
 호환되는 체크포인트는 하나의 fixture를 공유할 수 있지만, 각 체크포인트는
-자체 expected results를 유지합니다. 이는 [huggingface-mic](https://huggingface.co/huggingface-mic)에
+자체 기대 결과를 유지합니다. 이를 [huggingface-mic](https://huggingface.co/huggingface-mic)에
 게시합니다.
 
 예를 들어 SmolLM contract는 "The capital
 of France is"와 같은 prompt로 생성한 뒤 토큰 ID를 기록된 답과 비교합니다.
-모델과 tokenizer를 로드한 후 생성 코드는 하나의 prompt만 사용하도록 단순화하면
+모델과 토크나이저를 로드한 후 생성 코드는 하나의 prompt만 사용하도록 단순화하면
 다음과 같습니다.
 
 ```python
@@ -112,7 +109,7 @@ print(tokenizer.batch_decode(new_tokens, skip_special_tokens=True))
 가중치를 변경하는지도 검증합니다. 전체 내용은
 [usage.md](https://huggingface.co/huggingface-mic/smollm-mic/blob/main/integrations/transformers/usage.md)를 참조하세요.
 
-Hub의 [fleet dataset](https://huggingface.co/datasets/huggingface-mic/transformers-fleet)은 각 MIC를 고정된 revision에
+Hub의 [플릿 데이터셋](https://huggingface.co/datasets/huggingface-mic/transformers-fleet)은 각 MIC를 고정된 리비전에
 고정하고, baselines를 기록할 때 사용한 package version도 함께 기록합니다.
 각 CI 실행은 사용한 fleet revision을 기록하므로 나중에 이를 재현할 수 있습니다.
 
@@ -146,15 +143,15 @@ sliding attention을 사용한다면, full-attention 레이어가 사라진 상�
 
 현재 레시피는 네 단계로 구성됩니다.
 
-1. **configuration을 축소합니다.** 실제 체크포인트에서 시작해 hidden size,
-   attention head 및 depth를 줄입니다. sliding attention과 full attention의
+1. **configuration을 축소합니다.** 실제 체크포인트에서 시작해 은닉 크기(hidden size),
+   어텐션 헤드(attention head) 및 깊이(depth)를 줄입니다. sliding attention과 full attention의
    혼합이나 dense 및 MoE 레이어를 포함해 서로 다른 레이어 종류를 유지합니다.
    일부 architecture는 구성 요소의 호환성을 유지하기 위한 추가 규칙이
    필요합니다. 또한 모델 자체의 Transformers 테스트도 살펴봅니다.
    `test_modeling_<model>.py`의 `ModelTester`는 이미 작은 config를 직접 선택하므로,
    일반 규칙이 이름으로 알지 못하는 너비에는 해당 테스트의 크기를 사용합니다.
-2. **preprocessing을 변경하지 않습니다.** vocabulary, special token 및 입력
-   차원을 유지하고 tokenizer와 processor 파일을 바이트 단위로 복사합니다.
+2. **preprocessing을 변경하지 않습니다.** 어휘(vocabulary), 특수 토큰(special token) 및 입력
+   차원을 유지하고 토크나이저와 프로세서 파일을 바이트 단위로 복사합니다.
    로딩과 preprocessing도 테스트하려는 대상의 일부입니다.
 3. **가중치를 생성하고 검증합니다.** 시드가 지정된 random weight를 사용하고
    입력을 변경해 모델이 반응하는지 확인합니다. 반응하지 않으면 contract의
@@ -166,11 +163,11 @@ sliding attention을 사용한다면, full-attention 레이어가 사라진 상�
    CI는 이를 재사용하며, 모든 PR마다 fixture를 다시 빌드하지 않습니다.
 
 또한 원래 가중치 파일 형식을 유지합니다. 그렇지 않으면 사용자가 실제
-체크포인트를 로드할 때 실행되는 conversion code를 건너뛰게 됩니다.
+체크포인트를 로드할 때 실행되는 변환 코드(conversion code)를 건너뛰게 됩니다.
 [전체 레시피](https://github.com/huggingface/transformers-mic/blob/main/docs/fixtures.md#recipe)에 더 자세한 내용이 있습니다.
 
 [Llama 4 Scout 축소 보고서](https://huggingface-mic-mic-coverage.static.hf.space/shrink/Llama-4-Scout-17B-16E-Instruct-mic.html)는 이를 대형 모델에 적용한
-모습을 보여 줍니다. 108.6 billion parameters가 44.7 million으로 줄어듭니다.
+모습을 보여 줍니다. 1,086억 개의 파라미터가 4,470만 개로 줄어듭니다.
 vision stack은 34개 레이어에서 2개로, language stack은 48개에서 4개로
 줄어들며, 검사된 레이어 종류와 MoE routing style은 유지됩니다.
 
@@ -199,7 +196,7 @@ tmic run org/model --local-only --fixtures-only --no-history --bill-to ''
 agent를 사용해 여러 모델 계열에 걸쳐 MIC를 구축했습니다. edge case를
 만나면 model expert의 도움을 받아 하나의 fixture가 아니라 레시피 자체를
 수정했습니다. 게시된 모델과 남은 공백은
-[coverage space](https://huggingface.co/spaces/huggingface-mic/mic-coverage)에서 확인할 수 있습니다.
+[커버리지 스페이스](https://huggingface.co/spaces/huggingface-mic/mic-coverage)에서 확인할 수 있습니다.
 
 ## Random과 Overfit 비교 {#section-5}
 
@@ -207,7 +204,7 @@ random weight를 사용했을 때 Whisper fixture는 audio의 변화에 거의 �
 않았습니다. 실행은 되었지만, audio 경로를 테스트하는 데는 적합하지 않았습니다.
 
 그래서 "red"와 "green" 같은 단어와 짝지은 몇 가지 tone으로 학습했습니다.
-speech recognition을 가르치려는 것이 아니라, audio 변화가 출력에 드러나게
+음성 인식(speech recognition)을 가르치려는 것이 아니라, audio 변화가 출력에 드러나게
 만들려는 것이었습니다. 우리의 [weight-initialization 연구](https://github.com/huggingface/transformers-mic/blob/main/docs/fixtures.md#choosing-the-weights)에서
 random Whisper fixture는 주입한 결함 24개 중 18개를 감지했습니다. overfit
 fixture는 24개를 모두 감지했습니다.
@@ -218,7 +215,7 @@ fixture는 24개를 모두 감지했습니다.
 - "The capital of France is" => "Paris"와 같이 몇 가지 예제에 overfit합니다.
 
 Whisper의 결과만으로 어느 쪽이 더 나은지는 결론 내릴 수 없습니다. 해당 결함은
-synthetic fault였고, overfit 버전만이 발견한 실제 회귀는 아직 찾지 못했습니다.
+합성 결함(synthetic fault)이었고, overfit 버전만이 발견한 실제 회귀는 아직 찾지 못했습니다.
 두 버전 모두 실제 Whisper 체크포인트에서 드러난 assisted-decoding 버그는
 놓쳤습니다.
 
@@ -241,15 +238,14 @@ PR을 차단하지 않고 실패를 보고합니다. 차단해야 하는지는 �
 버그가 얼마나 많은지, 또는 overfitting이 random weight가 놓치는 실제 버그를
 감지하는지도 알지 못합니다.
 
-model family와 사람들이 사용하는 API 전반에서 coverage는 여전히 부분적입니다.
+모델 계열과 사람들이 사용하는 API 전반에서 적용 범위(coverage)는 여전히 부분적입니다.
 회귀가 빠져나가면 누락된 usage path를 추가하고 문제가 있는 버전과 수정된
-버전에서 이를 다시 실행할 수 있습니다. coverage가 확인될 때까지 기존 테스트도
+버전에서 이를 다시 실행할 수 있습니다. 적용 범위가 확인될 때까지 기존 테스트도
 유지할 것입니다.
 
 마지막으로, 원본 Hub 모델 페이지를 해당 MIC에 연결하고 싶습니다. 그러면
-체크포인트를 사용하는 개발자나 agent가 해당 체크포인트와 그 환경 및 expected
-outputs에서 테스트된 예제부터 시작할 수 있습니다.
+체크포인트를 사용하는 개발자나 agent가 해당 체크포인트와 그 환경 및 기대 출력(expected outputs)에서 테스트된 예제부터 시작할 수 있습니다.
 
-도움을 주고 싶으신가요? [coverage space](https://huggingface.co/spaces/huggingface-mic/mic-coverage)에서 아직 다루지 않은
-모델을 하나 선택하고, [tmic workflow](https://github.com/huggingface/transformers-mic/blob/main/docs/cli.md#automated-mode)를 시도한 다음,
+도움을 주고 싶으신가요? [커버리지 스페이스](https://huggingface.co/spaces/huggingface-mic/mic-coverage)에서 아직 다루지 않은
+모델을 하나 선택하고, [tmic 워크플로](https://github.com/huggingface/transformers-mic/blob/main/docs/cli.md#automated-mode)를 시도한 다음,
 usage path를 기여하거나 생성된 contract를 검토해 주세요.
