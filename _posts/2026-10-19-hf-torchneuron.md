@@ -20,6 +20,8 @@ source_published_at: "2026-10-19T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "TorchNeuron은 AWS Trainium을 위한 네이티브 PyTorch 백엔드로, Transformers·Diffusers·Kernels가 이를 네이티브로 지원합니다. 추론과 TRL 학습, Diffusers 텐서 병렬, Neuron 커널 사용법을 소개합니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -43,16 +45,16 @@ TorchNeuron은 AWS Trainium에서 PyTorch를 위한 새로운 네이티브 백�
 
 ## TorchNeuron {#section-1}
 
-[TorchNeuron](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/frameworks/torch/index.html)은(는) eager mode, `torch.compile` 및 FSDP와 TP 같은 네이티브 분산 API를 지원하는 Trainium용 새로운 백엔드를 제공하는 PyTorch 플러그인입니다.
-TorchNeuron에 대해 자세히 알아보려면 Pytorch [blog](https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/)을(를) 읽어보세요.
+[TorchNeuron](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/frameworks/torch/index.html)은 eager mode, `torch.compile` 및 FSDP와 TP 같은 네이티브 분산 API를 지원하는 Trainium용 새로운 백엔드를 제공하는 PyTorch 플러그인입니다.
+TorchNeuron에 대해 자세히 알아보려면 PyTorch [블로그](https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/)를 읽어보세요.
 
-2026년 10월 20일부터 TorchNeuron을 공개 베타로 사용할 수 있습니다. 연구자와 개발자는 `pip install torch-neuronx`을(를) 사용해 이를 설치할 수 있습니다.
+2026년 10월 20일부터 TorchNeuron을 공개 베타로 사용할 수 있습니다. 연구자와 개발자는 `pip install torch-neuronx`를 사용해 이를 설치할 수 있습니다.
 
 ## HF 라이브러리의 새로운 백엔드와 네이티브 인터페이스 {#section-2}
 
-지금까지 AWS Trainium 및 Inferentia에서의 Hugging Face 경험은 — 각각 비용 효율적인 학습과 대규모 추론을 위해 설계된 AI 칩입니다 — [optimum-neuron](https://github.com/huggingface/optimum-neuron)을(를) 통해 제공되었습니다. 이 라이브러리는 PyTorch XLA를 기반으로 하는 torch-neuronx 패키지에 의존합니다. 당시에는 자연스러운 선택이었지만, 이는 컴파일러처럼 생각해야 한다는 의미였습니다. 즉, eager 실행 대신 lazy tensor를 사용하고, 정적 shape만 지원하며, 그래프가 끊길 때마다 다시 컴파일해야 했습니다. Optimum Neuron은 이러한 복잡성을 숨기기 위해 존재했으며, 이를 위해 사용자 지정 코드(modeling class, trainer 등)를 유지 관리했습니다.
+지금까지 AWS Trainium 및 Inferentia에서의 Hugging Face 경험은 — 각각 비용 효율적인 학습과 대규모 추론을 위해 설계된 AI 칩입니다 — [optimum-neuron](https://github.com/huggingface/optimum-neuron)을 통해 제공되었습니다. 이 라이브러리는 PyTorch XLA를 기반으로 하는 torch-neuronx 패키지에 의존합니다. 당시에는 자연스러운 선택이었지만, 이는 컴파일러처럼 생각해야 한다는 의미였습니다. 즉, eager 실행 대신 lazy tensor를 사용하고, 정적 shape만 지원하며, 그래프가 끊길 때마다 다시 컴파일해야 했습니다. Optimum Neuron은 이러한 복잡성을 숨기기 위해 존재했으며, 이를 위해 사용자 지정 코드(modeling class, trainer 등)를 유지 관리했습니다.
 
-TorchNeuron은 이를 바꿉니다. PyTorch에 직접 통합되어 `neuron`을(를) 네이티브 디바이스로 노출하며, eager 실행, PyTorch 자체의 분산 primitive(DTensor, FSDP2) 및 `torch.compile`을(를) 제공합니다.
+TorchNeuron은 이를 바꿉니다. PyTorch에 직접 통합되어 `neuron`을 네이티브 디바이스로 노출하며, eager 실행, PyTorch 자체의 분산 primitive(DTensor, FSDP2) 및 `torch.compile`을 제공합니다.
 
 Hugging Face 라이브러리에서 Trainium은 이제 다른 모든 디바이스와 같은 디바이스가 됩니다. Transformers, Diffusers, Accelerate, PEFT 및 TRL을 다른 accelerator에서 사용하는 것과 동일한 class와 script로 Trainium에서 직접 실행할 수 있습니다. 이제부터 Neuron 사용자는 Optimum Neuron을 거치지 않고 이러한 라이브러리를 직접 사용하는 것을 권장합니다.
 
@@ -131,7 +133,7 @@ if dist.get_rank() == 0:
 
 Neuron이 이제 네이티브 PyTorch 디바이스가 되었으므로 Trainium에서의 학습에는 다른 accelerator와 동일한 Hugging Face 라이브러리를 사용합니다. 즉, Transformers, Accelerate, PEFT 및 TRL을 사용합니다. 더 이상 전용 trainer나 Neuron 전용 model code fork가 필요하지 않습니다. 표준 TRL fine-tuning script는 몇 가지 Neuron 전용 설정만으로 Trainium 인스턴스에서 실행됩니다.
 
-다음은 TRL의 `SFTTrainer`을(를) 기반으로 구축한 supervised fine-tuning script입니다. 이전에 GPU에서 TRL로 모델을 fine-tuning한 적이 있다면 익숙하게 느껴질 것입니다.
+다음은 TRL의 `SFTTrainer`를 기반으로 구축한 supervised fine-tuning script입니다. 이전에 GPU에서 TRL로 모델을 fine-tuning한 적이 있다면 익숙하게 느껴질 것입니다.
 
 ```py
 import os
@@ -189,15 +191,15 @@ if __name__ == "__main__":
 ```
 
 
-병렬 처리는 Transformers에서 네이티브로 처리됩니다. tensor-parallel (TP) 및 FSDP 크기가 포함된 `DistributedConfig`을(를) `model_init_kwargs`에 넣으면, `SFTTrainer`이(가) 이를 `from_pretrained`에 전달하고 모델은 weight를 로드하면서 shard됩니다. Trainer는 모델이 이미 분산되어 있음을 인식하므로 다시 래핑하지 않습니다. `--fsdp` 플래그나 Accelerate FSDP config가 필요하지 않습니다.
+병렬 처리는 Transformers에서 네이티브로 처리됩니다. tensor-parallel (TP) 및 FSDP 크기가 포함된 `DistributedConfig`를 `model_init_kwargs`에 넣으면, `SFTTrainer`가 이를 `from_pretrained`에 전달하고 모델은 weight를 로드하면서 shard됩니다. Trainer는 모델이 이미 분산되어 있음을 인식하므로 다시 래핑하지 않습니다. `--fsdp` 플래그나 Accelerate FSDP config가 필요하지 않습니다.
 
 이 script에는 Trainium에 종속된 내용이 없습니다. 동일한 code가 어떤 hardware에서도 실행됩니다. 다만 Trainium에서 실행할 때 알아둘 만한 몇 가지 사항이 있습니다.
 
 * **정적 shape.** 이 script는 `torch.compile`에서 automatic dynamic shapes를 비활성화하고 wrapped packing을 사용해 최대 2048개의 token으로 이루어진 sequence를 생성합니다. TRL ≥ 1.16에서는 Neuron의 batch가 128 token의 배수로 padding되므로 input shape 수가 제한됩니다. 컴파일된 graph는 동일한 shape를 사용하는 이후 step에서 재사용됩니다.
-* **`torch.compile` 활성화.** `--torch_compile true`을(를) 전달하는 것만으로 충분합니다. Trainium 인스턴스에서는 `torch.compile`이(가) 디바이스를 감지하고 Neuron backend를 자동으로 선택하므로 추가로 구성할 항목이 없습니다.
-* **Async weight loading 비활성화.** Transformers에 내장된 asynchronous weight loading은 Neuron에서 지원되지 않으므로, 현재는 `HF_DEACTIVATE_ASYNC_LOAD=1`을(를) 사용해 비활성화합니다.
+* **`torch.compile` 활성화.** `--torch_compile true`를 전달하는 것만으로 충분합니다. Trainium 인스턴스에서는 `torch.compile`이 디바이스를 감지하고 Neuron backend를 자동으로 선택하므로 추가로 구성할 항목이 없습니다.
+* **Async weight loading 비활성화.** Transformers에 내장된 asynchronous weight loading은 Neuron에서 지원되지 않으므로, 현재는 `HF_DEACTIVATE_ASYNC_LOAD=1`을 사용해 비활성화합니다.
 
-아래 command는 `torchrun`을(를) 사용해 학습을 시작하며, NeuronCore당 하나의 process를 시작합니다. `TP_SIZE` 및 `FSDP_SIZE`는 parallelism layout을 설정하고, 두 값의 곱이 process 수입니다. 여기서는 4 x 8 = 32로, `--nproc_per_node`와 일치합니다. 32개의 process는 4 x 8 grid를 구성합니다. Tensor parallelism은 TP group의 4개 core에 각 layer를 분할하고, FSDP는 8개 TP group에 parameter, gradient 및 optimizer state를 shard합니다.
+아래 command는 `torchrun`을 사용해 학습을 시작하며, NeuronCore당 하나의 process를 시작합니다. `TP_SIZE` 및 `FSDP_SIZE`는 parallelism layout을 설정하고, 두 값의 곱이 process 수입니다. 여기서는 4 x 8 = 32로, `--nproc_per_node`와 일치합니다. 32개의 process는 4 x 8 grid를 구성합니다. Tensor parallelism은 TP group의 4개 core에 각 layer를 분할하고, FSDP는 8개 TP group에 parameter, gradient 및 optimizer state를 shard합니다.
 
 ```sh
 TP_SIZE=4 FSDP_SIZE=8 HF_DEACTIVATE_ASYNC_LOAD=1 uv run torchrun --nproc_per_node=32 sft_neuron_example.py \
@@ -222,7 +224,7 @@ TP_SIZE=4 FSDP_SIZE=8 HF_DEACTIVATE_ASYNC_LOAD=1 uv run torchrun --nproc_per_nod
 
 8개의 Trainium2 chip(32 NeuronCore)에서 실행했으며, 이는 `trn2.48xlarge` instance의 절반입니다.
 
-학습은 끝까지 실행되며, `trainer.save_model`은(는) 표준 Transformers checkpoint를 작성합니다. checkpoint의 어떤 부분도 Neuron에 종속되지 않으므로, 그대로 Hugging Face Hub에 push한 다음 다른 hardware에서 로드할 수 있습니다.
+학습은 끝까지 실행되며, `trainer.save_model`은 표준 Transformers checkpoint를 작성합니다. checkpoint의 어떤 부분도 Neuron에 종속되지 않으므로, 그대로 Hugging Face Hub에 push한 다음 다른 hardware에서 로드할 수 있습니다.
 
 ### Diffusers
 
@@ -273,14 +275,14 @@ if dist.get_rank() == 0:
 
 다음과 같이 이 code를 실행할 수 있습니다: `NEURON_LOGICAL_NC_CONFIG=2 torchrun --nproc_per_node=8 run.py`.
 
-앞으로 점점 더 많은 pipleine이 TP와 호환될 예정입니다. 원하는 pipeline이 호환되지 않는 경우에도 [this guide](https://huggingface.co/docs/diffusers/main/en/training/distributed_inference#writing-a-tensor-parallelism-plan)을(를) 따라 지원을 추가할 수 있습니다.
+앞으로 점점 더 많은 pipeline이 TP와 호환될 예정입니다. 원하는 pipeline이 호환되지 않는 경우에도 [이 가이드](https://huggingface.co/docs/diffusers/main/en/training/distributed_inference#writing-a-tensor-parallelism-plan)를 따라 지원을 추가할 수 있습니다.
 
 ### Kernels
 
-점점 더 많은 Neuron kernel이 모델을 가속하기 위해 Hub에서 제공될 예정이므로 [kernels from the Neuron team](https://huggingface.co/aws-neuron/kernels)을(를) 꼭 확인해 보세요.
-Neuron kernel은 [Neuron Kernel Interface](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/index.html) (NKI)을(를) 사용해 작성할 수 있으며, 이를 통해 operation을 최적화할 수 있는 더 낮은 수준의 제어를 제공합니다. 이를 통해 사용자는 자체 custom operation을 실행하고 Hub에서 공유할 수 있습니다.
+점점 더 많은 Neuron kernel이 모델을 가속하기 위해 Hub에서 제공될 예정이므로 [Neuron 팀의 커널](https://huggingface.co/aws-neuron/kernels)을 꼭 확인해 보세요.
+Neuron kernel은 [Neuron Kernel Interface](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/nki/index.html) (NKI)를 사용해 작성할 수 있으며, 이를 통해 operation을 최적화할 수 있는 더 낮은 수준의 제어를 제공합니다. 이를 통해 사용자는 자체 custom operation을 실행하고 Hub에서 공유할 수 있습니다.
 
-예를 들어 [this kernel](https://huggingface.co/kernels/aws-neuron/vit-encoder-neuron-kernels)을(를) 사용하면 vision transformer를 가속하여 Trainium에서 최대 x2.4의 속도 향상을 얻을 수 있습니다!
+예를 들어 [이 커널](https://huggingface.co/kernels/aws-neuron/vit-encoder-neuron-kernels)을 사용하면 vision transformer를 가속하여 Trainium에서 최대 x2.4의 속도 향상을 얻을 수 있습니다!
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-torchneuron/kernel.png)
 
