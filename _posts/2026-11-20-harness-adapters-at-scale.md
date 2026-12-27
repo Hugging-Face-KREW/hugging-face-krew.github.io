@@ -23,6 +23,8 @@ source_published_at: "2026-11-20T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "사용하는 agent harness 안에서 RL로 LoRA harness adapter를 학습하면 Qwen3.8-27B의 성능과 효율을 함께 높일 수 있습니다. pi·OpenCode·Hermes Agent별 adapter와 이를 병합한 super-adapter, 재사용 가능한 학습 레시피를 공개합니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -95,7 +97,7 @@ RL 학습에는 agent가 시도할 수 있는 task, 각 시도를 평가하는 v
 각 task는 Terminal-Bench 2.1에서도 사용하는 Harbor format을 따릅니다. Hub에서 Harbor environment를 광범위하게 검색한 결과 약 59,000개의 task가 나왔지만, 중복 task, evaluation set, 학습에 사용하지 말라고 표시된 task가 포함되어 있었습니다. 이를 학습용으로 구축된 두 Hub source로만 줄이고, 세 번째 set은 직접 생성했습니다.
 
 - SWE-smith([Python](https://huggingface.co/datasets/SWE-bench/SWE-smith-py), [Go](https://huggingface.co/datasets/SWE-bench/SWE-smith-go))는 실제 Python 및 Go repository에 bug를 주입합니다. LLM rewrite를 사용하거나 operator를 뒤집는 등의 mutation을 적용합니다. 각 bug를 발견하는 test가 task의 test가 됩니다. 데이터 규모를 늘려 줍니다.
-- TaskTrove의 [TaskTrove](https://huggingface.co/datasets/open-thoughts/TaskTrove)에서 Harbor task로 패키징된 SWE-Gym은 실제 GitHub issue와 병합된 수정 사항을 task로 변환합니다. 실제 환경의 bug를 추가합니다.
+- [TaskTrove](https://huggingface.co/datasets/open-thoughts/TaskTrove)에서 Harbor task로 패키징된 SWE-Gym은 실제 GitHub issue와 병합된 수정 사항을 task로 변환합니다. 실제 환경의 bug를 추가합니다.
 - [Tasksmith](https://huggingface.github.io/Repo2RLEnv/pipelines/tasksmith/)는 병합된 pull request에서 task를 생성합니다. LLM agent가 instruction과 test를 작성하고, Tasksmith가 결과를 확인합니다. reference와 유효한 대안은 통과해야 하며, 수정되지 않은 code와 알려진 오답 solution은 실패해야 합니다.
 
 target의 공백을 채우기 위해 Tasksmith를 사용했습니다. target benchmark(Terminal-Bench 2.1, SWE-bench Pro의 hard subset, DeepSWE)가 테스트하는 skill을 매핑한 뒤, HTTP streaming, filesystem operation, serialization과 같은 skill을 실행하는 pull request를 선택했습니다. 병합된 pull request 30개에서 Tasksmith는 10개의 Python repository에 대해 검사를 통과한 task 24개를 생성했으며, 두 번째 실행에서는 그중 17개가 통과했습니다. 이 검사는 우리의 검사를 대체하지 않으므로, 해당 task도 나머지 task와 동일한 pipeline을 거칩니다.
@@ -151,7 +153,7 @@ pipeline은 두 가지 filter를 적용합니다. validation은 손상된 task�
 
 `harness-hub/agentic-coding-envs`에는 35개 repository의 task 871개가 포함되어 있습니다. Hub task는 repository당 최대 40개로 제한하여 단일 project가 결과를 지배하지 않도록 했습니다. 아래 표는 각 source가 기여하는 내용을 보여 줍니다. dataset에는 두 가지 view가 있습니다. 모든 accepted task와 GRPO 학습을 위한 qualified subset입니다. rejected attempt는 별도의 config에 남겨 둡니다.
 
-| Source | Task type | Tasks | Qualified |
+| 출처 | task 유형 | task 수 | Qualified |
 |---|---|---:|---:|
 | SWE-smith | Python 및 Go에 주입한 bug | 717 | 144 |
 | SWE-Gym (TaskTrove) | 실제 GitHub issue | 130 | 27 |
@@ -284,7 +286,7 @@ super adapter는 효율성도 훨씬 높습니다. thinking을 끈 상태에서 
 
 세 specialist adapter 모두 두 benchmark에서 자체 harness를 사용할 때 base model을 능가했습니다. SWE-bench Pro(hard 51)에서 pi는 39.2%에서 64.7%로 상승했습니다(+25.5 points: 새롭게 해결한 task 15개, 잃은 task 2개, p = 0.002). hermes는 29.4%에서 43.1%로, opencode는 35.3%에서 51.0%로 상승했습니다. Terminal-Bench 2.1 전체에서는 pi가 +16.3 points(16 대 2, p = 0.001), hermes가 +14.1 points(19 대 7, p = 0.03) 향상되었습니다. Opencode는 전체적으로 +6.0, checkpoint 선택에 사용되지 않은 66개 task에서는 +13.6(12 대 3, p = 0.035) 향상되었습니다.
 
-adapter는 task도 훨씬 효율적으로 해결합니다. adapter와 base model이 모두 해결한 task에서 task당 tool call이 SWE-bench Pro에서는 56–72%, Terminal-Bench 2.1에서는 53–70% 감소했습니다. 단일 super-adapter도 세 harness 모두에서 base model을 능가했습니다(SWE-bench Pro에서 +6~+18 points, Terminal-Bench 2.1에서 +5~+10 points). tool call도 동일하게 크게 줄었습니다(53–73%). thinking을 끈 상태에서는 각 specialist의 gain을 덜 유지하며 pi에서 가장 큰 손실이 나타났지만, thinking을 켜면 6개 harness–benchmark pair 중 5개에서 동일한 effort의 base model thinking을 능가합니다([super-adapter section](#super-adapter-merging-all-adapters-into-one) 참조). 각 model card에서 전체 paired 결과를 확인할 수 있습니다.
+adapter는 task도 훨씬 효율적으로 해결합니다. adapter와 base model이 모두 해결한 task에서 task당 tool call이 SWE-bench Pro에서는 56–72%, Terminal-Bench 2.1에서는 53–70% 감소했습니다. 단일 super-adapter도 세 harness 모두에서 base model을 능가했습니다(SWE-bench Pro에서 +6~+18 points, Terminal-Bench 2.1에서 +5~+10 points). tool call도 동일하게 크게 줄었습니다(53–73%). thinking을 끈 상태에서는 각 specialist의 gain을 덜 유지하며 pi에서 가장 큰 손실이 나타났지만, thinking을 켜면 6개 harness–benchmark pair 중 5개에서 동일한 effort의 base model thinking을 능가합니다([super-adapter 절](#section-8) 참조). 각 model card에서 전체 paired 결과를 확인할 수 있습니다.
 
 <iframe src="https://harness-hub-harness-adapters-figures.static.hf.space/results.html" width="100%" height="470" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin"></iframe>
 
