@@ -12,8 +12,10 @@ source_url: "https://huggingface.co/blog/diffusersjs"
 source_published_date: "2026-12-15"
 source_published_at: "2026-12-15T00:00:00+00:00"
 locale: "ko"
+deduplicate_title: true
 translation_status: "draft"
 translator: "openai"
+description: "Diffusers.js는 최첨단 diffusion 모델을 브라우저에서 로컬로 실행하는 JavaScript 라이브러리로, WebGPU kernel을 사용해 이미지 생성·편집·업스케일링, 짧은 비디오, 노래 작곡까지 기기 안에서 처리합니다. 8개 모델군과 사용법, PyTorch 대비 성능 측정을 소개합니다."
 ---
 
 * TOC
@@ -44,7 +46,7 @@ Review instructions:
 - **로컬에서 실행되는 8개 모델군:** Qwen-Image 2.1, FLUX.3 Klein, Ideogram 4.6, DreamLite, Bonsai Image 및 Kandinsky ImageSR 2.0을 사용한 이미지 생성, Wan 2.1을 사용한 비디오 생성, ACE-Step 1.5를 사용한 음악 생성.
 - **JavaScript의 Diffusers API:** `from_pretrained`, LoRAs, schedulers, CPU offload 및 PyTorch의 것과 일치하는 seeded generators.
 - **변환 단계 없음:** 모델 작성자가 공개한 형식(safetensors, GGUF, MLX 및 bitsandbytes NF4) 그대로 Hugging Face Hub에서 모델을 로드합니다.
-- **빠른 실행:** 최적화된 WebGPU kernels인 [`@huggingface/kernels`](https://huggingface.co/blog/webgpu-kernels)에서 실행됩니다. [얼마나 빠른지 확인하세요](#performance).
+- **빠른 실행:** 최적화된 WebGPU kernels인 [`@huggingface/kernels`](https://huggingface.co/blog/webgpu-kernels)에서 실행됩니다. [얼마나 빠른지 확인하세요](#section-5).
 - **오픈 소스:** 코드는 [huggingface/diffusers.js](https://github.com/huggingface/diffusers.js)에 있습니다. 코딩 에이전트와 함께 빌드하시나요? 저장소의 [AGENTS.md](https://github.com/huggingface/diffusers.js/blob/main/AGENTS.md)를 참고하세요. 이 파일은 npm package에도 포함되어 있습니다.
 - **사용해 보기:** [demo](https://huggingface.co/spaces/webgpu-kernels/diffusers.js)에서 브라우저로 이미지, 비디오 및 노래를 생성할 수 있습니다.
 
@@ -76,8 +78,7 @@ npm install @huggingface/diffusers@preview
 ```
 
 
-> [!WARNING]
-> Diffusers.js는 preview 단계이며 릴리스마다 API가 변경될 수 있습니다. 빌드에 사용하는 정확한 버전을 고정하는 것을 권장합니다(예: `--save-exact` 사용).
+> **주의:** Diffusers.js는 preview 단계이며 릴리스마다 API가 변경될 수 있습니다. 빌드에 사용하는 정확한 버전을 고정하는 것을 권장합니다(예: `--save-exact` 사용).
 
 Diffusers.js를 사용하려면 WebGPU를 지원하는 브라우저가 필요합니다. 현재는 Chrome 또는 Edge(또는 기타 Chromium 기반 브라우저)를 권장하지만, 대부분의 주요 브라우저가 WebGPU를 지원해야 합니다. 처음 실행할 때 모델 weight(일반적으로 수 GB)를 다운로드하고, 이후 방문을 위해 캐시합니다.
 
@@ -110,7 +111,7 @@ document.querySelector("img").src = URL.createObjectURL(await images[0].toBlob()
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/icy-bonsai.png" alt="A snow-covered bonsai tree in a stone pot, in a rainy pine forest with snowy mountains behind it" width="60%">
-  <figcaption>The image this example makes.</figcaption>
+  <figcaption>이 예제가 만드는 이미지.</figcaption>
 </figure>
 
 다음 몇 가지를 알아 두세요.
@@ -120,7 +121,7 @@ document.querySelector("img").src = URL.createObjectURL(await images[0].toBlob()
 - `DiffusionPipeline`는 checkpoint에 맞는 pipeline class를 선택합니다. 대신 `Flux2KleinPipeline`처럼 해당 class를 직접 import하면 bundler가 다른 class를 제외할 수 있습니다.
 
 <details>
-<summary>Coming from Python</summary>
+<summary>Python에서 넘어오기</summary>
 
 호출 방식은 동일하지만 몇 가지 규칙이 있습니다.
 
@@ -150,7 +151,7 @@ document.querySelector("img").src = URL.createObjectURL(await images[0].toBlob()
 | [FLUX.3 Klein](#flux3-klein) | Text-to-image | [`unsloth/flux-3-image-klein-GGUF`](https://huggingface.co/unsloth/flux-3-image-klein-GGUF) | GGUF | 13.1 GB | FLUX Kommunity License |
 | [Ideogram 4.6](#ideogram-46) | Text-to-image | [`ideogram-ai/Ideogram-4.6-dev-nf4`](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-nf4) | bitsandbytes NF4 | 9.7 GB | Non-commercial (gated) |
 | [DreamLite](#dreamlite) | Text-to-image | [`carlofkl/DreamLite-mobile`](https://huggingface.co/carlofkl/DreamLite-mobile) | safetensors | 3.6 GB | CC BY-NC 4.0 |
-| [Bonsai Image](#getting-started) | Text-to-image | [`prism-ml/bonsai-image-ternary-4B-mlx-2bit`](https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit) | MLX 2-bit | 3.9 GB | Apache 2.0 |
+| [Bonsai Image](#section-3) | Text-to-image | [`prism-ml/bonsai-image-ternary-4B-mlx-2bit`](https://huggingface.co/prism-ml/bonsai-image-ternary-4B-mlx-2bit) | MLX 2-bit | 3.9 GB | Apache 2.0 |
 | [Kandinsky ImageSR 2.0](#kandinsky-imagesr-20) | Upscaling (2×, 4×) | [`kandinskylab/Kandinsky-ImageSR-2.0-GGUF`](https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF) | GGUF | 4.4 GB | MIT |
 | [Wan 2.1 1.3B](#wan-21) | Text-to-video | [`Wan-AI/Wan2.1-T2V-1.3B-Diffusers`](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers) | safetensors + GGUF | 6.7 GB | Apache 2.0 |
 | [ACE-Step 1.5 XL Turbo](#ace-step-15) | Text-to-music | [`ACE-Music/acestep-v15-xl-turbo-diffusers`](https://huggingface.co/ACE-Music/acestep-v15-xl-turbo-diffusers) | safetensors | 10.8 GB | MIT |
@@ -167,7 +168,7 @@ document.querySelector("img").src = URL.createObjectURL(await images[0].toBlob()
 </figure>
 
 <details>
-<summary>Code</summary>
+<summary>코드</summary>
 
 ```js
 import { Generator, QwenImage21Pipeline } from "@huggingface/diffusers";
@@ -285,7 +286,7 @@ Black Forest Labs의 [FLUX.3 Klein](https://huggingface.co/black-forest-labs/flu
 </figure>
 
 <details>
-<summary>Code</summary>
+<summary>코드</summary>
 
 ```js
 import { Generator, ModularPipeline } from "@huggingface/diffusers";
@@ -319,7 +320,7 @@ const [image] = await pipe({
 </figure>
 
 <details>
-<summary>Code</summary>
+<summary>코드</summary>
 
 ```js
 import { Generator, Ideogram46Pipeline } from "@huggingface/diffusers";
@@ -359,7 +360,7 @@ await pipe.load_lora_weights("linoyts/Ideogram-4.6-dev-DMD2-2steps");
 </figure>
 
 <details>
-<summary>Code</summary>
+<summary>코드</summary>
 
 ```js
 import { DreamLiteMobilePipeline, Generator } from "@huggingface/diffusers";
@@ -380,11 +381,11 @@ const { images } = await pipe({
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/upscaling.gif" alt="A slider moves across an illustration of a bird's nest with three eggs, showing the blurry original and the sharp upscaled version" width="90%">
-  <figcaption>Before and after Kandinsky ImageSR 2.0.</figcaption>
+  <figcaption>Kandinsky ImageSR 2.0 적용 전후.</figcaption>
 </figure>
 
 <details>
-<summary>Code</summary>
+<summary>코드</summary>
 
 ```js
 import { ModularPipeline } from "@huggingface/diffusers";
@@ -404,11 +405,11 @@ const [upscaled] = await pipe({ image: picture, upscale_factor: 4, creativity: 4
 
 <figure class="image text-center">
   <video class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-fox.mp4" width="90%" autoplay muted loop playsinline></video>
-  <figcaption>A red fox trotting through a snowy birch forest, made by the example below.</figcaption>
+  <figcaption>눈 덮인 자작나무 숲을 달리는 붉은 여우. 아래 예제가 만들었습니다.</figcaption>
 </figure>
 
 <details>
-<summary>Code</summary>
+<summary>코드</summary>
 
 ```js
 import { Generator, WanPipeline, export_to_video } from "@huggingface/diffusers";
@@ -446,7 +447,7 @@ document.querySelector("video").src = URL.createObjectURL(video);
     </div>
     <video src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/wan-moon-jelly.mp4" style="flex: 2; min-width: 0; width: 100%; object-fit: cover;" autoplay muted loop playsinline aria-label="A moon jellyfish drifts through green water"></video>
   </div>
-  <figcaption>More clips from Wan 2.1, in landscape and portrait.</figcaption>
+  <figcaption>Wan 2.1의 추가 클립. 가로와 세로 방향.</figcaption>
 </figure>
 
 ### ACE-Step 1.5
@@ -464,7 +465,7 @@ document.querySelector("video").src = URL.createObjectURL(video);
 </figure>
 
 <details>
-<summary>Code</summary>
+<summary>코드</summary>
 
 ```js
 import { AceStepPipeline, Generator } from "@huggingface/diffusers";
@@ -500,7 +501,7 @@ Apple M4 Max가 탑재된 MacBook Pro에서 각 모델의 denoising step 하나�
 | Bonsai Image | 1024×1024 image | 2.76 s | n/a³ | n/a |
 | Ideogram 4.6 | 1024×1024 image | 9.09 s | n/a³ | n/a |
 
-¹ `enable-unsafe-webgpu`가 활성화하는 실험적인 WebGPU 기능을 사용했습니다. 이 기능을 통해 가장 빠른 kernel이 subgroup matrices를 사용할 수 있습니다([Getting started](#getting-started) 참조). Diffusers.js는 Chrome의 WebGPU 구현인 Dawn에서 실행했습니다.
+¹ `enable-unsafe-webgpu`가 활성화하는 실험적인 WebGPU 기능을 사용했습니다. 이 기능을 통해 가장 빠른 kernel이 subgroup matrices를 사용할 수 있습니다([시작하기](#section-3) 참조). Diffusers.js는 Chrome의 WebGPU 구현인 Dawn에서 실행했습니다.
 
 ² 두 backend 모두 동일한 weight를 사용했습니다. 위 예제의 GGUF 파일(Qwen-Image와 FLUX.3은 4-bit, Kandinsky는 8-bit), DreamLite와 ACE-Step의 bfloat16 checkpoint, 그리고 Wan의 float16 checkpoint(`dtype: "float16"`)입니다. Wan을 제외하면 PyTorch는 bfloat16으로, Diffusers.js는 float32로 계산합니다. 현재 WebGPU가 bfloat16을 지원하지 않기 때문입니다.
 
@@ -523,7 +524,7 @@ Diffusers.js는 브라우저 앱에서 가장 중요한 Diffusers 기능을 지�
 - **그 외:** `from_config`로 교체할 수 있는 schedulers와, 변화가 적은 steps에서 작업을 건너뛰는 Wan용 first-block cache가 있습니다.
 
 <details>
-<summary>Example: Qwen-Image in two steps with a DMD2 LoRA</summary>
+<summary>예제: DMD2 LoRA로 Qwen-Image를 두 step에 실행하기</summary>
 
 이렇게 하면 Qwen-Image 2.1 base 모델이 LoRA를 학습할 때 사용한 schedule에 따라 2-step generator 및 editor로 변환됩니다. 여기서는 [Qwen-Image 2.1 Turbo model card](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo)의 스케치와 model card의 prompt를 사용해 사진으로 변환합니다.
 
@@ -581,13 +582,13 @@ pipe.unload_lora_weights();      // or remove it
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-yacht-sketch.png" alt="A pencil sketch of a long motor yacht in side view, with a mast, a wheelhouse, two lifeboats, a funnel and rows of portholes" width="90%">
   <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/diffusersjs/qwen-yacht.png" alt="The same yacht as a photo in warm evening light, with a black hull, white decks, two lifeboats and a yellow funnel, sailing on a calm blue sea" width="90%">
-  <figcaption>The sketch, and the photo this example makes from it in two steps.</figcaption>
+  <figcaption>스케치와, 이 예제가 두 step으로 만든 사진.</figcaption>
 </figure>
 
 </details>
 
 <details>
-<summary>Example: CPU offload</summary>
+<summary>예제: CPU offload</summary>
 
 브라우저는 GPU memory가 얼마나 있는지 알려줄 수 없으며, 이 모델들은 크기가 큽니다. offloading을 사용하면 각 component가 해당 stage 후 해제되고, 다음 호출 때 브라우저 cache에서 다시 로드됩니다.
 
