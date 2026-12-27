@@ -16,8 +16,8 @@ source_published_at: '2026-10-15T20:34:01+00:00'
 locale: ko
 translation_status: draft
 translator: openai
-description: '* TOC {:toc} <!--toc--> _이 글은 Hugging Face 블로그의 [Granite Switch 4.1:
-  Chat, Decisions, and Speech from One Endpoint](https://huggingface.'
+description: "Granite Switch 4.1은 Decision·Guardian aLoRA와 Granite-Speech-5.0-Turbo-CTC를 하나의 엔드포인트에 결합해 대화, 의사 결정, 음성 전사를 전환하며 수행합니다. 8B·30B 모델 구성과 Granite Libraries 어댑터 조합 방법을 소개합니다."
+deduplicate_title: true
 ---
 * TOC
 {:toc}
@@ -50,7 +50,7 @@ Review instructions:
 
 이 세 가지 기술은(기반이 되는 base model과 함께) 하나의 모델로 구성되며, GPU에서 base model만 단독으로 사용할 때와 거의 동일한 양의 VRAM을 차지합니다. 즉, 더 적은 수의 GPU로 더 많은 기능을 사용할 수 있습니다.
 
-또한 Switch adapter는 캐시 효율적인 [Activated LoRAs](https://research.ibm.com/blog/inference-friendly-aloras-lora)로 구축되었기 때문에 base model 생성에서 만들어진 KV cache를 이후의 모든 adapter 기반 의사 결정에 재사용할 수 있습니다. low rank adapter 추론 속도를 높이기 위한 우리 팀의 [recent vLLM contributions](https://github.com/generative-computing/granite-switch/blob/main/docs/SWITCH_KERNELS.md) 및 함께 배치된 ASR encoder와 결합하면 Granite Switch 4.1 모델은 채팅 요청, 의사 결정 요청, 음성 요청 사이를 매우 빠른 속도로 전환할 수 있습니다.
+또한 Switch adapter는 캐시 효율적인 [Activated LoRAs](https://research.ibm.com/blog/inference-friendly-aloras-lora)로 구축되었기 때문에 base model 생성에서 만들어진 KV cache를 이후의 모든 adapter 기반 의사 결정에 재사용할 수 있습니다. low rank adapter 추론 속도를 높이기 위한 우리 팀의 [최근 vLLM 기여](https://github.com/generative-computing/granite-switch/blob/main/docs/SWITCH_KERNELS.md) 및 함께 배치된 ASR encoder와 결합하면 Granite Switch 4.1 모델은 채팅 요청, 의사 결정 요청, 음성 요청 사이를 매우 빠른 속도로 전환할 수 있습니다.
 
 [Speech-to-Decisions HF space](https://huggingface.co/spaces/ibm-granite/speech-to-decisions)에서 granite-switch-4.1-8b가 오디오를 전사하고, 요약을 생성하며, 유해 콘텐츠를 선별하고, 사용자가 정의한 15개의 다른 플래그를 테스트하는 모습을 확인해 보세요. 이 모든 작업은 하나의 엔드포인트에서 실시간으로 실행됩니다.
 
@@ -58,7 +58,7 @@ Review instructions:
 
 의사 결정 모델은 새로운 개념이 아닙니다. 이전에 출시한 [Granite Libraries](https://huggingface.co/collections/ibm-granite/granite-libraries)에는 특화된 “decision model” adapter와 기타 특화 작업 adapter로 구성된 repository가 포함되어 있으며, 이를 맞춤형 Granite Switch 모델로 조합할 수 있습니다. Jev 및 다른 폐쇄형 의사 결정 모델이 범용성에 초점을 맞추는 반면, 우리는 다수의 특화 granitelib adapter가 특화 분류 작업에서 범용 모델보다 우수한 성능을 낼 수 있다는 사실을 확인했습니다.
 
-[Compare granitelib adapters](https://huggingface.co/spaces/ibm-granite/granitelib-evals) 특화 분류 작업에서 평가했을 때 범용 의사 결정 모델과 비교해
+[granitelib 어댑터 비교](https://huggingface.co/spaces/ibm-granite/granitelib-evals): 특화 분류 작업에서 평가했을 때 범용 의사 결정 모델과 비교한 결과입니다.
 
 adapter는 base model의 KV cache를 공유하므로, 범용 의사 결정 adapter와 함께 전문 adapter를 추가하는 데 드는 비용은 거의 없습니다. 범용 adapter를 통해 폭넓은 범위를 다루고, 관심 있는 작업에서는 전문 adapter를 통해 더 높은 정확도를 얻을 수 있습니다.
 
@@ -66,11 +66,11 @@ Granite-Switch-4.1-30B(동결된 base Granite + 특화 aLoRA 4개)와 Jev-27B(�
 
 ## 자신만의 Granite Switch 모델 조합 및 확장 {#section-2}
 
-Granite-Switch-4.1-8B와 -30B는 “batteries included” 방식으로 출시됩니다. 이는 유용한 adapter를 미리 정해진 세트로 컴파일한 Granite Switch 모델입니다. 하지만 반드시 저희 버전을 사용할 필요는 없습니다. 누구나 [compose their own Granite Switch model](https://generative-computing.github.io/granite-switch/adapter_catalog.html)하여 Granite Libraries의 adapter를 필요에 맞게 조합할 수 있습니다.
+Granite-Switch-4.1-8B와 -30B는 “batteries included” 방식으로 출시됩니다. 이는 유용한 adapter를 미리 정해진 세트로 컴파일한 Granite Switch 모델입니다. 하지만 반드시 저희 버전을 사용할 필요는 없습니다. 누구나 [자신만의 Granite Switch 모델을 조합](https://generative-computing.github.io/granite-switch/adapter_catalog.html)하여 Granite Libraries의 adapter를 필요에 맞게 조합할 수 있습니다.
 
 앞으로 커뮤니티가 맞춤형 및 타사 adapter를 사용해 Granite Switch 모델을 조합하고 확장할 수 있는 엄청난 기회가 있다고 생각합니다. 저희는 [Mellea](https://docs.mellea.ai/advanced/lora-and-alora-adapters)에서 adapter를 학습하기 위한 Adapter SDK를 다른 튜토리얼 및 Granite Switch 지원과 함께 출시할 계획입니다. 이러한 adapter는 의사 결정 기반 workflow를 보강하는 특화 분류 adapter일 수도 있고, 특화 언어 작업을 위한 adapter일 수도 있습니다. 맞춤형 adapter를 사용해 3B parameter 버전의 Granite이 클래식 게임 Doom을 플레이하도록 가르칠 수도 있습니다.
 
-Jev와 마찬가지로 저희의 맞춤형 3B parameter Granite Switch 모델은 Doom 게임을 탐색하기 위해 찰나의 순간에 의사 결정을 내렸지만, Jev가 보고한 초당 10회의 의사 결정과 비교해 초당 60~100회의 의사 결정을 내릴 수 있었습니다.[1](#footnote-1) Jev와 달리 이 Granite Switch 모델은 플레이하는 동안 사용자의 질문에 답하고 상황을 설명할 수도 있습니다.
+Jev와 마찬가지로 저희의 맞춤형 3B parameter Granite Switch 모델은 Doom 게임을 탐색하기 위해 찰나의 순간에 의사 결정을 내렸지만, Jev가 보고한 초당 10회의 의사 결정과 비교해 초당 60~100회의 의사 결정을 내릴 수 있었습니다.[^1] Jev와 달리 이 Granite Switch 모델은 플레이하는 동안 사용자의 질문에 답하고 상황을 설명할 수도 있습니다.
 
 ## 어디서나 사용 가능 {#section-3}
 
@@ -88,6 +88,4 @@ Jev와 마찬가지로 저희의 맞춤형 3B parameter Granite Switch 모델은
 
 - [Colab](https://colab.research.google.com/github/generative-computing/granite-switch/blob/main/tutorials/notebooks/alora_vs_lora_race.ipynb)에서 자신만의 aLoRA v LoRA race를 만들어 보세요.
 
-각주
-
-1 [https://typesafe.ai/blog/introducing-system-one-models-and-jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
+[^1]: https://typesafe.ai/blog/introducing-system-one-models-and-jev
