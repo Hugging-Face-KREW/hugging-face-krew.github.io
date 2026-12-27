@@ -15,6 +15,8 @@ source_published_date: "2026-11-12"
 source_published_at: "2026-11-12T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
+description: "TRELLIS.2의 희소 구조와 형태 흐름 DiT에 LoRA를 적용해 3D 자산을 미세 조정하는 전처리와 학습 절차를 안내합니다."
+deduplicate_title: true
 translator: "openai"
 ---
 
@@ -37,7 +39,7 @@ Review instructions:
 
 ![Hero GIF](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/sole_orbit_base_vs_lora.gif)
 
-> 한눈에 보기: 이 블로그에서는 Hugging Face Jobs와 로컬 환경 모두에서 실행할 수 있는, 널리 사용되는 3D 모델 TRELLIS.2를 여러분의 3D 에셋에 맞게 미세 조정할 수 있는 스크립트와 컨테이너를 제공합니다. 미세 조정에 관심이 있다면 몇 가지 인자만으로 [저희 스크립트를 사용할 수 있으며](#walkthrough)(데이터셋을 Hugging Face Hub에 업데이트했다고 가정), 직접 수정해 볼 수도 있습니다 [이 저장소에서](https://github.com/suvadityamuk/trellis2-finetuning). 더 자세히 알아보고 싶다면 [스크립트의 작동 방식](#inside-the-training-pipeline)을 살펴봅니다. 시작해 보겠습니다!
+> 한눈에 보기: 이 블로그에서는 Hugging Face Jobs와 로컬 환경 모두에서 실행할 수 있는, 널리 사용되는 3D 모델 TRELLIS.2를 여러분의 3D 에셋에 맞게 미세 조정할 수 있는 스크립트와 컨테이너를 제공합니다. 미세 조정에 관심이 있다면 몇 가지 인자만으로 [저희 스크립트를 사용할 수 있으며](#section-4)(데이터셋을 Hugging Face Hub에 업데이트했다고 가정), 직접 수정해 볼 수도 있습니다 [이 저장소에서](https://github.com/suvadityamuk/trellis2-finetuning). 더 자세히 알아보고 싶다면 [스크립트의 작동 방식](#section-5)을 살펴봅니다. 시작해 보겠습니다!
 
 ## 소개 {#section-1}
 
@@ -99,7 +101,7 @@ O-Voxel은 TRELLIS.2의 3D 형식입니다. 이는 희소 voxel grid입니다. �
 Structured sparse latent는 TRELLIS에서 유래합니다. 3D 데이터를 sparse tensor에 저장하므로 계산이 더 빨라집니다. 모델은 그리드 voxel의 약 10%만 사용하므로 빈 voxel에 연산을 소비하지 않습니다. 따라서 shape flow DiT와 texture flow DiT는 sparse transformer입니다. sparse-structure flow DiT는 dense transformer입니다.  
 ![O-Voxel](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/ovoxel_sparse.png)
 
-### Geometry Generation(Shape Flow)
+### 지오메트리 생성(Shape Flow)
 
 shape flow DiT는 occupancy grid와 DINOv3 feature token을 사용해 latent를 만듭니다. 또 다른 VAE 디코더가 이 latent를 512 × 512 × 512 해상도의 O-Voxel geometry로 변환합니다.
 
@@ -321,7 +323,7 @@ docker run --gpus all --rm --shm-size 16g -e HF_TOKEN \
 
 ## 학습 파이프라인 내부 {#section-5}
 
-#### latent로 전처리
+#### latent로 전처리 {#preprocessing-into-latents}
 
 ![Preprocessing](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/preprocessing.png)
 TRELLIS.2의 동결된 encoder를 사용해 입력 메시를 학습 latent로 변환합니다. 이 latent를 저장하므로 이후 실행에서는 메시를 다시 인코딩할 필요가 없습니다.
@@ -411,7 +413,7 @@ model.cuda().train()
 ```
 
 
-#### 학습
+#### 학습 {#training}
 
 ![Training Loop](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/training_loop.png)
 여기서 objective function은 널리 사용되는 이미지 생성 모델 [Stable Diffusion 3](https://huggingface.co/collections/stabilityai/stable-diffusion-3), [Flux 2](https://huggingface.co/collections/black-forest-labs/flux2) 등에서 볼 수 있는 전통적인 rectified flow matching이라는 점에 유의해야 합니다. TRELLIS.2도 pretraining에서 같은 objective를 사용했으므로 미세 조정에 적합합니다. 이론은 flow matching을 다루는 [이 블로그](https://huggingface.co/spaces/ariG23498/flow-matching)를 참고하세요.
