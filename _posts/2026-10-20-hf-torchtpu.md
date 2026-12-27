@@ -18,6 +18,8 @@ source_published_at: "2026-10-20T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "TorchTPU는 TPU를 네이티브 PyTorch 디바이스로 추가해 Transformers·Diffusers·Kernels를 TPU에서 그대로 실행할 수 있게 합니다. 설치와 사용법, 커널 속도 향상, CI 테스트 현황을 소개합니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -161,7 +163,7 @@ model = AutoModelForCausalLM.from_pretrained(
 
 ## 여러분이 직접 테스트하지 않아도 되도록 테스트합니다 🧪 {#section-5}
 
-라이브러리 테스트 스위트를 실행하며 Transformers의 TPU 지원을 지속적으로 개선하고 있습니다. TPU에서 nightly CI를 추가하고 결과를 (Transformers 대시보드)[https://huggingface.co/spaces/transformers-community/transformers-ci-dashboard]에서 확인할 수 있도록 작업 중입니다.
+라이브러리 테스트 스위트를 실행하며 Transformers의 TPU 지원을 지속적으로 개선하고 있습니다. TPU에서 nightly CI를 추가하고 결과를 [Transformers 대시보드](https://huggingface.co/spaces/transformers-community/transformers-ci-dashboard)에서 확인할 수 있도록 작업 중입니다.
 
 ![Transformers CI dashboard with TPU test results next to other accelerators](https://huggingface.co/buckets/huggingface/hf-torchtpu-blog-assets/resolve/images/tpu-ci-dashboard.png)
 *다른 가속기 결과와 나란히 표시된 TPU 결과가 포함된 Transformers CI 대시보드. 아직 작업 중입니다!*
@@ -174,8 +176,8 @@ TPU에서 문제가 발생한다면, 여러분보다 먼저 우리가 발견하�
 
 이제 PyTorch 사용자에게 TPU는 더 이상 곁가지 작업이 아닙니다. TorchTPU를 설치하고, Hugging Face Hub에서 모델을 가져와 `"tpu"`로 보내세요.
 
-- [TorchTPU on GitHub](https://github.com/google-pytorch/torch_tpu)
-- [TPU kernels on the Hub](https://huggingface.co/kernels?sort=trending&search=tpu)
-- [Cloud TPU documentation](https://docs.cloud.google.com/tpu/docs)
+- [GitHub의 TorchTPU](https://github.com/google-pytorch/torch_tpu)
+- [Hub의 TPU 커널](https://huggingface.co/kernels?sort=trending&search=tpu)
+- [Cloud TPU 문서](https://docs.cloud.google.com/tpu/docs)
 
 여러분이 무엇을 만들어 낼지 정말 기대됩니다 🤗. 문제가 발생하면 이슈를 열어 알려 주세요.
