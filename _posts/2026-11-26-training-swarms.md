@@ -15,6 +15,8 @@ source_published_at: "2026-11-26T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "네 에이전트가 공유 정책으로 소통을 학습하는 멀티 에이전트 스웜 실험(성공률 6.6%에서 82.3%로)과 TRL 재현 예제를 소개합니다."
 ---
 
 * TOC
@@ -60,14 +62,13 @@ Review instructions:
 
 시도 네 번은 비용도 네 배입니다. 따라서 더 공정한 비교는 동일한 예산에서 이루어져야 합니다. 네 에이전트가 각각 전체 토큰의 4분의 1씩만 사용한다면, 토큰을 모두 사용하는 에이전트 하나를 그래도 이길 수 있을까요? 답은 작업, 모델, 작업 분할 방식에 따라 달라지므로 테스트를 통해서만 알 수 있습니다.
 
-> [!NOTE]
-> 이 시리즈에서는 한 가지 질문을 계속 던집니다. 에이전트가 소통할 때 실제로 도움이 되는 것일까요, 아니면 그저 더 많은 컴퓨팅을 사용하고 있는 것일까요?
+> **참고:** 이 시리즈에서는 한 가지 질문을 계속 던집니다. 에이전트가 소통할 때 실제로 도움이 되는 것일까요, 아니면 그저 더 많은 컴퓨팅을 사용하고 있는 것일까요?
 
 이 간단한 기대를 통해 그 질문을 이해해 보겠습니다.
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-1/expected-scaling.png" alt="Sketch of expected performance against agent count at matched agents and tokens: communicating agents sit above non-communicating agents" width="70%">
-  <figcaption>Figure 1. Sketch of the expectation we want to test: compare communicating and independent agents at matched budgets.</figcaption>
+  <figcaption>그림 1. 테스트하려는 기대의 스케치: 예산을 맞춘 조건에서 소통하는 에이전트와 독립적인 에이전트를 비교합니다.</figcaption>
 </figure>
 
 에이전트 수를 토큰 수와 모델 크기에 더해 하나의 스케일링 차원으로 다루겠습니다. 에이전트를 추가하면 도움이 될 때도 있습니다. 절약하려던 예산을 조정에 사용하게 될 때도 있습니다. 중요한 것은 두 경우를 모두 측정하는 것입니다. 10,000개의 에이전트로 시작하지는 않겠습니다. 쉽게 확인할 수 있는 작업에 소규모 팀을 투입하는 것부터 시작하겠습니다.
@@ -109,7 +110,7 @@ Review instructions:
 
 <figure class="image text-center">
   <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-1/task-and-training-loop.png" alt="Four agents share one policy with separate contexts and private numbers, exchange messages, submit a sorted list, and train from a common team reward" width="80%">
-  <figcaption>Figure 2. The task and training loop. The private numbers illustrate a possible successful episode; this graphic is not a recorded conversation or a claim about the learned protocol at update 75.</figcaption>
+  <figcaption>그림 2. 작업과 학습 루프. 비공개 숫자는 성공할 수 있는 에피소드의 예시이며, 이 그래픽은 기록된 대화나 업데이트 75 시점에 학습된 프로토콜에 대한 주장이 아닙니다.</figcaption>
 </figure>
 
 ### 팀 보상과 문제당 여덟 번의 시도
@@ -130,10 +131,9 @@ reward = success × (1 − 0.25 × min(1, generated team tokens / 36,864))
 
 [TRL](https://github.com/huggingface/trl)에서는 각 에이전트가 샘플링한 토큰이 학습 행을 구성합니다. 수신한 메시지와 도구 결과가 컨텍스트를 제공합니다. 손실은 먼저 각 팀 내에서 평균을 낸 다음 팀 간에 평균을 내므로, 대화가 더 길다고 해서 해당 팀의 가중치가 커지지는 않습니다.
 
-> [!NOTE]
-> [우리의 결과](#our-results)는 업데이트당 팀 시도 256회(문제 32개에 각각 8회 시도)를 사용한 원래 실험에서 나온 것입니다. [워크스루](#practical-example-train-your-own-swarm)에서는 TRL의 기본값인 `--teams-per-update 128`를 사용하며, 이는 업데이트당 약 150회의 팀 시도에 해당합니다.
+> **참고:** [우리의 결과](#our-results)는 업데이트당 팀 시도 256회(문제 32개에 각각 8회 시도)를 사용한 원래 실험에서 나온 것입니다. [워크스루](#section-5)에서는 TRL의 기본값인 `--teams-per-update 128`를 사용하며, 이는 업데이트당 약 150회의 팀 시도에 해당합니다.
 
-### 우리의 결과
+### 우리의 결과 {#our-results}
 
 75단계에 걸쳐 학습 성공률은 첫 5개 업데이트와 마지막 5개 업데이트를 비교했을 때 **6.6%에서 82.3%로** 상승했습니다. 체크포인트 75에서 네 에이전트 팀은 **보류된 문제 32개 중 26개(81.25%)**를 해결했습니다. [논문](https://huggingface.co/papers/2611.08615)에서는 200회 업데이트 후 네 에이전트 성공률을 93.2%로 보고합니다.
 
@@ -141,7 +141,7 @@ reward = success × (1 − 0.25 × min(1, generated team tokens / 36,864))
 
 <figure class="image text-center">
   <iframe src="https://burtenshaw-training-swarms-figures.static.hf.space/training-success.html" title="Interactive chart: team success over 75 training updates, with held-out checks of 1/32, 7/32, 17/32 and 26/32 at updates 1, 25, 50 and 75" width="100%" height="410" frameborder="0" scrolling="no" loading="lazy"></iframe>
-  <figcaption>Figure 3. The blue curve describes training batches of 256 team attempts, collected before each update. Orange points are held-out checks after the indicated update.</figcaption>
+  <figcaption>그림 3. 파란 곡선은 각 업데이트 전에 수집한 팀 시도 256회의 학습 배치를 나타냅니다. 주황색 점은 표시된 업데이트 이후의 보류 데이터 확인 결과입니다.</figcaption>
 </figure>
 
 학습 후반부에는 팀이 더 적은 토큰을 사용하기도 했습니다. 첫 5개 업데이트와 71–75 업데이트를 비교하면 다음과 같습니다.
@@ -160,7 +160,7 @@ reward = success × (1 − 0.25 × min(1, generated team tokens / 36,864))
 
 <figure class="image text-center">
   <iframe src="https://burtenshaw-training-swarms-figures.static.hf.space/tokens-and-communication.html" title="Interactive chart: generated tokens per team fall to 7,624 at batch 75 while broadcasting grows; teams with one broadcast per agent remain a minority" width="100%" height="620" frameborder="0" scrolling="no" loading="lazy"></iframe>
-  <figcaption>Figure 4. Top: training token use and a trailing five-update mean. Bottom: mutually exclusive communication classes, based on sent-message events. A team is classified first by whether some agent never sends, then whether any direct message occurs, then whether every agent sends exactly one broadcast; the remaining teams repeat broadcasts.</figcaption>
+  <figcaption>그림 4. 위: 학습 토큰 사용량과 최근 5회 업데이트 이동 평균. 아래: 보낸 메시지 이벤트를 기준으로 한 상호 배타적인 소통 범주. 팀은 먼저 어떤 에이전트가 전혀 보내지 않는지, 다음으로 직접 메시지가 있는지, 다음으로 모든 에이전트가 정확히 한 번씩 브로드캐스트하는지로 분류되며, 나머지는 브로드캐스트를 반복합니다.</figcaption>
 </figure>
 
 ### 더 많은 재시도인가, 학습된 팀인가?
@@ -184,11 +184,11 @@ reward = success × (1 − 0.25 × min(1, generated team tokens / 36,864))
 | 팀당 논리 에이전트 수       | 4                              |
 | 업데이트당 문제 수           | 32                             |
 | 문제당 팀 시도 수     | 8                              |
-| 에이전트당 작업 / 최종 토큰 | 8,192 / 1,024                  |
+| 에이전트당 작업 토큰 / 최종 답변 토큰 | 8,192 / 1,024                  |
 | 학습률 / 온도   | 5e-7 / 1.0                     |
-| 학습 문제 풀         | 1,024 generated problems       |
-| 보고 엔드포인트            | Preserved checkpoint 75        |
-| 실행                     | 1 trainer GPU + 7 rollout GPUs |
+| 학습 문제 풀         | 생성된 문제 1,024개       |
+| 보고 엔드포인트            | 보존된 체크포인트 75        |
+| 실행                     | 트레이너 GPU 1개 + 롤아웃 GPU 7개 |
 
 ## 실용 예제: 나만의 스웜 학습하기 {#section-5}
 
@@ -198,8 +198,7 @@ reward = success × (1 − 0.25 × min(1, generated team tokens / 36,864))
 
 Jobs를 실행하고 버킷을 생성할 수 있는 Hugging Face 계정으로 로그인합니다. `YOUR_USERNAME`을 Hub 사용자 이름으로 바꿉니다.
 
-> [!TIP]
-> 이전 측정값을 계속 확인할 수 있도록 실행마다 새 버킷을 사용하세요.
+> **팁:** 이전 측정값을 계속 확인할 수 있도록 실행마다 새 버킷을 사용하세요.
 
 ```bash
 uv tool install 'huggingface_hub==2.4.0'
@@ -271,8 +270,7 @@ hf jobs run --detach --flavor h200x2 --timeout 12h \
 
 이 짧은 실행은 원래 실험보다 비용이 적게 들며, 학습 곡선에서도 더 일찍 종료됩니다. TRL에서 이 예제를 실행하는 데 H100 두 개로 약 4.8시간이 걸렸고, 체크포인트 50에서 보류 데이터 성공률 60.9%에 도달했습니다.
 
-> [!TIP]
-> 원래 실험에 더 가깝게 실행하려면 학습 플래그를 `--updates 75 --teams-per-update 256 --concurrent-teams 256`로 변경하고, 스크립트에서 `checkpoint-50`을 `checkpoint-75`로 바꾸며, 작업의 `--timeout`을 `24h`로 높이세요. 롤아웃 수가 세 배가 됩니다. 두 코드베이스는 시스템 프롬프트와 같은 세부 사항에서도 여전히 다르므로, 정확히 재현된 결과보다는 비슷한 결과를 기대하세요.
+> **팁:** 원래 실험에 더 가깝게 실행하려면 학습 플래그를 `--updates 75 --teams-per-update 256 --concurrent-teams 256`로 변경하고, 스크립트에서 `checkpoint-50`을 `checkpoint-75`로 바꾸며, 작업의 `--timeout`을 `24h`로 높이세요. 롤아웃 수가 세 배가 됩니다. 두 코드베이스는 시스템 프롬프트와 같은 세부 사항에서도 여전히 다르므로, 정확히 재현된 결과보다는 비슷한 결과를 기대하세요.
 
 ### 3. 결과 읽기
 
