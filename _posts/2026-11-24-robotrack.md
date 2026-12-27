@@ -14,6 +14,8 @@ source_published_at: "2026-11-23T17:20:37+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+deduplicate_title: true
+description: "RoboTrack-Bench(307개 영상·2,522개 트랙)와 합성 데이터 RoboTrack-15M을 소개하고, 실제 로봇 조작에서 포인트 추적 성능을 높인 결과를 보고합니다."
 ---
 
 * TOC
@@ -41,7 +43,7 @@ Review instructions:
 
 로봇이 이러한 상호작용을 따라가도록 돕는 한 가지 방법은 로봇이 다루는 물체의 특정 위치를 추적하는 것입니다. 이것이 포인트 추적의 핵심 아이디어입니다. 한 비디오 프레임에서 위치 하나가 주어지면 tracker는 이후 프레임에서 동일한 포인트가 어디에 나타나는지, 가려졌을 때는 어디에 있는지, 그리고 다시 나타날 때 어디에 나타나는지를 추정합니다. 이러한 궤적은 로봇이 시연을 통해 학습하고, 움직임을 계획하고 안내하며, 물체가 동작에 어떻게 반응하는지 모델링하는 데 도움을 줄 수 있습니다.
 
-로보틱스 시스템은 비디오에서 움직임을 자동으로 주석 처리하고 실행 중 피드백을 제공하기 위해 상용 tracker에 의존하는 경우가 많습니다. 또한 현재 tracker는 기존 로보틱스 벤치마크에서 높은 점수를 기록하고 있어, 실제 시스템에서 더 폭넓게 사용할 준비가 되었을 가능성을 시사합니다. 우리는 이러한 결과가 로봇이 실제로 마주치는 다양한 장면, 시점, 물체 상호작용에서도 유지되는지 확인하고자 했습니다.
+로보틱스 시스템은 비디오에서 움직임을 자동으로 주석 처리하고 실행 중 피드백을 제공하기 위해 기성 tracker에 의존하는 경우가 많습니다. 또한 현재 tracker는 기존 로보틱스 벤치마크에서 높은 점수를 기록하고 있어, 실제 시스템에서 더 폭넓게 사용할 준비가 되었을 가능성을 시사합니다. 우리는 이러한 결과가 로봇이 실제로 마주치는 다양한 장면, 시점, 물체 상호작용에서도 유지되는지 확인하고자 했습니다.
 
 우리는 로봇 조작에서 포인트 추적을 위한 벤치마크 및 학습 데이터 모음인 [RoboTrack](https://robotrack.allen.ai/)을 소개합니다. [RoboTrack-Bench](https://huggingface.co/datasets/allenai/RoboTrack-Bench)에는 DROID, Ego-Exo4D, [MolmoAct 2](https://allenai.org/blog/molmoact2), EgoVerse에서 수집한 사람이 주석 처리한 비디오 307개가 포함되어 있으며, 다양한 로봇과 사람의 손, 복잡한 장면, 1인칭 및 3인칭 시점을 다룹니다. 이러한 환경에서 학습 데이터가 추적에 미치는 영향을 연구하기 위해, 로봇 학습을 위한 Ai2의 시뮬레이션 생태계인 [MolmoSpaces](https://allenai.org/blog/molmospaces)를 확장하여 시뮬레이션된 로봇 조작 궤적에서 조밀한 포인트 트랙을 생성했습니다. 이 파이프라인은 로봇 조작을 대상으로 하는 새로운 합성 학습 데이터셋 [RoboTrack-15M](https://huggingface.co/datasets/allenai/RoboTrack-15M)을 생성합니다.
 
@@ -65,13 +67,13 @@ RoboTrack-Bench의 모든 트랙은 사람이 주석을 달고 검증합니다. 
 
 다중 뷰 포인팅, 대응 관계, 추적 연구를 지원하기 위해 RoboTrack-Bench에는 두 대의 카메라로 동시에 촬영한 비디오 쌍 33개가 포함되어 있습니다. 두 뷰에서 동일한 물리적 포인트에 주석을 달고 프레임 간 동기화하여, 동일한 상호작용을 서로 다른 시점에서 연결합니다.
 
-## 실제 조작에서 포인트 tracker가 어려움을 겪는 이유 {#section-2}
+## 실제 조작에서 포인트 트래커가 어려움을 겪는 이유 {#section-2}
 
 RoboTrack-Bench와 네 가지 다른 벤치마크에서 네 가지 주요 tracker인 CoTracker3, BootsTAPNext, AllTracker, CoWTracker를 평가했습니다. 다른 벤치마크는 [RoboTAP](https://arxiv.org/abs/2308.15975)(실제 테이블탑 조작), RGB-Stacking(시뮬레이션 조작), DAVIS 및 Kinetics(일반 비디오)입니다. 추적 정확도와 가시성 예측을 측정하는 Average Jaccard(AJ)를 보고하며, 점수가 높을수록 좋습니다.
 
 [![Evaluation table comparing CoTracker3, BootsTAPNext, AllTracker, and CoWTracker in Average Jaccard across RoboTrack-Bench, RoboTAP, RGB-Stacking, DAVIS, and Kinetics](https://www.datocms-assets.com/64837/1795408316-robotrack-blog-draft-google-docs-image-4.png)](https://www.datocms-assets.com/64837/1795408316-robotrack-blog-draft-google-docs-image-4.png)
 
-RoboTrack-Bench는 기존 로봇 벤치마크보다 어렵습니다. 평가한 모든 최종 tracker는 유일하게 다른 실제 비디오 로보틱스 벤치마크인 RoboTAP보다 RoboTrack-Bench에서 낮은 점수를 기록했습니다. 점수는 3.0~6.6 AJ 하락했습니다. 가장 강력한 상용 tracker인 CoWTracker조차 RoboTAP의 70.5 AJ에서 RoboTrack-Bench의 63.9로 하락했습니다. 서로 다른 아키텍처와 학습 데이터를 사용했음에도 모델 전반에서 이러한 하락이 나타났으며, 이는 RoboTrack-Bench가 여러 tracker의 약점을 드러낸다는 것을 보여줍니다.
+RoboTrack-Bench는 기존 로봇 벤치마크보다 어렵습니다. 평가한 모든 최종 tracker는 유일하게 다른 실제 비디오 로보틱스 벤치마크인 RoboTAP보다 RoboTrack-Bench에서 낮은 점수를 기록했습니다. 점수는 3.0~6.6 AJ 하락했습니다. 가장 강력한 기성 tracker인 CoWTracker조차 RoboTAP의 70.5 AJ에서 RoboTrack-Bench의 63.9로 하락했습니다. 서로 다른 아키텍처와 학습 데이터를 사용했음에도 모델 전반에서 이러한 하락이 나타났으며, 이는 RoboTrack-Bench가 여러 tracker의 약점을 드러낸다는 것을 보여줍니다.
 
 RGB-Stacking은 실제 환경의 능력보다 합성 학습을 더 크게 반영합니다. BootsTAPNext는 1,500만 개의 실제 비디오로 추가 학습한 TAPNext입니다. 이러한 추가적인 실제 환경 학습은 RoboTrack-Bench 점수를 5.1 AJ(55.1에서 60.2) 높였지만, RGB-Stacking 점수는 9.5 AJ(75.0에서 65.5) 낮췄습니다. RGB-Stacking은 시뮬레이션된 블록 쌓기로 구성되며 Kubric만 사용한 모델을 더 높게 평가하는 반면, 실제 조작 비디오에서는 순위가 반대로 나타납니다.
 
@@ -93,7 +95,7 @@ RGB-Stacking은 실제 환경의 능력보다 합성 학습을 더 크게 반영
 
 RoboTrack-15M의 데이터 생성 파이프라인. 물체, 실내 장면, 로봇의 파지는 MolmoSpaces에서 가져옵니다. 시뮬레이터의 형상과 카메라 정보를 사용하여 포인트의 위치와 가시성을 계산합니다.
 
-## RoboTracker: 시뮬레이션 조작으로 학습한 포인트 tracker {#section-4}
+## RoboTracker: 시뮬레이션 조작으로 학습한 포인트 트래커 {#section-4}
 
 RoboTrack-15M으로 학습한 두 모델 RoboTracker와 RoboTracker-Warp를 소개합니다. 두 모델 모두 기존 tracker를 원래 학습 데이터와 함께 RoboTrack-15M으로 fine-tuning합니다. RoboTracker는 1,700만 개의 파라미터를 가진 경량 모델 AllTracker를 기반으로 하며, RoboTracker-Warp는 약 10억 개의 파라미터를 가진 훨씬 큰 모델 CoWTracker를 기반으로 합니다.
 
@@ -131,7 +133,7 @@ RoboTrack-15M은 합성 데이터에 대해 여러 차례 반복과 실험을 �
 
 이 작업에서 로봇 팔은 전자 피펫을 집어 첫 번째 바이알에서 액체를 흡입하고, 두 번째 바이알에 분주한 뒤 피펫을 홀더로 되돌립니다. 피펫 팁을 바이알 입구에 수 밀리미터 이내로 맞춰야 하고, 각 시행에서 바이알 배치가 달라지므로 로봇이 이에 맞게 조정해야 합니다.
 
-RoboTap을 따라 로봇은 단일 시연에서 작업을 학습하며, 이 시연은 원격 조작으로 기록한 뒤 단계별로 나눕니다. 테스트 시 로봇은 카메라에 보이는 모습과 시연을 비교하고 RoboTracker를 사용해 바이알에 맞추는 데 필요한 움직임을 추정합니다. 이후의 추종 동작은 추가 피드백 없이 실행되므로, 추정이 정확해야만 작업이 성공합니다.
+RoboTAP을 따라 로봇은 단일 시연에서 작업을 학습하며, 이 시연은 원격 조작으로 기록한 뒤 단계별로 나눕니다. 테스트 시 로봇은 카메라에 보이는 모습과 시연을 비교하고 RoboTracker를 사용해 바이알에 맞추는 데 필요한 움직임을 추정합니다. 이후의 추종 동작은 추가 피드백 없이 실행되므로, 추정이 정확해야만 작업이 성공합니다.
 
 바이알이 어디로 이동했는지 추정하는 세 가지 방법을 비교했습니다.
 
