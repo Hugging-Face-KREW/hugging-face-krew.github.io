@@ -21,6 +21,8 @@ source_published_at: "2026-10-15T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "Meta의 Muse Spark Open은 약 816B 파라미터(토큰당 약 42B 활성)의 오픈 웨이트 멀티모달 MoE 모델로, 텍스트·이미지·오디오·비디오 입력과 최대 100만 토큰 컨텍스트를 지원합니다. 아키텍처와 Transformers·llama.cpp·SGLang·vLLM 실행, TRL 파인튜닝 방법을 소개합니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -44,7 +46,7 @@ Muse Spark Open은 Meta의 오픈 웨이트 모델입니다. 이 mixture-of-expe
 
 Muse Glimmer에 이어 Muse Spark Open은 훨씬 더 큰 규모의 mixture-of-experts 아키텍처를 도입했으며, 현재까지 가장 뛰어난 미국 오픈 웨이트 모델입니다.
 
-Meta는 에이전틱 코딩을 위해 Muse Spark Open을 학습했습니다. 여기에는 코드베이스 읽기, 코드 작성 및 디버깅, 도구 호출이 포함됩니다. 또한 이미지, 오디오, 비디오를 입력으로 받아들이므로, 코드 작업 중에도 동일한 모델이 스크린샷을 읽고, 음성 메모를 듣고, 화면 녹화를 볼 수 있습니다. 이 글에서는 모델 실행 방법, fine-tuning 방법, 그리고 이 모델로 구축한 내용을 소개합니다. 모든 모델은 [here](https://huggingface.co/collections/meta-models/muse-spark-open)에서 확인할 수 있습니다.
+Meta는 에이전틱 코딩을 위해 Muse Spark Open을 학습했습니다. 여기에는 코드베이스 읽기, 코드 작성 및 디버깅, 도구 호출이 포함됩니다. 또한 이미지, 오디오, 비디오를 입력으로 받아들이므로, 코드 작업 중에도 동일한 모델이 스크린샷을 읽고, 음성 메모를 듣고, 화면 녹화를 볼 수 있습니다. 이 글에서는 모델 실행 방법, fine-tuning 방법, 그리고 이 모델로 구축한 내용을 소개합니다. 모든 모델은 [여기](https://huggingface.co/collections/meta-models/muse-spark-open)에서 확인할 수 있습니다.
 
 ## 전체 기능 및 아키텍처 {#section-1}
 
@@ -94,7 +96,7 @@ Inference에서 context window는 1M 토큰입니다. Configuration은 `max_posi
 
 Grouped-query attention은 이 크기의 모델에서 KV cache를 작게 유지합니다. 각 토큰은 cache에 2 × 16 heads × 64 dimensions × 62 layers = 126,976개의 값을 추가합니다. BF16에서는 토큰당 약 250 KB이며, 1M 토큰 전체 context에서는 약 266 GB입니다.
 
-## Inference Support {#section-2}
+## 추론 지원 {#section-2}
 
 ### Transformers
 
@@ -460,7 +462,7 @@ llama serve -hf ggml-org/Muse-Spark-Open-816B-A42B-GGUF:Q2_K
 ```
 
 
-Quant를 포함하는 repository는 [here](https://huggingface.co/ggml-orgf/Muse-Spark-Open-816B-A42B-GGUF)입니다. Server가 시작되면 localhost:9931로 이동해 내장 WebUI에서 채팅할 수 있습니다. Web UI에서 inference를 위한 오디오와 이미지를 추가하고 reasoning lever를 조정할 수 있습니다.   
+Quant를 포함하는 repository는 [here](https://huggingface.co/ggml-org/Muse-Spark-Open-816B-A42B-GGUF)입니다. Server가 시작되면 localhost:9931로 이동해 내장 WebUI에서 채팅할 수 있습니다. Web UI에서 inference를 위한 오디오와 이미지를 추가하고 reasoning lever를 조정할 수 있습니다.   
 Muse Spark Open에서는 reasoning을 끌 수 없으므로, 더 쉬운 작업을 해결할 때 적은 토큰을 사용하려면 모델 reasoning을 “low”로 유지하세요.   
 Mac M3 Ultra(512GB)에서 quant를 테스트했습니다. Imatrix-calibrated 2-bit quant는 18 tokens/s로 실행되며, KV cache를 위한 여유 공간도 충분했습니다(모델이 사용한 메모리는 304 GB).
 
@@ -705,13 +707,13 @@ torchrun --nnodes 8 --nproc_per_node 8 --rdzv_backend c10d --rdzv_endpoint "$MAS
 
 ![Acc](https://huggingface.co/datasets/merve/meta-muse-spark-open-assets/resolve/main/token_acc.png)
 
-## Demos {#section-6}
+## 데모 {#section-6}
 
 Muse Spark Open은 코딩 및 에이전틱 모델입니다. 이를 직접 확인하기 위해 모델의 이미지 및 오디오 입력을 사용하는 멀티모달 및 에이전틱 작업을 조합해 시도했습니다. 아래의 모든 항목은 직접 실행하거나 fork할 수 있습니다.
 
 ### 3D Asset Generator
 
-llama.cpp에서 serving되는 2-bit quantized Muse Spark open을 Pi coding agent와 결합해 [Three.js](http://Three.js)에서 3D asset을 생성하고 반복적으로 개선했습니다. Prompt는 [here](https://huggingface.co/datasets/merve/meta-muse-spark-open-assets/resolve/main/pi-3d-prompt.txt)에서 확인할 수 있습니다. 모델이 quantized되어 있으므로 조금 더 많은 steering이 필요합니다. Mac Ultra에서 llama.cpp를 사용했을 때 18 TPS를 얻었습니다.
+llama.cpp에서 serving되는 2-bit quantized Muse Spark open을 Pi coding agent와 결합해 Three.js에서 3D asset을 생성하고 반복적으로 개선했습니다. Prompt는 [여기](https://huggingface.co/datasets/merve/meta-muse-spark-open-assets/resolve/main/pi-3d-prompt.txt)에서 확인할 수 있습니다. 모델이 quantized되어 있으므로 조금 더 많은 steering이 필요합니다. Mac Ultra에서 llama.cpp를 사용했을 때 18 TPS를 얻었습니다.
 
 ![Pi demo](https://huggingface.co/datasets/merve/meta-muse-spark-open-assets/resolve/main/pi-demo.png)
 
