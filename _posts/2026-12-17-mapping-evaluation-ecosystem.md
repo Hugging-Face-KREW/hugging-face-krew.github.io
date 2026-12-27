@@ -14,6 +14,8 @@ source_published_at: "2026-12-17T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
+description: "제3자 AI 평가자 72개 조직을 담은 Rolodex를 소개하고, 프런티어 모델 접근이 전문 분야와 지역에 따라 어떻게 분포하는지 분석합니다. 개방형 평가 인프라와 공개 지침을 통해 더 강한 평가 생태계를 제안합니다."
+deduplicate_title: true
 ---
 
 * TOC
@@ -109,7 +111,7 @@ Rolodex에는 오픈 웨이트 및 클로즈드 웨이트 frontier model의 평�
 
 지리적 집중은 평가 표준 개발에도 나타납니다. AI Evaluator Forum의 14개 회원 중 12개는 미국에 본사를 두고 있으며, 나머지 2개는 영국과 프랑스에 기반을 두고 있습니다. 여러 관할권의 기관이 더 많이 참여한다면 새롭게 등장하는 표준이 규제 요구사항, 연구 역량 및 배포 맥락의 차이를 반영하도록 하는 데 도움이 될 것입니다.
 
-분석 결과 비영리 조직 29개, 상업 기업 28개, 정부 또는 국가 지원 기관 10개, 학술 그룹 5개를 확인했습니다. **상업 기업은 문서화된 배포 전 또는 임베디드 접근 권한을 가진 31개 조직 중 20개를 차지했지만, 두 가지 평가 리소스를 모두 공개한 곳은 28개 중 2개뿐이었습니다. 반면 학술 그룹 5개는 모두 두 가지 리소스를 공개했습니다.** EvalEval Coalition 소규모 회의 참가자들은 평가 수행 비용을 학계 참여의 장벽으로 지적했습니다.
+분석 결과 비영리 조직 29개, 상업 기업 28개, 정부 또는 국가 지원 기관 10개, 학술 그룹 5개를 확인했습니다. **상업 기업은 문서화된 배포 전 또는 임베디드 접근 권한을 가진 31개 조직 중 20개를 차지했지만, 학술 그룹 5개 중 어느 곳도 두 형태의 접근 권한을 갖지 못했습니다.** EvalEval Coalition 소규모 회의 참가자들은 평가 수행 비용을 학계 참여의 장벽으로 지적했습니다.
 
 ## 개방형 평가 인프라와 공개 {#section-4}
 
@@ -135,7 +137,7 @@ Rolodex에는 오픈 웨이트 및 클로즈드 웨이트 frontier model의 평�
 
 제3자 평가의 신뢰성과 독립성을 평가하려면 사용된 기술적 방법론과 평가 수행을 규율하는 기관 간 협력 구조를 모두 파악할 수 있어야 합니다. **모델 개발자, 평가자 및 평가 의뢰 기관은 평가 결과와 함께 제3자 평가의 조건을 공개적으로 밝힐 것을 권고합니다.** 여기에는 평가자 선정 및 자금 지원 방식, 제공된 접근 범위, 공개 또는 독립적인 재테스트에 대한 제한이 포함됩니다.
 
-EvalEval Coalition과 AI Evaluator Forum의 [AEF-1 표준](https://aievaluatorforum.org/initiatives/minimum-operating-conditions)에 관한 논의를 바탕으로, 평가자의 독립성을 뒷받침하는 13가지 기관 조건과 재현성을 지원하는 8가지 기술적 공개 항목을 식별했습니다. **13가지 기관 조건 중 10가지는 민감한 평가 자료를 공개하지 않고도 일반적으로 전체 공개할 수 있습니다.** 나머지 3가지인 삭제, 방법론 및 시정 조치의 독립적 검증과 관련된 항목은 부분 공개 또는 단계적 공개가 적절할 수 있습니다.
+EvalEval Coalition과 AI Evaluator Forum의 [AEF-1 표준](https://aievaluatorforum.org/initiatives/minimum-operating-conditions)에 관한 논의를 바탕으로, 평가자의 독립성을 뒷받침하는 13가지 기관 조건과 재현성을 지원하는 8가지 기술적 공개 항목을 식별했습니다. **13가지 기관 조건 중 10가지는 민감한 평가 자료를 공개하지 않고도 일반적으로 전체 공개할 수 있습니다.** 나머지 3가지인 가림 처리(redaction), 방법론 및 시정 조치의 독립적 검증과 관련된 항목은 부분 공개 또는 단계적 공개가 적절할 수 있습니다.
 
 <iframe src="https://evijit-blog-assets.static.hf.space/december-rolodex-blog/disclosures.html?v=e2c5d910" width="100%" height="1000" frameborder="0" title="Recommended disclosures for third-party AI evaluations"></iframe>
 
