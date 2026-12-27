@@ -13,6 +13,8 @@ source_published_date: "2026-11-12"
 source_published_at: "2026-11-12T19:07:35+00:00"
 locale: "ko"
 translation_status: "draft"
+description: "구조와 의미를 특수 토큰 태그로 명시하는 LLM 네이티브 마크업 언어 LLMON과 Granite 4.1 3B 및 8B 프리뷰 모델의 프롬프트 인젝션 저항성을 소개합니다."
+deduplicate_title: true
 translator: "openai"
 ---
 
@@ -61,7 +63,7 @@ JSON은 인과적 언어 모델이 아니라 parser를 위해 설계되었습니
 
 LLMON은 chat template을 대체하지 않고 보강합니다. 일반적인 chat template이 모델에 각 부분이 어떤 역할(system, user, assistant)에 속하는지 알려준다면, LLMON은 각 구성 요소가 무엇을 의미하며 구성 요소들이 역할 내부와 역할 간에 어떻게 연결되는지를 알려줍니다.
 
-LLMON preview 모델에는 자체 chat template이 포함되어 있으므로, 어떤 chat 모델에 전달할 때와 동일한 `messages` list를 만들고 평소처럼 `apply_chat_template`을(를) 호출하면 됩니다. 그러면 아래에 표시된 LLMON이 렌더링됩니다. 유일한 차이점은 이제 한 턴에서 구성 요소의 이름을 지정하고 각 구성 요소를 `exec`(으)로 표시할 수 있다는 것입니다: `True` 또는 `False`. `True`(으)로 표시된 구성 요소는 렌더링된 출력 맨 아래의 `exec` block에 연결됩니다. 이 block은 어떤 지침을 실행하고 무엇에 적용할지 지정합니다. `False`(으)로 표시된 구성 요소는 여전히 컨텍스트에 렌더링되지만 어디에서도 참조되지 않습니다.
+LLMON preview 모델에는 자체 chat template이 포함되어 있으므로, 어떤 chat 모델에 전달할 때와 동일한 `messages` list를 만들고 평소처럼 `apply_chat_template`을 호출하면 됩니다. 그러면 아래에 표시된 LLMON이 렌더링됩니다. 유일한 차이점은 이제 한 턴에서 구성 요소의 이름을 지정하고 각 구성 요소를 `exec`(으)로 표시할 수 있다는 것입니다: `True` 또는 `False`. `True`(으)로 표시된 구성 요소는 렌더링된 출력 맨 아래의 `exec` block에 연결됩니다. 이 block은 어떤 지침을 실행하고 무엇에 적용할지 지정합니다. `False`(으)로 표시된 구성 요소는 여전히 컨텍스트에 렌더링되지만 어디에서도 참조되지 않습니다.
 
 ```
 messages = [ { "role": "user",
