@@ -44,7 +44,7 @@ Review instructions:
 
 컴퓨터 또는 CI에서 SSH를 통해 Hugging Face Hub에 연결한다면 영향을 받습니다.
 
-- Git을 사용하는 경우: 리포지토리에서 `git remote -v`을 실행합니다. 원격 저장소가 `git@hf.co:`로 시작하면 계속 읽어 주세요. `https://huggingface.co/`로 시작하면 변경 사항이 없습니다.
+- Git을 사용하는 경우: 리포지토리에서 `git remote -v`를 실행합니다. 원격 저장소가 `git@hf.co:`로 시작하면 계속 읽어 주세요. `https://huggingface.co/`로 시작하면 변경 사항이 없습니다.
 - `ssh` 또는 `hf spaces ssh` 및 `hf jobs ssh`를 사용해 Space 또는 Job에 연결하는 경우입니다.
 
 토큰과 HTTPS 액세스에는 영향을 주지 않습니다.
@@ -113,7 +113,7 @@ CI, Docker 이미지 또는 배포 스크립트에서 호스트 키를 고정해
 
 몇 분 정도 걸리는 전환 중에는 이전 키를 사용하는 서버에 연결될 수도 있습니다. 파일에 두 키 세트가 모두 있으면 어느 경우든 작동합니다.
 
-CI에서 `StrictHostKeyChecking=yes`을 유지하고, Git 프로세스가 읽는 `known_hosts` 파일에 고정된 키가 들어 있는지 확인하세요. CI 이미지에서 OpenSSH 10.6보다 오래된 버전(예: Ubuntu 24.04 또는 Debian 12)을 실행한다면, [아래 설명](#known_hosts-lines)대로 `ssh-mldsa44-ed25519` 줄을 제외하세요. 파일을 채우기 위해 `ssh-keyscan`를 사용하지 마세요. 그 출력은 인증되지 않습니다.
+CI에서 `StrictHostKeyChecking=yes`를 유지하고, Git 프로세스가 읽는 `known_hosts` 파일에 고정된 키가 들어 있는지 확인하세요. CI 이미지에서 OpenSSH 10.6보다 오래된 버전(예: Ubuntu 24.04 또는 Debian 12)을 실행한다면, [아래 설명](#known_hosts-lines)대로 `ssh-mldsa44-ed25519` 줄을 제외하세요. 파일을 채우기 위해 `ssh-keyscan`을 사용하지 마세요. 그 출력은 인증되지 않습니다.
 
 서버는 OpenSSH의 `UpdateHostKeys` 확장을 지원하지 않으므로 클라이언트가 새 키를 자동으로 가져오지 않습니다.
 
@@ -186,11 +186,11 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 ```
 
 
-`hf.co` 줄의 `ssh-rsa`은 SHA-1 서명 알고리즘이 아니라 공개 키의 유형입니다.
+`hf.co` 줄의 `ssh-rsa`는 SHA-1 서명 알고리즘이 아니라 공개 키의 유형입니다.
 
-> 클라이언트가 지원하는 경우에만 `ssh-mldsa44-ed25519` 줄을 추가하세요. `ssh -Q key | grep -x ssh-mldsa44-ed25519`은 OpenSSH 10.6 이상에서 유형을 출력합니다. 이전 클라이언트도 파일에 이 줄이 있으면 연결할 수 있지만, `ssh-keygen -R` 및 `ssh-keygen -H`는 모든 호스트에 대해 파일 전체를 거부하고 변경하지 않은 상태로 둡니다. 이미 이런 일이 발생했다면 `known_hosts` 파일에서 `ssh-mldsa44-ed25519` 줄을 제거하세요.
+> 클라이언트가 지원하는 경우에만 `ssh-mldsa44-ed25519` 줄을 추가하세요. `ssh -Q key | grep -x ssh-mldsa44-ed25519`는 OpenSSH 10.6 이상에서 유형을 출력합니다. 이전 클라이언트도 파일에 이 줄이 있으면 연결할 수 있지만, `ssh-keygen -R` 및 `ssh-keygen -H`는 모든 호스트에 대해 파일 전체를 거부하고 변경하지 않은 상태로 둡니다. 이미 이런 일이 발생했다면 `known_hosts` 파일에서 `ssh-mldsa44-ed25519` 줄을 제거하세요.
 
-## 포스트 퀀텀 SSH를 사용하는 이유와 지금인 이유 {#section-5}
+## 지금 포스트 퀀텀 SSH로 전환하는 이유 {#section-5}
 
 최근까지 포스트 퀀텀 암호화(일부에서는 [포스트 AI 암호화라고도 부릅니다](https://x.com/julien_c/status/2128449062991221201))의 필요성은 미래에 관한 것이었습니다. 충분히 강력한 양자 컴퓨터가 언젠가 SSH가 의존하는 타원 곡선을 깨뜨릴 수 있으며, 오늘 기록한 트래픽이 그때 복호화될 수 있다는 것입니다("지금 저장하고 나중에 복호화"). 대부분의 추정에서는 그러한 컴퓨터가 2030년대에 등장할 것으로 예상합니다.
 
@@ -199,9 +199,9 @@ ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1
 SSH의 경우 이는 두 가지를 의미합니다.
 
 - **키 교환이 트래픽을 보호합니다.** `mlkem768x25519-sha256`은 ML-KEM-768(NIST FIPS 203)과 X25519를 결합합니다. 둘 중 하나라도 안전한 한 연결은 안전하게 유지되므로, 현재 사용하는 방식보다 절대 약하지 않습니다. OpenSSH 10.0부터 기본값이며, OpenSSH 10.1 이상은 연결에서 이를 사용하지 않을 때 경고합니다.
-- **서명이 양 끝에 있는 상대방의 신원을 증명합니다.** `ssh-mldsa44-ed25519`은 ML-DSA-44(NIST FIPS 204)와 Ed25519를 결합하며, 두 부분이 모두 검증되는 경우에만 서명이 유효합니다. OpenSSH 10.6부터 지원합니다.
+- **서명이 양 끝에 있는 상대방의 신원을 증명합니다.** `ssh-mldsa44-ed25519`는 ML-DSA-44(NIST FIPS 204)와 Ed25519를 결합하며, 두 부분이 모두 검증되는 경우에만 서명이 유효합니다. OpenSSH 10.6부터 지원합니다.
 
-`hf.co`, `ssh.hf.space`, `ssh.hf.jobs`의 모든 호스트 키를 포스트 퀀텀 키를 포함해 한 번에 교체하므로, `known_hosts`을 한 번만 업데이트하면 됩니다.
+`hf.co`, `ssh.hf.space`, `ssh.hf.jobs`의 모든 호스트 키를 포스트 퀀텀 키를 포함해 한 번에 교체하므로, `known_hosts`를 한 번만 업데이트하면 됩니다.
 
 ## 키 교환 확인 {#section-6}
 
@@ -214,7 +214,7 @@ ssh -v -S none -T git@hf.co 2>&1 | grep "kex: algorithm"
 
 ## 포스트 퀀텀 키 사용해 보기 {#section-7}
 
-OpenSSH 10.6 이상이 필요합니다(`ssh -V`으로 확인). 키를 생성하세요.
+OpenSSH 10.6 이상이 필요합니다(`ssh -V`로 확인). 키를 생성하세요.
 
 ```sh
 ssh-keygen -t mldsa44-ed25519 -C "your_email@example.com"
