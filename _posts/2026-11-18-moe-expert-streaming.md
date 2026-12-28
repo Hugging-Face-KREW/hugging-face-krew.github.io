@@ -35,7 +35,7 @@ Review instructions:
 
 # 180B 파라미터, 32GB RAM: Transformers로 MoE 추론의 한계까지 밀어붙이기
 
-*SSD에서 MoE 전문가를 직접 스트리밍하면 토큰 생성 성능이 Strata의 6% 이내까지 따라간다.*
+*SSD에서 MoE 전문가를 직접 스트리밍하면 토큰 생성 속도에서 Strata와의 격차를 약 6%까지 좁힐 수 있다.*
 
 온라인 모델에 덜 의존하고 더 큰 모델을 로컬에서 실행하려고 노력해 왔다.
 집에는 RTX 4090 두 개가 장착된 PC가 있고(이 PC를 **Orthrus**라고 부르자. 그리스 신화에 나오는 머리 둘 달린 사냥개다), 업무용으로는 통합 메모리 32G의 MacBook M5가 있다.
@@ -54,15 +54,15 @@ Strata는 Qwen 같은 MoE 모델을 위한 추론 엔진이다. 자주 쓰이는
 
 노트북에서도 작동한다. 정확히 그렇게 하는 [이 블로그 게시물](https://modelfit.io/blog/strata-qwen38-flash-next-mac/)을 우연히 발견했는데, 32 GB Mac M4에서 Qwen3.8-Flash-Next를 [llama.cpp](https://github.com/ggml-org/llama.cpp)보다 빠른 13.5 tok/s로 실행한다.
 
-코딩 에이전트를 사용하는 방식에는 너무 느리지만, 흥미로운 가려움증을 긁어볼 만한 주제다. MoE 모델 중에는 MacBook의 통합 메모리에 들어가지 않으면서도 괜찮은 속도로 실행할 수 있는 모델이 아주 많다.
+코딩 에이전트를 사용하는 방식에는 너무 느리지만, 호기심이 생겨 직접 파고들어 보고 싶었다. MoE 모델 중에는 MacBook의 통합 메모리에 들어가지 않으면서도 괜찮은 속도로 실행할 수 있는 모델이 아주 많다.
 
 ## 다른 엔진은 어떻게 오프로딩하는가? {#section-2}
 
 Strata를 본격적으로 사용하기 전에, MoE 모델이 들어맞지 않을 때 llama.cpp, [vLLM](https://github.com/vllm-project/vllm), [Transformers](https://github.com/huggingface/transformers)가 어떻게 처리하는지 살펴봤다. 중요한 질문은 세 가지다. 전문가는 어디에 존재하는가, 전문가 matmul은 어디에서 실행되는가, 그리고 각 토큰마다 무엇이 이동하는가?
 
-**llama.cpp**는 `mmap`로 GGUF 파일을 매핑하고 전문가를 CPU에 둘 수 있다(선택을 대신해 줄 `--cpu-moe`, `--n-cpu-moe N`, `-ot "exps=CPU"` 또는 `--fit on`). 이 전문가들은 CPU에서 *계산*되므로 PCIe를 가로지르는 것은 활성값뿐이며, 가중치는 절대 이동하지 않는다. 전문가가 RAM에 들어갈 때는 훌륭하다. 들어가지 않으면 페이지 캐시가 thrash한다. GPU 전문가 캐시(`--moe-cache-mib`)도 막 추가되었지만 그래프를 분할하고(토큰당 2개 분할이 50개가 된다), 모든 것이 들어맞는 경우에도 약 10%의 성능을 잃는다.
+**llama.cpp**는 `mmap`로 GGUF 파일을 매핑하고 전문가를 CPU에 둘 수 있다(선택을 대신해 줄 `--cpu-moe`, `--n-cpu-moe N`, `-ot "exps=CPU"` 또는 `--fit on`). 이 전문가들은 CPU에서 *계산*되므로 PCIe를 가로지르는 것은 활성값뿐이며, 가중치는 절대 이동하지 않는다. 전문가가 RAM에 들어갈 때는 훌륭하다. 들어가지 않으면 페이지 캐시에서 데이터를 내보내고 다시 읽는 작업이 반복된다. GPU 전문가 캐시(`--moe-cache-mib`)도 막 추가되었지만 그래프를 분할하고(토큰당 2개 분할이 50개가 된다), 모든 것이 들어맞는 경우에도 약 10%의 성능을 잃는다.
 
-**vLLM**의 `--cpu-offload-gb N`는 N GB의 가중치를 pinned RAM에 두고, 커널이 PCIe를 통해 해당 위치에서 직접 읽는다. MoE 레이어에서는 라우팅된 전문가만 해당하지만, 캐시되는 것은 없다. 즉, 자주 사용되는 전문가는 모든 토큰마다 다시 PCIe를 통과하고, 디스크 계층도 없다. 기본적으로 오프로딩되는 가중치에는 모든 토큰마다 읽는 dense 레이어가 포함되지만, `--cpu-offload-params experts`을 사용하면 전문가로 제한할 수 있다. 거의 모든 전문가를 건드리는 vLLM의 대규모 배치에는 잘 맞지만, GPU 하나에서 사용자 한 명이 사용하는 경우에는 덜 적합하다.
+**vLLM**의 `--cpu-offload-gb N`는 N GB의 가중치를 pinned RAM에 두고, 커널이 PCIe를 통해 해당 위치에서 직접 읽는다. MoE 레이어에서는 라우팅된 전문가만 해당하지만, 캐시되는 것은 없다. 즉, 자주 사용되는 전문가는 모든 토큰마다 다시 PCIe를 통과하고, 디스크 계층도 없다. 기본적으로 오프로딩되는 가중치에는 모든 토큰마다 읽는 dense 레이어가 포함되지만, `--cpu-offload-params experts`를 사용하면 전문가로 제한할 수 있다. 거의 모든 전문가를 건드리는 vLLM의 대규모 배치에는 잘 맞지만, GPU 하나에서 사용자 한 명이 사용하는 경우에는 덜 적합하다.
 
 **Transformers**는 [Accelerate](https://github.com/huggingface/accelerate)(`device_map="auto"`, `offload_folder`)를 통해 한 번에 하나의 *모듈*씩 오프로딩한다. 훅이 `forward` 전에 해당 모듈의 가중치를 GPU로 복사한다. MoE에서 이 모듈은 레이어 전체의 전문가 뱅크이므로, 각 토큰마다 오프로딩된 모든 레이어의 모든 전문가를 복사한 뒤 그중 8개 또는 10개를 사용한다. 캐시도 없고 라우팅 개념도 없다. 게다가 Mac에서는 CPU와 GPU가 같은 메모리를 공유하므로 “CPU로 오프로딩”해도 아무것도 확보되지 않는다.
 
@@ -144,7 +144,7 @@ Qwen3.8-Flash-Next에는 512개 전문가(활성화되는 전문가는 10개)를
 
 모델별 구성 요소(n-gram 테이블과 Metal 커널)는 PR 위에 얹힌 작은 패키지인 [moe-expert-streaming](https://github.com/tarekziade/moe-expert-streaming)에 들어 있다. 첫 번째 버전은 약 10 tok/s로 실행됐다.
 
-그런 다음 같은 M5에 같은 프롬프트를 사용해 Strata를 설치했다.
+그런 다음 같은 M5에 Strata를 설치하고 같은 프롬프트로 비교했다.
 
 |                               | Transformers | Strata | 차이  |
 |-------------------------------|--------------|--------|------|
@@ -154,7 +154,7 @@ Qwen3.8-Flash-Next에는 512개 전문가(활성화되는 전문가는 10개)를
 
 Strata 0.1.60은 IQ3_XXS 전문가를 사용했다. 두 실행 모두 greedy로 수행했고, thinking, MTP 및 speculative draft는 끄고 1,024토큰 프리필 청크를 사용했다. 전체 설정과 원시 결과는 Space의 [세부 정보 페이지](https://tarekziade-moe-expert-streaming.static.hf.space/details.html)에 있다.
 
-최근 전문가 오프로딩을 지원하게 된 [vllm-metal](https://github.com/vllm-project/vllm-metal)도 시도했다. 이는 MLX를 통해 Apple GPU에서 실행되는 vLLM이다. 이 프로젝트와 마찬가지로 제한된 캐시를 통해 MLX 체크포인트에서 라우팅된 전문가를 스트리밍한다. 하지만 위에서 설명한 n-gram 문제 때문에 32 GB에서 Qwen3.8-Flash-Next를 실행할 수 없다. 스트리밍되는 것은 전문가뿐이고 n-gram 테이블은 메모리에 남기 때문이다. Hub의 MLX 체크포인트만 해도 32 GB이며, 여기에 약 5 GB의 dense 레이어와 전문가 캐시가 추가되기 전의 수치다.
+최근 전문가 오프로딩을 지원하게 된 [vllm-metal](https://github.com/vllm-project/vllm-metal)도 시도했다. 이는 MLX를 통해 Apple GPU에서 실행되는 vLLM이다. 이 프로젝트와 마찬가지로 제한된 캐시를 통해 MLX 체크포인트에서 라우팅된 전문가를 스트리밍한다. 하지만 위에서 설명한 n-gram 문제 때문에 32 GB에서 Qwen3.8-Flash-Next를 실행할 수 없다. 스트리밍되는 것은 전문가뿐이고 n-gram 테이블은 메모리에 남기 때문이다. Hub에 있는 MLX 체크포인트에서는 n-gram 테이블만 32 GB이며, 여기에 약 5 GB의 dense 레이어와 전문가 캐시가 추가되기 전의 수치다.
 
 ## 격차 줄이기 {#section-4}
 
@@ -165,11 +165,11 @@ Strata 0.1.60은 IQ3_XXS 전문가를 사용했다. 두 실행 모두 greedy로 
 - **Strata 자체의 가중치.** [Strata의 GGUF 가중치](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF)로 전환해 토큰당 dense 가중치 트래픽을 5.4 GB에서 3.9 GB로, 개별 전문가 크기를 2.15 MB에서 1.75 MB로 줄였다. 전문가 크기별로 별도의 캐시 풀도 사용했다.
 - **프리필**: 더 큰 청크를 사용하고 현재 레이어를 계산하는 동안 다음 레이어의 전문가를 읽어 68에서 약 228 tok/s까지 높였다.
 - **긴 문서**: 인덱서가 선택한 블록에 대해서만 어텐션을 수행하고, 토큰마다 복사하는 대신 제자리에서 커지는 KV 캐시를 사용했다.
-- **캐시 미스**: Strata는 이를 숨기지 않고 나처럼 기다린다. 어떤 캐시 정책도 LRU를 크게 앞서지 못했다. 도움이 된 것은 SSD가 그렇지 않으면 유휴 상태일 때 레이어마다 추측한 전문가를 하나만 읽는 것이었다.
+- **캐시 미스**: Strata는 이를 숨기지 않고 나처럼 기다린다. 어떤 캐시 정책도 LRU를 크게 앞서지 못했다. 도움이 된 것은 SSD가 놀게 될 시간에 레이어마다 추측한 전문가를 하나만 읽는 것이었다.
 
 현재 실행되는 토큰 하나의 MoE 레이어는 다음과 같다.
 
-![For one layer and one token, the router picks 10 of 512 experts. Eight are already in the expert cache and two are read from the SSD into free cache slots. The experts then run on the GPU from the cache slots, while the SSD reads one guessed expert for the next layer, which enters the cache only if it's used.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe-expert-streaming/expert-streaming.svg)
+![한 레이어에서 토큰 하나를 처리할 때 라우터가 전문가 512개 중 10개를 고른다. 8개는 이미 캐시에 있고 나머지 2개는 SSD에서 빈 슬롯으로 읽어 온다. GPU가 캐시의 전문가를 실행하는 동안 SSD에서는 다음 레이어에서 쓸 것으로 예상되는 전문가 하나를 미리 읽고, 실제 사용될 때만 캐시에 넣는다.](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/moe-expert-streaming/expert-streaming.svg)
 
 같은 M5에서 같은 프롬프트를 사용해 이러한 최적화를 적용한 최종 결과는 다음과 같다.
 
