@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T13:30:46+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T13:31:48+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
   <li><a href="#1-몇-문단이면-될-일을-수백만-줄씩" id="markdown-toc-1-몇-문단이면-될-일을-수백만-줄씩">1. 몇 문단이면 될 일을 수백만 줄씩</a></li>
   <li><a href="#2-에이전트라면-이-pr을-열지-마세요" id="markdown-toc-2-에이전트라면-이-pr을-열지-마세요">2. 에이전트라면 이 PR을 열지 마세요</a></li>
   <li><a href="#3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유" id="markdown-toc-3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유">3. 맥을 여러 대 쓰는 개발자가 커널을 만드는 이유</a></li>
@@ -515,7 +515,105 @@ Review instructions:
 
 <p>AI 및 Hugging Face 커뮤니티 생태계와 관련된 주제를 바탕으로 매월 메모를 게시할 예정입니다.</p>
 
-<p>다루었으면 하는 주제나 기여할 내용이 있나요? 다루었으면 하는 주제에 댓글을 남겨 주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[정책 입안자와 연구자를 위한 Hugging Face 메모 시리즈를 시작합니다. 첫 메모는 보안에서 오픈 모델과 폐쇄형 모델의 이점과 위험을 비교하고, 개방성을 통한 위험 관리와 정책 권고를 제시합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-16-hugging-face-memo-series-security/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-16-hugging-face-memo-series-security/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Phonon TTS, 이제 15개 언어로 말합니다</title><link href="https://huggingface-krew.co/phonon-15-languages/" rel="alternate" type="text/html" title="Phonon TTS, 이제 15개 언어로 말합니다" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://huggingface-krew.co/phonon-15-languages</id><content type="html" xml:base="https://huggingface-krew.co/phonon-15-languages/"><![CDATA[<ul id="markdown-toc">
+<p>다루었으면 하는 주제나 기여할 내용이 있나요? 다루었으면 하는 주제에 댓글을 남겨 주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[정책 입안자와 연구자를 위한 Hugging Face 메모 시리즈를 시작합니다. 첫 메모는 보안에서 오픈 모델과 폐쇄형 모델의 이점과 위험을 비교하고, 개방성을 통한 위험 관리와 정책 권고를 제시합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-16-hugging-face-memo-series-security/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-16-hugging-face-memo-series-security/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">오픈 모델로 Color의 베타 개발 가속화</title><link href="https://huggingface-krew.co/color-speech/" rel="alternate" type="text/html" title="오픈 모델로 Color의 베타 개발 가속화" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://huggingface-krew.co/color-speech</id><content type="html" xml:base="https://huggingface-krew.co/color-speech/"><![CDATA[<ul id="markdown-toc">
+  <li><a href="#오픈-모델로-color의-베타-개발-가속화" id="markdown-toc-오픈-모델로-color의-베타-개발-가속화">오픈 모델로 Color의 베타 개발 가속화</a>    <ul>
+      <li><a href="#section-1" id="markdown-toc-section-1">Color가 멈춤을 알아듣게 하기</a></li>
+      <li><a href="#section-2" id="markdown-toc-section-2">vLLM-Omni에서 대규모로 Color의 목소리 서빙하기</a></li>
+      <li><a href="#section-3" id="markdown-toc-section-3">Color의 목소리와 입술 움직임을 동기화하기</a></li>
+    </ul>
+  </li>
+</ul>
+<!--toc-->
+<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/color-speech">Accelerating Color’s beta development with open models</a>를 한국어로 번역한 글입니다.</em></p>
+
+<!-- Source: https://huggingface.co/blog/color-speech -->
+
+<hr />
+
+<!--
+Review instructions:
+- Verify the Korean translation against the source post.
+- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
+-->
+
+<h1 id="오픈-모델로-color의-베타-개발-가속화">오픈 모델로 Color의 베타 개발 가속화</h1>
+
+<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/color-banner.webp" alt="Color with her calendar, reminders, and daily tasks" /></p>
+
+<p>수요일인데 토요일이면 엄마 생신입니다. 가까운 사람이 충분히 여유를 두고 생신 이야기를 꺼내고, 엄마가 가장 좋아하는 그 식당의 창가 자리를 예약해 준다고 상상해 보세요. 여러분이 부탁하기도 전에 이미 처리된 일이죠. 이것이 Color가 하는 일입니다. 그런 다음 Color가 예약한 내용을 알려 주면 여러분은 이렇게 대답할 수 있습니다. “응, 저녁 좋지… 동생이 언제 도착하는지만 확인해 줄래?” 그런데 여러분이 “좋지”라고 말한 뒤 잠깐 멈춘 순간에만 Color가 응답한다면, 여러분이 말한 내용의 핵심을 놓친 것입니다. 사람의 음성 대화는 시끄럽고, 불규칙하며, 이리저리 흘러갑니다. 진정으로 유용하고 공감하는 어시스턴트라면 몇 단어만 듣고 반응하는 것이 아니라, 문장 전체와 말의 맥락에 주의를 기울여야 합니다.</p>
+
+<p>우리는 Color를 여러분을 지켜주는 AI 가디언으로 만들고 있습니다. Color는 개성과 목소리를 지녔고, 다른 어떤 AI 에이전트와도 다르게 여러분을 돌보는 방식을 갖고 있습니다. Color는 여러분에게 중요한 일을 기억하고, 부탁하기도 전에 필요한 일을 처리할 수 있습니다. 우리의 목표는 여러분이 휴대폰을 내려놓고 편안히 쉬면서, 삶에서 중요한 사람들과 일에 집중할 수 있도록 하는 것입니다. 여기에는 실시간 대화에서 발휘되는 높은 수준의 정서 지능이 필요합니다.</p>
+
+<p align="center"><a href="https://colorapp.com/launch">Color 만나기</a></p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=it-xo1fjB7I">
+    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/launch-video.jpg" alt="" width="1280" height="720" />
+    YouTube에서 Color 출시 영상 보기
+  </a>
+</p>
+
+<hr />
+
+<p>우리는 <a href="https://github.com/huggingface/speech-to-speech">Hugging Face의 음성 간 변환 프레임워크</a>를 바탕으로 Color의 음성 파이프라인을 설계했습니다. 이를 통해 발화 종료 감지 모델이나 STT/TTS 추론 엔진처럼 시스템의 여러 부분을 교체하고, 대화에서 얼마나 잘 작동하는지 확인할 수 있었습니다. 사용자 경험의 품질을 극대화하고 제품 방향에 맞추기 위해서였습니다. S2S 프레임워크의 요소를 통합하면서도, 대화방과 도구, 발화 중단을 처리할 수 있도록 중앙의 <a href="https://github.com/livekit/agents">LiveKit Agents</a> 오케스트레이션 파이프라인은 유지했습니다. Hugging Face의 분석기는 Pipecat의 Smart Turn 모델에 맞게 조정했고, HTTP 클라이언트는 스트리밍 음성 생성에 맞게 조정했습니다. 그 결과 Color가 사용자에게 언제 응답할지, 응답할 때 어떤 목소리를 낼지를 유연하게 조정할 수 있는 고성능 모듈형 시스템이 완성되었습니다. 프레임워크의 모듈성과 활발한 공개 음성 AI 생태계 덕분에, 새로운 오픈 모델이 등장할 때마다 제품을 계속 개선할 수 있습니다. 다음은 HF S2S 프레임워크가 이 아키텍처를 구축하는 데 어떻게 핵심적인 역할을 했는지를 보여주는 몇 가지 사례입니다.</p>
+
+<figure>
+  <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/speech-path.webp"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/speech-path.webp" alt="Silero gates streaming ASR. At a pause, Smart Turn and ASR run in parallel. The agent decides when to respond, then the language model, speech synthesis and Charsiu alignment drive Color’s voice and lips." /></a>
+  <figcaption><em>사용자가 Color에게 말하고 Color가 응답할 때 일어나는 과정. Silero VAD 모델이 사용자 음성을 감지하면 ASR 엔진으로 오디오 스트림을 열고, ASR은 새로 인식한 텍스트를 백엔드로 보냅니다. 멈춤이 감지되면 버퍼링된 오디오는 점수 산정을 위해 발화 종료 감지 모델에 전달되고, 그사이 ASR은 인식 결과를 확정합니다. 에이전트는 두 결과와 대기 정책를 사용해 언제 말할지 결정합니다. Color의 음성 응답은 CustomVoice Qwen3-TTS 체크포인트를 서빙하는 vLLM-Omni 엔진이 생성하고, 입 모양을 결정하는 음소의 시점을 추정하는 신경망 정렬 모델 Charsiu가 실시간으로 정렬합니다. 이 모델들은 모두 가중치가 공개되어 있으며, LiveKit과 vLLM 프로젝트는 오픈 소스 소프트웨어입니다.</em></figcaption>
+</figure>
+
+<h2 id="section-1">Color가 멈춤을 알아듣게 하기</h2>
+
+<p>알파 단계의 설정에서는 <a href="https://github.com/snakers4/silero-vad">Silero VAD</a>가 멈춤을 감지하고, LiveKit의 MultiLingual 발화 종료 감지 모델이 인식 결과를 읽어 발화가 끝났는지 판단했습니다. 하지만 이 방식으로는 예를 들어 단호한 “yes”(발화 종료)와 망설이는 “yes”(이어서 말할 내용이 있음)를 구분할 수 없었습니다. 그 결과 실제로는 발화가 끝나지 않았는데도 발화 종료 이벤트가 너무 자주 발생했습니다.</p>
+
+<p>새로운 설계에서도 Silero는 짧은 무음 구간을 감지하지만, <a href="https://github.com/pipecat-ai/smart-turn">Pipecat’s Smart Turn v3.2 model</a>은 <a href="https://github.com/qwenlm/qwen3-asr">Qwen3-ASR</a>이 음성 인식을 마치는 동안 사용자의 오디오를 분석해 무엇을 말했는지만이 아니라 어떻게 말했는지도 파악합니다. 음향 기반 발화 종료 감지이 가능해졌을 뿐 아니라 훨씬 가볍기도 합니다. Smart Turn에 사용하는 ONNX 모델 체크포인트는 디스크에서 8.68 MB에 불과하며, LiveKit multilingual 모델 체크포인트보다 <strong>98% 작습니다</strong>.</p>
+
+<p>두 시스템에 동일한 녹음을 실시간으로 재생하는 대응 비교 실험를 진행했으며, 소음 제거 파이프라인과 음성 인식 백엔드는 모두 활성화된 상태로 유지했습니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>지표</th>
+      <th style="text-align: right">기존 LiveKit 발화 종료 감지 모델</th>
+      <th style="text-align: right">새로운 Smart Turn 발화 종료 감지 모델</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>에이전트가 감지 결과를 기다린 시간의 중앙값</td>
+      <td style="text-align: right">92 ms</td>
+      <td style="text-align: right"><strong>36 ms</strong></td>
+    </tr>
+    <tr>
+      <td>마지막 음성 샘플부터 Color가 발화 차례를 처리하기까지 걸린 시간의 중앙값</td>
+      <td style="text-align: right">585 ms</td>
+      <td style="text-align: right"><strong>529 ms</strong></td>
+    </tr>
+    <tr>
+      <td>사용자가 말을 이어 가려던 발화 중 에이전트가 먼저 끼어든 비율</td>
+      <td style="text-align: right">33%</td>
+      <td style="text-align: right">25%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>이는 실시간으로 반응하는 음성 파이프라인에서 큰 차이입니다. <strong>감지 결과를 기다리는 시간이 61% 감소</strong>해 전체 응답이 빨라졌고, <strong>발화가 끝나기 전에 응답을 처리한 비율이 25% 감소</strong>했습니다. 그 결과 말을 끊는 일이 줄고, 중단된 응답에서 낭비되는 토큰도 줄었습니다.</p>
+
+<p>더 작은 발화 종료 감지 모델 덕분에 음성 입력 경로(로컬 오디오 처리 및 발화 종료 감지)도 훨씬 빠르고 리소스 효율적으로 만들 수 있었습니다. 설정 시간은 1.63초에서 단 178밀리초로 줄어 <strong>시작 시간이 89% 감소</strong>했고, 오디오 1분을 처리하는 데 필요한 시간은 6.33 CPU초에서 단 3.45 CPU초로 줄어 실시간 파이프라인의 핵심 부분에서 <strong>CPU 사용량이 45% 감소</strong>했습니다.</p>
+
+<h2 id="section-2">vLLM-Omni에서 대규모로 Color의 목소리 서빙하기</h2>
+
+<p>이전 시스템에서는 vLLM-Omni 추론 엔진을 수정한 버전을 사용해, Color의 목소리로 학습한 custom <a href="https://github.com/QwenLM/Qwen3-TTS">Qwen3-TTS</a> 체크포인트를 서빙했습니다. 이 체크포인트는 대화가 이어지는 동안 목소리의 일관성을 유지하고, AI 음성 시스템에서 너무나 익숙한 어조의 부자연스러운 변화를 방지하도록 맞춤 설정되어 있습니다. 이 방식은 작동했지만, vLLM-Omni 저장소에서 분기한 자체 버전를 유지해야 했습니다. 직접 빌드한 이미지가 공식 릴리스보다 뒤처졌고, 업그레이드할 때마다 시간이 많이 드는 작업이 필요했습니다. 그래서 별도의 vLLM-Omni 같은 추론 엔진과도 이미 호환되는 HF S2S Qwen 음성 클라이언트로 전환했습니다. 한 세션에서 대화가 오갈 때 목소리의 일관성을 유지하려면, 이 계층에 미세 조정한 음성 체크포인트와 기준 화자 임베딩를 맞춤 설정하기만 하면 됐습니다.</p>
+
+<p>맞춤 이미지를 다시 빌드하는 대신, 미세 조정한 Qwen3-TTS 체크포인트에서 가져온 Color의 화자 임베딩과 참조 오디오 코드를 함께 묶어, 수 GB에 달하는 맞춤형 vLLM-Omni 이미지가 아닌 <strong>11 KB 화자 프로필</strong>로 패키징했습니다. 이를 통해 기본 vLLM-Omni 이미지를 그대로 유지하면서 최신 버전으로 쉽게 업그레이드할 수 있었고, 한 응답의 오디오 조각 사이와 한 세션의 발화 사이에서 디코더의 문맥을 보존한 채 오디오를 스트리밍할 수 있었습니다. 요컨대 이제 Color의 목소리는 모델 데이터와 함께 이동하며, 자체 엔진 런타임 패치는 폐기했습니다.</p>
+
+<h2 id="section-3">Color의 목소리와 입술 움직임을 동기화하기</h2>
+
+<p>“Mom”이라고 소리 내어 말해 보세요. 첫 번째 “m”에서 입술이 닫히고, 모음에서 열렸다가 다시 닫힙니다. 대부분의 TTS 시스템은 생성한 오디오를 애니메이션 시스템을 구동하는 데 사용할 수 있는 음성학적 정보와 함께 제공하지 않습니다. 파이프라인에 지연을 추가하지 않고 Color가 말할 때 입술을 움직이게 하기 위해, TTS 서비스 옆의 GPU 컨테이너에서 wav2vec2 기반 신경망 정렬 모델인 <a href="https://github.com/lingjzhu/charsiu">Charsiu</a>를 실행합니다. 이 모델은 오디오에서 각 소리가 발생하는 시점을 추정하고, 각 소리를 viseme(입 모양)에 매핑합니다. 이를 정렬이라고 합니다. 첫 번째 구현에서는 음성을 40 ms 생성할 때마다 순전파를 실행했습니다. 즉 화자당 초당 25회의 GPU 호출이 발생했고, 각 호출은 모델이 다음에 무엇이 올지 듣기도 전에 입 모양을 예측하려 했습니다. 이는 지나치게 공격적인 방식이었고, 입 모양 동기화 품질도 저하시켰습니다. 이후 40 ms 시간 해상도는 유지하면서 서빙 파이프라인을 최적화했습니다. 오디오 200 ms(5프레임)마다 GPU 연산를 한 번 실행하고, 최근 오디오를 최대 3.2초까지, 뒤이어 나올 오디오를 최대 200 ms까지 사용하도록 했습니다. 이를 통해 입술이 과거와 미래의 음성을 모두 “들을” 수 있습니다. 그런 다음 각 오디오 프레임을 해당 입 모양 정보와 함께 클라이언트로 전송합니다. TTS 시스템을 호스팅하는 동일한 H100 GPU에서 8개의 요청을 동시에 실행했을 때, 정렬을 마친 응답 전체를 전달하는 시간의 중앙값은 23초에서 7.6초로 줄어 <strong>67% 감소</strong>했습니다. 추가 문맥도 도움이 되었습니다. Color의 음성 녹음으로 구성된 테스트 세트에서 실시간 정렬과 사후 정렬의 일치율은 모든 음성 프레임에 걸쳐 <strong>33%에서 93%로 상승</strong>했습니다.</p>
+
+<hr />
+
+<p><a href="https://huggingface.co/andito">Andi Marafioti</a>와 Hugging Face 팀이 풍부한 공개 음성 도구와 모델 생태계를 구축하기 위해 기울인 노력과 세심한 배려, 그리고 우리가 Color를 만들어 가는 동안 이러한 문제를 함께 고민해 준 데 대해 감사드립니다. 우리가 삶에 바라는 AI는 토요일이 중요하다는 사실을 기억하고, 여러분이 생각을 끝맺을 수 있도록 잠시 기다리며, 저녁 식사 예약과 그 밖에 삶이 던져 주는 모든 일을 처리해 줍니다. 여러분이 Color를 만나게 될 날을 기대하고 있습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[Color는 Hugging Face 음성 간 변환 프레임워크를 바탕으로 음성 파이프라인을 설계해, Pipecat Smart Turn으로 발화 종료 감지을 개선하고 vLLM-Omni에서 Qwen3-TTS 목소리를 서빙하며 Charsiu로 입술 움직임을 동기화합니다. detector 대기 시간 61% 감소 등 측정 결과를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-10-color-speech/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-10-color-speech/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Phonon TTS, 이제 15개 언어로 말합니다</title><link href="https://huggingface-krew.co/phonon-15-languages/" rel="alternate" type="text/html" title="Phonon TTS, 이제 15개 언어로 말합니다" /><published>2026-12-10T00:00:00+09:00</published><updated>2026-12-10T00:00:00+09:00</updated><id>https://huggingface-krew.co/phonon-15-languages</id><content type="html" xml:base="https://huggingface-krew.co/phonon-15-languages/"><![CDATA[<ul id="markdown-toc">
   <li><a href="#phonon-tts-이제-15개-언어로-말합니다" id="markdown-toc-phonon-tts-이제-15개-언어로-말합니다">Phonon TTS, 이제 15개 언어로 말합니다</a>    <ul>
       <li><a href="#section-1" id="markdown-toc-section-1">더 자연스럽고 풍부한 표현</a></li>
       <li><a href="#section-2" id="markdown-toc-section-2">Open TTS 리더보드의 정확도</a></li>
@@ -1643,173 +1741,4 @@ Review instructions:
 
 <h2 id="section-5">함께 이야기 나누기</h2>
 
-<p>테스트 인프라를 제공하고 설정을 검증하는 데 도움을 주신 AMD 팀에 감사드립니다! <a href="https://ggml-org-llamacpp-amd-bench.static.hf.space/index.html">대시보드</a>를 사용해 보고, <a href="https://huggingface.co/buckets/ggml-org/install.sh-benches-data">데이터</a>를 확인한 다음, 다음에는 어떤 모델과 워크로드를 보고 싶은지 알려 주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[AMD Ryzen 및 Radeon 하드웨어에서 llama.cpp 빌드·모델·양자화에 따른 추론 성능을 추적하는 벤치마크 대시보드를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">CUGA를 활용한 인도 지역 언어 음성 에이전트</title><link href="https://huggingface-krew.co/an-indic-voice-agent-with-cuga/" rel="alternate" type="text/html" title="CUGA를 활용한 인도 지역 언어 음성 에이전트" /><published>2026-11-25T00:00:00+09:00</published><updated>2026-11-25T00:00:00+09:00</updated><id>https://huggingface-krew.co/an-indic-voice-agent-with-cuga</id><content type="html" xml:base="https://huggingface-krew.co/an-indic-voice-agent-with-cuga/"><![CDATA[<ul id="markdown-toc">
-  <li><a href="#cuga를-활용한-인도-지역-언어-음성-에이전트" id="markdown-toc-cuga를-활용한-인도-지역-언어-음성-에이전트">CUGA를 활용한 인도 지역 언어 음성 에이전트</a>    <ul>
-      <li><a href="#section-1" id="markdown-toc-section-1">사용 사례: 농업 도우미</a></li>
-      <li><a href="#section-2" id="markdown-toc-section-2">CUGA의 역할</a>        <ul>
-          <li><a href="#어려운-부분은-음성이-아닙니다" id="markdown-toc-어려운-부분은-음성이-아닙니다">어려운 부분은 음성이 아닙니다</a></li>
-          <li><a href="#자연스럽게-들리게-만들고-안전하게-유지하기" id="markdown-toc-자연스럽게-들리게-만들고-안전하게-유지하기">자연스럽게 들리게 만들고 안전하게 유지하기</a></li>
-        </ul>
-      </li>
-      <li><a href="#section-3" id="markdown-toc-section-3">사용해 보기</a></li>
-      <li><a href="#section-4" id="markdown-toc-section-4">농업을 넘어: Bharat를 위한 확장</a></li>
-      <li><a href="#section-5" id="markdown-toc-section-5">CUGA에 대해 더 알아보기</a></li>
-    </ul>
-  </li>
-</ul>
-<!--toc-->
-<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga">An Indic Voice Agent with CUGA</a>를 한국어로 번역한 글입니다</em>.</p>
-
-<!-- Source: https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga -->
-
-<hr />
-
-<!--
-Review instructions:
-- Verify the Korean translation against the source post.
-- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
--->
-
-<h1 id="cuga를-활용한-인도-지역-언어-음성-에이전트">CUGA를 활용한 인도 지역 언어 음성 에이전트</h1>
-
-<p>가장 유용한 지식은 대부분 영어로 작성되고 디지털화되어 있습니다. 하지만 그 지식이 필요한 사람들은 대부분 힌디어, 타밀어, 텔루구어, 구자라트어, 마라티어 등 자신의 지역 언어로 말하고 생각합니다. 많은 사람들은 입력하는 것보다 말하는 것을 선호합니다.</p>
-
-<p>이 간극을 좁히기 위해 <a href="https://cuga.dev">CUGA</a>를 에이전트 하니스로 사용하는 작은 음성 에이전트를 만들었습니다. 이 글에서는 사용 사례와 그 과정에서 얻은 교훈을 설명합니다. <a href="https://huggingface.co/spaces/ibm-research/cuga-apps">CUGA Apps</a>에서 직접 사용해 볼 수 있습니다.</p>
-
-<h2 id="section-1">사용 사례: 농업 도우미</h2>
-
-<p>한 농부가 자신의 언어로 말로 질문합니다. 좋은 씨앗과 나쁜 씨앗을 어떻게 구분하나요? 에이전트는 다음과 같이 동작합니다.</p>
-
-<ul>
-  <li>
-    <p>음성을 듣고 텍스트로 변환합니다.</p>
-  </li>
-  <li>
-    <p>영어로 작성된 154페이지의 농업 핸드북을 검색합니다.</p>
-  </li>
-  <li>
-    <p>질문을 받은 언어로, 핸드북에 적힌 내용만 사용해 두 문장에서 네 문장으로 답변합니다.</p>
-  </li>
-  <li>
-    <p>답변을 음성으로 들려주고 출처 페이지를 표시하여 답변을 확인할 수 있게 합니다.</p>
-  </li>
-</ul>
-
-<p>누군가 크리켓이나 코딩에 관해 질문하면 내용을 지어내는 대신 정중하게 다시 농업에 관한 질문으로 유도합니다.</p>
-
-<h2 id="section-2">CUGA의 역할</h2>
-
-<p><a href="https://cuga.dev">CUGA</a>(ConfigUrable Generalist Agent)는 IBM Research의 오픈 소스 에이전트 하니스입니다. 모델 연결, 도구 관리, 상태 및 가드레일을 처리하므로, 에이전트 루프 대신 도구와 프롬프트를 작성하면 됩니다. 여기서는 작은 웹 앱 내부에 임베드된 SDK로 사용하여 다음 세 가지를 처리합니다.</p>
-
-<ul>
-  <li>
-    <p>하나의 에이전트, 어떤 모델이든 사용 가능. 설정 하나로 watsonx와 OpenAI 사이를 전환할 수 있습니다.</p>
-  </li>
-  <li>
-    <p>지식 엔진. PDF를 파싱하고, 청크로 나누고, 임베딩한 다음 <code class="language-plaintext highlighter-rouge">agent.knowledge.search()</code>를 사용해 로컬에서 검색합니다.</p>
-  </li>
-  <li>
-    <p>대화 스레드. 각 질문마다 새로운 스레드를 생성하므로 한 사용자의 언어나 컨텍스트가 다른 사용자의 대화로 유출되지 않습니다.</p>
-  </li>
-</ul>
-
-<p>핵심 설계 아이디어는 간단합니다. CUGA는 텍스트를 입력받아 텍스트를 출력하는 두뇌입니다. 음성은 그 주변에 추가되는 얇은 두 계층입니다.</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>audio ──▶ speech-to-text ──▶ knowledge.search ──▶ CUGA (grounded answer) ──▶ text-to-speech ──▶ audio
-</code></pre></div></div>
-
-<p>에이전트는 오직 텍스트만 보기 때문에 먼저 일반 텍스트로 구축하고 테스트한 다음 음성 인식과 합성 기능을 추가할 수 있습니다. 에이전트를 수정하지 않고 음성 제공업체를 교체할 수도 있습니다. 여기서는 두 가지를 지원합니다. 하나는 사용자의 브라우저에서 직접 호출하는 Sarvam AI의 클라우드 음성 API이고, 다른 하나는 자체 서버에서 실행하는 오픈 소스 모델(SraVaani는 음성-텍스트 변환, Svara는 텍스트-음성 변환)입니다.</p>
-
-<h3 id="어려운-부분은-음성이-아닙니다">어려운 부분은 음성이 아닙니다</h3>
-
-<p>음성을 추가하는 일은 쉽습니다. 어려운 부분은 서로 다른 언어 사이의 검색입니다. 힌디어 질문으로 영어 문단을 찾아야 하기 때문입니다.</p>
-
-<p>검색은 텍스트를 벡터로 변환한 다음 가장 가까운 벡터를 찾는 방식으로 작동합니다. CUGA의 기본 임베딩 모델은 영어만 지원하므로 힌디어를 의미가 거의 담기지 않은 벡터로 변환합니다. 이 모델을 사용하면 힌디어나 타밀어 질문에 대해 여전히 다섯 개의 문단을 검색하지만, 엉뚱한 문단이 반환됩니다. 주어진 내용만 바탕으로 답하라는 지시를 정확히 따른 모델은 조용히 “핸드북에 해당 내용이 없습니다”라고 답합니다. 모든 계층이 올바르게 동작하므로 오류도 경고도 없습니다.</p>
-
-<p>해결 방법은 다국어 임베딩 모델(여기서는 <code class="language-plaintext highlighter-rouge">intfloat/multilingual-e5-large</code>를 사용)을 사용하는 것입니다. 그러면 언어가 무엇이든 같은 의미가 같은 위치에 놓입니다. 개념적으로는 간단하지만, 이를 CUGA에 연결하려면 약간의 우회 작업이 필요했습니다(튜토리얼에서 설명합니다). 그 이후에는 하나의 영어 문서로 모든 언어를 지원할 수 있으며, 따로 번역본을 만들 필요가 없습니다.</p>
-
-<p>저희가 드리는 조언은 다음과 같습니다. 프롬프트 하나를 조정하기 전에 영어가 아닌 언어로 에이전트에 질문을 하나 던지고 올바른 페이지를 찾는지 확인하세요.</p>
-
-<h3 id="자연스럽게-들리게-만들고-안전하게-유지하기">자연스럽게 들리게 만들고 안전하게 유지하기</h3>
-
-<p>예상보다 큰 영향을 미친 몇 가지 작은 결정이 있었습니다.</p>
-
-<ul>
-  <li>
-    <p>귀로 듣는 것을 기준으로 작성합니다. Markdown, 글머리 기호, 인용 태그, 그리고 “millet (बाजरा)”와 같은 괄호 안 번역은 소리 내어 읽으면 모두 어색하게 들립니다. 프롬프트에서 모델이 이러한 요소를 생성하지 않도록 요청하고, 음성 변환 전에 간단한 포매터로 남아 있는 요소를 제거합니다.</p>
-  </li>
-  <li>
-    <p>가드레일에 드는 비용을 낮춥니다. 간단한 입력 검사를 통해 명백히 주제에서 벗어난 질문을 잡아냅니다. 검사를 통과한 주제 밖 질문에는 모델은 <code class="language-plaintext highlighter-rouge">OFF_TOPIC</code>으로 답변을 시작하고, 앱이 정중한 안내 문구로 바꿉니다. 두 번째 LLM 호출이 없으므로 음성 경로가 빠르게 유지됩니다.</p>
-  </li>
-  <li>
-    <p>모든 답변에 근거를 제시합니다. 모델에는 검색된 문단만 제공하고 외부 지식을 사용하지 말라고 지시하며, 페이지 출처를 사용자에게 표시합니다.</p>
-  </li>
-  <li>
-    <p>키를 서버에 두지 않습니다. Sarvam 옵션을 사용하면 브라우저가 Sarvam과 직접 통신합니다. 서버는 텍스트만 받고 사용자의 키는 볼 수 없습니다.</p>
-  </li>
-</ul>
-
-<h2 id="section-3">사용해 보기</h2>
-
-<p>작동하는 모습을 보기 위해 별도로 설정할 필요는 없습니다. Hugging Face Spaces의 CUGA Apps에서 음성 에이전트를 열고, 자신의 언어로 농업에 관한 질문을 한 다음 답변을 들어 보세요.</p>
-
-<p><a href="https://huggingface.co/spaces/ibm-research/cuga-apps">Hugging Face의 CUGA Apps →</a></p>
-
-<p>직접 만들어 보고 싶으신가요? 단계별 튜토리얼인 <a href="https://huggingface.co/blog/ibm-research/build-an-indic-voice-agent-with-cuga">Build an Indic Voice Agent with CUGA</a>에서는 빈 폴더에서 시작해 각 계층을 차례로 추가합니다.</p>
-
-<h2 id="section-4">농업을 넘어: Bharat를 위한 확장</h2>
-
-<p>여기서 사용한 방식은 농업에만 해당되지 않습니다. 핸드북을 정부 제도 문서, 건강 관련 안내문 또는 법률 가이드로 바꾸면 다른 도우미를 만들 수 있습니다. 음성 제공업체를 바꾸면 에이전트를 다시 작성하지 않고도 배포 모델을 변경할 수 있습니다. 예를 들어 속도를 위해 클라우드를 사용하거나 데이터 주권을 위해 온프레미스를 사용할 수 있습니다.</p>
-
-<p>음성을 중심으로 설계한 다국어 도우미를 통해 영어 텍스트 화면을 이용하기 어려웠던 사람들에게도 디지털 서비스를 제공할 수 있습니다. 사람들이 확인할 수 있는 출처에 답변을 연결하고, 개방적이며 감사 가능한 하니스 위에 이를 구축해야 신뢰를 얻을 수 있습니다.</p>
-
-<p>이 접근 방식은 IBM Bharat Core를 통해 저희가 구축하는 것과 정확히 맞닿아 있습니다. Bharat Core는 IBM Sovereign Core를 기반으로 구축된 최적화된 AI 스택으로, 인도 생태계를 위해 특별히 설계되었으며 로컬 인프라에서 Indic AI 워크로드를 안전하게 실행합니다. 음성 에이전트를 프로토타입에서 안전한 엔터프라이즈 애플리케이션(예: 현지 언어 기반 KYC 시스템 또는 다국어 정부 봇)으로 확장할 때는 데이터 주권에 대한 더 큰 통제력이 필요합니다. CUGA의 유연한 에이전트 하니스와 Bharat Core의 즉시 배포 가능한 Indic 커넥터 및 미세 조정 모델을 결합하면, 개발자는 인도의 고유한 언어적 다양성에 맞춘 완전한 규정 준수형 주권 AI 솔루션을 구축할 수 있습니다.</p>
-
-<p>인도를 대상으로 대규모 서비스를 구축하고 있다면 <a href="https://www.ibmbharatcore.info/">IBM Bharat Core</a>에서 진행 중인 작업을 확인해 보세요.</p>
-
-<h2 id="section-5">CUGA에 대해 더 알아보기</h2>
-
-<p>CUGA가 처음이신가요? 다음 자료부터 시작해 보세요.</p>
-
-<ul>
-  <li>
-    <p><a href="https://cuga.dev">cuga.dev</a>: CUGA 홈페이지입니다.</p>
-  </li>
-  <li>
-    <p><a href="https://github.com/cuga-project/cuga-agent">GitHub의 CUGA</a>: 오픈 소스 하니스입니다(Apache 2.0). Star를 누르거나, 이슈를 등록하거나, 처음 참여하기 좋은 이슈를 골라 참여해 보세요.</p>
-  </li>
-  <li>
-    <p><a href="https://docs.cuga.dev">CUGA 문서</a>: 설정, SDK, 지식, 정책 및 구성에 관한 문서입니다.</p>
-  </li>
-  <li>
-    <p><a href="https://github.com/cuga-project/cuga-apps">GitHub의 CUGA Apps 갤러리</a>: Hugging Face Space에 있는 앱의 소스입니다.</p>
-  </li>
-</ul>
-
-<p>브라우저에서 사용해 볼 수 있는 Spaces:</p>
-
-<ul>
-  <li>
-    <p><a href="https://huggingface.co/spaces/ibm-research/cuga-agent">CUGA Agent</a>: 데모 CRM 시나리오에서 실행되는 범용 에이전트입니다.</p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/spaces/ibm-research/cuga-apps">CUGA Apps</a>: 하나의 대시보드에서 작동하는 CUGA 앱을 실행합니다.</p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/spaces/ibm-research/cuga-policy-playground">CUGA Policy Playground</a>: 나란히 배치된 두 개의 라이브 에이전트로, 하나에는 정책이 적용되고 다른 하나에는 적용되지 않습니다.</p>
-  </li>
-</ul>
-
-<p>Hugging Face 블로그에서 더 많은 CUGA 게시물을 확인해 보세요.</p>
-
-<ul>
-  <li>
-    <p><a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">Hugging Face의 CUGA: Configurable AI Agents의 대중화</a>: CUGA와 구성 가능한 추론 모드를 소개하는 글입니다.</p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/blog/ibm-research/cuga-apps">CUGA를 사용해 실제 에이전트 앱 구축하기: 경량 하니스에서 작동하는 24개의 예제</a>: 이 음성 에이전트가 속한 앱 갤러리입니다.</p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/blog/ibm-research/cuga-harness">같은 모델, 다른 하니스: CUGA, Hermes, Deep Agents — CUGA는 언제 선택해야 할까?</a>: 모델이 같을 때 하니스가 얼마나 중요한지 설명합니다.</p>
-  </li>
-</ul>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[CUGA 에이전트 하니스로 만든 인도 지역 언어 음성 에이전트와 다국어 검색에서 얻은 교훈을 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-25-an-indic-voice-agent-with-cuga/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-25-an-indic-voice-agent-with-cuga/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>테스트 인프라를 제공하고 설정을 검증하는 데 도움을 주신 AMD 팀에 감사드립니다! <a href="https://ggml-org-llamacpp-amd-bench.static.hf.space/index.html">대시보드</a>를 사용해 보고, <a href="https://huggingface.co/buckets/ggml-org/install.sh-benches-data">데이터</a>를 확인한 다음, 다음에는 어떤 모델과 워크로드를 보고 싶은지 알려 주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[AMD Ryzen 및 Radeon 하드웨어에서 llama.cpp 빌드·모델·양자화에 따른 추론 성능을 추적하는 벤치마크 대시보드를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
