@@ -213,9 +213,9 @@ Scores는 [`070341f8`](https://github.com/Natural-Language-Processing-Elm/open_u
 
 아랍어 지시문에서 얻은 개선은 training이 context-biasing keywords를 제외하면 영어 지시문 프롬프트를 사용했기 때문에 예상 밖의 결과였습니다.
 
-더 광범위한 6개 세트 비교에서도 각 세트에서 동일한 방향의 improvement가 나타났지만, 실행과 hardware는 서로 달랐습니다. 지시문을 따르는 speech models에서는 지시문이 decoder 및 scorer와 함께 evaluation protocol의 일부가 되어야 합니다. 여기서 평가한 아랍어 speech에서는 영어와 함께 target-language 지시문를 테스트한 결과 model weights를 변경하지 않고도 상당한 accuracy 개선가 나타났습니다. 이러한 benefit의 크기는 각 deployment에서 사용되는 프롬프트와 speech를 대상으로 측정해야 합니다.
+더 광범위한 6개 세트 비교에서도 각 세트에서 동일한 방향의 improvement가 나타났지만, 실행과 hardware는 서로 달랐습니다. 지시문을 따르는 speech models에서는 지시문이 decoder 및 scorer와 함께 evaluation protocol의 일부가 되어야 합니다. 여기서 평가한 아랍어 speech에서는 영어와 함께 target-language 지시문을 테스트한 결과 model weights를 변경하지 않고도 상당한 accuracy 개선가 나타났습니다. 이러한 benefit의 크기는 각 deployment에서 사용되는 프롬프트와 speech를 대상으로 측정해야 합니다.
 
-실제로 아랍어 audio에 Nemotron 3.5 Transcribe를 사용할 때는 위의 아랍어 지시문부터 시작하고, audio 전에 user message에 배치하세요. 영어 지시문 안에서 아랍어를 언급하거나 decoding 시점에 비아랍어 tokens를 차단하는 방식에 의존하지 마세요. 이 테스트에서는 어느 쪽도 개선을 회복하지 못했습니다. 그런 다음 leaderboard의 `eval.py`와 같은 고정 scorer를 사용해 자신의 audio를 대표하는 sample에서 영어와 아랍어 지시문를 scoring한 후 하나를 선택하세요.
+실제로 아랍어 audio에 Nemotron 3.5 Transcribe를 사용할 때는 위의 아랍어 지시문부터 시작하고, audio 전에 user message에 배치하세요. 영어 지시문 안에서 아랍어를 언급하거나 decoding 시점에 비아랍어 tokens를 차단하는 방식에 의존하지 마세요. 이 테스트에서는 어느 쪽도 개선을 회복하지 못했습니다. 그런 다음 leaderboard의 `eval.py`와 같은 고정 scorer를 사용해 자신의 audio를 대표하는 sample에서 영어와 아랍어 지시문을 scoring한 후 하나를 선택하세요.
 
 ## 시작하기 {#section-12}
 
