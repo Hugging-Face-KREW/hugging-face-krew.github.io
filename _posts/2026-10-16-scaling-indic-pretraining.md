@@ -16,7 +16,7 @@ source_published_at: '2026-10-16T01:44:47+00:00'
 locale: ko
 translation_status: draft
 translator: openai
-description: "NVIDIA와 AI4Bharat가 22개 인도 언어, 약 2.8조 토큰 규모의 Nemotron-pretraining-Indic-v1 코퍼스와 개방형 GPU 가속 데이터 생성 파이프라인을 소개합니다. 네이티브 스크립트와 로마자 표기 데이터 구성, 품질 평가·복구 워크플로, 계속된 사전 학습 결과를 다룹니다."
+description: "NVIDIA와 AI4Bharat가 22개 인도 언어, 약 2.8조 토큰 규모의 Nemotron-pretraining-Indic-v1 코퍼스와 개방형 GPU 가속 데이터 생성 파이프라인을 소개합니다. 네이티브 스크립트와 로마자 표기 데이터 구성, 품질 평가·복구 워크플로, 추가 사전 학습 결과를 다룹니다."
 deduplicate_title: true
 ---
 * TOC
@@ -50,7 +50,7 @@ AI4Bharat를 이끌며 [2025 TIME100 AI 목록](https://time.com/collections/tim
 
 커뮤니티가 데이터를 재현하는 데 그치지 않고 이 작업을 발전시킬 수 있도록 [개방형 생성 레시피](https://github.com/NVIDIA-NeMo/DataDesignerPlugins/tree/main/plugins/data-designer-nemotron-indic-translation)을 공유합니다. 팀은 코퍼스를 직접 사용하거나 프롬프트와 품질 검사를 조정하거나 자체 소스 문서를 workflow에 가져올 수 있습니다. 데이터와 프로세스를 모두 공개함으로써 대규모 Indic 데이터 생성을 더 쉽게 이용할 수 있도록 하고, 더 많은 개발자가 인도 언어 전반에서 더욱 강력한 모델을 만드는 데 기여할 수 있도록 하는 것이 우리의 목표입니다.
 
-[Nemotron 3.5 Super VL](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4)에 대한 계속된 사전 학습에는 이 코퍼스의 12개 언어 하위 집합과 자연 Indic 텍스트에서 추출한 100억 개의 Indic 토큰이 추가되었습니다. 모델에 대한 기술 보고서에서 전체 내용을 다룹니다. 향후 Nemotron 모델에서도 이 코퍼스를 기반으로 발전시켜 나갈 계획입니다.
+[Nemotron 3.5 Super VL](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4)에 대한 추가 사전 학습에는 이 코퍼스의 12개 언어 하위 집합과 자연 Indic 텍스트에서 추출한 100억 개의 Indic 토큰이 추가되었습니다. 모델에 대한 기술 보고서에서 전체 내용을 다룹니다. 향후 Nemotron 모델에서도 이 코퍼스를 기반으로 발전시켜 나갈 계획입니다.
 
 ## 코퍼스에는 무엇이 포함되어 있나요? {#section-1}
 
@@ -74,7 +74,7 @@ AI4Bharat를 이끌며 [2025 TIME100 AI 목록](https://time.com/collections/tim
 [![Corpus composition by native-script and romanized token counts.](https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/PCtm5uAGrdrp8kgHXb6y3.png)](https://cdn-uploads.huggingface.co/production/uploads/68d2fec8856b85d927e44d32/PCtm5uAGrdrp8kgHXb6y3.png)
 그림 2. NeMo Data Designer와 Gemma-4-31B-it을 사용해 구현한 12개 언어용 4단계 Indic 합성 데이터 파이프라인입니다. 영어 문서를 번역하고, 번역 품질을 평가하며, 낮은 점수의 출력을 복구하고, 허용된 번역의 일부를 라틴 스크립트로 변환합니다. 나머지 10개 언어에는 아래에서 설명하는 별도의 Indic Translate workflow를 사용합니다.
 
-### 12개 언어 workflow
+### 12개 언어 처리 절차
 
 이 12개 언어의 경우 모델이 문단, 표, 수식 전반의 맥락을 활용할 수 있도록 문서를 전체 단위로 번역합니다. 완전한 문서를 대상으로 모델을 비교하고 번역 품질과 기술 콘텐츠 보존 여부를 확인하여 [Gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it)을 선정했습니다. 프롬프트는 번역할 산문과 보존할 콘텐츠를 구분하며, 코드·수식·URL·서식 등이 보존 대상에 포함됩니다.
 
@@ -82,13 +82,13 @@ AI4Bharat를 이끌며 [2025 TIME100 AI 목록](https://time.com/collections/tim
 
 허용된 네이티브 스크립트 번역은 로마자 표기 데이터의 출발점이기도 합니다. 그중 일부를 라틴 스크립트로 변환하고 각 결과를 네이티브 스크립트 입력과 대조해 검사합니다. 이를 통해 번역과 스크립트 변환을 분리합니다. 초기 사람 대상 비교에서 이 2단계 접근 방식은 영어에서 직접 로마자 표기 텍스트를 생성하는 것보다 환각으로 추가된 내용과 잔존 영어가 적었습니다.
 
-### 10개 언어 workflow
+### 10개 언어 처리 절차
 
 나머지 10개 언어에서는 비교 과정에서 확인된 장문 문서 품질 및 스크립트 안정성 문제에 대응하도록 workflow를 조정합니다. IIT Madras에서 인큐베이팅된 교육 분야 AI 비영리 센터인 [Bodhan AI](https://bodhan.ai/)이 제공하는 22개 인도 언어와 영어를 위한 문서 단위 번역 모델 [Indic Translate](https://huggingface.co/bodhan-ai/indic-translate)으로 번역합니다. 그런 다음 Gemma-4-31B-it이 각 번역을 영어 소스와 대조해 평가합니다. 8개 언어에는 전체 문서 접근 방식을 유지합니다. 더 긴 Santali 문서는 겹치는 window로 번역한 뒤 문서를 재구성하고, Manipuri는 Bengali 스크립트로 번역한 후 네이티브 스크립트인 Meitei Mayek으로 변환합니다. 이러한 workflow는 100점 만점에 75점 이상을 받은 출력만 유지하며, 피드백 기반 재작성 없이 네이티브 스크립트 데이터만 생성합니다.
 
-## Indic 계속된 사전 학습 이후 무엇이 달라졌나요? {#section-3}
+## 인도계 언어 추가 사전 학습 이후 무엇이 달라졌나요? {#section-3}
 
-Nemotron 3.5 Super VL 기술 보고서는 Indic 계속된 사전 학습(CPT) 직전의 체크포인트와 해당 단계 이후의 체크포인트를 비교합니다. 설정된 예산은 학습 토큰 1,000억 개였으며, 그중 10%(100억 개 토큰)를 합성 및 자연 Indic 텍스트 혼합물에 할당했습니다. 나머지 90%는 이전 학습 혼합물의 상대적 비율을 유지했습니다.
+Nemotron 3.5 Super VL 기술 보고서는 인도계 언어 추가 사전 학습(CPT) 직전의 체크포인트와 해당 단계 이후의 체크포인트를 비교합니다. 설정된 예산은 학습 토큰 1,000억 개였으며, 그중 10%(100억 개 토큰)를 합성 및 자연 Indic 텍스트 혼합물에 할당했습니다. 나머지 90%는 이전 학습 혼합물의 상대적 비율을 유지했습니다.
 
 보고된 5개 Indic 지식 및 추론 benchmark인 MILU, Indic MMLU-Pro, Indic ARC-Challenge, Indic ARC-Easy, Indic GSM8K 모두에서 점수가 상승했습니다.
 
@@ -97,7 +97,7 @@ Nemotron 3.5 Super VL 기술 보고서는 Indic 계속된 사전 학습(CPT) 직
 
 출처: Nemotron 3.5 Super VL 기술 보고서, 표 2. 평가가 serving context limit을 초과했기 때문에 GSM8K에서는 Odia를 제외했습니다.
 
-이러한 향상은 합성 및 자연 Indic CPT 레시피를 함께 사용하는 방식을 뒷받침하지만, 다른 모델과 언어에 사용할 혼합물의 선택은 추가 연구 과제로 남겨 둡니다.
+이러한 향상은 합성 및 자연 Indic CPT 레시피를 함께 사용하는 방식을 뒷받침하지만, 다른 모델과 언어에 사용할 데이터 혼합 비율의 선택은 추가 연구 과제로 남겨 둡니다.
 
 동반 Indic 보고서는 12개 언어 그룹에서 1차로 허용된 데이터를 사용해 소스 혼합물, 합성 데이터 풀 크기, 스크립트 범위를 살펴봅니다. 복구된 재작성본과 나머지 10개 언어를 포함한 전체 코퍼스의 평가는 이러한 통제 연구의 다음 단계로 남아 있습니다.
 
@@ -150,7 +150,7 @@ NeMo Data Designer용 오픈 소스 [Nemotron Bharat translation plugin](https:/
 
 번역은 소스 자료에 대한 접근성을 넓히지만, 원래 인도 언어로 작성된 텍스트를 대체하지 않으며 지역 지식과 문화를 충분히 다룬다고 보장하지도 않습니다. 이 코퍼스를 적절한 출처에서 확보한 자연 Indic 텍스트와 결합하고, 의도한 사용 사례에 맞게 그 결과 혼합물을 평가할 것을 권장합니다.
 
-품질 평가는 주로 자동화되며, 언어별 범위가 서로 다른 샘플링된 사람의 검토로 보완됩니다. 12개 언어 workflow(그림 2)에서는 번역기가 judge 역할도 수행합니다. 유지된 텍스트에도 오류가 남아 있을 수 있으며, 10개 언어 workflow에는 더 폭넓은 원어민 검증이 필요합니다. source-ID 검사는 처리 중 발생한 중복을 제거하지만, 유사한 콘텐츠에 대한 의미적 deduplication은 아닙니다.
+품질 평가는 주로 자동화되며, 언어별 범위가 서로 다른 샘플링된 사람의 검토로 보완됩니다. 12개 언어 처리 절차(그림 2)에서는 번역기가 judge 역할도 수행합니다. 유지된 텍스트에도 오류가 남아 있을 수 있으며, 10개 언어 처리 절차에는 더 폭넓은 원어민 검증이 필요합니다. source-ID 검사는 처리 중 발생한 중복을 제거하지만, 유사한 콘텐츠에 대한 의미적 deduplication은 아닙니다.
 
 코퍼스와 함께 IIT Madras의 AI4Bharat는 NVIDIA의 지원을 받아 Indic 모델 역량을 위한 개방형이자 계속 발전하는 benchmark 모음인 Indic-LLM-Eval-Suite를 구축하고 있습니다. 이는 모델 개발자가 task 성능과 언어 품질을 모두 평가하는 데 도움이 됩니다. 동반 블로그 [Better Models Need Better Benchmarks: Introducing Indic-LLM-Eval-Suite](https://ai4bharat.github.io/indic-llm-eval-suite-blog/)을 참조하세요.
 
