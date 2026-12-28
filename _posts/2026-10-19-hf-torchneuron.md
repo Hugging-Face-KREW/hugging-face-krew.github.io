@@ -193,13 +193,13 @@ if __name__ == "__main__":
 
 병렬 처리는 Transformers에서 네이티브로 처리됩니다. tensor-parallel (TP) 및 FSDP 크기가 포함된 `DistributedConfig`를 `model_init_kwargs`에 넣으면, `SFTTrainer`가 이를 `from_pretrained`에 전달하고 모델은 weight를 로드하면서 shard됩니다. Trainer는 모델이 이미 분산되어 있음을 인식하므로 다시 래핑하지 않습니다. `--fsdp` 플래그나 Accelerate FSDP config가 필요하지 않습니다.
 
-이 script에는 Trainium에 종속된 내용이 없습니다. 동일한 code가 어떤 hardware에서도 실행됩니다. 다만 Trainium에서 실행할 때 알아둘 만한 몇 가지 사항이 있습니다.
+이 script에는 Trainium에 종속된 내용이 없습니다. 같은 코드가 어떤 하드웨어에서도 실행됩니다. 다만 Trainium에서 실행할 때 알아둘 만한 몇 가지 사항이 있습니다.
 
 * **정적 shape.** 이 script는 `torch.compile`에서 automatic dynamic shapes를 비활성화하고 wrapped packing을 사용해 최대 2048개의 token으로 이루어진 sequence를 생성합니다. TRL ≥ 1.16에서는 Neuron의 batch가 128 token의 배수로 padding되므로 input shape 수가 제한됩니다. 컴파일된 graph는 동일한 shape를 사용하는 이후 step에서 재사용됩니다.
 * **`torch.compile` 활성화.** `--torch_compile true`를 전달하는 것만으로 충분합니다. Trainium 인스턴스에서는 `torch.compile`이 디바이스를 감지하고 Neuron backend를 자동으로 선택하므로 추가로 구성할 항목이 없습니다.
 * **Async weight loading 비활성화.** Transformers에 내장된 asynchronous weight loading은 Neuron에서 지원되지 않으므로, 현재는 `HF_DEACTIVATE_ASYNC_LOAD=1`을 사용해 비활성화합니다.
 
-아래 command는 `torchrun`을 사용해 학습을 시작하며, NeuronCore당 하나의 process를 시작합니다. `TP_SIZE` 및 `FSDP_SIZE`는 parallelism layout을 설정하고, 두 값의 곱이 process 수입니다. 여기서는 4 x 8 = 32로, `--nproc_per_node`와 일치합니다. 32개의 process는 4 x 8 grid를 구성합니다. Tensor parallelism은 TP group의 4개 core에 각 layer를 분할하고, FSDP는 8개 TP group에 parameter, gradient 및 optimizer state를 shard합니다.
+아래 명령은 `torchrun`을 사용해 학습을 시작하며, NeuronCore당 프로세스 하나를 시작합니다. `TP_SIZE` 및 `FSDP_SIZE`는 parallelism layout을 설정하고, 두 값의 곱이 프로세스 수입니다. 여기서는 4 x 8 = 32로, `--nproc_per_node`와 일치합니다. 32개 프로세스는 4 x 8 grid를 구성합니다. Tensor parallelism은 TP group의 4개 core에 각 layer를 분할하고, FSDP는 8개 TP group에 parameter, gradient 및 optimizer state를 shard합니다.
 
 ```sh
 TP_SIZE=4 FSDP_SIZE=8 HF_DEACTIVATE_ASYNC_LOAD=1 uv run torchrun --nproc_per_node=32 sft_neuron_example.py \
@@ -285,6 +285,41 @@ Neuron kernel은 [Neuron Kernel Interface](https://awsdocs-neuron.readthedocs-ho
 예를 들어 [이 커널](https://huggingface.co/kernels/aws-neuron/vit-encoder-neuron-kernels)을 사용하면 vision transformer를 가속하여 Trainium에서 최대 x2.4의 속도 향상을 얻을 수 있습니다!
 
 ![](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-torchneuron/kernel.png)
+
+## AWS에서 TorchNeuron 실행하기
+
+### Amazon EC2
+
+EC2에서 예제를 실행하려면 TorchNeuron Deep Learning AMI(DLAMI)로 Trainium2(`trn2`) 또는 Trainium3(`trn3`) 인스턴스를 시작하세요. 미리 구성된 환경을 활성화하고 PyTorch가 `neuron` 장치를 인식하는지 확인한 후 예제에 필요한 Hugging Face 라이브러리를 설치합니다. 분산 실행 시 사용 가능한 NeuronCore 수에 맞춰 `torchrun --nproc_per_node`와 병렬 처리 설정을 조정하세요.
+
+AWS TorchNeuron 빠른 시작: <https://awsdocs-neuron.readthedocs-hosted.com/en/latest/torch/get-started/quickstart-torch-neuron.html>
+
+### Amazon SageMaker AI
+
+PyTorch 2.14.0(Transformers 5.22.2, Neuron SDK 2.33.0)부터 SageMaker용 Hugging Face PyTorch Neuron 학습 및 추론용 딥 러닝 컨테이너(DLC)에 Trainium용 네이티브 `torch-neuronx` 백엔드인 TorchNeuron이 포함됩니다. 이전 이미지에서는 Optimum Neuron을 통해 PyTorch/XLA를 사용했습니다. 새 이미지에서는 `neuron` 장치에서 직접 Hugging Face 모델을 실행하고 즉시 실행 모드에서 디버깅하며 `torch.compile`을 사용할 수 있습니다. 분산 학습에는 FSDP와 텐서 병렬 처리를 위한 표준 PyTorch API를 사용할 수 있습니다.
+
+- AWS DLC 목록: <https://aws.github.io/deep-learning-containers/reference/available_images/#huggingface-pytorch-training-neuronx>
+- TorchNeuron 릴리스 노트: <https://github.com/aws-neuron/torch-neuronx/blob/main/release-notes/2.33.0.md>
+
+**학습**. SageMaker 관리형 학습 작업에는 학습용 DLC를 사용합니다. `ModelTrainer`의 `training_image`에 이미지 URI를 전달하고 학습 스크립트를 지정하세요. 이미지에는 Transformers, Accelerate, PEFT, TRL이 포함되어 있어 위의 `SFTTrainer` 예제로 시작할 수 있습니다. `ml.trn2.48xlarge`처럼 지원되는 Trainium2 인스턴스를 선택하고 모델과 토크나이저를 `SM_MODEL_DIR`에 저장하면 SageMaker가 이를 Amazon S3에 업로드합니다.
+
+SageMaker 학습 가이드: <https://huggingface.co/docs/sagemaker/main/en/tutorials/sagemaker-sdk/training-sagemaker-sdk>
+
+```
+763104351884.dkr.ecr.<region>.amazonaws.com/huggingface-pytorch-training-neuronx:2.14.0-transformers5.22.2-neuronx-py314-sdk2.33.0-ubuntu26.04-v1.0
+
+```
+
+**추론**. SageMaker 실시간 엔드포인트에는 추론용 DLC를 사용합니다. `HuggingFaceModel`의 `image_uri`에 이미지 URI를 전달하세요. 이 이미지는 `hf-serve`를 사용해 `HF_MODEL_ID`와 `HF_TASK`로 지정한 지원 모델을 Hub에서 불러옵니다. 예를 들어 `HF_TASK=text-generation`으로 설정할 수 있습니다. 직접 작성한 모델 로딩 및 예측 로직을 실행하려면 모델 압축 파일에 `code/handler.py`로 포함하고 `HF_TRUST_REMOTE_CODE=true`로 설정해 해당 핸들러를 활성화하세요.
+
+SageMaker Neuron 호스팅 예제: <https://github.com/aws/deep-learning-containers/blob/474ede8776a5e246d9a2174fe3d4b7be969e4904/test/sagemaker_tests/huggingface/inference/integration/sagemaker/test_neuronx_native_hosting.py>
+
+```
+763104351884.dkr.ecr.<region>.amazonaws.com/huggingface-pytorch-inference-neuronx:2.14.0-transformers5.22.2-neuronx-py314-sdk2.33.0-ubuntu26.04-v1.0
+
+```
+
+`<region>`을 학습 작업이나 엔드포인트가 실행되는 AWS 리전으로 바꾸세요. 해당 리전의 ECR 계정 ID는 AWS DLC 리전별 안내에서 확인하세요. <https://aws.github.io/deep-learning-containers/reference/region_availability/>
 
 ## 감사의 말 {#section-3}
 
