@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T17:47:31+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T17:49:17+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
   <li><a href="#1-몇-문단이면-될-일을-수백만-줄씩" id="markdown-toc-1-몇-문단이면-될-일을-수백만-줄씩">1. 몇 문단이면 될 일을 수백만 줄씩</a></li>
   <li><a href="#2-에이전트라면-이-pr을-열지-마세요" id="markdown-toc-2-에이전트라면-이-pr을-열지-마세요">2. 에이전트라면 이 PR을 열지 마세요</a></li>
   <li><a href="#3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유" id="markdown-toc-3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유">3. 맥을 여러 대 쓰는 개발자가 커널을 만드는 이유</a></li>
@@ -1066,7 +1066,418 @@ Review instructions:
   <li>
     <p>다른 방언과 분야에도 같은 방법을 적용하려면 <a href="https://huggingface.co/blog/nvidia/fine-tuning-nemotron-35-asr">How to Fine-Tune Nemotron 3.5 ASR for Your Language, Domain, or Accent</a>를 참고하세요.</p>
   </li>
-</ul>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[프롬프트를 영어가 아닌 아랍어로 작성하면 Nemotron 3.5 Transcribe의 아랍어 전사 오류율이 얼마나 낮아지는지 실험했습니다. SADA 6,189개 클립에서 WER이 56.55%에서 45.27%로 낮아졌고, 여섯 개 테스트 세트 모두에서 개선됐습니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-18-nemotron-transcribe-arabic-prompts/thumbnail.jpeg" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-18-nemotron-transcribe-arabic-prompts/thumbnail.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">AI 평가 생태계 매핑: 전문성, 접근성 및 개방성</title><link href="https://huggingface-krew.co/mapping-evaluation-ecosystem/" rel="alternate" type="text/html" title="AI 평가 생태계 매핑: 전문성, 접근성 및 개방성" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>https://huggingface-krew.co/mapping-evaluation-ecosystem</id><content type="html" xml:base="https://huggingface-krew.co/mapping-evaluation-ecosystem/"><![CDATA[<ul id="markdown-toc">
+</ul>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[프롬프트를 영어가 아닌 아랍어로 작성하면 Nemotron 3.5 Transcribe의 아랍어 전사 오류율이 얼마나 낮아지는지 실험했습니다. SADA 6,189개 클립에서 WER이 56.55%에서 45.27%로 낮아졌고, 여섯 개 테스트 세트 모두에서 개선됐습니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-18-nemotron-transcribe-arabic-prompts/thumbnail.jpeg" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-18-nemotron-transcribe-arabic-prompts/thumbnail.jpeg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">가장 뛰어난 Qwen4 하네스 어댑터: 모든 추론 수준에서 효율적인 agentic coding을 위한 단일 LoRA adapter</title><link href="https://huggingface-krew.co/qwen4-harness-adapters/" rel="alternate" type="text/html" title="가장 뛰어난 Qwen4 하네스 어댑터: 모든 추론 수준에서 효율적인 agentic coding을 위한 단일 LoRA adapter" /><published>2026-12-18T00:00:00+09:00</published><updated>2026-12-18T00:00:00+09:00</updated><id>https://huggingface-krew.co/qwen4-harness-adapters</id><content type="html" xml:base="https://huggingface-krew.co/qwen4-harness-adapters/"><![CDATA[<ul id="markdown-toc">
+  <li><a href="#가장-뛰어난-qwen4-하네스-어댑터-모든-추론-수준에서-효율적인-에이전트-코딩을-위한-단일-lora-어댑터" id="markdown-toc-가장-뛰어난-qwen4-하네스-어댑터-모든-추론-수준에서-효율적인-에이전트-코딩을-위한-단일-lora-어댑터">가장 뛰어난 Qwen4 하네스 어댑터: 모든 추론 수준에서 효율적인 에이전트 코딩을 위한 단일 LoRA 어댑터</a>    <ul>
+      <li><a href="#section-1" id="markdown-toc-section-1">Qwen4-35B-A3B-pi-adapted란?</a></li>
+      <li><a href="#section-2" id="markdown-toc-section-2">한 가지 추론 수준에서의 GRPO 학습</a></li>
+      <li><a href="#section-3" id="markdown-toc-section-3">관련 연구</a></li>
+      <li><a href="#section-4" id="markdown-toc-section-4">기준선</a></li>
+      <li><a href="#section-5" id="markdown-toc-section-5">관련 문헌에서 영감을 얻은 변형</a>        <ul>
+          <li><a href="#기본-grpo-정규화-제거" id="markdown-toc-기본-grpo-정규화-제거">기본 GRPO 정규화 제거</a></li>
+          <li><a href="#각-추론-수준에-맞게-길이-페널티-조정" id="markdown-toc-각-추론-수준에-맞게-길이-페널티-조정">각 추론 수준에 맞게 길이 페널티 조정</a></li>
+          <li><a href="#xhigh에서-작은-페널티-유지" id="markdown-toc-xhigh에서-작은-페널티-유지"><code class="language-plaintext highlighter-rouge">xhigh</code>에서 작은 페널티 유지</a></li>
+          <li><a href="#모델이-항상-해결하는-과제의-비율-제한" id="markdown-toc-모델이-항상-해결하는-과제의-비율-제한">모델이 항상 해결하는 과제의 비율 제한</a></li>
+          <li><a href="#실험-요약" id="markdown-toc-실험-요약">실험 요약</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-6" id="markdown-toc-section-6">최종 결과</a>        <ul>
+          <li><a href="#평가-설정" id="markdown-toc-평가-설정">평가 설정</a></li>
+          <li><a href="#학습-신호" id="markdown-toc-학습-신호">학습 신호</a></li>
+          <li><a href="#각-실행의-최적-체크포인트" id="markdown-toc-각-실행의-최적-체크포인트">각 실행의 최적 체크포인트</a></li>
+          <li><a href="#학습-단계-140을-선택한-이유" id="markdown-toc-학습-단계-140을-선택한-이유">학습 단계 140을 선택한 이유</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-7" id="markdown-toc-section-7">결론</a></li>
+    </ul>
+  </li>
+</ul>
+<!--toc-->
+<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/qwen4-harness-adapters">The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level</a>를 한국어로 번역한 글입니다.</em></p>
+
+<!-- Source: https://huggingface.co/blog/qwen4-harness-adapters -->
+
+<hr />
+
+<!--
+Review instructions:
+- Verify the Korean translation against the source post.
+- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
+-->
+
+<h1 id="가장-뛰어난-qwen4-하네스-어댑터-모든-추론-수준에서-효율적인-에이전트-코딩을-위한-단일-lora-어댑터">가장 뛰어난 Qwen4 하네스 어댑터: 모든 추론 수준에서 효율적인 에이전트 코딩을 위한 단일 LoRA 어댑터</h1>
+
+<p><code class="language-plaintext highlighter-rouge">high</code>처럼 생각하고, <code class="language-plaintext highlighter-rouge">low</code>만큼만 토큰을 쓰세요. SWE-bench Pro Hard에서 <code class="language-plaintext highlighter-rouge">high</code> 추론 수준으로 실행한 Qwen4-35B-A3B 하네스 어댑터는 <code class="language-plaintext highlighter-rouge">low</code>의 베이스 모델보다 <strong>성공한 시도 한 번당 출력 토큰을 21% 적게</strong> 사용합니다. <code class="language-plaintext highlighter-rouge">high</code>에서는 두 모델 모두 <strong>69.3%</strong>의 해결률을 달성합니다(각 과제당 세 번의 시도에서 얻은 평균 해결률인 avg@3).</p>
+
+<p>그림 1은 <code class="language-plaintext highlighter-rouge">low</code>, <code class="language-plaintext highlighter-rouge">high</code>, <code class="language-plaintext highlighter-rouge">xhigh</code> 사이를 전환할 때 정확도와 토큰 사용량이 어떻게 변하는지 보여줍니다. <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">모델 카드</a>에서는 어댑터와 베이스 모델을 비교합니다. 토큰 수 차트에는 표시된 모든 모델이 해결한 과제만 포함되므로, 정확도와는 다른 과제 집합을 사용합니다.</p>
+
+<div style="width: 100%; max-width: 860px; height: max(555px, calc(830px - 55vw));">
+<iframe src="https://harness-hub-harness-adapters-figures.static.hf.space/pareto-anim.html" title="Accuracy and output tokens per solved attempt on SWE-bench Pro and Terminal-Bench 2.1" width="100%" height="100%" frameborder="0" sandbox="allow-scripts" loading="lazy"></iframe>
+</div>
+
+<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/pareto-anim.png">그림 1</a>. 각 선은 하나의 모델에 대한 세 가지 추론 수준을 연결합니다. 벤치마크를 전환하여 실행 결과를 비교하세요.</em></p>
+
+<p><a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted">어댑터 받기</a> 또는 llama.cpp로 <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted-GGUF">병합된 GGUF</a>를 로컬에서 실행하세요.</p>
+
+<h2 id="section-1">Qwen4-35B-A3B-pi-adapted란?</h2>
+
+<p><a href="https://huggingface.co/blog/harness-adapters-at-scale">하네스 어댑터</a>는 에이전트 하네스 내부에서 강화학습(RL)으로 학습한 작은 가중치 집합입니다. 에이전트 하네스는 모델에 프롬프트와 도구를 제공하는 소프트웨어입니다. <a href="https://huggingface.co/docs/peft/main/en/conceptual_guides/lora">low-rank adaptation (LoRA)</a>를 사용해 베이스 모델은 고정한 채 이러한 가중치를 학습합니다. 어댑터는 해결된 과제당 출력 토큰과 도구 호출 수를 줄일 수 있습니다. Terminal-Bench 2.1과 SWE-bench Pro 같은 벤치마크의 점수를 향상할 수도 있습니다.</p>
+
+<p><a href="https://huggingface.co/harness-hub/models">첫 번째 하네스 어댑터</a>를 출시한 이후, 더 많은 하네스와 높은 추론 수준, 그리고 로컬에서 실행할 수 있는 최신 모델을 지원하게 되었습니다.</p>
+
+<p>Qwen4-35B-A3B-pi-adapted의 목표는 <a href="https://github.com/earendil-works/pi">Pi 코딩 에이전트</a>의 <strong>세 가지 추론 수준 모두에 사용할 수 있는 하나의 어댑터</strong>를 학습하는 것이었습니다. 학습 레시피도 함께 공개합니다. TRL의 <a href="https://huggingface.co/docs/trl/main/en/async_grpo_trainer"><code class="language-plaintext highlighter-rouge">AsyncGRPOTrainer</code></a>를 사용해 <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal">UltraTerminal 데이터셋</a>의 소프트웨어 엔지니어링 및 터미널 과제로 학습했습니다.</p>
+
+<p>커뮤니티는 다른 하네스와 모델을 위한 어댑터도 만들었습니다. Hugging Face Hub에서 <a href="https://huggingface.co/models?other=harness-adapter"><code class="language-plaintext highlighter-rouge">harness-adapter</code> 태그</a>를 사용해 찾아볼 수 있습니다.</p>
+
+<h2 id="section-2">한 가지 추론 수준에서의 GRPO 학습</h2>
+
+<p>이전 레시피에서는 한 가지 추론 수준에서 <a href="https://huggingface.co/docs/trl/main/en/grpo_trainer">Group Relative Policy Optimization (GRPO)</a>를 사용했습니다. 처음에는 Qwen3.8-27B용 Pi 어댑터를 추론 모드을 비활성화한 상태로 학습했습니다. 이후 실행에서는 채팅 템플릿의 기본 추론 수준을 사용했으며, <a href="https://huggingface.co/collections/harness-hub/qwen4-35b-a3b-harness-adapters">Qwen4 프리뷰 어댑터</a>는 <code class="language-plaintext highlighter-rouge">xhigh</code>에서 학습했습니다.</p>
+
+<p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a>에서는 한 추론 수준에서의 향상이 다른 수준로 안정적으로 전이되지 않는다는 사실을 확인했습니다. 한 가지 가능한 설명은 채팅 템플릿에 있습니다. 채팅 템플릿은 모델에 사용할 추론 수준의 정도를 알려주도록 시스템 프롬프트의 문장을 변경합니다. 한 가지 추론 수준에서 학습한 어댑터는 해당 지시문의 한 가지 버전만 봅니다.</p>
+
+<p>초기 Qwen3.8-27B 실험에서는 동일한 추론 수준에서 하네스 간 전이가 더 잘 이루어졌습니다. 커뮤니티 구성원들도 비슷한 결과를 보고했습니다. 그림 2는 이 차이를 보여줍니다.</p>
+
+<div style="width: 100%; max-width: 860px; height: max(505px, calc(800px - 55vw));">
+<iframe src="https://harness-hub-harness-adapters-figures.static.hf.space/effort-transfer.html" title="How a single-effort adapter transfers across reasoning levels and across harnesses" width="100%" height="100%" frameborder="0" sandbox="allow-scripts" loading="lazy"></iframe>
+</div>
+
+<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/effort-transfer.png">그림 2</a>. <code class="language-plaintext highlighter-rouge">high</code>에서 학습한 어댑터는 <code class="language-plaintext highlighter-rouge">low</code> 및 <code class="language-plaintext highlighter-rouge">xhigh</code>에서 다른 지시문을 봅니다.</em></p>
+
+<h2 id="section-3">관련 연구</h2>
+
+<p>다른 팀은 여러 추론 수준을 지원하는 모델을 어떻게 학습할까요? 추론 수준을 선택하는 방법, RL 학습을 구성하는 방법, 효율성에 보상하는 방법을 비교했습니다. 표 1에 접근법을 요약했습니다.</p>
+
+<details>
+<summary>표 1. 추론 모델이 추론 수준을 제어하고 효율성에 보상하는 방법</summary>
+
+| 연구 | 추론 수준 제어 | 학습 | 보상 또는 손실 |
+|---|---|---|---|
+| [Nibbling (Base Labs)](https://labs.baseten.co/articles/nibbling-open-source-post-training) | Inkling 2 Small에서 low부터 xhigh까지의 불연속 단계 | 도메인별 GRPO 후 \\(\beta = 0.2\\)를 사용한 다중 교사 온폴리시 증류 (MOPD) | 평균 중심화 보상. 표준편차나 응답 길이로 나누지 않으며 중요도 샘플링 상한은 2입니다. 코딩 비용는 출력 토큰, 0.2 × 입력 토큰, 50 × 도구 사용 초를 계산합니다. STEM 과제에서는 75번째 백분위수를 초과하는 경우에만 정답에 페널티를 부과합니다. |
+| [MiniMax-M4, §6.2.3](https://huggingface.co/papers/2612.11484) | 에이전트용 불연속 단계 | 공동 CISPO 학습 후 MOPD | 각 프롬프트 및 예산 그룹의 하위 분위수를 초과하는 토큰과 턴에 상한을 적용한 페널티. 페널티는 지수적으로 감소하며 \\(C_{\max} &lt; 1\\)입니다. |
+| [Baidu ERNIE](https://huggingface.co/papers/2611.32131) | 불연속 단계 | 각 토큰에 부과하는 KL 페널티를 적용한 공동 GSPO | 낮은 수준과 중간 수준에 완충 구간을 둔 길이 페널티. 가장 높은 수준에서는 \\(\beta = 0.5\\)인 고정 참조 정책에 대한 토큰별 역방향 KL 페널티의 합를 사용하며 길이 페널티는 없습니다. |
+| [DeepSeek-V4.1-Flash, §5.1.4](https://huggingface.co/papers/2609.19969) | 스칼라 예산 \\(b \in [1,100]\\) | 공동 RL 후 온폴리시 증류 (OPD) | 지수적으로 감소하는 단가 \\(k(b) = k_0 \exp(-(b-b_{\min})/\tau)\\)을 사용하는 상한이 있는 선형 토큰 페널티. 보상은 프롬프트와 예산별로 중심화합니다. |
+| [Kimi K3](https://huggingface.co/papers/2607.24653) 및 [DeepSeek-V4](https://huggingface.co/papers/2606.19348) | 불연속 단계 | 분야별 강화 학습 후 다중 교사 OPD | 도메인 및 추론 수준별 교사 모델이 임계값 또는 길이 페널티를 사용합니다. Kimi는 도구 인자를 계산합니다. 역방향 KL 증류으로 교사 모델을 결합합니다. |
+| [ORBIT](https://huggingface.co/papers/2601.08310) | low부터 xhigh까지의 불연속 단계 | 순차 강화 학습, 가중치 평균 후 다중 교사 OPD | 점진적으로 짧아지는 제한(32k, 16k, 8k, 4k)을 적용한 이진 검증 가능 보상이며 길이 페널티는 없습니다. 증류에는 역방향 KL을 사용합니다. |
+| [Nemotron 3](https://huggingface.co/papers/2512.20848) 및 [Inkling](https://thinkingmachines.ai/news/introducing-inkling/) | 불연속 단계 또는 \\([0,0.99]\\)의 스칼라 | 지도 미세 조정 (SFT) 후 공동 RL | 프롬프트의 추론 수준 태그와 추론 수준에 따른 토큰별 비용. NVIDIA는 SFT 예시의 3–12%를 잘라내 엄격한 예산 제한도 학습시킵니다. |
+| [ThinkDial](https://huggingface.co/papers/2508.18773) | 세 가지 이산 모드 | 모드별 SFT 후 DAPO | 수준별 가중치를 적용한 최소·최대 길이 보상이 추론 토큰과 답변 토큰을 모두 다룹니다. 별도의 페널티(±0.5)로 추론을 답변으로 옮기는 것을 억제합니다. |
+| [L1 / LCPO](https://huggingface.co/papers/2503.04697), [BudgetThinker](https://huggingface.co/papers/2508.17196), [e1](https://huggingface.co/papers/2510.27042) 및 [LASER-DE](https://huggingface.co/papers/2505.15612) | 토큰 예산 또는 상대 예산 \\(r \in [0.2,1]\\) | 예산을 조건으로 한 GRPO | 정확한 길이 또는 최대 길이(L1), 이차 페널티(BudgetThinker), hard 임계값(e1) 또는 단계별 보상(LASER-DE). |
+
+</details>
+
+<p>이러한 방법 대부분은 추론 수준 전반에서 공동 학습을 수행하지만, 보상 함수는 서로 다릅니다. 일부는 출력이 지나치게 짧아지는 현상를 방지하기 위해 효율성 보상에 상한을 적용합니다. 다른 방법은 각 추론 수준에 맞게 길이 보상을 조정합니다.</p>
+
+<p>Nibbling은 모델이 입력을 더 효율적으로 살펴보도록 유도하기 위해 입력 토큰도 계산합니다. ERNIE와 ORBIT를 포함한 일부 방법은 가장 높은 추론 수준에서 길이 페널티를 생략합니다. DeepSeek-V4.1-Flash, MiniMax-M4, Nibbling을 포함한 다른 방법은 추론 수준이 증가할수록 감소하는 작은 페널티를 적용합니다. 어느 경우든 모델은 가장 높은 추론 수준에서 추론할 여지가 더 많습니다.</p>
+
+<h2 id="section-4">기준선</h2>
+
+<p>RL 단계에서는 계속 GRPO를 사용했으며, 간단한 기준선에서 시작했습니다. <a href="https://huggingface.co/datasets/harness-hub/UltraTerminal">UltraTerminal</a>의 고난도 하위 집합에 있는 447개 과제를 각각 세 가지 추론 수준에 복제했습니다.</p>
+
+<p>GRPO 단계에서 모델은 동일한 과제를 <code class="language-plaintext highlighter-rouge">low</code>, <code class="language-plaintext highlighter-rouge">high</code>, <code class="language-plaintext highlighter-rouge">xhigh</code>에서 실행합니다. 각 추론 수준에는 롤아웃이라고 부르는 자체 시도 그룹이 있습니다. 그림 3에서 보듯이 각 그룹 내 롤아웃을 비교하고, 세 손실값의 평균을 하나의 업데이트에 사용합니다.</p>
+
+<div style="width: 100%; max-width: 860px; height: max(485px, calc(775px - 55vw));">
+<iframe src="https://harness-hub-harness-adapters-figures.static.hf.space/multi-effort-grpo.html" title="One GRPO 학습 단계 for the same task at low, high and xhigh reasoning effort" width="100%" height="100%" frameborder="0" sandbox="allow-scripts" loading="lazy"></iframe>
+</div>
+
+<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/multi-effort-grpo.png">그림 3</a>. 각 추론 수준은 손실의 3분의 1을 기여합니다.</em></p>
+
+<p>모든 추론 수준에서 동일한 도구 호출 예산을 사용합니다. 길이 페널티는 첫 번째 토큰부터 선형으로 증가하며 <code class="language-plaintext highlighter-rouge">low</code>, <code class="language-plaintext highlighter-rouge">high</code>, <code class="language-plaintext highlighter-rouge">xhigh</code>에서 각각 8k, 16k, 32k 토큰에서 상한에 도달합니다.</p>
+
+<p>\(E\)를 세 추론 수준의 집합이라고 하겠습니다. \(e \in E\)에 대해 평균을 취하면 최종 손실은 다음과 같습니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi></mrow></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><munder><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><mi>E</mi></mrow></munder><msubsup><mi mathvariant="script">L</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">O</mi></mrow><mrow><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></msubsup><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\mathcal{L}_{\mathrm{multi}}(\theta)
+= \frac{1}{3} \sum_{e \in E} \mathcal{L}_{\mathrm{GRPO}}^{(e)}(\theta).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">multi</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.6431em;vertical-align:-1.3217em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.05em;"><span style="top:-1.8557em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mrel mtight">∈</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.3217em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathcal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0448em;"><span style="top:-2.4065em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">GRPO</span></span></span></span></span><span style="top:-3.2198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mopen mtight">(</span><span class="mord mathnormal mtight">e</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2935em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">θ</span><span class="mclose">)</span><span class="mord">.</span></span></span></span></span>
+
+<details>
+<summary>추론 수준별 GRPO 손실 펼치기</summary>
+
+\\(\mathcal{D}_e\\)에서 샘플링한 과제 \\(x\\)에 대해 이전 정책은 추론 수준 \\(e\\)에서 \\(G\\)개의 롤아웃으로 구성된 그룹 하나를 생성합니다. 각 롤아웃의 어드밴티지 \\(\hat{A}_i^{(e)}\\)는 해당 그룹의 다른 롤아웃을 기준으로 계산합니다.
+
+$$
+y_1,\ldots,y_G \sim \pi_{\mathrm{old}}(\cdot \mid x,e)
+$$
+
+토큰 중요도 비율는 앞선 토큰이 주어졌을 때 현재 정책과 이전 정책이 동일한 토큰에 부여하는 확률을 비교합니다.
+
+$$
+\rho_{i,t}(\theta) =
+\frac{\pi_\theta(y_{i,t} \mid x,e,y_{i,\lt t})}
+{\pi_{\mathrm{old}}(y_{i,t} \mid x,e,y_{i,\lt t})}
+$$
+
+\\(\rho = \rho_{i,t}(\theta)\\) 및 \\(A = \hat{A}_i^{(e)}\\)라고 쓰면, 한 토큰에 대한 클리핑된 목적 함수는 다음과 같습니다.
+
+$$
+s_{i,t} = \min\bigl(\rho A,\ \mathrm{clip}(\rho,1-\varepsilon,1+\varepsilon) A\bigr).
+$$
+
+각 롤아웃의 토큰에 대해 평균을 낸 다음 그룹에 대해 다시 평균을 냅니다. 기댓값은 과제와 샘플링된 롤아웃에 대한 것입니다.
+
+$$
+\mathcal{L}_{\mathrm{GRPO}}^{(e)}(\theta)
+= -\mathbb{E}\left[
+\frac{1}{G} \sum_{i=1}^{G}
+\frac{1}{|y_i|} \sum_{t=1}^{|y_i|} s_{i,t}
+\right].
+$$
+
+</details>
+
+<p>기준선은 기본 GRPO 어드밴티지 정규화를 사용합니다. 그룹의 평균 보상을 각 보상에서 빼고, 그 결과를 그룹의 표준편차로 나눕니다.</p>
+
+<h2 id="section-5">관련 문헌에서 영감을 얻은 변형</h2>
+
+<p>해결된 과제에서 기준선의 <code class="language-plaintext highlighter-rouge">high</code> 출력 길이는 <code class="language-plaintext highlighter-rouge">low</code>에 가까워지기 시작했습니다. <a href="https://huggingface.co/papers/2611.32131">Baidu ERNIE</a>와 <a href="https://huggingface.co/papers/2601.08310">ORBIT</a>에서도 비슷한 현상을 보고했습니다. 어드밴티지 계산, 길이 페널티, 학습 과제의 혼합을 변경해 보았습니다.</p>
+
+<h3 id="기본-grpo-정규화-제거">기본 GRPO 정규화 제거</h3>
+
+<p>고정된 프롬프트와 추론 수준 \((x,e)\)에 대해 샘플링된 \(G\)개로 구성된 롤아웃 그룹에서 표준 GRPO는 보상 \(r_i\)와 그룹 평균 \(\bar r\)로 롤아웃 \(i\)의 어드밴티지를 계산합니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>A</mi><mo>^</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>r</mi><mo>ˉ</mo></mover></mrow><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>+</mo><mi>ε</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mover accent="true"><mi>r</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>G</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>G</mi></munderover><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\hat{A}_i = \frac{r_i-\bar r}{\mathrm{std}(r)+\varepsilon},
+\qquad \bar r = \frac{1}{G}\sum_{j=1}^{G} r_j</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0968em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">std</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">ε</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.2421em;vertical-align:-1.4138em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">G</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop op-limits"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8283em;"><span style="top:-1.8723em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.05em;"><span class="pstrut" style="height:3.05em;"></span><span><span class="mop op-symbol large-op">∑</span></span></span><span style="top:-4.3em;margin-left:0em;"><span class="pstrut" style="height:3.05em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">G</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.4138em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">j</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span>
+
+<p>검증기는 통과한 롤아웃에 1, 실패한 롤아웃에 0의 점수 \(v_i\)를 부여합니다. 올바른 롤아웃에는 추론 수준에 따라 달라지는 길이 항과 더 적은 도구를 사용한 경우의 추가 보상을 추가합니다. 이 두 항을 합친 효율 조정항 \(b_i\)는 정답 보상에 비해 작습니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><msub><mi>α</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><msub><mi>s</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo separator="true">;</mo><mi>e</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>α</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></msub><msub><mi>s</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">b_i = \alpha_{\mathrm{len}} s_{\mathrm{len}}(y_i;e)
+
++ \alpha_{\mathrm{tool}} s_{\mathrm{tool}}(y_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">len</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">len</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tool</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">tool</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r_i = v_i(1+b_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>
+
+<p>그룹의 모든 롤아웃이 과제를 해결하면 어떻게 될까요? 모든 롤아웃은 동일한 정답 보상 1을 얻습니다. 평균을 뺄 때 이 상수는 상쇄되며 표준편차에는 영향을 주지 않습니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>r</mi><mo>ˉ</mo></mover><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>b</mi><mo>ˉ</mo></mover><mo separator="true">,</mo><mspace width="2em"/><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r_i-\bar r = b_i-\bar b, \qquad
+\mathrm{std}(r) = \mathrm{std}(b)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0812em;vertical-align:-0.25em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathrm">std</span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">std</span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></span>
+
+<p>이 항들을 GRPO 어드밴티지에 대입하면 \(\mathrm{std}(b) \gg \varepsilon\)일 때 다음 근사를 얻습니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mover accent="true"><mi>A</mi><mo>^</mo></mover><mi>i</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">O</mi></mrow></msubsup><mo>=</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>b</mi><mo>ˉ</mo></mover></mrow><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><mi>ε</mi></mrow></mfrac><mo>≈</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>b</mi><mo>ˉ</mo></mover></mrow><mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat A_i^{\mathrm{GRPO}}
+= \frac{b_i-\bar b}{\mathrm{std}(b)+\varepsilon}
+\approx \frac{b_i-\bar b}{\mathrm{std}(b)}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1938em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">GRPO</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4442em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5082em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">std</span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">ε</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4442em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5082em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">std</span></span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+
+<p><a href="https://huggingface.co/papers/2611.32131">Baidu ERNIE, Proposition 4.1</a>에서 분석한 것처럼, 이는 모든 롤아웃이 통과하는 그룹에서 두 가지 실패 모드를 만듭니다.</p>
+
+<ol>
+  <li><strong>작은 효율성 차이가 증폭됩니다.</strong> 통과와 실패가 모두 있는 그룹에서는 보상의 표준편차가 0.50일 수 있습니다. 그러면 0.02의 효율성 차이는 어드밴티지에 약 0.04만큼 반영됩니다. 모든 롤아웃이 통과하여 표준편차가 0.02로 떨어지면 같은 차이가 약 1로 증폭됩니다. 이는 일반적인 통과/실패 신호만큼 큽니다.</li>
+  <li><strong>페널티가 추론 수준 의존성을 잃습니다.</strong> 길이 페널티는 <code class="language-plaintext highlighter-rouge">high</code>에서 <code class="language-plaintext highlighter-rouge">low</code>의 절반 속도로 증가합니다. 길이가 \(b_i\)를 지배할 때 동일한 계수가 \((b_i-\bar b)/\mathrm{std}(b)\)의 분자와 분모를 모두 조정하므로 상쇄됩니다. 모든 시도에서 과제를 해결하는 그룹이 늘어날수록 <code class="language-plaintext highlighter-rouge">high</code>도 <code class="language-plaintext highlighter-rouge">low</code>만큼 출력 길이를 줄이라는 압력을 받습니다.</li>
+</ol>
+
+<p>분모에서 표준편차를 제거하면(<code class="language-plaintext highlighter-rouge">scale_rewards="none"</code>) Dr. GRPO 실행에서 사용한 평균 중심화 어드밴티지를 얻습니다. 모든 롤아웃이 통과할 때 이는 다음과 같이 단순화됩니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mover accent="true"><mi>A</mi><mo>^</mo></mover><mi>i</mi><mrow><mi mathvariant="normal">D</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">.</mi><mtext> </mtext><mi mathvariant="normal">G</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">O</mi></mrow></msubsup><mo>=</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>r</mi><mo>ˉ</mo></mover><mo>=</mo><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>b</mi><mo>ˉ</mo></mover><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\hat A_i^{\mathrm{Dr.\,GRPO}} = r_i-\bar r = b_i-\bar b.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1938em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.9468em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">A</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1111em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">Dr.</span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mathrm mtight">GRPO</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5678em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8312em;"></span><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8312em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">b</span></span><span style="top:-3.2634em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span>
+
+<p>정답 보상 항은 여전히 상쇄되지만 \(b_i-\bar b\)는 원래 스케일을 유지합니다. 따라서 <code class="language-plaintext highlighter-rouge">high</code>에서 더 완만한 길이 페널티를 보존합니다. 그림 4는 동일한 롤아웃에 대해 두 계산을 비교합니다.</p>
+
+<div style="width: 100%; max-width: 860px; height: max(505px, calc(790px - 55vw));">
+<iframe src="https://harness-hub-harness-adapters-figures.static.hf.space/std-inflation.html" title="Standard GRPO and mean-centered advantages for mixed and all-correct groups" width="100%" height="100%" frameborder="0" sandbox="allow-scripts" loading="lazy"></iframe>
+</div>
+
+<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/std-inflation.png">그림 4</a>. 혼합 그룹에서 모든 롤아웃이 통과하는 그룹으로 전환하여 정규화가 어드밴티지를 어떻게 바꾸는지 확인하세요.</em></p>
+
+<h3 id="각-추론-수준에-맞게-길이-페널티-조정">각 추론 수준에 맞게 길이 페널티 조정</h3>
+
+<p>일부 방법은 길이 페널티에 하한을 둡니다. 해당 임계값 아래에서는 답변을 줄여도 추가 보상을 얻지 못합니다. 이는 모델이 지나치게 짧은 답변을 생성하는 것을 방지할 수 있습니다.</p>
+
+<p>기준선 페널티는 8k, 16k, 32k 토큰 상한까지 선형으로 증가합니다. 또한 각 추론 수준에서 베이스 모델이 해결한 과제에 사용한 토큰 수의 중앙값을 기준으로 한 상한도 테스트했습니다.</p>
+
+<h3 id="xhigh에서-작은-페널티-유지"><code class="language-plaintext highlighter-rouge">xhigh</code>에서 작은 페널티 유지</h3>
+
+<p><code class="language-plaintext highlighter-rouge">xhigh</code>에서도 일부 효율성 향상을 얻고자 했습니다. DeepSeek-V4.1-Flash, MiniMax-M4, Nibbling을 따라 모든 추론 수준에 길이 페널티를 유지하되 추론 수준이 증가할수록 가중치를 줄였습니다.</p>
+
+<p>Dr. GRPO 실행(J1)에서는 그룹의 다른 통과 롤아웃을 기준으로 출력 토큰 \(T_i\)와 도구 호출 \(N_i\)를 모두 측정했습니다. \(P\)를 통과 롤아웃의 집합이라고 하겠습니다. 각 측정값의 25번째 백분위수와 토큰 및 도구 호출 예산 \(L_e\), \(B_e\)를 기준으로 초과분에만 페널티를 적용했습니다. 여기서 \([z]_+ = \max(0,z)\)입니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mo stretchy="false">[</mo><msub><mi>T</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Q</mi><mn>0.25</mn></msub><mo stretchy="false">(</mo><msub><mi>T</mi><mi>P</mi></msub><mo stretchy="false">)</mo><msub><mo stretchy="false">]</mo><mo>+</mo></msub></mrow><msub><mi>L</mi><mi>e</mi></msub></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false">[</mo><msub><mi>N</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Q</mi><mn>0.25</mn></msub><mo stretchy="false">(</mo><msub><mi>N</mi><mi>P</mi></msub><mo stretchy="false">)</mo><msub><mo stretchy="false">]</mo><mo>+</mo></msub></mrow><msub><mi>B</mi><mi>e</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">g_i =
+\frac{[T_i-Q_{0.25}(T_P)]_+}{L_e}
+
++ \frac{[N_i-Q_{0.25}(N_P)]_+}{B_e}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.263em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.25</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.263em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0502em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0.25</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2583em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>
+
+<p>통과 롤아웃이 두 개 이상인 그룹에서 통과 롤아웃에만 페널티를 적용했습니다.</p>
+
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><mn mathvariant="double-struck">1</mn><mo stretchy="false">[</mo><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="false">]</mo><mtext> </mtext><mn mathvariant="double-struck">1</mn><mo stretchy="false">[</mo><mi mathvariant="normal">∣</mi><mi>P</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mn>2</mn><mo stretchy="false">]</mo><mtext> </mtext><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0.6</mn><mo separator="true">,</mo><msub><mi>k</mi><mi>e</mi></msub><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r_i = v_i - \mathbb{1}[v_i=1]\,\mathbb{1}[|P|\ge 2]\,
+\min(0.6,k_e g_i)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mopen">[</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mord">∣</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mclose">]</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord">0.6</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span>
+
+<p>\(k_e\)는 <code class="language-plaintext highlighter-rouge">low</code>, <code class="language-plaintext highlighter-rouge">high</code>, <code class="language-plaintext highlighter-rouge">xhigh</code>에 대해 각각 0.4, 0.1, 0.03으로 설정했습니다. 0.6의 상한은 통과가 항상 실패보다 높은 보상을 받도록 합니다. 그런 다음 표준편차로 나누지 않고 보상을 중심화했습니다.</p>
+
+<h3 id="모델이-항상-해결하는-과제의-비율-제한">모델이 항상 해결하는 과제의 비율 제한</h3>
+
+<p>모든 롤아웃이 통과하면 보상의 차이는 효율성에서만 발생합니다. 필터링한 실행에서는 특정 추론 수준에서 베이스 모델이 세 번 모두 성공한 과제를 모두 제거하고, 한 번도 해결하지 못한 과제는 10%만 유지했습니다. J1에서는 쉬운 과제의 답변을 줄일 작은 동기를 모델에 남겨두기 위해 항상 해결된 과제의 5%를 다시 포함했습니다.</p>
+
+<h3 id="실험-요약">실험 요약</h3>
+
+<p>표 2는 이러한 변경 사항을 어떻게 조합했는지 보여줍니다. 슬래시로 구분된 값은 순서대로 <code class="language-plaintext highlighter-rouge">low</code>, <code class="language-plaintext highlighter-rouge">high</code>, <code class="language-plaintext highlighter-rouge">xhigh</code>에 해당합니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>실행</th>
+      <th>어드밴티지</th>
+      <th>길이 페널티 및 도구 사용 보상</th>
+      <th>하한</th>
+      <th>과제</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>기준선</td>
+      <td>표준 GRPO</td>
+      <td>\(L_e\) = 8k / 16k / 32k인 길이 페널티 \(0.2\min(1,T/L_e)\). Tool 추가 보상 \(0.2\max(0,1-N/30)\).</td>
+      <td>없음</td>
+      <td>세 추론 수준 모두에서 447개 전체 과제</td>
+    </tr>
+    <tr>
+      <td>필터링한 데이터 + 조정한 보상</td>
+      <td>표준 GRPO</td>
+      <td>베이스 모델 중앙값 8,192 / 12,288 / 24,576 토큰과 14 / 15 / 21 도구 호출을 사용한 동일한 형식</td>
+      <td>없음</td>
+      <td>항상 해결된 과제를 제거하고 한 번도 해결되지 않은 과제의 10% 유지</td>
+    </tr>
+    <tr>
+      <td>필터링한 데이터 + 하한이 있는 보상</td>
+      <td>표준 GRPO</td>
+      <td>조정한 보상와 동일</td>
+      <td><code class="language-plaintext highlighter-rouge">high</code>에서 8,192 토큰, <code class="language-plaintext highlighter-rouge">xhigh</code>에서 12,288 토큰</td>
+      <td>동일한 필터링 데이터</td>
+    </tr>
+    <tr>
+      <td>Dr. GRPO (J1)</td>
+      <td>평균 중심화</td>
+      <td>0.4 / 0.1 / 0.03 가중치의 group-relative 페널티, 0.6에서 상한 적용</td>
+      <td>통과 롤아웃의 25번째 백분위수</td>
+      <td>필터링 데이터 + 항상 해결된 과제의 5%</td>
+    </tr>
+    <tr>
+      <td>J1c</td>
+      <td>평균 중심화</td>
+      <td>J1과 동일</td>
+      <td>J1과 동일</td>
+      <td>학습 단계 150에서 180까지 항상 해결된 과제의 40%로 J1 재개</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="section-6">최종 결과</h2>
+
+<p>각 실행이 모델의 답변을 얼마나 줄였는지, 그리고 과제를 계속 해결했는지를 확인하기 위해 Pi에서 종단 간 평가를 수행하여 학습 신호를 비교했습니다.</p>
+
+<h3 id="평가-설정">평가 설정</h3>
+
+<p>후보 체크포인트와 베이스 모델을 Pi를 통해 Terminal-Bench 2.1(89개 과제, 시도당 4시간) 및 SWE-bench Pro의 고난도 하위 집합(51개 과제, 시도당 2시간)에서 실행했습니다. 에이전트 시간 초과은 실패로 계산했습니다. <code class="language-plaintext highlighter-rouge">low</code>, <code class="language-plaintext highlighter-rouge">high</code>, <code class="language-plaintext highlighter-rouge">xhigh</code>에서 과제당 세 번 시도했으며 평균 해결률(avg@3)을 보고합니다.</p>
+
+<p>두 모델 모두에 대해 평가된 과제에서 정확도를 비교했습니다. <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">공개된 체크포인트</a>의 경우 Terminal-Bench 과제 89개 중 86개와 SWE-bench Pro 과제 51개 전체가 해당합니다. 비용 측면에서는 두 모델이 동일한 추론 수준에서 모두 해결한 과제에 대해 성공한 시도 한 번당 출력 토큰과 도구 호출을 비교했습니다.</p>
+
+<h3 id="학습-신호">학습 신호</h3>
+
+<p>기준선의 출력은 모든 추론 수준에서 짧아졌습니다. 학습 단계 1–20과 학습 단계 101–120을 비교하면 롤아웃당 평균 출력 토큰은 <code class="language-plaintext highlighter-rouge">low</code>에서 8.9k에서 6.7k로(−25%), <code class="language-plaintext highlighter-rouge">high</code>에서 10.3k에서 8.4k로(−19%), <code class="language-plaintext highlighter-rouge">xhigh</code>에서 18.8k에서 16.2k로(−14%) 감소했습니다. 추론 수준 간 순서는 유지되었습니다. 그러나 학습 단계 150에서는 <code class="language-plaintext highlighter-rouge">high</code>와 <code class="language-plaintext highlighter-rouge">low</code>의 10단계 평균이 각각 6.5k와 6.4k 토큰이었습니다. 이것이 정확도에 어떤 영향을 주었는지 확인하고자 했습니다.</p>
+
+<p>같은 기간에 모든 롤아웃이 동일한 보상을 얻은 그룹의 비율은 31%에서 40%로 증가했습니다. 이러한 그룹은 기울기에 기여하지 않습니다. 모든 롤아웃이 통과하지만 보상이 여전히 다른 그룹에서는 표준편차로 나누는 과정이 작은 길이 차이를 증폭할 수 있습니다.</p>
+
+<p>Dr. GRPO 실행(J1)에서는 같은 두 구간 동안 출력 길이가 거의 변하지 않았습니다. <code class="language-plaintext highlighter-rouge">low</code>에서는 7.9k에서 7.6k로, <code class="language-plaintext highlighter-rouge">high</code>에서는 9.8k에서 9.5k로 줄었고, <code class="language-plaintext highlighter-rouge">xhigh</code>에서는 16.0k로 유지되었습니다. 해결률은 56%에서 57%로 증가했습니다. 평균 중심화, 추론 수준별 가중치, 그룹의 제25백분위수를 초과할 때만 시작하는 페널티를 사용하자 답변을 줄일 동기가 거의 남지 않았습니다. 그림 5는 두 실행이 어떻게 달라졌는지 보여줍니다.</p>
+
+<div style="width: 100%; max-width: 860px; height: max(540px, calc(845px - 55vw));">
+<iframe src="https://harness-hub-harness-adapters-figures.static.hf.space/training-signals.html" title="Output length by reasoning level and share of equal-reward groups over 150 training steps" width="100%" height="100%" frameborder="0" sandbox="allow-scripts" loading="lazy"></iframe>
+</div>
+
+<p><em><a href="https://huggingface.co/buckets/huggingface/harness-adapters-blog-assets/resolve/qwen4-harness-adapters/training-signals.png">그림 5</a>. 곡선은 기준선과 J1의 10단계 이동 평균을 보여줍니다. 수직선은 학습 단계 140을 표시합니다.</em></p>
+
+<h3 id="각-실행의-최적-체크포인트">각 실행의 최적 체크포인트</h3>
+
+<p>표 3은 베이스 모델 대비 avg@3의 변화를 퍼센트포인트로, 그리고 성공한 시도 한 번당 출력 토큰의 평균 변화율을 함께 보여줍니다. 각 벤치마크의 세 점수는 <code class="language-plaintext highlighter-rouge">low</code> / <code class="language-plaintext highlighter-rouge">high</code> / <code class="language-plaintext highlighter-rouge">xhigh</code> 순서입니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>실행 및 체크포인트</th>
+      <th>Terminal-Bench 2.1</th>
+      <th>SWE-bench Pro Hard</th>
+      <th style="text-align: right">avg@3 평균 변화</th>
+      <th style="text-align: right">출력 토큰</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>기준선, 학습 단계 140</strong></td>
+      <td>−4.5 / +1.4 / +1.6</td>
+      <td>−1.0 / 0.0 / 0.0</td>
+      <td style="text-align: right"><strong>−0.4</strong></td>
+      <td style="text-align: right"><strong>−19%</strong></td>
+    </tr>
+    <tr>
+      <td>필터링한 데이터 + 조정한 보상, 학습 단계 150</td>
+      <td>+5.2 / +3.3 / −0.2</td>
+      <td>+7.2 / +5.9 / −3.9</td>
+      <td style="text-align: right">+2.9</td>
+      <td style="text-align: right">−7%</td>
+    </tr>
+    <tr>
+      <td>필터링한 데이터 + 하한이 있는 보상, 학습 단계 100</td>
+      <td>−0.8 / +1.4 / −0.6</td>
+      <td>+3.9 / +4.6 / +1.6</td>
+      <td style="text-align: right">+1.7</td>
+      <td style="text-align: right">−6%</td>
+    </tr>
+    <tr>
+      <td>J1c, 학습 단계 180</td>
+      <td>0.0 / +5.2 / +2.4</td>
+      <td>+2.9 / +1.3 / −2.9</td>
+      <td style="text-align: right">+1.5</td>
+      <td style="text-align: right">−5%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>정확도에서 가장 좋은 결과를 낸 실행이 가장 적은 토큰을 절약했습니다. 항상 해결된 과제를 필터링하고, 페널티 적용에 하한을 두고, 분모에서 표준편차를 제거하자 모두 길이를 줄이도록 유도하는 신호가 약해졌습니다. 이러한 실행은 SWE-bench Pro에서 <code class="language-plaintext highlighter-rouge">low</code>와 <code class="language-plaintext highlighter-rouge">high</code>의 점수를 몇 점 높였지만 출력 토큰은 5–7%만 줄였습니다.</p>
+
+<p><code class="language-plaintext highlighter-rouge">xhigh</code>에서는 모든 실행이 베이스 모델에서 약 4점 이내에 머물렀습니다. 학습 단계 140의 기준선은 표 3에서 여섯 가지 설정 모두에서 베이스 모델보다 출력 토큰을 적게 사용하고 도구 호출도 적게 수행한 유일한 체크포인트였습니다.</p>
+
+<h3 id="학습-단계-140을-선택한-이유">학습 단계 140을 선택한 이유</h3>
+
+<p>표 4는 기준선 실행에서 정확도와 출력 길이의 관계가 어떻게 변했는지 보여줍니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>기준선 체크포인트</th>
+      <th style="text-align: right">avg@3 평균 변화(점)</th>
+      <th style="text-align: right">성공한 시도 한 번당 출력 토큰</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>학습 단계 100</td>
+      <td style="text-align: right">+0.7</td>
+      <td style="text-align: right">−12%</td>
+    </tr>
+    <tr>
+      <td>학습 단계 120</td>
+      <td style="text-align: right">−12.8</td>
+      <td style="text-align: right">−28%</td>
+    </tr>
+    <tr>
+      <td><strong>학습 단계 140</strong></td>
+      <td style="text-align: right"><strong>−0.4</strong></td>
+      <td style="text-align: right"><strong>−19%</strong></td>
+    </tr>
+    <tr>
+      <td>학습 단계 150</td>
+      <td style="text-align: right">−1.0 (<code class="language-plaintext highlighter-rouge">low</code>의 Terminal-Bench만 부분적으로 평가됨)</td>
+      <td style="text-align: right">약 −21%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>학습 단계 120에서 모델은 베이스 모델보다 성공한 시도 한 번당 출력 토큰을 28% 적게 사용했지만 평균 점수는 12.8점 하락했습니다. 학습 단계 140에서는 격차가 0.4점으로 줄었고, 모델은 여전히 토큰을 19% 적게 사용했습니다. 학습 단계 150은 조금 더 절약했지만, 낮은 추론 수준에서 SWE-bench Pro 점수는 베이스 모델보다 7.8점 낮았습니다.</p>
+
+<p>두 벤치마크의 각 추론 수준에서 학습 단계 140이 베이스 모델보다 성공한 시도 한 번당 출력 토큰 수와 도구 호출 횟수가 모두 적었기 때문에 이를 선택했습니다. 정확도 차이에 대한 95% 부트스트랩 신뢰 구간은 여섯 비교 모두에서 0을 포함했습니다. 가장 큰 하락은 낮은 추론 수준의 Terminal-Bench 2.1에서 나타났습니다(−4.5점, 95% 신뢰 구간 −10.7~+1.9).</p>
+
+<p>동일한 추론 수준에서 두 모델이 모두 해결한 과제에 대한 <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted#results">최종 쌍별 평가</a>에서는 Terminal-Bench 2.1에서 성공한 시도 한 번당 출력 토큰이 9–11%, SWE-bench Pro에서는 19–33% 적었습니다.</p>
+
+<p>출시 전에 요청이 의도한 모델에 도달했는지, 그리고 채점 결과가 시도 기록과 일치하는지 확인했습니다. SWE-bench Pro에서 정답 유출의 증거는 발견하지 못했습니다. Terminal-Bench에서는 베이스 모델과 어댑터 적용 모델 모두 일부 과제에서 공개된 풀이를 조회했습니다. 해당 과제를 제거해도 결과 변화는 1 퍼센트포인트 미만이었습니다.</p>
+
+<h2 id="section-7">결론</h2>
+
+<p>세 추론 수준 모두를 위한 하나의 Qwen4 어댑터를 학습하기 위해 각 추론 수준에서 동일한 RL 과제를 실행하고, GRPO 손실을 별도로 계산한 다음 평균을 냈습니다.</p>
+
+<p>우리의 과제 혼합과 약 150회의 최적화 단계에서는 가장 단순한 레시피가 정확도와 토큰 절약 사이에서 가장 좋은 균형을 보였습니다. 출력 길이를 일관되게 줄이려면 충분히 강한 길이 페널티가 필요했다고 생각합니다. 해결된 과제를 혼합에 포함하고, 기본 GRPO 정규화를 유지하며, 첫 번째 토큰부터 페널티를 적용한 것이 이 신호를 보존하는 데 도움이 되었습니다.</p>
+
+<p>간단한 기준선에서 시작하고 각 변경 사항을 종단 간 벤치마크에서 테스트하세요. 이 경우 학습 곡선만으로는 모델이 동일한 과제를 계속 해결하고 있는지 알 수 없었습니다. 각 추론 수준에서 체크포인트를 비교하여 <a href="https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted">학습 단계 140</a>을 선택했습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[Qwen4-35B-A3B의 세 추론 수준(low·high·xhigh) 모두에서 동작하는 단일 LoRA 하네스 어댑터를 GRPO로 학습했습니다. high에서 베이스 모델 low보다 성공한 시도 한 번당 출력 토큰을 21% 적게 쓰면서 같은 69.3% 해결률을 달성합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-18-qwen4-harness-adapters/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-18-qwen4-harness-adapters/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">AI 평가 생태계 매핑: 전문성, 접근성 및 개방성</title><link href="https://huggingface-krew.co/mapping-evaluation-ecosystem/" rel="alternate" type="text/html" title="AI 평가 생태계 매핑: 전문성, 접근성 및 개방성" /><published>2026-12-17T00:00:00+09:00</published><updated>2026-12-17T00:00:00+09:00</updated><id>https://huggingface-krew.co/mapping-evaluation-ecosystem</id><content type="html" xml:base="https://huggingface-krew.co/mapping-evaluation-ecosystem/"><![CDATA[<ul id="markdown-toc">
   <li><a href="#ai-평가-생태계-매핑-전문성-접근성-및-개방성" id="markdown-toc-ai-평가-생태계-매핑-전문성-접근성-및-개방성">AI 평가 생태계 매핑: 전문성, 접근성 및 개방성</a>    <ul>
       <li><a href="#section-1" id="markdown-toc-section-1">Rolodex</a></li>
       <li><a href="#section-2" id="markdown-toc-section-2">제3자 평가 타임라인</a></li>
@@ -2838,315 +3249,4 @@ Then follow the README to integrate Phonon into my stack and report the model si
 
 <p>이는 자동차용 Phonon의 design partner인 FORVIA와 협력하는 방식입니다. 저희는 함께 Phonon을 fine-tune하고 cockpit assistant와 navigation prompt부터 브랜드 signature voice까지 자동차용 사용 사례에 맞는 맞춤형 모델을 개발합니다. 음성은 차량 내부에서 완전히 실행되므로 터널, 지하 주차장 또는 통신이 되지 않는 시골길에서도 동일하게 작동하며, 차량 내부 대화는 차량 밖으로 나가지 않습니다.</p>
 
-<p>사용 중인 장치와 염두에 둔 사용 사례가 있다면 <a href="https://gradium.ai/contact">저희에게 알려 주세요</a>.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[서버와 네트워크 없이 실행되는 오픈 소스 TTS Phonon의 소형 모델 3종(4.5M·6.8M·13M)을 공개합니다. 코덱까지 포함해 11.5MB부터 시작하며, 13M 모델은 기존 31M보다 단어 오류율이 낮고 더 자연스럽게 들립니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-15-phonon-small/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-15-phonon-small/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Amazon S3에서 Hugging Face Buckets로 페타바이트 규모 스트리밍 복사</title><link href="https://huggingface-krew.co/hf-s3ream/" rel="alternate" type="text/html" title="Amazon S3에서 Hugging Face Buckets로 페타바이트 규모 스트리밍 복사" /><published>2026-12-11T00:00:00+09:00</published><updated>2026-12-11T00:00:00+09:00</updated><id>https://huggingface-krew.co/hf-s3ream</id><content type="html" xml:base="https://huggingface-krew.co/hf-s3ream/"><![CDATA[<ul id="markdown-toc">
-  <li><a href="#amazon-s3에서-hugging-face-buckets로-페타바이트-규모-스트리밍-복사" id="markdown-toc-amazon-s3에서-hugging-face-buckets로-페타바이트-규모-스트리밍-복사">Amazon S3에서 Hugging Face Buckets로 페타바이트 규모 스트리밍 복사</a>    <ul>
-      <li><a href="#section-1" id="markdown-toc-section-1">hf-s3ream을 사용할 때</a></li>
-      <li><a href="#section-2" id="markdown-toc-section-2">동일한 복사를 시작하는 두 가지 방법</a>        <ul>
-          <li><a href="#hf-s3ream-cli" id="markdown-toc-hf-s3ream-cli">hf-s3ream CLI</a></li>
-          <li><a href="#hf-s3ream-space" id="markdown-toc-hf-s3ream-space">hf-s3ream Space</a></li>
-        </ul>
-      </li>
-      <li><a href="#section-3" id="markdown-toc-section-3">S3에서 1페타바이트</a>        <ul>
-          <li><a href="#버킷에서-예상할-수-있는-것" id="markdown-toc-버킷에서-예상할-수-있는-것">버킷에서 예상할 수 있는 것</a></li>
-        </ul>
-      </li>
-      <li><a href="#section-4" id="markdown-toc-section-4">작동 방식</a>        <ul>
-          <li><a href="#동시에-실행되는-복사-작업-수" id="markdown-toc-동시에-실행되는-복사-작업-수">동시에 실행되는 복사 작업 수</a></li>
-        </ul>
-      </li>
-      <li><a href="#section-5" id="markdown-toc-section-5">키와 토큰</a></li>
-      <li><a href="#section-6" id="markdown-toc-section-6">제한 사항과 다른 방법을 사용해야 할 때</a></li>
-      <li><a href="#section-7" id="markdown-toc-section-7">비용</a></li>
-      <li><a href="#section-8" id="markdown-toc-section-8">사용 사례: Common Crawl</a></li>
-      <li><a href="#section-9" id="markdown-toc-section-9">만들면서 배운 점</a></li>
-      <li><a href="#section-10" id="markdown-toc-section-10">사용해 보기</a></li>
-    </ul>
-  </li>
-</ul>
-<!--toc-->
-<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/hf-s3ream">Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets</a>를 한국어로 번역한 글입니다.</em></p>
-
-<!-- Source: https://huggingface.co/blog/hf-s3ream -->
-
-<hr />
-
-<!--
-Review instructions:
-- Verify the Korean translation against the source post.
-- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
--->
-
-<h1 id="amazon-s3에서-hugging-face-buckets로-페타바이트-규모-스트리밍-복사">Amazon S3에서 Hugging Face Buckets로 페타바이트 규모 스트리밍 복사</h1>
-
-<p>오늘은 AWS S3 버킷의 데이터를 <a href="https://huggingface.co/docs/hub/storage-buckets">Hugging Face Storage Bucket</a>으로 복사하는 도구인 hf-s3ream을 소개합니다. 터미널이나 웹 페이지에서 시작할 수 있습니다. 복사 자체는 분 단위로 과금되는 <a href="https://huggingface.co/docs/hub/jobs">HF Jobs</a>에서 실행됩니다. 여러 작업이 복사를 나누어 수행하므로 클라우드에서 클라우드로 데이터가 빠르게 이동하며, 데이터는 사용자의 노트북이나 로컬 네트워크를 거치지 않습니다.</p>
-
-<p>hf-s3ream은 수 테라바이트 규모의 대규모 데이터셋과 수십만 개의 파일을 위해 만들어졌습니다. 오픈 소스이며, S3에서 대규모 데이터셋을 가져오는 파트너에게 권장하는 도구입니다.</p>
-
-<p>터미널에서 사용하려면 <code class="language-plaintext highlighter-rouge">hf</code> CLI의 확장으로 설치한 다음 복사를 시작합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># if you don't have the hf CLI yet (version 2.4 or later):</span>
-curl <span class="nt">-LsSf</span> https://hf.co/cli/install.sh | bash
-
-<span class="c"># add the hf-s3ream extension</span>
-hf extensions <span class="nb">install </span>glutamatt/hf-s3ream
-
-<span class="c"># start the copy</span>
-hf s3ream s3://my-bucket/my/prefix/ hf://buckets/my-org/my-bucket
-</code></pre></div></div>
-
-<p>브라우저에서 시작할 수도 있습니다. <a href="https://huggingface.co/spaces/glutamatt/hf-s3ream">hf-s3ream Space</a>은 Hugging Face에서 제공하는 이 도구의 웹 인터페이스입니다. 설치할 것은 없습니다. 실시간 그래프에서 복사 진행 상황과 비용을 확인할 수 있습니다.</p>
-
-<p>터미널이나 브라우저 탭을 닫아도 복사는 계속됩니다. 나중에 다시 확인하려면 어느 터미널에서든 <code class="language-plaintext highlighter-rouge">hf s3ream attach</code>를 실행하거나, 복사 작업을 식별하는 동일한 주소로 Space를 다시 엽니다.</p>
-
-<p>시작하기 전에 두 인터페이스 모두 예상 시간과 비용이 포함된 계획을 보여 줍니다. 그런 다음 여러 복사 작업이 병렬로 실행되고, 완료되면 도구가 대상 버킷을 확인합니다. 이 작업들은 Hub의 저장 시스템인 <a href="https://huggingface.co/docs/hub/xet/index">Xet</a>으로 기록하며, 저장소에 아직 없는 청크만 업로드합니다. 따라서 복사 일부가 실패해 다시 시작되거나 복사를 다시 실행해도 이미 저장된 데이터는 다시 업로드되지 않습니다. 가장 큰 테스트에서는 hf-s3ream이 1,170만 개 파일에 걸쳐 1,000 TiB 이상을 6시간 이내에 복사했으며, TiB당 Jobs 비용은 $1 미만이었습니다.</p>
-
-<h2 id="section-1">hf-s3ream을 사용할 때</h2>
-
-<p>데이터가 S3에 있고 이를 <a href="https://huggingface.co/blog/storage-buckets">Hugging Face Bucket</a>에 넣고 싶다고 가정해 보겠습니다. 현재 데이터를 이동하는 일반적인 방법은 세 가지입니다.</p>
-
-<ul>
-  <li><strong><code class="language-plaintext highlighter-rouge">mount-s3</code>으로 S3 버킷을 마운트하고 <code class="language-plaintext highlighter-rouge">hf sync</code>를 실행합니다.</strong> 보통 여기서 시작합니다. 로컬 디스크가 필요하지 않으며, 데이터가 Xet 클라이언트를 거치므로 새 청크만 업로드됩니다.</li>
-  <li><strong>Hub의 S3 호환 게이트웨이와 함께 rclone을 사용합니다.</strong> 로컬 디스크는 필요하지 않지만 모든 바이트를 전송합니다.</li>
-  <li><strong>작업에서 스크립트를 실행합니다.</strong> 머신을 직접 관리하고 싶지 않을 때 중간 규모 폴더에 적합합니다.</li>
-</ul>
-
-<p>마운트나 rclone을 사용하면 데이터가 사용자가 실행하는 머신을 거칩니다. 수백 기가바이트라면 괜찮지만 수십 테라바이트가 되면 어려워집니다. 머신을 선택하고, 몇 시간 또는 며칠 동안 실행 상태로 유지하며, 상태를 지켜봐야 합니다. 문제가 발생하면 복사를 다시 시작해야 합니다. 또한 이 머신의 네트워크 카드가 속도를 제한합니다.</p>
-
-<p>매우 큰 S3 폴더의 경우 hf-s3ream은 중간 머신을 제거합니다. 각 복사 작업은 S3에서 버킷으로 연결되는 자체 경로를 가진 작업이므로, 복사 작업이 많을수록 더 많은 데이터가 동시에 복사됩니다. 단, 매우 큰 파일 하나, 매우 많은 작은 파일 또는 저장소 자체와 같은 다른 제한에 도달하면 더 이상 확장되지 않습니다.</p>
-
-<p><code class="language-plaintext highlighter-rouge">hf sync</code>와 마찬가지로 hf-s3ream은 Hub의 저장 시스템인 Xet으로 기록합니다. Xet은 파일을 청크로 나누고 <a href="https://huggingface.co/docs/hub/xet/deduplication">저장소에 아직 없는 청크만 전송합니다</a>. <code class="language-plaintext highlighter-rouge">--skip-existing</code>을 사용해 두 번째로 복사를 실행하면, 같은 크기로 버킷에 이미 있는 파일은 건너뜁니다.</p>
-
-<p><strong><code class="language-plaintext highlighter-rouge">hf sync</code>나 rclone이 이미 잘 작동한다면 그대로 사용하세요.</strong> 이 방법들이 더 단순하며, hf-s3ream은 중간 머신이 문제인 경우를 위한 도구입니다.</p>
-
-<h2 id="section-2">동일한 복사를 시작하는 두 가지 방법</h2>
-
-<p>터미널에서 CLI로 hf-s3ream을 사용하거나, 브라우저에서 Space로 사용할 수 있습니다. 두 방법 모두 동일한 계획과 종료 시 동일한 확인 절차로 같은 작업을 시작하므로, 원하는 방법을 선택하면 됩니다.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th> </th>
-      <th>CLI(터미널)</th>
-      <th>Space(브라우저)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>설치</td>
-      <td><code class="language-plaintext highlighter-rouge">hf</code> CLI와 확장 하나</td>
-      <td>없음</td>
-    </tr>
-    <tr>
-      <td>AWS 자격 증명</td>
-      <td>환경 또는 AWS CLI 프로필(SSO 포함)</td>
-      <td>Space에 직접 입력하는 키</td>
-    </tr>
-    <tr>
-      <td>복사 추적</td>
-      <td>터미널에서 실시간 진행 상황 확인; 나중에 어느 터미널에서든 다시 추적하려면 <code class="language-plaintext highlighter-rouge">attach</code></td>
-      <td>모든 작업과 각 작업의 비용을 보여 주는 실시간 그래프; 나중에 추적하려면 동일한 주소를 다시 엶</td>
-    </tr>
-    <tr>
-      <td>적합한 용도</td>
-      <td>스크립트와 AI 에이전트; 어디서든 <code class="language-plaintext highlighter-rouge">status</code> 및 <code class="language-plaintext highlighter-rouge">stop</code></td>
-      <td>설정 없이 복사 과정을 실시간으로 지켜보기</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>두 방법 모두 다음 세 단계를 따릅니다.</p>
-
-<ol>
-  <li><strong>계획.</strong> “dry-run”이라고 부르는 작은 테스트 작업이 Hugging Face 측에서 소스를 나열하며, 작업이 실제로 소스를 읽을 수 있는지도 확인합니다. 버킷의 AWS 리전을 찾고 파일 수와 바이트 수를 계산한 다음, 복사 작업의 머신 유형, 작업을 여러 부분으로 나누는 방법, 동시에 실행할 수 있는 복사 작업 수, 시간 제한, 예상 시간과 비용을 포함한 계획을 제안합니다. 매우 큰 버킷에서는 2분 동안만 목록을 가져오고 그 부분을 기준으로 계획을 세우므로, 표시되는 시간과 비용은 최솟값입니다. 대상 버킷이 없으면 도구가 비공개 버킷으로 생성합니다. CLI에서는 사용자가 확인한 뒤 생성하고, Space에서는 <strong>Analyze</strong>를 클릭할 때 생성합니다.</li>
-  <li><strong>복사.</strong> 확인하면 하나의 “총괄 작업” 작업이 시작되어 전체 복사를 실행합니다. 실행 중에는 복사된 바이트와 파일, 복사 작업 수, 현재까지의 비용을 볼 수 있습니다. 터미널이나 브라우저 탭을 닫아도 복사는 계속됩니다. CLI, Space 또는 아래에서 설명하는 Jobs 페이지에서 언제든 중지할 수도 있습니다.</li>
-  <li><strong>확인.</strong> 모든 복사 작업이 완료되면 총괄 작업이 대상을 나열하고 계획과 비교합니다. 먼저 각 부분의 파일 수와 바이트 수를 비교한 다음, 차이가 있는 경우 이름과 크기를 비교합니다. 체크섬이 없으므로 파일 내용은 비교하지 않습니다. 복사된 파일과 바이트, 비용이 포함된 결과를 확인할 수 있습니다. 누락된 파일이 있으면 총괄 작업 로그에 최대 10개의 파일 이름과 누락된 각 부분을 다시 복사하는 명령이 기록되고, Space에도 이 이름이 표시됩니다. 자세한 내용은 <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/DESIGN.md#verification">Verification</a>을 참조하세요.</li>
-</ol>
-
-<p>Hugging Face 계정에는 양수인 <a href="https://huggingface.co/settings/billing">크레딧 잔액</a>이 있어야 합니다. 선불 크레딧과 PRO, Team 또는 Enterprise 플랜의 월간 크레딧도 포함됩니다. 대부분의 공개 소스에는 AWS 키가 전혀 필요하지 않습니다. 예를 들어 <a href="https://registry.opendata.aws/">AWS Open Data registry</a>의 대부분 버킷이 그렇습니다.</p>
-
-<h3 id="hf-s3ream-cli">hf-s3ream CLI</h3>
-
-<p><code class="language-plaintext highlighter-rouge">hf s3ream</code>은 <a href="https://huggingface.co/docs/huggingface_hub/guides/cli-extensions"><code class="language-plaintext highlighter-rouge">hf</code> 명령줄</a>의 확장이며, 사용자의 <code class="language-plaintext highlighter-rouge">hf auth login</code> 토큰을 사용합니다. AWS 자격 증명은 환경 또는 AWS CLI 프로필(SSO 포함)에서 가져오며, 공개 버킷에는 <code class="language-plaintext highlighter-rouge">--no-sign-request</code>을 추가합니다.</p>
-
-<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>hf extensions <span class="nb">install </span>glutamatt/hf-s3ream
-hf s3ream s3://my-bucket/my/prefix/ hf://buckets/my-org/my-bucket/some/path
-</code></pre></div></div>
-
-<p>각 파일은 소스 폴더 아래의 경로를 유지합니다. <code class="language-plaintext highlighter-rouge">my/prefix/a/b.bin</code>은 버킷에서 <code class="language-plaintext highlighter-rouge">some/path/a/b.bin</code>이 됩니다.</p>
-
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">--dry-run</code>은 계획 단계에서 종료됩니다. 아무것도 복사하거나 생성하지 않습니다.</li>
-  <li>복사 중 <code class="language-plaintext highlighter-rouge">d</code>를 눌러 복사를 계속 실행한 채 나올 수 있습니다. 나중에 같은 머신이나 다른 머신에서 <code class="language-plaintext highlighter-rouge">hf s3ream attach &lt;run&gt;</code>을 실행하면 종료될 때까지 복사를 다시 추적합니다. <code class="language-plaintext highlighter-rouge">status</code>는 복사 위치를 보여 주고 <code class="language-plaintext highlighter-rouge">stop</code>은 복사를 중지합니다. 브라우저에서 시작한 복사에도 사용할 수 있습니다.</li>
-  <li>스크립트와 AI 에이전트의 경우 <code class="language-plaintext highlighter-rouge">--json</code>은 줄마다 JSON 이벤트 하나를 출력합니다. <code class="language-plaintext highlighter-rouge">--yes</code>는 질문 없이 시작합니다. <code class="language-plaintext highlighter-rouge">--detach</code>는 복사가 시작되면 즉시 반환합니다. <code class="language-plaintext highlighter-rouge">--max-cost</code>는 비용이 예산보다 높으면 시작을 거부합니다.</li>
-  <li><code class="language-plaintext highlighter-rouge">--namespace my-org</code>는 조직에서 작업을 실행하고 해당 조직에 비용을 청구합니다.</li>
-</ul>
-
-<p>모든 옵션과 종료 코드는 <a href="https://github.com/glutamatt/hf-s3ream/blob/main/cli/README.md">CLI README</a>에 있습니다.</p>
-
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-s3ream/terminal-copy.png" alt="터미널에서 확인한 예상 시간과 비용, 실시간 복사 진행률" /></p>
-
-<p><em>공개 NOAA 데이터 복사의 수치(30.2 TiB, 756,592개 파일, 17분)입니다. 이름은 예시입니다.</em></p>
-
-<h3 id="hf-s3ream-space">hf-s3ream Space</h3>
-
-<p><a href="https://huggingface.co/spaces/glutamatt/hf-s3ream">Space</a>은 자체 서버가 없는 정적 페이지입니다. 브라우저가 Hugging Face API와 직접 통신합니다. Hugging Face에 로그인하고 소스와 대상을 입력한 다음, 소스를 읽을 수 있는 AWS 키를 입력합니다. 공개 소스라면 대신 <strong>Public bucket</strong>을 켜면 Space는 키를 전혀 전송하지 않습니다.</p>
-
-<ul>
-  <li><strong>Analyze</strong>는 계획을 보여 줍니다. 버킷이 이미 존재하면 Space는 버킷이 공개인지 비공개인지도 보여 주므로, 비공개 데이터를 복사하기 전에 확인하세요.</li>
-  <li><strong>Run copy</strong>는 총괄 작업을 시작하고, Space는 비용과 함께 전체 복사 과정을 하나의 실시간 그래프로 표시합니다. 비용은 청구 정보에서 읽습니다.</li>
-  <li>종료 시 Space는 확인 결과를 보여 주며, 추가 한 줄에 복사 작업 수, 청구된 시간(분), 비용, 복사된 TiB당 비용이 표시됩니다.</li>
-  <li><strong>Stop copy</strong>는 탭이 열려 있는 동안 복사를 중지합니다. 그러면 브라우저의 주소가 복사를 식별합니다. 탭을 닫은 뒤에도 주소를 다시 열면 복사 시작 시점부터 복사가 다시 표시됩니다. <code class="language-plaintext highlighter-rouge">hf s3ream attach</code> 또는 <a href="https://huggingface.co/jobs">Jobs 페이지</a>에서도 추적할 수 있습니다.</li>
-</ul>
-
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-s3ream/space-copy.png" alt="작업 수에 따른 처리량 변화, 파일 수, 남은 시간 및 누적 비용을 보여 주는 Space" /></p>
-
-<p><em>공개 NOAA 데이터 32.9 TiB 복사를 재생하는 Space의 데모 모드입니다. 표시되는 비용은 실제 비용이 아닙니다.</em></p>
-
-<p><strong>어디서든 복사를 중지하려면</strong> <a href="https://huggingface.co/jobs">Jobs 페이지</a>에서 총괄 작업을 취소하세요. 그러면 총괄 작업이 복사 작업을 취소하고, 총괄 작업이 종료되면 복사 작업도 스스로 취소합니다. 이미 복사된 파일은 버킷에 남습니다. 나중에 복사를 완료하려면 <code class="language-plaintext highlighter-rouge">--skip-existing</code>을 사용해 다시 실행하세요(Space에서는 <strong>Skip existing</strong>). 그러면 같은 크기로 이미 존재하는 파일은 건너뜁니다.</p>
-
-<p><strong>복사 중 증가하는 소스</strong>가 있어도 복사는 실패하지 않습니다. 총괄 작업은 시작 시 소스를 한 번 나열하므로, 이 목록 이후 도착한 파일은 복사되지 않습니다. 이 파일들은 실패로 계산되지 않으며 복사 종료 시 개수가 표시됩니다. 복사하려면 <code class="language-plaintext highlighter-rouge">--skip-existing</code>을 사용해 다시 실행하세요. CLI는 명령을 출력하고, Space에서는 <strong>Skip existing</strong>을 켭니다. 자세한 내용은 <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#run-a-copy-again">사용자 가이드</a>와 <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/DESIGN.md#a-source-that-grows-during-the-copy">설계 문서</a>를 참조하세요.</p>
-
-<h2 id="section-3">S3에서 1페타바이트</h2>
-
-<p>2026년 12월 10일, 과거 학습 실행의 모델 체크포인트가 들어 있는 자체 S3 버킷 하나를 기본 설정으로 Hugging Face Bucket에 복사했습니다. 저장소에 이 데이터가 전혀 없었으므로 모든 바이트가 업로드되었습니다.</p>
-
-<ul>
-  <li>1,170만 개 파일, 1,017 TiB, 파일당 약 90 MiB</li>
-  <li>총괄 작업 시작부터 종료까지 5시간 40분</li>
-  <li>복사 작업 16 → 64개: 평균 약 50 GiB/s, 최고 70 GiB/s</li>
-  <li>실패한 범위 없음: 한 복사 작업이 머신을 잃으면 총괄 작업이 다시 시작함</li>
-  <li>검증 완료: 버킷에 소스와 파일 수 및 총 바이트 수가 일치함</li>
-</ul>
-
-<p>이에 앞서 공개 위성 이미지 폴더 네 개로 도구를 테스트했습니다(NOAA의 GOES 위성, 8~33 TiB, 파일 크기 40~50 MiB). 아래 그래프는 이 복사에서 얻은 것입니다.</p>
-
-<h3 id="버킷에서-예상할-수-있는-것">버킷에서 예상할 수 있는 것</h3>
-
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-s3ream/throughput-per-copier.png" alt="실행 중인 복사 작업 수에 따른 처리량" /></p>
-
-<p><em>저장소에 전혀 없던 NOAA 데이터(GOES-18, 2023년 및 2024년)의 두 복사입니다. 모든 바이트가 업로드되고 확인되었습니다. 복사 작업 수가 늘어나는 동안 속도를 측정했습니다. 복사 작업 약 40개까지는 새 복사 작업 하나가 약 1.1 GiB/s를 추가하며, 약 45개를 넘으면 속도는 약 43 GiB/s에 머뭅니다.</em></p>
-
-<p>복사 시간은 두 가지 제한에 의해 결정됩니다.</p>
-
-<ul>
-  <li><strong>바이트.</strong> 이 복사에서는 복사 작업 하나가 약 1.1 GiB/s를 전송했습니다. 복사는 복사 작업 16개로 시작하고 처리량이 계속 증가하는 동안 매분 4개씩 추가하여 동시에 최대 64개까지 실행합니다.</li>
-  <li><strong>파일.</strong> 대상은 버킷 하나당 초당 약 1,000개의 파일을 등록하며, 이것이 그래프가 평평해지는 지점입니다. 약 42 MiB 파일을 43 GiB/s로 처리하면 초당 약 1,000개입니다. 작은 파일에서는 복사 작업을 더 늘려도 이것이 제한이 됩니다. 예를 들어 파일 1,000만 개는 약 3시간이 걸립니다.</li>
-</ul>
-
-<p>페타바이트 복사에서는 약 90 MiB 파일이 초당 1,000개 미만의 속도를 유지했으므로 복사 작업 수가 최대 64개에 이를 때까지 속도가 증가했으며, 복사 작업 하나당 약 1.1 GiB/s였습니다.</p>
-
-<p>복사 시간은 대략 이 두 시간 중 더 긴 시간입니다. dry-run은 사용자의 버킷에서 예상 비용과 함께 이 계산을 수행합니다. 실제 실행은 달라질 수 있습니다. 속도는 당시 공유 저장소가 얼마나 바쁜지에도 좌우되기 때문입니다. 초당 1,000개라는 수치는 제가 측정한 값이며 계획에서도 사용합니다(<a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/DESIGN.md#the-plan">The plan</a>).</p>
-
-<h2 id="section-4">작동 방식</h2>
-
-<p>하나의 총괄 작업이 소스를 한 번 나열하고 목록을 비슷한 크기의 부분으로 나눕니다. 이를 구간(range)라고 합니다. 각 구간마다 복사 작업 하나를 시작하고 상태를 확인합니다. 복사 작업이 실패하면 총괄 작업이 다시 시작하며, 마지막에는 결과를 확인합니다.</p>
-
-<p>총괄 작업은 데이터를 직접 다루지 않습니다. 각 복사 작업이 S3에서 자신의 구간을 읽어 버킷에 기록합니다. 데이터는 메모리에 유지되며 디스크에 파일을 쓰지 않습니다. <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/ARCHITECTURE.md">아키텍처 문서</a>에는 작업과 복사의 각 단계를 보여 주는 다이어그램이 있습니다.</p>
-
-<h3 id="동시에-실행되는-복사-작업-수">동시에 실행되는 복사 작업 수</h3>
-
-<p>복사 작업이 너무 적으면 복사가 느립니다. 하지만 복사 작업을 하나 추가할 때마다 비용이 들고, 일정 지점을 넘으면 공유 저장소에 작업만 추가합니다. 따라서 총괄 작업은 복사 중 복사 작업 수를 결정합니다.</p>
-
-<ul>
-  <li><strong>각 복사 작업은 가능한 한 빠르게 전송합니다.</strong> 저장소가 “속도를 낮추라”고 응답할 때(429 및 5xx 오류)만 느려집니다.</li>
-  <li><strong>총괄 작업은 도움이 될 때만 복사 작업을 추가합니다.</strong> 2분마다 모든 복사 작업을 측정하고, 복사를 더 빠르게 만드는 동안에만 추가합니다.</li>
-  <li><strong>총괄 작업은 저장소 상태를 따릅니다.</strong> 복사 작업을 늘려도 복사가 빨라지지 않으면 총괄 작업은 측정한 최적의 복사 작업 수로 돌아갑니다. 저장소가 더 느리게 응답하면 복사 작업 수를 줄입니다.</li>
-</ul>
-
-<p><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/hf-s3ream/fleet-timeline.png" alt="32.8 TiB 복사 중 작업 수와 처리량 변화" /></p>
-
-<p><em>NOAA 데이터 복사: 839,981개 파일, 32.8 TiB. 복사 작업 수는 16개에서 56개로 증가하지만, 약 42개의 복사 작업에서 속도는 약 40~44 GiB/s로 멈춥니다. 복사 작업을 더 늘려도 복사가 빨라지지 않으므로 총괄 작업은 측정한 최적 수인 42개로 돌아갑니다. 이후 시작할 구간가 남지 않고 마지막 복사 작업들이 종료됩니다.</em></p>
-
-<p>정확한 규칙과 그 이유는 <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/ADAPTIVE-CONCURRENCY.md#the-rule">Adaptive concurrency</a>에서 확인할 수 있습니다.</p>
-
-<h2 id="section-5">키와 토큰</h2>
-
-<p>AWS 키는 사용자의 머신(터미널) 또는 브라우저(Space)에서 Hugging Face API로 전달되며, Hugging Face API는 키를 <a href="https://huggingface.co/docs/hub/jobs-configuration#environment-variables-and-secrets">암호화된 작업 시크릿</a>으로 보관합니다. Space에는 자체 서버가 없으므로 키는 다른 곳으로 전송되지 않습니다. 총괄 작업은 키를 각 복사 작업에 암호화된 시크릿으로 전달하므로, 이러한 작업에서 실행되는 코드를 신뢰해야 합니다. CLI, Space 및 컨테이너 이미지는 모두 오픈 소스이며, 모든 복사는 이미지의 고정된 릴리스를 실행합니다(<code class="language-plaintext highlighter-rouge">hf s3ream --version</code>에서 어떤 릴리스인지 확인할 수 있습니다).</p>
-
-<p>그래도 복사에는 가능한 한 권한이 작은 키를 제공하세요. 소스 폴더에만 사용할 수 있는 읽기 전용 키(<code class="language-plaintext highlighter-rouge">s3:ListBucket</code> 및 <code class="language-plaintext highlighter-rouge">s3:GetObject</code>)를 사용하고, 복사가 끝난 직후에 만료되도록 설정하세요. 대부분의 공개 소스에는 키가 필요하지 않습니다. 다음은 버킷 <code class="language-plaintext highlighter-rouge">my-bucket</code>의 폴더 <code class="language-plaintext highlighter-rouge">my/prefix/</code>에 대한 최소 IAM 정책입니다.</p>
-
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"Version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2012-10-17"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"Statement"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-    </span><span class="p">{</span><span class="w">
-      </span><span class="nl">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:ListBucket"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::my-bucket"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"Condition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"StringLike"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"s3:prefix"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"my/prefix/*"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
-    </span><span class="p">},</span><span class="w">
-    </span><span class="p">{</span><span class="w">
-      </span><span class="nl">"Effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Allow"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"Action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"s3:GetObject"</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"Resource"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arn:aws:s3:::my-bucket/my/prefix/*"</span><span class="w">
-    </span><span class="p">}</span><span class="w">
-  </span><span class="p">]</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
-
-<p>이 정책을 사용하려면 끝에 <code class="language-plaintext highlighter-rouge">/</code>를 붙여 소스를 작성하세요: <code class="language-plaintext highlighter-rouge">s3://my-bucket/my/prefix/</code>. 이 항목이 없으면 목록 요청이 정책에서 허용하지 않는 접두사를 요청하고, 복사가 <code class="language-plaintext highlighter-rouge">AccessDenied</code>와 함께 중지됩니다. 동일한 정책이 <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#your-aws-credentials">사용자 가이드</a>에도 있습니다.</p>
-
-<p>작업에는 Hugging Face 토큰도 필요합니다. 사용자의 <code class="language-plaintext highlighter-rouge">hf auth login</code> 토큰 또는 Space에 로그인할 때 사용한 토큰입니다. 두 토큰 모두 복사에 필요한 것보다 많은 작업을 수행할 수 있습니다. 작업을 시작하고 저장소와 버킷을 생성 및 기록할 수 있기 때문입니다. Space의 토큰은 청구 정보도 읽을 수 있으며, 로그인 후 60시간이 지나 만료될 때까지 작업의 시크릿에 남아 있습니다. 총괄 작업에는 작업을 시작하고 기록할 권한이 필요하며 복사 작업은 동일한 토큰을 받지만 기록 권한만 필요합니다. 권한이 더 적은 토큰을 사용하려면 작업을 시작할 수 없는 토큰으로 단일 프로그램으로 복사를 실행하세요. 머신에서는 <code class="language-plaintext highlighter-rouge">hf s3ream --local</code>을 사용하거나, 하나의 작업에서 컨테이너를 실행하면 됩니다.</p>
-
-<h2 id="section-6">제한 사항과 다른 방법을 사용해야 할 때</h2>
-
-<ul>
-  <li><strong>작은 복사.</strong> 수백 기가바이트라면 마운트와 함께 <code class="language-plaintext highlighter-rouge">hf sync</code>를 사용하거나 rclone을 사용하는 편이 더 간단합니다.</li>
-  <li><strong>복사되는 항목.</strong> 폴더에 있는 파일의 이름과 바이트만 복사됩니다. S3 버전, 메타데이터, 태그 및 원래 날짜는 복사되지 않습니다. 도구는 파일을 추가하고 대체하지만 대상의 파일을 삭제하지는 않습니다.</li>
-  <li><strong>일부 파일 이름.</strong> 버킷은 모든 S3 이름을 허용하지 않습니다. <a href="https://huggingface.co/docs/hub/storage-buckets-s3#object-key-naming">이름 규칙</a>을 참조하세요. <code class="language-plaintext highlighter-rouge">a//b</code>처럼 빈 부분이 있는 이름은 건너뛰고 총괄 작업 로그에 기록됩니다. 버킷이 거부하는 다른 이름은 해당 구간을 실패하게 하며, 복사 종료 시 그 사실이 표시됩니다.</li>
-  <li><strong>비공개 네트워크(VPC)만 허용하는 버킷.</strong> HF Jobs는 AWS 네트워크 외부에서 실행되므로 올바른 키를 사용해도 <code class="language-plaintext highlighter-rouge">403</code> 오류가 발생합니다. dry-run은 복사가 시작되기 전에 이를 보여 줍니다. 이 경우 비공개 네트워크 내부의 머신에서 <code class="language-plaintext highlighter-rouge">hf s3ream --local</code>(또는 컨테이너)를 실행하세요.</li>
-  <li><strong>복사 중 변경되는 소스.</strong> 총괄 작업은 시작 시 소스를 한 번 나열합니다. 새 파일은 별도로 계산되지만(위 참조), 계획은 다른 변경 사항을 추적하지 않습니다. 따라서 이 도구는 마이그레이션, 아카이브 및 계속 증가하기만 하는 소스에는 적합하지만 파일이 덮어써지는 버킷에는 적합하지 않습니다.</li>
-  <li><strong>매우 긴 복사.</strong> 총괄 작업의 최대 시간 제한은 48시간이며 Space의 로그인은 60시간 동안 유지됩니다. 따라서 Space에서는 <strong>Run copy</strong>를 클릭하기 직전에 로그인하세요. 중지된 총괄 작업은 중단된 위치에서 나중에 이어서 실행되지 않으므로 <code class="language-plaintext highlighter-rouge">--skip-existing</code>을 사용해 복사를 다시 실행하세요.</li>
-  <li><strong>Requester Pays 및 KMS.</strong> Requester Pays 버킷은 작동하지 않습니다. KMS 키로 암호화된 파일에는 <code class="language-plaintext highlighter-rouge">kms:Decrypt</code> 권한도 필요합니다.</li>
-  <li><strong>현재는 S3만 지원.</strong> Google Cloud Storage에는 S3와 유사한 API가 있으며, 첫 테스트에서 도구는 단일 프로그램으로 실행하여 공개 버킷의 파일을 이미 복사했습니다. 아직 총괄 작업은 이를 지원하지 않습니다. 필요하다면 <a href="https://github.com/glutamatt/hf-s3ream/issues">GitHub issue</a>에 알려 주세요.</li>
-</ul>
-
-<p>더 많은 제한 사항과 대응 방법은 <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#limits">사용자 가이드</a>를 참조하세요.</p>
-
-<h2 id="section-7">비용</h2>
-
-<ul>
-  <li><strong>HF Jobs</strong>는 <a href="https://huggingface.co/docs/hub/jobs-pricing">공개된 가격</a>에 따라 Hugging Face 계정에 분 단위로 청구됩니다. 계획은 시작 전에 예상 비용을 보여 주며, 복사 중에는 CLI와 Space에서 청구 정보를 바탕으로 현재까지 작업에 발생한 비용을 보여 줍니다. <code class="language-plaintext highlighter-rouge">--namespace</code>를 사용하면 조직의 청구 정보에서 각 작업의 비용을 확인할 수 없으므로 표시되는 비용은 추정치입니다. 각 작업의 분 수에 해당 가격을 곱해 계산합니다.</li>
-  <li><strong>AWS 데이터 전송 및 요청</strong>은 소스 버킷 소유자에게 청구됩니다. <a href="https://huggingface.co/docs/hub/storage-buckets-migration#where-to-run-a-large-migration">마이그레이션 가이드</a>에서 설명하듯 AWS 밖으로 나가는 데이터가 마이그레이션에서 가장 큰 비용이 될 수 있으므로, 시작 전에 AWS 가격으로 확인하세요. 작은 파일이 많으면 요청 비용도 발생합니다. 공개 데이터셋이라면 해당 데이터셋 페이지를 확인하세요.</li>
-  <li><strong>Hugging Face의 버킷 저장소</strong>는 <a href="https://huggingface.co/storage">저장소 가격</a>에 따라 과금됩니다.</li>
-</ul>
-
-<h2 id="section-8">사용 사례: Common Crawl</h2>
-
-<p><a href="https://commoncrawl.org">Common Crawl</a>은 crawl이라고 부르는 웹의 무료 오픈 복사본을 제공하며, 기본 복사본은 S3에 있습니다. S3 버킷은 공개이지만 AWS 자격 증명(어느 AWS 계정이든)이 필요하며, <code class="language-plaintext highlighter-rouge">--no-sign-request</code>는 그곳에서 작동하지 않습니다. 2026년 4월부터 일부 crawl은 공개 Hugging Face Bucket인 <a href="https://huggingface.co/buckets/commoncrawl/commoncrawl">commoncrawl/commoncrawl</a>에도 저장되어 있으며, Common Crawl이 <a href="https://commoncrawl.org/blog/getting-started-with-common-crawl-data-on-hugging-face">설명한 대로</a>입니다. Common Crawl은 hf-s3ream을 사용해 최근 crawl을 이곳으로 복사합니다. 한 달에 하나씩, 약 50만 개 파일로 구성된 crawl입니다.</p>
-
-<p>Common Crawl의 <a href="https://huggingface.co/malteos">Malte Ostendorff</a>는 총괄 작업을 사용하지 않습니다. 컨테이너를 하나의 HF 작업에서 단일 프로그램으로 몇 시간 동안 실행합니다. 이 방법을 선택한 이유는 단순하고, 한 달에 하나의 crawl을 처리하기에 속도가 충분하며, 다른 작업을 시작할 수 있는 토큰을 작업에 부여하고 싶지 않았기 때문입니다. 또한 중단된 복사를 다시 시작하고 버킷에 이미 있는 항목을 건너뛸 수 있도록 hf-s3ream에 <code class="language-plaintext highlighter-rouge">--skip-existing</code> 옵션을 추가했습니다. 시간이 중요한 경우에는 총괄 작업을 사용하고, 그렇지 않다면 컨테이너 하나로 충분합니다.</p>
-
-<h2 id="section-9">만들면서 배운 점</h2>
-
-<p><strong>1. 버킷은 매우 다릅니다.</strong> 한 버킷에는 몇 킬로바이트 크기의 파일이 수백만 개 있을 수 있고, 다른 버킷에는 200 GiB짜리 파일이 몇 개만 있을 수 있습니다. 작은 파일에서는 파일마다 발생하는 고정 비용이 대부분의 시간을 차지하는 반면, 거대한 파일은 복사 작업 하나의 속도에 제한됩니다. 따라서 동일한 바이트 수를 가진 두 구간도 소요 시간이 크게 다를 수 있으며, 총괄 작업은 각 구간의 작은 파일 비중을 살펴 복사 작업마다 자체 설정을 제공합니다.</p>
-
-<p><strong>2. 읽기와 업로드는 동시에 실행되어야 합니다.</strong> 복사 작업은 현재 부분을 업로드하는 동안 파일의 다음 부분을 읽으므로 큰 파일 하나도 느리지 않습니다. 읽기 프로세스는 별도로 실행되므로 비정상 종료되더라도 정상적인 파일 끝으로 보일 수 있습니다. 따라서 복사 작업은 정확히 예상한 바이트 수를 받은 경우에만 파일 처리를 완료합니다.</p>
-
-<p><strong>3. 메모리는 공유되므로 공정하게 나눠야 합니다.</strong> 복사 작업은 시작할 때 메모리 제한을 읽고, 그 제한으로 하나의 메모리 풀을 만든 다음, 각 대용량 파일에 이 풀을 공정하게 나눠 줍니다.</p>
-
-<p><strong>4. 각 파일을 등록해야 합니다.</strong> 버킷 하나에서 저장소는 초당 약 1,000개의 파일을 등록하므로, 작은 파일이 많으면 복사 작업을 늘려도 더 빨리 끝나지 않습니다. 복사 작업은 업로드하는 동안 작은 파일 그룹을 등록하며, 계획은 바이트뿐 아니라 파일도 계산합니다.</p>
-
-<p><strong>5. 작업 속도는 변동합니다.</strong> 작은 작업 유형에서는 작업마다 속도가 크게 달라지므로, 큰 복사의 경우 계획은 더 큰 <code class="language-plaintext highlighter-rouge">cpu-performance</code> 유형을 제안합니다. 또한 각 복사 작업에 몇 분 분량의 작업을 할당합니다. 새 복사 작업마다 머신을 기다려야 하고 1분을 다 쓰지 않아도 1분 단위로 요금이 부과되기 때문입니다.</p>
-
-<h2 id="section-10">사용해 보기</h2>
-
-<ul>
-  <li>AWS 키 없이 첫 번째 테스트를 해 보세요. <a href="https://registry.opendata.aws/">AWS Open Data registry</a>에서 공개 버킷을 선택하고, 가장 작은 머신에서 짧은 작업 하나만 실행하는 dry-run만 수행합니다.
-    <ul>
-      <li>브라우저에서: <a href="https://huggingface.co/spaces/glutamatt/hf-s3ream">Space</a>를 열고 <strong>Public bucket</strong>을 켠 다음 <strong>Analyze</strong>를 클릭합니다(대상 버킷이 아직 없으면 <strong>Analyze</strong>가 비공개 버킷으로 생성합니다).</li>
-      <li>
-        <p>터미널에서:</p>
-
-        <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>hf extensions <span class="nb">install </span>glutamatt/hf-s3ream
-hf s3ream s3://&lt;public-bucket&gt;/&lt;prefix&gt;/ hf://buckets/&lt;namespace&gt;/&lt;bucket&gt; <span class="se">\</span>
-  <span class="nt">--no-sign-request</span> <span class="nt">--dry-run</span>
-</code></pre></div>        </div>
-      </li>
-    </ul>
-  </li>
-  <li>그런 다음 전체 버킷을 복사하기 전에 <code class="language-plaintext highlighter-rouge">--max-cost</code>를 사용해 자신의 버킷에서 작은 폴더를 복사해 보세요.</li>
-  <li>Apache-2.0 라이선스로 제공되는 코드와 문서: <a href="https://github.com/glutamatt/hf-s3ream">github.com/glutamatt/hf-s3ream</a>. <a href="https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md">사용자 가이드</a>부터 시작하세요.</li>
-  <li>버그, 질문, 아이디어: <a href="https://github.com/glutamatt/hf-s3ream/issues">GitHub issues</a>.</li>
-</ul>
-
-<p><a href="https://huggingface.co/davanstrien">Daniel van Strien</a>, <a href="https://huggingface.co/Wauplin">Lucain Pouget</a> 및 <a href="https://huggingface.co/malteos">Malte Ostendorff</a>에게 감사드립니다. 각자 자신에게 필요했던 기능을 추가했습니다. 공개 소스, 대상 경로, 그리고 <code class="language-plaintext highlighter-rouge">--skip-existing</code>입니다. Xet 팀의 <a href="https://huggingface.co/rajatarya">Rajat Arya</a>에게도 저장소 측 작업과 테스트에 대한 피드백을 주셔서 감사합니다. 이 피드백이 동시 실행 수 조절 규칙을 만드는 데 큰 영향을 주었습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[hf-s3ream은 AWS S3 버킷의 데이터를 HF Jobs에서 병렬로 실행되는 복사 작업들로 Hugging Face Storage Bucket에 복사하는 도구로, 터미널 CLI와 브라우저 Space에서 시작할 수 있습니다. 1,017 TiB·1,170만 개 파일을 5시간 40분에 복사한 테스트와 비용, 제한 사항을 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-11-hf-s3ream/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-11-hf-s3ream/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>사용 중인 장치와 염두에 둔 사용 사례가 있다면 <a href="https://gradium.ai/contact">저희에게 알려 주세요</a>.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[서버와 네트워크 없이 실행되는 오픈 소스 TTS Phonon의 소형 모델 3종(4.5M·6.8M·13M)을 공개합니다. 코덱까지 포함해 11.5MB부터 시작하며, 13M 모델은 기존 31M보다 단어 오류율이 낮고 더 자연스럽게 들립니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-15-phonon-small/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-15-phonon-small/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
