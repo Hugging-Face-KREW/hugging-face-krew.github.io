@@ -52,13 +52,13 @@ Review instructions:
 
 - **자기 증류는 더 작은 스웜의 토큰 효율성을 높입니다.** 후학습된 에이전트 4개로 구성된 팀은 기본 모델 에이전트 16개로 구성된 팀과 비슷한 정확도를 달성하면서도 훨씬 적은 토큰을 소비합니다.
 - **작게 학습하고 크게 스웜을 구성할 수 있습니다.** 4개 에이전트 팀만으로 학습했음에도 자기 증류의 이점은 에이전트 16개로 확장할 때까지 유지됩니다. 가장 어려운 AoPS 문제에서는 학습된 모델과 기본 모델 사이의 격차가 11.2 퍼센트포인트까지 커집니다.
-- **협업은 정확도–지연 시간 절충 관계를 개선합니다.** 협업하는 에이전트 4개는 동일한 토큰 예산이 주어졌을 때 단일 에이전트보다 높은 성능을 보이며, 두 벤치마크 모두에서 derived 지연 시간를 2.4× 이상 단축합니다.
+- **협업은 정확도–지연 시간 절충 관계를 개선합니다.** 협업하는 에이전트 4개는 동일한 토큰 예산이 주어졌을 때 단일 에이전트보다 높은 성능을 보이며, 두 벤치마크 모두에서 derived 지연 시간을 2.4× 이상 단축합니다.
 - **더 뛰어난 문제 해결자가 반드시 더 뛰어난 팀원인 것은 아닙니다.** 개별 해답으로 미세 조정하면 solo 정확도는 향상되지만 팀 성능은 저하됩니다. 협업 궤적로 학습하면 두 성능이 모두 향상됩니다.
 
 다른 사람들이 자신의 스웜을 쉽게 학습할 수 있도록 SmolSwarm의 전체 레시피를 오픈 소스로 공개합니다. 여기에는 다음이 포함됩니다.
 
 - [**SmolSwarm-9B**](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B): 멀티 에이전트 협업에 최적화한 Qwen3.5-9B의 자기 증류 버전입니다.
-- [**학습 데이터셋**](https://huggingface.co/collections/HuggingFaceSwarms/smolswarm): 성공적인 스웜 협업에서 수집한 선별된 궤적를 포함합니다.
+- [**학습 데이터셋**](https://huggingface.co/collections/HuggingFaceSwarms/smolswarm): 성공적인 스웜 협업에서 수집한 선별된 궤적을 포함합니다.
 - [**학습 및 평가 코드**](https://github.com/huggingface/smol-swarm): 데이터 생성과 필터링부터 후학습 및 평가까지 전체 레시피를 다룹니다.
 - [**Pi Swarm**](https://github.com/huggingface/pi-swarm): 터미널에서 직접 자신의 에이전트 스웜을 실행할 수 있는 Pi 확장입니다.
 
@@ -123,7 +123,7 @@ Review instructions:
 
 ### 벤치마크
 
-문제가 어렵고 답을 쉽게 검증할 수 있으며 학습 궤적를 생성하는 비용이 비교적 낮은 경시 수학에 초점을 맞춥니다. 두 가지 벤치마크에서 평가합니다.
+문제가 어렵고 답을 쉽게 검증할 수 있으며 학습 궤적을 생성하는 비용이 비교적 낮은 경시 수학에 초점을 맞춥니다. 두 가지 벤치마크에서 평가합니다.
 
 - **AoPS Bench.** Nemotron-SFT-Math-v4의 Art of Problem Solving subset에서 가져온 보류된 경시 수학 문제 400개입니다.
 - **SmallMath.** MathArena에서 가져온 6개 난이도 수준의 문제 600개로, 학습 distribution을 넘어선 일반화를 측정하는 데 사용합니다.
@@ -166,24 +166,24 @@ Prompt engineering은 특히 유용한 방법을 제공했습니다. 바로 개�
 
 ## 성공적인 협업에서 학습하기 {#section-4}
 
-협업을 안정적으로 유도하는 prompt를 확보했으므로 간단한 자기 증류 레시피에 필요한 요소가 모두 갖춰졌습니다. 모델을 팀 단위로 실행하고, 그 결과로 나온 궤적를 수집한 다음 성공적인 협업 사례에 대해 미세 조정합니다.
+협업을 안정적으로 유도하는 prompt를 확보했으므로 간단한 자기 증류 레시피에 필요한 요소가 모두 갖춰졌습니다. 모델을 팀 단위로 실행하고, 그 결과로 나온 궤적을 수집한 다음 성공적인 협업 사례에 대해 미세 조정합니다.
 
 <iframe src="https://huggingfaceswarms-smol-swarm-figures.static.hf.space/smolswarm-recipe.html" title="A recipe for training a swarm through self-distillation" width="100%" height="397" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
 
-어려운 부분은 어떤 궤적를 유지할지 결정하는 것입니다. 에이전트는 팀원과 전혀 상호작용하지 않고 정답에 도달할 수도 있고, 메시지 보드에서 정답을 단순히 복사할 수도 있습니다. 어느 행동도 모델에게 협업을 가르치는 데 특별히 유용하지 않습니다.
+어려운 부분은 어떤 궤적을 유지할지 결정하는 것입니다. 에이전트는 팀원과 전혀 상호작용하지 않고 정답에 도달할 수도 있고, 메시지 보드에서 정답을 단순히 복사할 수도 있습니다. 어느 행동도 모델에게 협업을 가르치는 데 특별히 유용하지 않습니다.
 
 ### 스웜 궤적 생성
 
 NVIDIA의 Nemotron-SFT-Math-v4 dataset에 포함된 Art of Problem Solving(AoPS) subset에서 경시 수학 문제를 가져오는 것으로 시작합니다. 중복, 누락된 그림이나 모호한 문구가 있는 문제를 제거하고 평가 세트를 따로 분리한 뒤 4,703개의 학습 problem을 확보했습니다.
 
-각 문제에 대해 이전 섹션에서 개발한 prompt를 사용해 Qwen3.5-9B 에이전트 4개로 구성된 스웜을 실행합니다. 각 스웜은 에이전트별 관점에서 하나씩 최대 4개의 학습 궤적를 생성하며, 총 18,098개의 궤적를 얻습니다.
+각 문제에 대해 이전 섹션에서 개발한 prompt를 사용해 Qwen3.5-9B 에이전트 4개로 구성된 스웜을 실행합니다. 각 스웜은 에이전트별 관점에서 하나씩 최대 4개의 학습 궤적을 생성하며, 총 18,098개의 궤적을 얻습니다.
 
 ### 좋은 팀원을 만드는 요소
 
-이 궤적를 세 가지 축으로 필터링합니다.
+이 궤적을 세 가지 축으로 필터링합니다.
 
 - **Correctness.** 개별 에이전트와 팀 모두 정답에 도달해야 합니다.
-- **궤적 quality.** 손상된 tool call, 반복적인 loop, 내용 없는 동의, 검증되지 않은 답 변경이 포함된 궤적와 모델의 context window를 초과하는 궤적를 버립니다.
+- **궤적 quality.** 손상된 tool call, 반복적인 loop, 내용 없는 동의, 검증되지 않은 답 변경이 포함된 궤적과 모델의 context window를 초과하는 궤적을 버립니다.
 - **Collaboration.** 에이전트는 메시지 보드에 답을 공유해야 하며, 스웜에는 직접 답변, mention, 보드를 읽은 후의 답 수정과 같은 팀원 간 상호작용이 최소 한 번 나타나야 합니다.
 
 흥미롭게도 에이전트가 답을 공유하도록 요구하는 것만으로도 정답 궤적의 약 3분의 1이 제거됩니다. prompt를 개선한 뒤에도 많은 에이전트는 여전히 조용히 문제를 해결하는 것을 선호합니다.
@@ -253,7 +253,7 @@ AoPS 문제만 사용해 학습했음에도 SmallMath에서도 비슷한 패턴�
 
 AoPS Bench에서 협업하는 SmolSwarm-9B 에이전트 4개는 token-matched serial reasoning의 65%와 비교해 76% 정확도를 달성합니다. SmallMath에서는 각각 85.2%와 80.3%입니다.
 
-즉, 협업을 통해 정확도를 높이면서 동시에 지연 시간를 줄일 수 있습니다.
+즉, 협업을 통해 정확도를 높이면서 동시에 지연 시간을 줄일 수 있습니다.
 
 ### 더 나은 문제 해결자가 반드시 더 나은 팀원은 아니다
 
@@ -261,7 +261,7 @@ AoPS Bench에서 협업하는 SmolSwarm-9B 에이전트 4개는 token-matched se
 
 이를 확인하기 위해 SmolSwarm-9B와 동일한 학습 recipe와 문제 pool을 사용해 두 번째 모델인 **Solo-SFT**를 학습했습니다. 이번에는 문제당 4개의 독립적인 해답을 생성하고 동일한 correctness 및 quality filter를 적용했습니다.
 
-그 결과 dataset에는 8,059개의 궤적와 66 million supervised token이 포함되었으며, Solo-SFT는 SmolSwarm-9B보다 약 25% 더 많은 학습 token을 사용했습니다.
+그 결과 dataset에는 8,059개의 궤적과 66 million supervised token이 포함되었으며, Solo-SFT는 SmolSwarm-9B보다 약 25% 더 많은 학습 token을 사용했습니다.
 
 <iframe src="https://huggingfaceswarms-smol-swarm-figures.static.hf.space/solo-sft-ablation.html" title="Solo SFT ablation on AoPS Bench: accuracy across Solo, Serial solo, and Team@4 alongside Team@4 board communication diagnostics" width="100%" height="384" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
 
