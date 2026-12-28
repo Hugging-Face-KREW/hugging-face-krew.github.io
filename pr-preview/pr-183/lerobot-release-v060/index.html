@@ -353,7 +353,7 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
 
 <h3 id="eo-1">EO-1</h3>
 
-<p>EO-1은 간섭된 비전-텍스트-액션 데이터로 사전학습된 VLA를 LeRobot에 합류시켰습니다. Qwen2.5-VL-3B 백본과 흐름 매칭 액션 헤드를 포함하며, 논문 저자 중 한 명이 기여했습니다. 표준 <code class="language-plaintext highlighter-rouge">lerobot-train</code> 워크플로우를 사용하여 <code class="language-plaintext highlighter-rouge">--policy.type=eo1</code>로 학습합니다. 세부 내용은 <a href="https://huggingface.co/docs/lerobot/v0.6.0/eo1">documentation</a>와 <a href="https://arxiv.org/abs/2508.21112">paper</a>에 있습니다.</p>
+<p>EO-1은 시각 정보와 텍스트, 행동을 번갈아 배치한 데이터로 사전학습된 VLA를 LeRobot에 합류시켰습니다. Qwen2.5-VL-3B 백본과 흐름 매칭 액션 헤드를 포함하며, 논문 저자 중 한 명이 기여했습니다. 표준 <code class="language-plaintext highlighter-rouge">lerobot-train</code> 워크플로우를 사용하여 <code class="language-plaintext highlighter-rouge">--policy.type=eo1</code>로 학습합니다. 세부 내용은 <a href="https://huggingface.co/docs/lerobot/v0.6.0/eo1">documentation</a>와 <a href="https://arxiv.org/abs/2508.21112">paper</a>에 있습니다.</p>
 
 <h3 id="multitask-dit">Multitask DiT</h3>
 
@@ -411,7 +411,7 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
     <span class="nt">--push_to_hub</span><span class="o">=</span><span class="nb">true</span>
 </code></pre></div></div>
 
-<p>그 다음 YAML 레시피 레이어가 이 주석들을 샘플 시점의 채팅 스타일 학습 메시지로 렌더링합니다. 내일의 장기적 계획과 대화를 나누는 로봇 정책이 학습할 정확한 데이터입니다. HF Jobs로 확장하고 더 자세한 내용은 <a href="https://huggingface.co/docs/lerobot/v0.6.0/annotation_pipeline">annotation pipeline docs</a>를 읽어보시길 바랍니다.</p>
+<p>그 다음 YAML 레시피 레이어가 이 주석들을 샘플 시점의 채팅 스타일 학습 메시지로 렌더링합니다. 앞으로 장기 과제를 수행하며 대화하는 로봇 정책이 바로 이 데이터로 학습하게 됩니다. HF Jobs로 확장하고 더 자세한 내용은 <a href="https://huggingface.co/docs/lerobot/v0.6.0/annotation_pipeline">annotation pipeline docs</a>를 읽어보시길 바랍니다.</p>
 
 <h3 id="데이터-로딩-최대-2배-빠르게">데이터 로딩 최대 2배 빠르게</h3>
 
@@ -653,7 +653,7 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
     <div class="filter-tabs">
       <button class="filter-btn active" data-category="all">
         All
-        <span class="count">78</span>
+        <span class="count">86</span>
       </button>
 
       
@@ -661,7 +661,7 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
         
           <button class="filter-btn" data-category="translation">
             Translation
-            <span class="count">78</span>
+            <span class="count">86</span>
           </button>
         
       
@@ -669,7 +669,7 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
         
           <button class="filter-btn" data-category="huggingface">
             HuggingFace
-            <span class="count">77</span>
+            <span class="count">85</span>
           </button>
         
       
@@ -679,6 +679,22 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
 
 
 <section class="row featured-posts">
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
+  
+      
   
       
   
@@ -850,6 +866,36 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
 
 <div class="card">
     
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/hugging-face-memo-series-security/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-12-16-hugging-face-memo-series-security/thumbnail.png" alt="Hugging Face 메모 시리즈" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/hugging-face-memo-series-security/">Hugging Face 메모 시리즈</a></h2>
+        <p class="card-text text-muted">
+이 글은 Hugging Face 블로그의 Hugging Face Memo Series를 한국어로 번역한 글입니다.
+</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">16 Dec 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
     <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/transcribepsy2/">
         <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-12-10-transcribepsy2/thumbnail.gif" alt="QVAC TranscribePsy2: 더욱 정확한 다국어 음성 인식, 휴대폰부터 GPU까지" width="1160" height="580">
     </a>
@@ -974,6 +1020,118 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
                 <span class="author-meta">
                 By  <span class="post-name"> , </span>             
                 on <span class="post-date">23 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/daisyrose-27b-pushing-the-frontier-of-post-trainin/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-11-18-daisyrose-27b-pushing-the-frontier-of-post-trainin/thumbnail.png" alt="DaisyRose-27B: 사후 학습 효율성의 한계를 넓히다" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/daisyrose-27b-pushing-the-frontier-of-post-trainin/">DaisyRose-27B: 사후 학습 효율성의 한계를 넓히다</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency를 한국어로 번역한 글입니다....</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">19 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/rumble-2-flash/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-11-18-rumble-2-flash/thumbnail.png" alt="Rumble-2-Flash: 40개 이상의 언어를 지원하는 오픈 0.5B 음성 모델" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/rumble-2-flash/">Rumble-2-Flash: 40개 이상의 언어를 지원하는 오픈 0.5B 음성 모델</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Rumble-2-Flash: an open 0.5B speech model for 40+ languages를 한국어로...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">18 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/xybench/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-11-13-xybench/thumbnail.png" alt="XYBench: 질문 뒤에 숨은 문제 해결을 돕기" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/xybench/">XYBench: 질문 뒤에 숨은 문제 해결을 돕기</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 XYBench: Helping with the problem behind the question를 한국어로 번역한...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">14 Nov 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/llama-cpp-v1/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-11-13-llama-cpp-v1/thumbnail.png" alt="llama.cpp v1.0.0: 로컬 AI 생태계를 위한 더 강력한 기반" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/llama-cpp-v1/">llama.cpp v1.0.0: 로컬 AI 생태계를 위한 더 강력한 기반</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 llama.cpp v1.0.0 : A stronger foundation for the local AI...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">13 Nov 2026</span>
                 </span>               
                 <div class="clearfix"></div>
             </div>
@@ -1454,6 +1612,90 @@ GR00T N1.7은 LeRobot에서 N1.5를 대체합니다. N1.5가 필요하면 <code 
                 <span class="author-meta">
                 By  <span class="post-name"> , </span>             
                 on <span class="post-date">22 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/granite-speech-5/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-10-21-granite-speech-5/thumbnail.png" alt="Granite Speech 5.0: 더 정확하고 빠른 전사, 번역 및 화자 식별" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/granite-speech-5/">Granite Speech 5.0: 더 정확하고 빠른 전사, 번역 및 화자 식별</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Granite Speech 5.0: Transcribe, Translate, and Attribute more Accurately and...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">21 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/granite-switch-4-1/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-10-15-granite-switch-4-1/thumbnail.png" alt="Granite Switch 4.1: 하나의 엔드포인트에서 제공하는 대화, 의사 결정, 음성" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/granite-switch-4-1/">Granite Switch 4.1: 하나의 엔드포인트에서 제공하는 대화, 의사 결정, 음성</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 Granite Switch 4.1: Chat, Decisions, and Speech from One Endpoint를...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">16 Oct 2026</span>
+                </span>               
+                <div class="clearfix"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end post -->
+      </div>
+      
+      
+      
+      <div class="col-md-4 mb-5 post-item" data-categories="translation huggingface ">
+        <!-- begin post -->
+
+<div class="card">
+    
+    <a class="post-thumbnail-link" href="https://huggingface-krew.co/pr-preview/pr-183/hiro-acev2/">
+        <img class="post-thumbnail rounded" src="/pr-preview/pr-183/assets/images/blog/posts/2026-10-14-hiro-acev2/thumbnail.png" alt="HiRO-ACEv2: 비용의 일부만으로 3 km 해상도에서 극한 기상 시뮬레이션" width="1160" height="580">
+    </a>
+    
+    <div class="card-block">
+        <h2 class="card-title h4 serif-font"><a href="https://huggingface-krew.co/pr-preview/pr-183/hiro-acev2/">HiRO-ACEv2: 비용의 일부만으로 3 km 해상도에서 극한 기상 시뮬레이션</a></h2>
+        <p class="card-text text-muted">이 글은 Hugging Face 블로그의 HiRO-ACEv2: Simulating extreme weather at 3 km resolution for a...</p>
+        <div class="metafooter">
+            <div class="wrapfooter small d-flex align-items-center">
+                <span class="author-meta">
+                By  <span class="post-name"> , </span>             
+                on <span class="post-date">15 Oct 2026</span>
                 </span>               
                 <div class="clearfix"></div>
             </div>
