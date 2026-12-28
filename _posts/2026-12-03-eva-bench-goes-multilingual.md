@@ -37,7 +37,7 @@ Review instructions:
 
 기존 음성 에이전트 벤치마크의 대부분은 EVA-Bench의 최초 릴리스 [1]를 포함해 에이전트를 영어로 평가합니다 [2][3]. 그러나 엔터프라이즈 음성 에이전트는 여러 언어로 발신자를 응대하는 경우가 많으며, 이때 영어에서는 전혀 발생하지 않는 문제에 직면합니다. 에이전트는 발음이 같은 문자와 숫자를 혼동하거나, 설정된 성별과 일치하지 않는 동사 형태를 사용하거나, 발신자가 힌디어로 철자를 말한 영어 제품명을 변경할 수 있습니다. 영어만 사용하는 평가는 에이전트에 이러한 상황을 제시하지 않으므로, 음성 에이전트가 이를 얼마나 잘 처리하는지 측정할 수 없습니다.
 
-오늘 우리는 EVA-Bench의 다국어 확장판인 EVA-Multilingual을 공개합니다. EVA-Multilingual은 9개 언어, 즉 영어와 8개 언어로 213개의 모든 엔터프라이즈 시나리오를 다룹니다. 이 글에서는 음성 에이전트의 언어별 과제, 이를 평가하기 위해 EVA의 데이터와 지표을 변경한 방법, 이를 통해 드러나는 오류의 예시, 그리고 6개 음성 에이전트 시스템의 결과를 설명합니다.
+오늘 우리는 EVA-Bench의 다국어 확장판인 EVA-Multilingual을 공개합니다. EVA-Multilingual은 9개 언어, 즉 영어와 8개 언어로 213개의 모든 엔터프라이즈 시나리오를 다룹니다. 이 글에서는 음성 에이전트의 언어별 과제, 이를 평가하기 위해 EVA의 데이터와 지표를 변경한 방법, 이를 통해 드러나는 오류의 예시, 그리고 6개 음성 에이전트 시스템의 결과를 설명합니다.
 
 ## 음성 에이전트의 다국어 과제 {#section-1}
 
@@ -130,11 +130,11 @@ Experience는 독일어, 프랑스어와 스페인어에서 거의 변하지 않
 
 ### 발견 3: 시스템은 일부 지표에서 다른 지표보다 더 큰 어려움을 겪는다
 
-각 지표에 대해 48개의 시스템–언어 쌍에서 영어와의 delta를 평균합니다. 다른 지표과 비교하면 conversation progression(−9.0점), faithfulness(−8.5), task completion(−8.3)의 평균 delta가 가장 큽니다. Speech fidelity(−4.0)와 conciseness(−2.2)의 평균 delta는 더 작지만(약 절반 이하), 영어보다 유의하게 낮은 경우의 빈도는 비슷합니다. 각각 48개 쌍 중 20개와 19개로, faithfulness는 22개, conversation progression은 18개, task completion은 15개입니다. Turn taking의 평균 delta는 0에 가깝습니다(−0.7).
+각 지표에 대해 48개의 시스템–언어 쌍에서 영어와의 delta를 평균합니다. 다른 지표와 비교하면 conversation progression(−9.0점), faithfulness(−8.5), task completion(−8.3)의 평균 delta가 가장 큽니다. Speech fidelity(−4.0)와 conciseness(−2.2)의 평균 delta는 더 작지만(약 절반 이하), 영어보다 유의하게 낮은 경우의 빈도는 비슷합니다. 각각 48개 쌍 중 20개와 19개로, faithfulness는 22개, conversation progression은 18개, task completion은 15개입니다. Turn taking의 평균 delta는 0에 가깝습니다(−0.7).
 [![image](https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png)](https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/uUb6zewt3klgSyUQ1cTjZ.png)
 
 Faithfulness와 task completion은 언어별 세부 사항을 정확히 처리하는 데 달려 있습니다. 위의 예시처럼 같은 소리를 내는 문자 대신 숫자를 기록하거나, 철자를 말한 이름을 변경하거나, 잘못된 언어로 답하는 에이전트는 task 또는 faithfulness 검사를 통과하지 못합니다. Conversation progression도 관련된 이유로 하락할 가능성이 큽니다. 에이전트가 식별자를 계속 잘못 알아들으면 대화가 반복적인 확인이나 명확화 요청에서 멈추기 때문입니다. 많은 쌍에서 speech fidelity가 소폭 하락하는 것은 음성 합성 시스템이 영어가 아닌 언어에서 문자, 숫자와 기타 식별자를 덜 안정적으로 읽는 현상과 일치합니다.
-EVA-A pass@1과 EVA-X pass@1은 각각의 세 지표을 모두 통과해야 하므로 단일 지표보다 더 크게 하락할 수 있습니다(−16.5 및 −10.6).
+EVA-A pass@1과 EVA-X pass@1은 각각의 세 지표를 모두 통과해야 하므로 단일 지표보다 더 크게 하락할 수 있습니다(−16.5 및 −10.6).
 
 ### 발견 4: 모든 언어에서 정확한 시스템은 없다
 
