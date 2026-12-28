@@ -59,7 +59,7 @@ Review instructions:
 
 * JetPack 6.2.1에서 기본 PyTorch와 TensorRT를 사용하고, 전체 정밀도로 측정했습니다. 자세한 내용은 속도 섹션을 참고하세요.
 
-벤치마크 점수는 두 모델을 직접 실행해 얻은 결과입니다. π0.5의 파라미터 수는 출시된 체크포인트(checkpoint)에 36억 2천만 개의 파라미터를 포함합니다. 지연 시간은 TensorRT를 사용해 측정했으며, 원본에 두 값이 있는 경우 DROID 버전과 LIBERO 버전의 결과입니다.
+벤치마크 점수는 두 모델을 직접 실행해 얻은 결과입니다. π0.5의 파라미터 수는 공개된 체크포인트(checkpoint)를 기준으로 집계했습니다. 지연 시간은 TensorRT를 사용해 측정했으며, 원본에 두 값이 있는 경우 DROID 버전과 LIBERO 버전의 결과입니다.
 
 ## 로봇은 자신의 모델을 함께 싣고 다닌다 {#section-2}
 
@@ -96,15 +96,15 @@ MolmoSpaces는 Allen Institute for AI가 제공하는 공개 벤치마크로, �
 MolmoSpaces, 9개 작업의 평균: Ash-Droid(1.51B 파라미터) 30.8%, 원본 π0.5 DROID(3.62B) 20.5%.
 이는 원본보다 10포인트 높은 수치이며, 크기는 원본의 42%입니다(95% 구간 +9.1~+11.4). 또한 9개 작업 모두에서 앞섰습니다.
 
-원본 대비 성능 향상의 대부분은 압축보다 학습 데이터에서 비롯됩니다. 참고로 `pi05_droid_jointpos_polaris`인 PI의 전체 크기 π0.5 DROID는 Ash-Droid의 교사로 사용한 시뮬레이션 PolaRiS 데이터로 추가 학습했으며, 우리의 하네스에서 29.9%를 기록했습니다. Ash-Droid는 크기가 42%에 불과하면서도 이 모델과 같은 성능을 냈습니다.
+원본 대비 성능 향상의 대부분은 압축보다 학습 데이터에서 비롯됩니다. 참고로 `pi05_droid_jointpos_polaris`인 PI의 전체 크기 π0.5 DROID는 시뮬레이션 데이터인 PolaRiS로 추가 학습한 모델로, Ash-Droid의 교사 모델로 사용했으며, 우리의 하네스에서 29.9%를 기록했습니다. Ash-Droid는 크기가 42%에 불과하면서도 이 모델과 같은 성능을 냈습니다.
 
-[![Model size against MolmoSpaces score for models not trained on MolmoSpaces data, with Ash-Droid on the frontier](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png)
+[![MolmoSpaces로 학습하지 않은 모델의 크기별 점수. Ash-Droid가 성능 상한선에 있습니다.](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/fBxGMzdaAc7YKHa2080Kd.png)
 
-그림 1. MolmoSpaces 데이터를 사용하지 않고 모델 크기를 공개한 모델을 대상으로, 9개 MolmoSpaces 작업의 평균 성공률과 모델 크기를 비교한 결과입니다. 다른 모델은 MolmoSpaces 리더보드에서 가져왔습니다. Gemini 플래너와 정책을 결합했지만 크기를 공개하지 않은 세 항목은 표시하지 않았으며, 원본 π0.5보다 낮은 점수를 기록한 항목도 모두 표시하지 않았습니다.
+그림 1. MolmoSpaces 데이터를 사용하지 않고 모델 크기를 공개한 모델을 대상으로, 9개 MolmoSpaces 작업의 평균 성공률과 모델 크기를 비교한 결과입니다. 다른 모델은 MolmoSpaces 리더보드에서 가져왔습니다. Gemini 플래너와 정책을 결합했지만 크기를 공개하지 않은 세 항목은 표시하지 않았으며, 원본 π0.5보다 점수가 낮은 항목 중 일부도 생략했습니다.
 
-MolmoSpaces 데이터로 학습하지 않은 모델 중 40억 개 미만의 파라미터로 더 높은 점수를 기록한 모델은 없습니다. Ash-Droid는 약 50억 개의 파라미터를 가진 모델 세 개보다도 앞서며, 이들보다 크기가 3배 이상 작습니다.
+MolmoSpaces 데이터로 학습하지 않은 모델 중 40억 개 미만의 파라미터로 더 높은 점수를 기록한 모델은 없습니다. Ash-Droid는 약 50억 개의 파라미터를 가진 모델 세 개보다도 앞서며, 크기는 이들의 3분의 1 미만입니다.
 
-[![Success rate per task on nine MolmoSpaces tasks, Ash-Droid against the original](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png)
+[![MolmoSpaces 9개 작업별 Ash-Droid와 원본의 성공률 비교](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/JAIaU3LYRpohwwwn8i9MJ.png)
 
 그림 2. 공식 벤치마크 코드로 두 모델을 직접 실행해 원본 π0.5 DROID와 비교한 작업별 성공률입니다. Ash-Droid는 9개 작업 모두에서 앞섰으며, 특히 표준 장면에서의 집기 작업에서는 원본보다 두 배 이상 높은 성능을 보였습니다.
 
@@ -123,7 +123,7 @@ LIBERO-PRO는 표준 LIBERO 작업에서 한 번에 한 가지씩만 변경합�
 LIBERO-PRO, 20개 스위트의 평균: Ash-Libero(1.46B 파라미터) 58.1%, 원본(3.62B) 53.7%.
 이는 원본보다 4.4포인트 높은 수치이며, 크기는 원본의 40%입니다. 그 차이는 평가 노이즈의 범위를 벗어납니다. 95% 구간은 +3.4~+5.4포인트입니다.
 
-[![Paired bars comparing the original and Ash-Libero for five kinds of change in LIBERO-PRO](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png)
+[![LIBERO-PRO의 다섯 가지 변경 유형별로 원본과 Ash-Libero를 비교한 막대그래프](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/_U5xwsja75NaK7znreP3F.png)
 
 그림 3. 변경 유형별 성공률로, 각 막대는 네 개 LIBERO 스위트의 평균입니다. *로 표시된 두 열은 공식 프로토콜에 따라 원본 지시문으로 실행되므로, 문구 변경이나 새로운 작업을 측정하지 않습니다.
 
@@ -131,7 +131,7 @@ LIBERO-PRO, 20개 스위트의 평균: Ash-Libero(1.46B 파라미터) 58.1%, 원
 
 압축과 복원만으로 원본과 비슷한 성능을 냈고(53.9% 대 53.7%), 작업 변형 데이터로 소형 모델을 미세 조정하자 58.1%까지 상승했습니다. 향상은 대부분 LIBERO-PRO가 도입한 두 가지 변경 유형에서 나타났습니다. 물체를 옮겼을 때 성공률은 26.9%에서 39.0%로, 환경을 바꿨을 때는 56.5%에서 66.9%로 상승했습니다. 나머지 세 가지 변경 유형에서는 두 모델의 성능이 같았습니다.
 
-[![Model size against LIBERO-PRO score, with Ash-Libero above the original, OpenVLA, pi0, X-VLA and MolmoAct](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)
+[![모델 크기별 LIBERO-PRO 점수. Ash-Libero가 원본, OpenVLA, pi0, X-VLA, MolmoAct보다 앞섭니다.](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)](https://cdn-uploads.huggingface.co/production/uploads/668e37fd9c9aa124a3c867e8/p5NZqpva6rwzPdsCa0W4F.png)
 
 그림 4. 모델 크기와 LIBERO-PRO 점수의 비교입니다. 다른 모델의 점수는 vlaleaderboard.com에서 가져왔습니다. *로 표시된 모델은 20개 스위트 중 16개에서 평가되었습니다. 오른쪽의 두 에이전트 시스템은 다른 프로토콜을 사용하므로 직접 비교할 수 없습니다.
 
@@ -157,7 +157,7 @@ NVIDIA Jetson Orin Nano Super, 8 GB: 기본 PyTorch와 TensorRT에서는 원본�
 | Jetson Orin Nano Super, 8 GB | Ash-Droid | 848 ms | 230 ms | 약 2.9 GB |
 | Jetson Orin Nano Super, 8 GB | Ash-Libero | 810 ms | 221 ms | 약 2.9 GB |
 
-* JetPack 6.2.1에서 원본 π0.5는 전체 정밀도 기준으로 기본 PyTorch와 TensorRT(10.3, Ash에 사용한 것과 동일한 엔진 설정) 모두에서 보드의 8 GB 메모리를 초과했습니다. PyTorch 팀도 eager PyTorch에서 같은 결과를 보고했으며, 이후 사용자 정의 파이프라인을 사용해 이 보드에서 π0.5를 실행했습니다. 해당 파이프라인은 JetPack 7.2.1, TensorRT 11, ExecuTorch를 사용하고, GPU 메모리를 공유하는 별도의 빌드 프로그램으로 모델을 분할합니다. 이들은 50개 액션 청크에 대해 약 450 ms와 5.4 GB를 보고했습니다([PyTorch 블로그](https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/)). 소프트웨어와 설정이 다르므로 수치를 직접 비교할 수 없습니다.
+* JetPack 6.2.1에서 원본 π0.5는 전체 정밀도 기준으로 기본 PyTorch와 TensorRT(10.3, Ash에 사용한 것과 동일한 엔진 설정) 모두에서 보드의 8 GB 메모리를 초과했습니다. PyTorch 팀도 eager PyTorch에서 같은 결과를 보고했으며, 이후 사용자 정의 파이프라인을 사용해 이 보드에서 π0.5를 실행했습니다. 해당 파이프라인은 JetPack 7.2.1, TensorRT 11, ExecuTorch를 사용하고, GPU 메모리를 공유하는 별도의 빌드 프로그램으로 모델을 분할합니다. 이들은 동작 50개로 구성된 청크 하나에 대해 약 450 ms와 5.4 GB를 보고했습니다([PyTorch 블로그](https://pytorch.org/blog/executorch-tensorrt-pytorch-robot-policies-at-nvidia-tensorrt-speed/)). 소프트웨어와 설정이 다르므로 수치를 직접 비교할 수 없습니다.
 
 결정당 중앙 지연 시간이며, 최대 GPU 메모리는 TensorRT로 측정했습니다. H200과 RTX 5080 수치는 예열 호출 40회 후 시간 측정 결정 300회를 3회 실행한 평균입니다. Jetson 수치는 예열 호출 20회 후 시간 측정 결정 100회를 사용했으며, 전체 보드 전력 21.3~21.8 W에서 330초 연속 실행으로 검증했습니다(`MAXN_SUPER`). 소프트웨어: H200 - Driver 595.112.07, CUDA 12.6, PyTorch 2.7.1, TensorRT 10.9.0.34; RTX 5080 - Driver 615.71.09, CUDA 12.8, PyTorch 2.7.1, TensorRT 10.9.0.34; Jetson Orin Nano Super 8 GB - JetPack 6.2.1 (L4T R36.4.7), CUDA 12.6, PyTorch 2.10.0, TensorRT 10.3.0.30.
 
