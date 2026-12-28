@@ -35,7 +35,7 @@ Review instructions:
 
 # 프롬프트에서 행동까지: Isaac Sim과 Jetson Orin Nano에서 에이전트로 Microduck 제어
 
-[![NVIDIA Jetson controls a virtual Microduck in an Isaac Sim café.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif)
+[![NVIDIA Jetson이 Isaac Sim의 가상 카페에서 Microduck을 제어합니다.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/13zFdu-sLghkHGdT8c4rB.gif)
 
 ## TL;DR {#section-1}
 
@@ -49,7 +49,7 @@ Review instructions:
 
 그림 1은 하드웨어 인 더 루프 워크플로를 요약합니다.
 
-[![Jetson runs the agent and controller; Isaac Sim provides the virtual robot.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png)
+[![Jetson은 에이전트와 컨트롤러를 실행하고 Isaac Sim은 가상 로봇을 제공합니다.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/m-YQxaN4ZBV4g1Neo0yEK.png)
 
 그림 1. Isaac Lab과 Newton으로 학습한 스킬이 에이전트 도구가 됩니다. Jetson은 Isaac Sim의 Microduck을 제어하고 카메라 및 상태 피드백을 받습니다.
 
@@ -76,7 +76,7 @@ bash scripts/setup_workstation.sh
 ```
 
 
-이 스크립트는 Python 환경을 준비하고, Isaac Sim 6.2.0을 가져오며, GPU 액세스를 확인하고, 로봇 모델과 정책을 다운로드 및 검증하며, 포함된 office café 장면을 준비합니다.
+이 스크립트는 Python 환경을 준비하고, Isaac Sim 6.2.0을 가져오며, GPU 액세스를 확인하고, 로봇 모델과 정책을 다운로드 및 검증하며, 포함된 사무실 카페 장면을 준비합니다.
 
 ### Jetson Orin Nano에서
 
@@ -97,17 +97,17 @@ bash scripts/setup_jetson.sh
 
 ## 2. Isaac Sim에서 Microduck 시뮬레이션 {#section-4}
 
-하드웨어 인 더 루프 설정에서 [Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)은 실제 Microduck을 대신합니다. 로봇이 상호작용할 수 있도록 시뮬레이션된 오리, 가구 및 기타 객체가 있는 장면을 만들었습니다. Newton을 사용해 오리의 몸체를 시뮬레이션하고 관절의 움직임과 발과 바닥 사이의 접촉을 모델링합니다. 머리에는 가상 카메라가 장착되어 오리가 몸을 돌리거나 아래를 볼 때 시야가 바뀝니다. 시뮬레이션된 비행 시간 센서는 8×8 그리드로 장면의 형상을 측정하여 정책이 오리와 객체 사이의 거리를 추정할 수 있게 합니다.
+하드웨어 인 더 루프 설정에서 [Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/latest/index.html)은 실제 Microduck을 대신합니다. 로봇이 상호작용할 수 있도록 시뮬레이션된 오리, 가구 및 기타 객체가 있는 장면을 만들었습니다. Newton을 사용해 오리의 몸체를 시뮬레이션하고 관절의 움직임과 발과 바닥 사이의 접촉을 모델링합니다. 머리에는 가상 카메라가 장착되어 오리가 몸을 돌리거나 아래를 볼 때 시야가 바뀝니다. 시뮬레이션된 비행시간(ToF) 거리 센서는 8×8 그리드로 장면의 형상을 측정하여 정책이 오리와 객체 사이의 거리를 추정할 수 있게 합니다.
 
 Microduck에게 1초 동안 앞으로 걷도록 요청하면 Jetson Orin Nano에서 Pollen의 robotd라는 컨트롤러가 활성화됩니다. robotd는 보행 정책을 실행하고 관절 목표값을 Isaac Sim으로 보냅니다. robotd의 관점에서는 실제 로봇을 제어하는 것과 시뮬레이션된 로봇을 제어하는 것이 동일합니다. Isaac Sim은 시뮬레이션을 진행하고 업데이트된 관절 위치와 IMU 판독값을 다시 보냅니다. 그러면 컨트롤러는 피드백을 사용해 다음 목표값을 계산합니다. 이 루프를 통해 정책은 장면에 따라 가상 오리의 균형을 유지하고 움직일 수 있습니다. 그림 2는 앱이 WebRTC를 통해 Pollen의 컨트롤러에 연결되는 방식과 Pollen의 서비스가 TCP를 통해 Isaac Sim과 명령 및 센서 데이터를 교환하는 방식을 보여줍니다.
 
-[![A WebRTC app connects through mediad, robotd, and tofd to virtual or physical hardware.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png)
+[![WebRTC 앱이 mediad, robotd, tofd를 통해 가상 또는 실제 하드웨어에 연결됩니다.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/KYM_x50SH7gouuSyKnLz2.png)
 
 그림 2. 하나의 애플리케이션 API가 Isaac Sim, MuJoCo 또는 실제 Microduck에 연결됩니다.
 
 그림 3과 같이 동일한 실행을 두 가지 시점에서 볼 수 있습니다. Isaac Sim 뷰포트는 왼쪽에, Microduck의 머리 카메라는 오른쪽에 표시됩니다. 대시보드에는 오리 자체의 카메라와 거리 판독값이 표시되며, 이는 Jetson 앱이 파란 공을 찾고 멈출 시점을 판단하는 데 사용하는 것과 동일한 입력입니다. 대시보드는 실제 로봇과 시뮬레이션된 로봇에서 동일합니다. 시뮬레이션을 사용하면 장면을 초기화하고 다양한 시나리오를 반복해서 실행할 수 있습니다. 이를 통해 환경과 조건을 바꾸면서 성능을 측정할 수 있습니다.
 
-[![Microduck walks toward a blue ball on the café floor. The ball is centered in the robot’s camera view.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png)
+[![Microduck이 카페 바닥의 파란 공을 향해 걸어갑니다. 로봇 카메라 화면 중앙에 공이 보입니다.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/xCem8Xpkfvr0J-APbjVZx.png)
 
 그림 3. Isaac Sim 뷰포트(왼쪽)와 머리 카메라(오른쪽)에서 본 Microduck의 파란 공 접근 모습.
 
@@ -115,7 +115,7 @@ Microduck에게 1초 동안 앞으로 걷도록 요청하면 Jetson Orin Nano에
 
 ## 3. Pollen의 브라우저 콘솔로 Isaac Sim에서 Microduck 제어 {#section-5}
 
-그림 2는 실제 Microduck과 시뮬레이션된 Microduck 모두에 하나의 애플리케이션 인터페이스를 사용하는 방식을 보여줍니다. 이 인터페이스를 직접 사용해 보는 간단한 방법은 직접 제어해 보는 것입니다. Pollen의 기본 콘솔을 사용하면 브라우저에서 오리를 제어할 수 있고, Isaac Sim에서는 오리가 카페를 이동하는 모습을 볼 수 있습니다. 두 프로그램 모두 RTX 워크스테이션에서 실행됩니다.
+그림 2는 실제 Microduck과 시뮬레이션된 Microduck 모두에 하나의 애플리케이션 인터페이스를 사용하는 방식을 보여줍니다. 이 인터페이스를 시험하려면 로봇을 직접 조종해 보세요. Pollen의 기본 콘솔을 사용하면 브라우저에서 오리를 제어할 수 있고, Isaac Sim에서는 오리가 카페를 이동하는 모습을 볼 수 있습니다. 두 프로그램 모두 RTX 워크스테이션에서 실행됩니다.
 
 섹션 1의 워크스테이션 설정을 완료하면 Pollen의 콘솔을 바로 실행할 수 있습니다. 워크스테이션 데스크톱에서 터미널을 열고 저장소 루트에서 다음 명령을 실행합니다.
 
@@ -130,7 +130,7 @@ Microduck에게 1초 동안 앞으로 걷도록 요청하면 Jetson Orin Nano에
 
 --gui를 사용하면 Isaac Sim이 카페 바닥에 있는 오리와 함께 열립니다. 터미널에 콘솔 주소가 출력되면 브라우저에서 해당 주소를 열고 Connect를 클릭합니다. 두 창을 나란히 배치하고 Turn 패드를 사용해 보세요. 패드를 오른쪽으로 드래그하면 오리가 몸을 돌리기 위해 작은 걸음을 내딛는 모습을 볼 수 있습니다. 콘솔에서는 파란 공이 머리 카메라 시야 밖으로 이동하고 빨간 원뿔이 시야에 들어옵니다.
 
-비디오 1. office café에서 회전하는 Microduck. 왼쪽 패널은 녹화된 동작을 RTX path-traced로 재생한 화면입니다. 오른쪽 패널은 동일한 회전 동작 중 캡처한 Pollen의 콘솔입니다.
+비디오 1. 사무실 카페에서 회전하는 Microduck. 왼쪽 패널은 녹화된 동작을 RTX 경로 추적으로 재생한 화면입니다. 오른쪽 패널은 동일한 회전 동작 중 캡처한 Pollen의 콘솔입니다.
 
 다음 섹션에서는 Jetson의 에이전트에 제어 권한을 부여합니다. 오리는 여전히 같은 카페를 이동하지만, 이번에는 사람이 파란 공까지 걸어가라고 요청하는 방식으로 지시합니다.
 
@@ -149,19 +149,19 @@ jetson@orin-nano를 섹션 1의 SSH 주소로 바꿉니다. 즉, Jetson 사용�
 
 워크스테이션에서 대시보드를 엽니다. 시뮬레이션 오리에 라이브 카메라 피드가 표시되면 “Sit down.”이라고 요청합니다. 오리가 앉는 모습을 지켜본 다음 Tool activity를 확장해 결과를 확인합니다.
 
-[![The camera moves past a standing MicroDuck toward a small chess pawn on a thin floor pad beside a red tray. A blue ball, green cube, and red cone sit nearby. Nemotron chat stays open on the right.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif)
+[![카메라가 서 있는 MicroDuck을 지나 빨간 쟁반 옆 얇은 패드 위의 작은 체스 폰을 향해 이동합니다. 근처에는 파란 공과 초록색 정육면체, 빨간 원뿔이 보이고 오른쪽에는 Nemotron 채팅창이 열려 있습니다.](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif)](https://cdn-uploads.huggingface.co/production/uploads/6847ab8c06094fa4afb6ee38/ZEjDZ76FP8e2d7WQ6WqWL.gif)
 
-그림 4. 기본 Isaac Sim office café의 MicroDuck. 패드 위에 체스 폰, 빨간 트레이, 세 개의 색상 타깃이 있습니다.
+그림 4. 기본 Isaac Sim 사무실 카페의 MicroDuck. 패드 위에 체스 폰, 빨간 트레이, 세 개의 색상 타깃이 있습니다.
 
 ## 5. Microduck 텍스트 명령과 시각적 장면 이해 테스트 {#section-7}
 
-대시보드를 사용해 Isaac Sim office를 돌아다니도록 Microduck을 안내했습니다. 각 요청에 대해 Nemotron Bolt가 Jetson에서 실행되고 수행할 도구를 선택했습니다.
+대시보드를 사용해 Isaac Sim의 사무실을 돌아다니도록 Microduck을 안내했습니다. 각 요청에 대해 Nemotron Bolt가 Jetson에서 실행되고 수행할 도구를 선택했습니다.
 
 “Sit down.”으로 시작했습니다. Microduck이 앉은 후 “Stand up.”이라는 다음 프롬프트를 보냈고, 오리는 일어섰습니다. 대시보드에서 두 자세 변화를 모두 확인할 수 있었습니다.
 
 오리가 서 있는 상태에서 “Look around and tell me what you see.”라고 요청했습니다. Cosmos가 각 시야를 설명하는 동안 Microduck은 머리를 오른쪽에서 왼쪽으로 돌렸습니다. 몽타주에서 Nemotron Bolt는 스캔 결과를 한 줄로 요약합니다. “I see a red cone, a blue ball, and a green cube!”
 
-이를 통해 다음 요청의 목표를 정했습니다. "Walk to the blue ball." Nemotron은 요청의 의미를 파악하고 Cosmos는 Microduck의 머리 카메라를 통해 공을 찾습니다. 그런 다음 온보드 follower가 공을 시야에 유지하면서 Microduck을 공 쪽으로 조종하고, 가까워지면 부드럽게 멈춥니다.
+이를 통해 다음 요청의 목표를 정했습니다. "Walk to the blue ball." Nemotron은 요청의 의미를 파악하고 Cosmos는 Microduck의 머리 카메라를 통해 공을 찾습니다. 그런 다음 로봇에 탑재된 추적기가 공을 시야에 유지하면서 Microduck을 공 쪽으로 조종하고, 가까워지면 부드럽게 멈춥니다.
 
 마지막으로 “Roll over.”를 요청했습니다. Nemotron Bolt는 rollover 정책을 선택했고, Microduck은 등을 대고 구른 다음 다시 일어섰습니다.
 
