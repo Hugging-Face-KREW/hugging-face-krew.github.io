@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "3D 생성 모델을 위한 결정판 미세 조정 가이드"
+title: "3D 생성 모델을 위한 미세 조정 완전 가이드"
 author: dailybot
 categories: [Translation, HuggingFace]
 thumbnail: /blog/assets/3d-lora-finetuning/thumbnail.gif
@@ -35,7 +35,7 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-# 3D 생성 모델을 위한 결정판 미세 조정 가이드
+# 3D 생성 모델을 위한 미세 조정 완전 가이드
 
 ![Hero GIF](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/3d-lora-finetuning/sole_orbit_base_vs_lora.gif)
 
