@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T11:22:41+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T11:26:44+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
   <li><a href="#1-몇-문단이면-될-일을-수백만-줄씩" id="markdown-toc-1-몇-문단이면-될-일을-수백만-줄씩">1. 몇 문단이면 될 일을 수백만 줄씩</a></li>
   <li><a href="#2-에이전트라면-이-pr을-열지-마세요" id="markdown-toc-2-에이전트라면-이-pr을-열지-마세요">2. 에이전트라면 이 PR을 열지 마세요</a></li>
   <li><a href="#3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유" id="markdown-toc-3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유">3. 맥을 여러 대 쓰는 개발자가 커널을 만드는 이유</a></li>
@@ -686,7 +686,49 @@ clean = transcribepsy2.load("qvac/TranscribePsy2-0.6B", clean_mode=True)  # edit
   <li>
     <p>CAFE. Liu, T. et al. Confining Feature Distillation to Language-Routed Adapters for Compact Multilingual Automatic Speech Recognition. arXiv, 2026. <a href="https://arxiv.org/abs/2610.19134">https://arxiv.org/abs/2610.19134</a>]</p>
   </li>
-</ul>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[Tether AI Research의 다국어 음성 인식 모델 TranscribePsy2를 소개합니다. 25개 언어를 지원하는 0.6B와 8개 언어 250M 모델이 Open ASR Leaderboard에서 기존 모델을 능가합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-10-transcribepsy2/thumbnail.gif" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-10-transcribepsy2/thumbnail.gif" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Hugging Face의 오픈 소스 현황: 2026년 가을</title><link href="https://huggingface-krew.co/state-of-os-hf-fall-2026/" rel="alternate" type="text/html" title="Hugging Face의 오픈 소스 현황: 2026년 가을" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>https://huggingface-krew.co/state-of-os-hf-fall-2026</id><content type="html" xml:base="https://huggingface-krew.co/state-of-os-hf-fall-2026/"><![CDATA[<ul id="markdown-toc">
+</ul>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[Tether AI Research의 다국어 음성 인식 모델 TranscribePsy2를 소개합니다. 25개 언어를 지원하는 0.6B와 8개 언어 250M 모델이 Open ASR Leaderboard에서 기존 모델을 능가합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-10-transcribepsy2/thumbnail.gif" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-10-transcribepsy2/thumbnail.gif" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</title><link href="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/" rel="alternate" type="text/html" title="Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models</id><content type="html" xml:base="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/"><![CDATA[<ul id="markdown-toc">
+  <li><a href="#granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델" id="markdown-toc-granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</a></li>
+</ul>
+<!--toc-->
+<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models">Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</a>를 한국어로 번역한 글입니다.</em></p>
+
+<!-- Source: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models -->
+
+<hr />
+
+<!--
+Review instructions:
+- Verify the Korean translation against the source post.
+- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
+-->
+
+<h1 id="granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</h1>
+
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png" alt="01_carved_landscape (1)" /></a></p>
+
+<p>문서는 단순한 텍스트 그 이상입니다. 표, 수식, 코드, 목록, 그림, 그리고 문서를 읽는 순서에도 모두 의미가 담겨 있지만, 대부분의 변환 도구는 변환 과정에서 그 의미의 일부를 잃습니다. 오늘 IBM의 <a href="https://docling.ai">Docling</a> 팀은 Granite Docling V2를 출시합니다. Granite Docling V2는 모든 페이지를 각 요소가 제자리에 배치된 완전하고 구조화된 문서로 단일 단계에서 변환하는 두 가지 컴팩트 오픈 모델입니다.</p>
+
+<p>Granite Docling V2는 <a href="https://huggingface.co/ds4sd/SmolDocling-256M-preview">SmolDocling</a>과 <a href="https://huggingface.co/ibm-granite/granite-docling-258M">Granite Docling 258M</a>의 다음 단계입니다. 전체 페이지를 읽는 하나의 소형 모델이라는 두 모델의 유용한 특성을 유지하면서 정확도를 크게 향상했으며, 새로운 500M 모델은 Granite Docling 258M보다 빠르기도 합니다.</p>
+
+<ul>
+  <li>
+    <p><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">Granite Docling V2 2B</a>: 가장 정확한 모델로, 10개의 벤치마크 전체에서 가장 높은 정확도와 최고의 페이지 레이아웃 성능을 제공합니다. 밀도 높은 페이지, 작은 글씨, 복잡한 표와 수식을 읽을 수 있으며, 과학 논문과 재무 보고서부터 양식, 신문, 슬라이드까지 폭넓은 문서를 처리합니다.</p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m">Granite Docling V2 500M</a>: H100 한 대에서 초당 18.49페이지를 처리하며 정확도 면에서 근소하게 뒤처집니다. 밀도 높은 페이지나 작은 글씨처럼 더 면밀한 처리가 필요한 페이지만 자세히 살펴보므로, 그 외의 문서에서는 빠른 속도를 유지합니다. 대규모 문서 모음 변환을 위해 설계되었습니다.</p>
+  </li>
+</ul>
+
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png" alt="teaser" /></a>
+Granite Docling V2는 10개의 문서 변환 벤치마크 전체에서 정확도와 속도의 프런티어를 제시합니다. 2B 모델은 가장 정확하며, 500M 모델은 훨씬 더 높은 속도로 이에 근접한 정확도를 제공합니다.</p>
+
+<p>두 모델 모두 IBM, NVIDIA, Red Hat, ABBYY, HumanSignal이 LF AI &amp; Data 산하에서 설립한 워킹 그룹이 개발한 문서용 오픈 형식인 <a href="https://doclang.ai">DocLang</a>을 사용합니다. 모든 제목, 문단, 표, 수식, 그림은 유형과 페이지 내 위치, 읽기 순서상의 위치를 유지하므로 일반 텍스트로 평탄화되지 않습니다. 하나의 출력 결과를 Docling을 사용해 Markdown, HTML 또는 JSON으로 쉽게 변환할 수 있으며, 검색, RAG, 에이전트에 바로 사용할 수 있습니다. 페이지의 일부만 필요하신가요? 표, 수식 또는 텍스트만 요청하면 됩니다.</p>
+
+<p>더 빠른 속도가 필요하신가요? Granite Docling V2 2B Flash와 500M Flash는 Docling for IBM watsonx 및 Docling for IBM watsonx Software에서 동일한 정확도를 더 빠르게 제공합니다.</p>
+
+<p>두 모델 모두 Apache 2.0 라이선스로 공개되며, <a href="https://github.com/huggingface/transformers">Hugging Face Transformers</a>, 빠른 서빙을 위한 <a href="https://github.com/vllm-project/vllm">vLLM</a>, Apple silicon에서의 <a href="https://github.com/Blaizzy/mlx-vlm">MLX-VLM</a>, <a href="https://github.com/docling-project/docling">Docling</a>과 함께 실행할 수 있습니다.</p>
+
+<p>시작하기: <a href="https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground">Granite Docling V2 Playground</a>에서 사용해 보고, <a href="https://docling.ai/benchmarks/">Docling Benchmark Explorer</a>에서 두 모델의 성능을 비교해 보며, <a href="https://arxiv.org/pdf/2611.37727">기술 보고서</a>를 읽고 어떻게 구축되었는지 알아보세요. 자세한 내용은 <a href="https://docling.ai">docling.ai</a>에서 확인할 수 있습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[IBM Docling 팀이 공개한 Granite Docling V2 2B·500M 모델 소개로, 문서 페이지를 구조화된 DocLang 형식으로 단일 단계 변환하는 컴팩트 비전-언어 모델입니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-granite-docling-v2-compact-vision-language-models/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-granite-docling-v2-compact-vision-language-models/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Hugging Face의 오픈 소스 현황: 2026년 가을</title><link href="https://huggingface-krew.co/state-of-os-hf-fall-2026/" rel="alternate" type="text/html" title="Hugging Face의 오픈 소스 현황: 2026년 가을" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>https://huggingface-krew.co/state-of-os-hf-fall-2026</id><content type="html" xml:base="https://huggingface-krew.co/state-of-os-hf-fall-2026/"><![CDATA[<ul id="markdown-toc">
   <li><a href="#hugging-face의-오픈-소스-현황-2026년-가을" id="markdown-toc-hugging-face의-오픈-소스-현황-2026년-가을">Hugging Face의 오픈 소스 현황: 2026년 가을</a>    <ul>
       <li><a href="#section-1" id="markdown-toc-section-1">오픈 소스의 성장</a>        <ul>
           <li><a href="#오픈-모델은-프런티어에-얼마나-가까워졌을까" id="markdown-toc-오픈-모델은-프런티어에-얼마나-가까워졌을까">오픈 모델은 프런티어에 얼마나 가까워졌을까?</a></li>
@@ -2259,111 +2301,4 @@ Review instructions:
 
 <p>Hugging Face 팀과 Phonon을 첫 2주 동안 사용해 주신 모든 분께 감사드립니다.</p>
 
-<p>Phonon은 우리가 처음으로 공개한 오픈 릴리스입니다. <a href="https://huggingface.co/spaces/gradium/phonon">직접 사용해 보고</a> 무엇을 만들었는지 알려주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[이 글은 Hugging Face 블로그의 A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks.를 한국어로 번역한 글입니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-05-phonon-tts/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-05-phonon-tts/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">StateBench: 긴 문서에서 언어 모델이 상태 변화를 추적하는 방식 테스트</title><link href="https://huggingface-krew.co/statebench/" rel="alternate" type="text/html" title="StateBench: 긴 문서에서 언어 모델이 상태 변화를 추적하는 방식 테스트" /><published>2026-11-04T00:00:00+09:00</published><updated>2026-11-04T00:00:00+09:00</updated><id>https://huggingface-krew.co/statebench</id><content type="html" xml:base="https://huggingface-krew.co/statebench/"><![CDATA[<ul id="markdown-toc">
-  <li><a href="#statebench-긴-문서에서-언어-모델이-상태-변화를-추적하는-방식-테스트" id="markdown-toc-statebench-긴-문서에서-언어-모델이-상태-변화를-추적하는-방식-테스트">StateBench: 긴 문서에서 언어 모델이 상태 변화를 추적하는 방식 테스트</a>    <ul>
-      <li><a href="#section-1" id="markdown-toc-section-1">상태 추적의 네 가지 수준</a></li>
-      <li><a href="#section-2" id="markdown-toc-section-2">우리가 발견한 것</a>        <ul>
-          <li><a href="#사전-학습된-모델" id="markdown-toc-사전-학습된-모델">사전 학습된 모델</a></li>
-          <li><a href="#프런티어-모델" id="markdown-toc-프런티어-모델">프런티어 모델</a></li>
-        </ul>
-      </li>
-      <li><a href="#section-3" id="markdown-toc-section-3">과제에 직접 학습된 모델</a></li>
-      <li><a href="#section-4" id="markdown-toc-section-4">미해결 질문과 공개</a></li>
-    </ul>
-  </li>
-</ul>
-<!--toc-->
-<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/allenai/statebench">StateBench: Testing how language models track state changes over long documents</a>를 한국어로 번역한 글입니다.</em></p>
-
-<!-- Source: https://huggingface.co/blog/allenai/statebench -->
-
-<hr />
-
-<!--
-Review instructions:
-- Verify the Korean translation against the source post.
-- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
--->
-
-<h1 id="statebench-긴-문서에서-언어-모델이-상태-변화를-추적하는-방식-테스트">StateBench: 긴 문서에서 언어 모델이 상태 변화를 추적하는 방식 테스트</h1>
-
-<table>
-  <tbody>
-    <tr>
-      <td>📄 <a href="https://allenai.org/papers/statebench">기술 보고서</a></td>
-      <td>🤗 <a href="https://huggingface.co/datasets/allenai/state-bench">데이터</a></td>
-      <td>💻 <a href="https://github.com/allenai/state-bench">코드</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<p><a href="https://www.datocms-assets.com/64837/1792006215-statebench-draft-blog-google-docs-image-1.png"><img src="https://www.datocms-assets.com/64837/1792006215-statebench-draft-blog-google-docs-image-1.png" alt="StateBench illustration showing colored paths changing positions across a sequence." /></a></p>
-
-<p><a href="https://github.com/allenai/state-bench">StateBench</a>를 소개합니다. StateBench는 긴 문맥에서 상태를 추적하는 능력, 즉 긴 문서에서 엔터티가 변화함에 따라 언어 모델이 해당 엔터티에 대한 정보를 얼마나 잘 추적하는지를 평가하는 벤치마크입니다.</p>
-
-<p>상태 추적은 변수에 값이 할당되고 재할당되는 코드를 읽는 작업부터, 등장인물이 물리적으로 이동하고 물건이 다른 사람의 손으로 넘어가는 이야기를 따라가는 작업까지 다양한 과제의 기반이 됩니다. 예를 들어 추리 소설에서 살인 사건이 일어나기 직전에 “John이 Mary에게 칼을 건넸다”라고 쓰여 있다면, 각 인물의 상태가 바뀌었다는 것을 아는 것이 중요합니다. 하지만 모든 상태 추적 문제가 같은 방식으로 만들어지는 것은 아닙니다. 어떤 문제는 최신 업데이트만 찾으면 되지만, 더 어려운 문제는 변화의 연쇄를 따라가야 하며, 한 단계를 놓치면 최종 답이 틀릴 수 있습니다. 예를 들어 더 어려운 추리 상태 추적 문제는 John이 자신의 배낭 안에 있던 물건을 Mary에게 건네는 경우입니다. 이때 Edward가 John의 배낭에 칼을 넣었다는 사실이 앞서 알려져 있었다고 해 보겠습니다.</p>
-
-<p>Transformers는 긴 의존성 연쇄를 포함하는 어려운 상태 추적 변형 문제에서 이론적으로 어떤 한계가 있는지 잘 알려져 있으며, 이는 실행 중인 메모리를 계속 전달하는 Gated DeltaNet과 같은 순환 및 하이브리드 아키텍처에 대한 동기를 제공합니다. 기존 상태 추적 테스트는 가장 어려운 사례에 집중하는 경향이 있지만, 이러한 설계가 더 일반화됨에 따라 연구자들은 각 아키텍처가 어떤 종류의 상태 추적을 처리할 수 있는지 알아야 합니다. 우리는 가장 어려운 종류의 상태 추적뿐 아니라 더 단순하고 잠재적으로 더 흔한 종류에서도 아키텍처 간 차이를 이해하고자 합니다.</p>
-
-<p>이를 위해 서로 다른 복잡도의 상태 추적 문제를 포괄하는 StateBench 벤치마크를 개발하고, 이를 사용해 서로 다른 아키텍처를 가진 언어 모델 간의 차이를 평가했습니다. 이러한 과제에 직접 학습된 경우 순환 및 하이브리드 모델은 transformers보다 훨씬 더 멀리 일반화할 수 있었습니다. 반면 Gemini 3.8 Flash, Claude Opus 5.5, GPT-6 Sol and Luna를 포함한 프런티어 모델은 입력이 길어질수록 더 어려운 형태의 상태 추적에서 여전히 무너졌습니다.</p>
-
-<h2 id="section-1">상태 추적의 네 가지 수준</h2>
-
-<p>StateBench는 점점 더 복잡한 상태 업데이트 연산을 허용하는 네 가지 난이도 수준으로 구성됩니다. 프로그래머라면 이러한 상태 추적 복잡도 수준을 서로 다른 유형의 변수 할당 연산을 허용하는 것으로 이해할 수 있습니다.</p>
-
-<ul>
-  <li>
-    <p>R-trivial 문제는 불변 할당을 사용합니다. 변수의 값은 절대 바뀌지 않으므로 모델은 처음 설정된 값을 찾아내기만 하면 됩니다. 코드로 표현하면 let x = 4;와 같고, 일상생활에서는 생년월일처럼 변하지 않고 고정된 값에 해당합니다.</p>
-  </li>
-  <li>
-    <p>Aperiodic 문제는 값에 의한 재할당을 허용합니다. 모델은 가장 최근의 값을 찾아야 하며 이전 값은 무시할 수 있습니다. 코드로 표현하면 x = 4 다음에 나중에 x = 2가 나오는 경우이고, 일상생활에서는 최신 설정이 현재 온도를 결정하는 온도 조절기와 같습니다.</p>
-  </li>
-  <li>
-    <p>Soluble 문제는 자기 참조 업데이트를 추가합니다. 각 업데이트는 현재 값을 기반으로 하므로 모델은 최신 할당을 찾는 데 그치지 않고 변화를 계속 전달해야 합니다. 코드로 표현하면 x = x + 5;와 같고, 일상생활에서는 각 점수가 누적 합계에 더해지는 게임 점수와 같습니다.</p>
-  </li>
-  <li>
-    <p>General finite 문제는 참조에 의한 할당을 추가합니다. 한 변수가 다른 변수의 현재 값을 취할 수 있으므로 업데이트 사이에 의존성이 생깁니다. 코드로 표현하면 x = y 또는 두 변수의 교환과 같습니다. 마술사가 다섯 개의 컵 중 하나 아래에 공을 숨긴 다음 컵의 위치를 반복해서 바꾼다고 상상해 보세요. 공을 찾으려면 그러한 교환으로 공의 위치가 어떻게 바뀌는지 계속 추적해야 합니다. 이는 다섯 개 객체를 연속적인 교환이 어떻게 재배열하는지 추적하는 S₅ 상태 추적 문제를 보여줍니다. 이 문제는 네 가지 수준 중 가장 어려운 수준에 속하며, <a href="https://arxiv.org/html/2404.08819v2#S3.SS1">상태 추적의 한계에 관한 이전 연구</a>에서 논의되었습니다.</p>
-  </li>
-</ul>
-
-<p>이러한 수준은 직관적으로 변수 할당의 관점에서 이해할 수 있지만, 상태 추적에 관한 이론적으로 동기가 부여된 구분이기도 합니다. 이는 유한 모노이드에 대한 단어 문제로 볼 수 있는 상태 추적 문제를 원자적 기본 요소로 분해하는 대수학의 한 분야인 Krohn–Rhodes 이론에 기반합니다. 계층 구조의 각 수준은 서로 다른 기본 요소 집합으로 구성할 수 있는 상태 추적 문제의 한 부류에 해당합니다.</p>
-
-<p>네 가지 수준을 공정하게 비교하기 위해, 일반적인 유한 변수 할당 시퀀스에서 시작해 더 쉬운 세 가지 버전을 도출하여 난이도별로 하나씩, 총 네 개의 비교 가능한 StateBench 문제를 만듭니다. 네 문제 모두 변수와 서로 다른 값의 개수가 같고, 할당이 시퀀스에 나타나는 지점도 같습니다. 달라지는 것은 할당의 유형뿐입니다.</p>
-
-<h2 id="section-2">우리가 발견한 것</h2>
-
-<h3 id="사전-학습된-모델">사전 학습된 모델</h3>
-
-<p>StateBench의 r-trivial, aperiodic, general finite 수준에서 다양한 오픈 사전 학습 모델을 테스트하여 상태 추적이 어디에서 무너지는지, 그리고 서로 다른 아키텍처가 이론적으로 예측된 지점에서 실패하는지를 살펴보았습니다. 표준적인 이론적 가정에 따르면 transformers는 r-trivial을 안정적으로 처리할 수 있고 soluble 및 aperiodic도 어느 정도 처리할 수 있지만, general 문제에서는 실패할 것으로 예측됩니다. 반면 더 유연한 메모리 업데이트를 사용하는 Gated DeltaNet은 원칙적으로 네 가지 수준을 모두 처리할 수 있습니다.</p>
-
-<p>먼저 학습 데이터와 문맥 길이가 모두 문서화된 오픈 사전 학습 모델을 살펴보았습니다. 여기에는 70억 개 파라미터 모델인 Olmo 3(transformer)와 Olmo Hybrid(Gated DeltaNet 레이어를 추가)가 포함되었으며, 2억 7,500만 개 및 27억 개 파라미터를 가진 더 작은 모델도 포함되었습니다. 이 모델들은 모두 동일한 데이터로 사전 학습되었고, 학습 중 64,000 토큰보다 긴 문맥을 본 모델은 없었습니다. 또한 대부분의 모델을 이 길이를 훨씬 넘어서는 입력으로 테스트했습니다.</p>
-
-<p>각 모델의 점수를 산출했을 때 거의 모든 모델이 r-trivial 문제에서는 좋은 성능을 보였지만, 입력이 길어질수록 aperiodic 문제에서 정확도가 떨어졌고 general finite 문제에서는 무작위 추측 수준에 머물렀습니다. 여기서는 문제 형식이 중요했습니다. 2억 7,500만 개 파라미터의 hybrid 및 Gated DeltaNet 모델은 RULER 스타일의 r-trivial 문제에서는 최고 성능에 가까운 점수를 기록했지만, 동일한 문제를 스프레드시트 편집 형식으로 제시했을 때는 무작위 추측 수준에 가까웠습니다. 이러한 차이는 StateBench가 동일한 근본 문제를 여러 형식으로 테스트하는 이유 중 하나입니다.</p>
-
-<p><a href="https://www.datocms-assets.com/64837/1792006353-statebench-draft-blog-google-docs-image-2.png"><img src="https://www.datocms-assets.com/64837/1792006353-statebench-draft-blog-google-docs-image-2.png" alt="Accuracy of pretrained transformer, hybrid, and Gated DeltaNet models versus input length in tokens; soluble results are not reported." /></a></p>
-
-<h3 id="프런티어-모델">프런티어 모델</h3>
-
-<p>그다음 네 가지 프런티어 모델인 Gemini 3.8 Flash, Claude Opus 5.5, GPT-6 Sol and Luna를 테스트했습니다. 각 모델에 변수 할당 시퀀스를 읽고 모든 변수의 최종 값을 생성하도록 요청했습니다.</p>
-
-<p>네 모델 모두 r-trivial 및 aperiodic 문제에서는 좋은 성능을 보였습니다. 하지만 soluble 및 general finite 문제에서는 입력이 길어질수록 정확도가 급격히 떨어졌고, 가장 긴 general finite 문제에서는 13% 이하로 하락했습니다. 가능한 요인 중 하나는 민감도입니다. 이러한 더 어려운 수준에서는 최종 답에 영향을 줄 수 있는 단계가 훨씬 많아지므로, 모델이 업데이트 하나를 놓치고도 결과를 틀리지 않을 여지가 줄어듭니다.</p>
-
-<p><a href="https://www.datocms-assets.com/64837/1792006435-statebench-draft-blog-google-docs-image-3.png"><img src="https://www.datocms-assets.com/64837/1792006435-statebench-draft-blog-google-docs-image-3.png" alt="Accuracy of Gemini 3.8 Flash, Claude Opus 5.5, GPT-6 Sol, and GPT-6 Luna across the four StateBench levels versus input length in tokens." /></a></p>
-
-<h2 id="section-3">과제에 직접 학습된 모델</h2>
-
-<p>다음으로 더 어려운 수준에서 모델이 겪는 어려움이 아키텍처 자체의 한계를 반영하는지, 아니면 사전 학습만으로는 모델이 이러한 문제를 해결하는 방법을 배우지 못하는지를 조사했습니다. 특정 과제에 대한 직접 학습은 더 유리한 설정으로, 상태 추적 문제가 모델을 사전 학습하는 데 사용된 데이터보다는 underlying architecture와 optimizer에서 비롯되는 정도를 보여줍니다.</p>
-
-<p>StateBench를 사용해 2억 7,500만 개 파라미터 모델 여러 개를 처음부터 학습했습니다. 두 개의 transformer 변형, 두 개의 hybrid, 서로 다른 메모리 업데이트 제약을 적용한 두 개의 Gated DeltaNet 변형이었습니다. 모델은 최대 256개 할당으로 이루어진 시퀀스에서 학습되었고, 최대 64,000개 할당 또는 학습 시 본 최대 길이의 250배에 해당하는 시퀀스에서 테스트되었습니다.</p>
-
-<p>시퀀스가 길어지면서 아키텍처 간 차이가 나타나기 시작했습니다. Gated DeltaNet 및 hybrid 모델은 테스트한 가장 긴 시퀀스인 수만 개의 할당에 이르기까지 r-trivial, aperiodic, soluble 문제에서 거의 완벽하게 일반화했습니다. Transformers는 더 쉬운 수준을 학습했지만 시퀀스가 길어지면서 성능이 저하되었고, general finite 문제는 전혀 학습하지 못했습니다. 가장 어려운 수준에서는 더 유연한 메모리 업데이트를 사용하는 Gated DeltaNet 변형이 가장 멀리 일반화했으며, 학습 중 본 가장 긴 시퀀스 길이의 약 10배에 이르기까지 거의 완벽한 성능을 유지했습니다.</p>
-
-<p>Gated DeltaNet 및 hybrid 모델에서는 이러한 차이가 아키텍처가 아니라 학습을 가리킵니다. 직접 학습했을 때 이 모델들은 사전 학습된 모델에서는 처리하지 못했던 상태 추적 수준을 처리하는 방법을 배웠습니다. Transformers는 달랐습니다. 직접 학습했을 때조차 가장 어려운 수준을 학습할 수 없었습니다.</p>
-
-<p><a href="https://www.datocms-assets.com/64837/1792006493-statebench-draft-blog-google-docs-image-4.png"><img src="https://www.datocms-assets.com/64837/1792006493-statebench-draft-blog-google-docs-image-4.png" alt="Accuracy of transformer, hybrid, and Gated DeltaNet models trained directly on StateBench across all four levels versus input length in assignments." /></a></p>
-
-<h2 id="section-4">미해결 질문과 공개</h2>
-
-<p>아직 해결되지 않은 질문도 있습니다. 새로운 증명에 따르면, 더 제한적인 메모리 업데이트(음이 아닌 고유값)를 사용하는 Gated DeltaNet은 반올림을 포함한 논문의 고정 정밀도 산술 아래에서 모든 aperiodic 과제와 특정 periodic 과제를 해결할 수 있습니다. 예를 들어 반복 입력이 짝수 번 발생했는지 홀수 번 발생했는지를 추적하는 과제가 이에 해당합니다. 계층 구조에서 정확히 어느 위치에 놓이는지는 여전히 미해결 상태이며, 모든 soluble 과제를 해결할 수 있는지, 수치 정밀도 또는 attention 레이어와의 결합이 그 능력에 어떤 영향을 미치는지도 밝혀지지 않았습니다. 또한 StateBench는 고정된 수의 변수를 가정하지만, 실제 과제에서는 시간이 지남에 따라 새로운 엔터티가 도입되는 경우가 많습니다. 예를 들어 긴 대화가 진행되면서 새로운 사람과 사물이 등장할 수 있고, 모델은 이들 역시 추적하기 시작해야 합니다. 현재 프레임워크는 아직 이러한 설정을 다루지 않습니다.</p>
-
-<p>새로운 형태의 순환 및 하이브리드 아키텍처가 등장함에 따라, 각 아키텍처가 어떤 종류의 상태 추적을 처리할 수 있는지 이해하는 일은 미래 시스템의 개발과 학습 방식을 정하는 데 도움이 될 수 있습니다. 우리는 StateBench가 모델이 어디에서 무너지는지 더 세밀하게 파악하고, 아직 부족한 능력을 위한 학습 및 평가 데이터를 구축하는 방법을 연구자들에게 제공하기를 바랍니다. 더 근본적으로는 현재 모델보다 더 강건한 상태 추적 능력을 갖춘 새로운 아키텍처를 개발하는 연구자들에게 StateBench가 북극성 역할을 하기를 바랍니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[* TOC {:toc} _이 글은 Hugging Face 블로그의 [StateBench: Testing how language models track state changes over long documents](https://huggingface.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-03-statebench/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-03-statebench/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>Phonon은 우리가 처음으로 공개한 오픈 릴리스입니다. <a href="https://huggingface.co/spaces/gradium/phonon">직접 사용해 보고</a> 무엇을 만들었는지 알려주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[이 글은 Hugging Face 블로그의 A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks.를 한국어로 번역한 글입니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-05-phonon-tts/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-05-phonon-tts/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
