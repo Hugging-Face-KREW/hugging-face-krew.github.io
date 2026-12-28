@@ -92,7 +92,7 @@ AnySpeechRecognizer는 API를 그대로 유지하면서 엔진을 선택할 수 
 `SpeechDetector`, `AssetInventory`를 그대로 본떠 제공하며,
 Apple의 Speech 프레임워크를 기본 엔진으로 사용합니다.
 코드가 이 공통 API를 사용한다면 import만 변경하면 됩니다.
-Parakeet을 사용하려면 transcriber를 생성하는 방법만 변경하면 됩니다:
+Parakeet을 사용하려면 전사기를 생성하는 방법만 변경하면 됩니다:
 
 ```swift
 let transcriber = SpeechTranscriber(
@@ -115,7 +115,7 @@ let transcriber = SpeechTranscriber(
 유럽의 25개 언어를 인식하고 어떤 언어가 들리는지도 판별하므로
 로캘을 전달할 필요가 없습니다.
 
-**Parakeet Ultra**는 Moondream의 [v3를 후속 학습한 버전](https://huggingface.co/moondream/parakeet-ultra)입니다.
+**Parakeet Ultra**는 Moondream이 [v3를 추가 학습한 버전](https://huggingface.co/moondream/parakeet-ultra)입니다.
 대부분의 측정에서 더 정확했습니다.
 
 **Parakeet Unified**는 NVIDIA의
@@ -167,7 +167,7 @@ Core ML로 변환하고 Hub에 게시했습니다.
 
 각 저장소에는 소스 체크포인트와
 모든 파일의 체크섬이 기록되어 있으며,
-패키지는 이를 고정된 리비전에 고정합니다.
+패키지는 이를 특정 리비전으로 고정해 사용합니다.
 Parakeet 저장소에는 라이브 입력을 위한 8초 인코더도 추가되어 있으며,
 다소 높은 단어 오류율을 감수하는 대신
 라이브 분석 시간을 약 3분의 1만큼 줄입니다.
@@ -187,7 +187,7 @@ Apple의 Speech 프레임워크에는 이를 위한 모듈이 없으므로
 AnySpeechRecognizer가 하나를 추가합니다.
 `SpeakerDiarizer`는 NVIDIA의
 [Streaming Sortformer](https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2)를
-Apple 또는 Parakeet transcriber와 함께 Core ML에서
+Apple 또는 Parakeet 전사기와 함께 Core ML에서
 동일한 타임라인으로 실행합니다.
 
 ```swift
@@ -336,7 +336,7 @@ Statement: a heavy winter coat fits the description "things you wear". Is this s
 `TYPESAFE_AI_API_KEY`가 없으면 앱은 MLX 백엔드를 사용해 Mac에서 Qwen3 4B를 실행합니다.
 이 백엔드는 프리픽스 캐싱을 사용해 상태를 한 번 평가한 다음,
 순전파 한 번마다 16개의 질문에 답합니다.
-M4 Max에서는 모델이 로드된 후 16개 그룹을 처리하는 데 약 0.45초가 걸립니다.
+M4 Max에서는 모델이 로드된 후 질문 16개로 이루어진 한 묶음을 처리하는 데 약 0.45초가 걸립니다.
 343개 이모지 전체를 처리하는 데는 약 10초가 걸리며,
 각 그룹의 결과는 도착하는 즉시 표시됩니다.
 
@@ -366,7 +366,7 @@ let model = MLXHeadDecisionModel(
 동일한 세션과 질문을 사용하지만,
 `MLXHeadDecisionModel`은 다음 토큰 확률 대신 Clef의 학습된 의사 결정 헤드에서 각 의사 결정을 읽습니다.
 [4비트 모델](https://huggingface.co/mlx-community/clef-flash-4bit)은 6.2 GB 다운로드이며, 모델 카드에서는 최소 16 GB 메모리를 갖춘 Mac을 권장합니다.
-Clef은 이미지와 동영상을 읽을 수 있지만,
+Clef는 이미지와 동영상을 읽을 수 있지만,
 이 백엔드는 텍스트 및 JSON 상태만 허용합니다.
 
 ### 확률 보정 및 확인
@@ -409,11 +409,11 @@ AnyDecisionModel에는 여섯 가지 백엔드가 있습니다.
 선택지는 최대 26개, 점수는 최대 10개 수준까지 가능합니다.
 의사 결정 헤드에는 이러한 제한이 없습니다.
 
-AnyLanguageModel과 마찬가지로 이 패키지는 Swift 패키지 traits을 사용합니다.
-trait이 없으면 서드파티 의존성이 없습니다.
+AnyLanguageModel과 마찬가지로 이 패키지는 Swift 패키지 특성(traits)을 사용합니다.
+특성을 지정하지 않으면 서드파티 의존성이 없습니다.
 핵심 타입과 Jev 및 Ollama 백엔드를 사용할 수 있으며,
 이 백엔드는 Linux에서도 빌드됩니다.
-로컬 백엔드에는 `MLX`, `CoreAI` 또는 `Llama` trait을 활성화하세요.
+로컬 백엔드에는 `MLX`, `CoreAI` 또는 `Llama` 특성을 활성화하세요.
 
 ## 시작하기 {#section-3}
 
@@ -436,14 +436,14 @@ dependencies: [
 ```
 
 
-현재 AnyDecisionModel의 `CoreAI` trait은 AnySpeechRecognizer와 함께 사용할 수 없습니다.
+현재 AnyDecisionModel의 `CoreAI` 특성은 AnySpeechRecognizer와 함께 사용할 수 없습니다.
 coreai-kit 0.7.3은 swift-huggingface 1.0 미만을 요구하는 반면,
 AnySpeechRecognizer는 1.x를 요구하기 때문입니다.
 
 각 README에는 요구 사항과 백엔드에 관한 더 많은 예제와 세부 정보가 있습니다.
 AnySpeechRecognizer에는 명령줄 도구 `hear`도 포함되어 있으며,
 이 도구는 로컬 파일을 전사하고 화자를 구분해 표시하며 결과를 평가합니다.
-모든 `hear` 명령에는 `--backend apple`, `--backend parakeet` 또는 `--backend qwen`가 필요합니다.
+모든 `hear` 명령에는 `--backend apple`, `--backend parakeet` 또는 `--backend qwen`이 필요합니다.
 분석 전에 동일한 백엔드와 모델 옵션으로 `hear prepare`를 실행해
 필요한 에셋을 설치하세요.
 
