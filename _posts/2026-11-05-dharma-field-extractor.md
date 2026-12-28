@@ -35,10 +35,10 @@ Review instructions:
 
 # Dharma Field Extractor: 어떤 문서든 입력하고, 구조화된 필드를 JSON으로 출력
 
-모든 문서 유형에서 요청한 필드만 정확히 추출하며, 테스트한 모든 프론티어 LLM(frontier LLM)을 능가하고, 비용은 극히 일부에 불과한 20억 파라미터 모델입니다.
+모든 문서 유형에서 요청한 필드만 정확히 추출하며, 테스트한 모든 최첨단 대규모 언어 모델(LLM)을 능가하고, 비용은 극히 일부에 불과한 20억 파라미터 모델입니다.
 
 [![Dharma Field Extractor 커버 이미지: 문서에서 필드를 추출해 구조화된 JSON으로 변환하는 모습을 보여주는 이미지](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/JIRHcND5LFS_JhgAe-ObV.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/JIRHcND5LFS_JhgAe-ObV.png)
-4월에 계약서와 법원 제출 서류부터 청구서, 신분증, 양식에 이르기까지 폭넓은 문서에서 OCR을 수행하도록 특화된 모델 [DharmaOCR-LITE](https://huggingface.co/Dharma-AI/Dharma-OCR-LITE)를 출시했습니다. 이 모델의 기반이 된 [논문](https://arxiv.org/abs/2604.14314)은 도메인 특화에 대해 범위를 한정해 정량적으로 측정한 사례를 제시했습니다. 즉, 작업에 더 가깝게 학습된 소형 모델이 해당 작업에서 범용 frontier API를 능가한다는 것입니다.
+4월에 계약서와 법원 제출 서류부터 청구서, 신분증, 양식에 이르기까지 폭넓은 문서에서 OCR을 수행하도록 특화된 모델 [DharmaOCR-LITE](https://huggingface.co/Dharma-AI/Dharma-OCR-LITE)를 출시했습니다. 이 모델의 기반이 된 [논문](https://arxiv.org/abs/2604.14314)은 도메인 특화에 대해 범위를 한정해 정량적으로 측정한 사례를 제시했습니다. 즉, 해당 작업에 특화해 학습한 소형 모델이 해당 작업에서 범용 최첨단 모델 API를 능가한다는 것입니다.
 
 OCR은 원본 서식에 충실한 페이지의 텍스트를 제공합니다. 계약서 전체를 처음부터 끝까지 읽거나 디지털화할 원고처럼 문서 전체가 작업 대상일 때 필요한 것이 바로 이것입니다.
 
@@ -46,7 +46,7 @@ OCR은 원본 서식에 충실한 페이지의 텍스트를 제공합니다. 계
 
 문서를 OCR로 처리하면 문서에 인쇄된 모든 내용이 줄 단위로 반환되지만, 어떤 문자열이 검사 유형인지, 어떤 문자열이 날짜인지, 어떤 숫자가 합계인지에 대한 정보는 없습니다. 각 값이 데이터베이스에 들어가기 전에 올바른 필드에 매핑하는 코드를 누군가는 여전히 작성해야 합니다.
 
-오늘날에는 신중한 프롬프트를 사용하면 범용 LLM으로 이 작업을 수행할 수 있습니다. 하지만 많은 기업이 대규모로 실행해야 하는 작업을 frontier API의 가격과 지연 시간(latency)으로 처리하면, 잘 정의된 문제를 해결하는 방식 중 금세 가장 비싼 방법이 됩니다.
+오늘날에는 신중한 프롬프트를 사용하면 범용 LLM으로 이 작업을 수행할 수 있습니다. 하지만 많은 기업이 대규모로 실행해야 하는 작업을 최첨단 모델 API의 가격과 응답 지연을 감수하며 처리하면, 잘 정의된 문제를 해결하는 방식 중 금세 비용이 많이 드는 방법이 됩니다.
 
 그래서 이 작업을 위한 모델을 직접 만들었습니다. Field Extractor는 문서 이미지와 함께, 문서에서 찾을 수 있는 모든 것을 달라는 요청이나 채울 정확한 스키마(schema) 중 하나를 입력으로 받아 구조화된 JSON을 반환합니다. 각 필드는 타입이 지정되고, 문서의 중첩 구조에 따라 중첩됩니다. 청구서는 모든 품목이 순서가 지정된 목록으로 반환되며, 각 품목은 저마다의 수량과 값을 가지고 합계도 함께 제공됩니다. 신분증은 시스템에서 이미 사용하는 이름 아래 저장할 필드 형태로 반환됩니다. 문서 유형별 미세 조정(fine-tuning) 없이 동일한 체크포인트(checkpoint)가 이 모든 작업을 처리합니다.
 
@@ -54,7 +54,7 @@ OCR은 원본 서식에 충실한 페이지의 텍스트를 제공합니다. 계
 
 ## 모델의 기능 {#section-1}
 
-매일 아침 공급업체 청구서가 한 묶음씩 도착하고, 각 청구서에서 공급업체, 청구서 번호, 납기일, 합계라는 네 가지 정보를 시스템에 입력해야 한다고 해 보겠습니다. 스케줄러로 전달되는 의료 의뢰서나, 당사자, 계약 기간, 위약금, 벌금 금액이 중요한 컴플라이언스 시스템으로 전달되는 계약서도 마찬가지입니다. 페이지 전체가 필요한 것이 아니라 특정 필드가 필요합니다. Field Extractor에 이를 요청하는 방법은 두 가지입니다.
+매일 아침 공급업체 청구서가 한 묶음씩 도착하고, 각 청구서에서 공급업체, 청구서 번호, 결제 기한, 합계라는 네 가지 정보를 시스템에 입력해야 한다고 해 보겠습니다. 스케줄러로 전달되는 의료 의뢰서나, 당사자, 계약 기간, 위약금, 벌금 금액이 중요한 컴플라이언스 시스템으로 전달되는 계약서도 마찬가지입니다. 페이지 전체가 필요한 것이 아니라 특정 필드가 필요합니다. Field Extractor에 이를 요청하는 방법은 두 가지입니다.
 
 [![Field Extractor가 문서 이미지를 읽어 필드를 추출하고 JSON으로 반환하는 과정을 보여주는 시연 GIF](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/j-k3pMh-GwLH6bgsRZ-4u.gif)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/j-k3pMh-GwLH6bgsRZ-4u.gif)
 
@@ -62,15 +62,15 @@ OCR은 원본 서식에 충실한 페이지의 텍스트를 제공합니다. 계
 
 - Schema-directed(스키마 지정형): 원하는 정확한 형태를 필드별로 지정하고, 각 필드의 타입(string, number, boolean)을 설정합니다. 시스템에서 이미 사용하는 키 이름 아래에 결과가 반환됩니다. "service_provider"와 "client_company"를 요청하면 정확히 해당 키가 반환됩니다. 표를 요청하면 행 단위, 열 단위로 각 셀을 해당 키에 맞춰 채웁니다. 문서에 없는 필드를 요청하면 값을 만들어 내지 않고 null을 반환합니다.
 
-선택은 이미 무엇을 알고 있는지에 따라 달라집니다. 문서에 어떤 내용이 들어 있는지 모를 때는 open 요청을 보냅니다. 출력이 다른 곳에 이미 존재하는 형태와 일치해야 할 때는 스키마를 보냅니다.
+선택은 이미 무엇을 알고 있는지에 따라 달라집니다. 문서에 어떤 내용이 들어 있는지 모를 때는 개방형 요청을 보냅니다. 출력이 다른 곳에 이미 존재하는 형태와 일치해야 할 때는 스키마를 보냅니다.
 
 어느 경우든 반환되는 것은 JSON입니다. 필드는 키가 되고, 값은 요청한 타입으로 지정되며, 문서에 요청한 내용이 없으면 `null`이 반환됩니다. 스키마를 보내면 출력은 동일한 키를 사용하고 추가 필드 없이 스키마를 정확히 따르므로 다음 시스템에 바로 전달할 수 있습니다.
 
 ## 학습 방법 {#section-2}
 
-기반 모델은 DharmaOCR-LITE v1.1입니다. 이는 논문에 사용된 모델에서 최적화된 새로운 20억 파라미터 버전으로, 지도 미세 조정(supervised fine-tuning)과 DPO를 통해 이미 OCR에 특화되어 있습니다. 이 체크포인트를 기반으로 두 요청 모드를 모두 다루는 43,384개의 학습 예시(training example)로 LoRA 어댑터(adapter)를 학습했습니다.
+기반 모델은 DharmaOCR-LITE v1.1입니다. 이는 논문에 사용된 모델에서 최적화된 새로운 20억 파라미터 버전으로, 지도 미세 조정(supervised fine-tuning)과 DPO를 통해 이미 OCR에 특화되어 있습니다. 이 체크포인트를 기반으로 두 요청 모드를 모두 다루는 학습 예시 43,384개로 LoRA 어댑터를 학습했습니다.
 
-데이터는 세 가지 흐름으로 구성됩니다.
+데이터는 세 종류로 구성됩니다.
 
 - 영어 다중 도메인 데이터: 공개 웹에서 수집한 다양한 문서로, 여러 문서 유형을 포괄합니다.
 
@@ -78,7 +78,7 @@ OCR은 원본 서식에 충실한 페이지의 텍스트를 제공합니다. 계
 
 - 다국어 데이터: 영어와 포르투갈어를 넘어 더 폭넓게 일반화할 수 있도록 다른 유럽 및 아시아 언어를 다루는 작은 비중의 데이터입니다.
 
-세 흐름 모두 필드 단위로 어노테이션(annotation)되어 있습니다. 데이터 구성은 의도적으로 여러 도메인을 아우릅니다. 하나의 서류 유형에 집중하는 대신 영수증, 상업용 청구서, 양식, 은행 거래 내역서, 신분증 문서, 합성 문서를 포함합니다.
+세 종류 모두 필드 단위로 주석을 달았습니다. 데이터 구성은 의도적으로 여러 도메인을 아우릅니다. 하나의 서류 유형에 집중하는 대신 영수증, 상업용 청구서, 양식, 은행 거래 내역서, 신분증 문서, 합성 문서를 포함합니다.
 
 [![학습 데이터 구성을 보여주는 차트: 영어 다중 도메인, 브라질 도메인, 다국어 데이터의 비중](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/SuMRjXc_gcp3LZm3K_mWs.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/SuMRjXc_gcp3LZm3K_mWs.png)
 
@@ -86,35 +86,35 @@ OCR은 원본 서식에 충실한 페이지의 텍스트를 제공합니다. 계
 
 전체 벤치마크는 세 가지 요청 시나리오에 걸쳐 546개 문서, 총 1,638개 사례로 구성됩니다. 스키마 없이 모든 필드를 추출하는 경우, 실제 필드만 지정하는 부분 스키마, 의도적으로 존재하지 않는 필드까지 포함하는 스키마입니다. 점수는 필드 수준 F1(표 내부 위치를 포함해 경로별로 매칭한 결과)에, 매칭된 값의 Levenshtein 유사도와 유효한 JSON으로 반환된 출력의 비율을 곱해 계산합니다.
 
-동일한 벤치마크를 네 가지 범용 frontier 구성에 대해서도 실행했습니다.
+동일한 벤치마크를 네 가지 범용 최첨단 모델 설정에 대해서도 실행했습니다.
 
-[![벤치마크 품질 점수 비교 차트: Dharma Field Extractor 0.834점, Claude Opus 5 0.816점, GPT-5.6 Luna 0.741점 등 frontier 모델과의 점수 비교](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/rGnjzOfdYJrtG8gG_6kZc.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/rGnjzOfdYJrtG8gG_6kZc.png)
+[![벤치마크 품질 점수 비교 차트: Dharma Field Extractor 0.834점, Claude Opus 5 0.816점, GPT-5.6 Luna 0.741점 등 최첨단 모델과의 점수 비교](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/rGnjzOfdYJrtG8gG_6kZc.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/rGnjzOfdYJrtG8gG_6kZc.png)
 
 범용 LLM과 비교했을 때 품질 격차는 1.8포인트(가장 근접한 Claude Opus 5)에서 9.3포인트(격차가 가장 큰 GPT-5.6 Luna)까지 나타났습니다.
 
-[![추출 비용 비교 차트: frontier API 대비 약 6배에서 약 147배 저렴한 비용](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/bHPhh4WTqoSI2Aqg0NAii.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/bHPhh4WTqoSI2Aqg0NAii.png)
+[![추출 비용 비교 차트: 최첨단 모델 API 대비 약 6배에서 약 147배 저렴한 비용](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/bHPhh4WTqoSI2Aqg0NAii.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/bHPhh4WTqoSI2Aqg0NAii.png)
 
-비용은 약 6배 저렴한 경우(GPT-5.6 Luna)부터 약 147배 저렴한 경우(GPT-5.6 Sol)까지입니다. 양쪽의 가격 책정 방식은 다릅니다. frontier 수치는 각 제공업체의 공개 정가를 기준으로, 추론 토큰(reasoning token)을 포함해 페이지당 실제 평균 입력 및 출력 토큰을 측정해 산출했습니다. 모든 frontier 모델은 reasoning을 low로 설정해 실행했고, Claude Opus 5는 adaptive effort를 사용했습니다. adaptive effort는 간단한 페이지에서는 reasoning을 건너뛰면서도 low 수준을 유지할 수 있습니다. 저희 모델은 토큰당 과금되지 않습니다. 셀프 호스팅(self-hosted)으로 실행되므로, 수치는 단일 L40S에서 시간당 $2.24로 계산한 GPU 시간입니다.
+비용은 약 6분의 1인 경우(GPT-5.6 Luna)부터 약 147분의 1인 경우(GPT-5.6 Sol)까지입니다. 양쪽의 가격 책정 방식은 다릅니다. 최첨단 모델의 비용는 각 제공업체의 공개 정가를 기준으로, 추론 토큰(reasoning token)을 포함해 페이지당 실제 평균 입력 및 출력 토큰을 측정해 산출했습니다. 모든 최첨단 모델은 추론 강도를 `low`로 설정해 실행했고, Claude Opus 5는 adaptive effort를 사용했습니다. adaptive effort는 간단한 페이지에서는 추론을 건너뛰면서도 low 수준을 유지할 수 있습니다. 저희 모델은 토큰당 과금되지 않습니다. 셀프 호스팅(self-hosted)으로 실행되므로, 수치는 단일 L40S에서 시간당 $2.24로 계산한 GPU 시간입니다.
 
-이는 판매 가격이 아닙니다. 셀프 호스팅(self-hosted) 비용은 하드웨어, 처리량, 각 배포에 필요한 지연 시간에 따라 달라집니다. 이 비교의 목적은 자체 인프라에 배포하는 주권형 SSLM(sovereign SSLM)이 frontier API의 실질적인 대안임을 보여주는 것입니다.
+이는 실제 판매 가격과 다릅니다. 셀프 호스팅(self-hosted) 비용은 하드웨어, 처리량, 각 배포에 필요한 지연 시간에 따라 달라집니다. 이 비교의 목적은 자체 인프라에 배포하는 소버린 SSLM(sovereign SSLM)이 최첨단 모델 API의 실질적인 대안임을 보여주는 것입니다.
 
 ## 일반화 테스트 {#section-4}
 
 SROIE와 FUNSD는 벤치마크에 포함된 공개 데이터셋 두 가지이며, 학습에는 사용하지 않았습니다. 아래에 각각의 예시를 하나씩 소개합니다.
 
-SROIE 영수증에서 이번에는 존재하지 않는 필드 없이 인쇄된 18개 필드를 모두 요청했고, 하나도 빠짐없이 정확하게 반환되었습니다. 여러 줄로 구성되고 레이블이 없는 청구지 주소는 하나의 필드로 캡처되었고, 비어 있는 두 필드(salesperson과 ref)는 정확히 null로 반환되었으며, 영수증의 모든 숫자는 센트 단위까지 일치했습니다.
+SROIE 영수증에서 이번에는 존재하지 않는 필드 없이 인쇄된 18개 필드를 모두 요청했고, 하나도 빠짐없이 정확하게 반환되었습니다. 여러 줄로 구성되고 레이블이 없는 청구서 수신 주소는 하나의 필드로 캡처되었고, 비어 있는 두 필드(salesperson과 ref)는 정확히 null로 반환되었으며, 영수증의 모든 숫자는 센트 단위까지 일치했습니다.
 
 [![SROIE 영수증에서 18개 필드를 모두 추출한 결과 예시](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/m3CfHgYlaDZ9srzt2X99_.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/m3CfHgYlaDZ9srzt2X99_.png)
 
-FUNSD 복사본 편차 양식에는 5개의 하위 옵션으로 이루어진 중첩 그룹 하나와 12개의 불리언(boolean) 필드 체크리스트가 있습니다. 모델은 체크된 상자 하나(품질이 낮은 원본이며 옆에 손글씨로 "faded"라고 적혀 있음)만 true로 표시하고 나머지 11개는 false로 표시해 양식과 정확히 일치시켰습니다. 또한 페이지에서 손글씨로 작성된 Bates ID를 정확히 읽었으며, 비어 있는 두 필드에는 null을 반환했습니다.
+FUNSD 복사 품질 이상 보고 양식에는 5개의 하위 옵션으로 이루어진 중첩 그룹 하나와 12개의 불리언(boolean) 필드 체크리스트가 있습니다. 모델은 체크된 상자 하나(품질이 낮은 원본이며 옆에 손글씨로 "faded"라고 적혀 있음)만 true로 표시하고 나머지 11개는 false로 표시해 양식과 정확히 일치시켰습니다. 또한 페이지에서 손글씨로 작성된 Bates ID를 정확히 읽었으며, 비어 있는 두 필드에는 null을 반환했습니다.
 
 [![FUNSD 양식에서 체크박스와 필드를 추출한 결과 예시](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/GRHwR5tiDzDKVUtMotsAb.png)](https://cdn-uploads.huggingface.co/production/uploads/6a725daa5ca641a21ab61956/GRHwR5tiDzDKVUtMotsAb.png)
 
 ## 품질과 비용을 동시에 {#section-5}
 
-20억 파라미터 모델은 0.834점을 기록해 테스트한 모든 frontier 구성보다 높은 점수를 얻었습니다. Claude Opus 5는 0.816점, GPT-5.6 Luna는 0.741점이었습니다. 또한 단일 L40S에서 실행하면서 비교 대상의 모든 API보다 추출당 비용이 낮았습니다. 동일한 벤치마크에서 동일한 실행으로 더 높은 품질과 더 낮은 비용을 측정한 것입니다.
+20억 파라미터 모델은 0.834점을 기록해 테스트한 모든 최첨단 모델 설정보다 높은 점수를 얻었습니다. Claude Opus 5는 0.816점, GPT-5.6 Luna는 0.741점이었습니다. 또한 단일 L40S에서 실행하면서 비교 대상의 모든 API보다 추출당 비용이 낮았습니다. 동일한 벤치마크에서 동일한 실행으로 더 높은 품질과 더 낮은 비용을 측정한 것입니다.
 
-이를 측정한 것이 이번이 처음은 아닙니다. 저희 OCR 논문에서는 첫 번째 DharmaOCR-LITE인 30억 파라미터 모델이 브라질 포르투갈어에서 테스트한 모든 상용 frontier API보다 높은 성능을 기록했습니다. 3개월 후 더 새롭고 더 많은 자원을 사용하는 모델들이 등장했지만 격차는 유지되었습니다. 이제 20억 파라미터 모델이 필드 추출에서도 같은 결과를 냅니다. 각각의 결과는 Dharma-AI를 시작할 때 세운 논리를 뒷받침하는 증거를 더합니다. 즉, 범위가 제한된 작업에서는 해당 작업에 가깝게 학습된 소형 모델이 같은 일을 범용적으로 수행하도록 요청받은 frontier 모델을 능가한다는 것입니다. 이 벤치마크에서는 실행 비용도 6배에서 147배 더 저렴했습니다.
+이를 측정한 것이 이번이 처음은 아닙니다. 저희 OCR 논문에서는 첫 번째 DharmaOCR-LITE인 30억 파라미터 모델이 브라질 포르투갈어에서 테스트한 모든 상용 최첨단 모델 API보다 높은 성능을 기록했습니다. 3개월 후 더 새롭고 더 많은 자원을 사용하는 모델들이 등장했지만 격차는 유지되었습니다. 이제 20억 파라미터 모델이 필드 추출에서도 같은 결과를 냅니다. 각각의 결과는 Dharma-AI를 시작할 때 세운 논리를 뒷받침하는 증거를 더합니다. 즉, 범위가 제한된 작업에서는 해당 작업에 특화해 학습한 소형 모델이 같은 일을 범용적으로 수행하도록 요청받은 최첨단 모델을 능가한다는 것입니다. 이 벤치마크에서는 실행 비용도 비교 대상의 약 6분의 1에서 147분의 1 수준이었습니다.
 
 파라미터 수는 상한선을 정하고, 학습은 모델이 해당 작업에서 그 상한선에 얼마나 도달하는지를 결정합니다. 비즈니스에 필요한 것은 사용 가능한 가장 큰 모델이 아닙니다. 여러분의 문제를 위해 학습된 모델입니다.
 
@@ -152,7 +152,7 @@ FUNSD 복사본 편차 양식에는 5개의 하위 옵션으로 이루어진 중
 
 - [동일한 클러스터, 33포인트 더 높은 활용률: 바뀐 것은 순서였습니다](https://huggingface.co/blog/Dharma-AI/gpu-management-pt2)
 
-- [GPU Management: 유휴 GPU가 새로운 운항 중단 항공기인 이유](https://huggingface.co/blog/Dharma-AI/gpu-management)
+- [GPU 관리: 유휴 GPU를 운항하지 못하는 항공기에 비유하는 이유](https://huggingface.co/blog/Dharma-AI/gpu-management)
 
 - [더 새로운 모델, 동일한 이점](https://huggingface.co/blog/Dharma-AI/newer-models-same-advantages)
 
