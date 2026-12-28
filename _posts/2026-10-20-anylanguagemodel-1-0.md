@@ -14,7 +14,7 @@ source_published_at: "2026-10-20T00:00:00+00:00"
 locale: "ko"
 translation_status: "draft"
 translator: "openai"
-description: "AnyLanguageModel 1.0과 swift-huggingface 1.0, swift-xet 1.0의 동시 공개를 소개합니다. Foundation Models API를 그대로 쓰면서 로컬·호스팅 모델을 선택하는 방법과 호스팅 provider 지원, 작은 open-weight 모델 현황을 다룹니다."
+description: "AnyLanguageModel 1.0과 swift-huggingface 1.0, swift-xet 1.0의 동시 공개를 소개합니다. Foundation Models API를 그대로 쓰면서 로컬·호스팅 모델을 선택하는 방법과 호스팅 서비스 제공업체 지원, 작은 가중치 공개 모델 현황을 다룹니다."
 deduplicate_title: true
 ---
 
@@ -36,11 +36,11 @@ Review instructions:
 # AnyLanguageModel 1.0: Apple 플랫폼에서 로컬 모델을 사용한 1년
 
 지난 11월, 이 블로그에서 [AnyLanguageModel](https://huggingface.co/blog/anylanguagemodel)을 소개했습니다.
-Apple의 Foundation Models framework를 위한 drop-in 대체 API로,
+Apple의 Foundation Models 프레임워크를 바로 대체할 수 있는 API로,
 앱에서 사용할 모델과 provider를 선택할 수 있게 해 줍니다.
 로컬 모델에 관심은 있지만
 항상 어디서부터 시작해야 할지 확신하지 못했던 앱 개발자들의 이야기를 들었습니다.
-또한 여러 inference provider를 지원해야 하는 복잡성도 피하고 싶어 했습니다.
+또한 여러 추론 서비스 제공업체를 지원해야 하는 복잡성도 피하고 싶어 했습니다.
 AnyLanguageModel은 이러한 피드백에서 탄생했습니다.
 
 로컬 추론과 호스팅 추론은 각각 장점이 있으며,
@@ -54,7 +54,7 @@ AnyLanguageModel은 이러한 피드백에서 탄생했습니다.
 
 무엇이 변경되었고 앞으로 무엇이 진행될지 살펴보겠습니다.
 
-## drop-in 호환 API {#section-1}
+## 기존 코드를 그대로 쓸 수 있는 API {#section-1}
 
 AnyLanguageModel의 핵심 아이디어는 여전히 동일합니다.
 앱에 적합한 모델과 함께 Foundation Models API를 사용하는 것입니다.
@@ -67,13 +67,13 @@ AnyLanguageModel의 핵심 아이디어는 여전히 동일합니다.
 
 
 그러면 동일한 세션 코드가 시스템 모델,
-llama.cpp, MLX, Core ML을 통한 open-weight 모델,
-그리고 아래의 호스팅 provider와 함께 작동합니다.
+llama.cpp, MLX, Core ML을 통한 가중치 공개 모델,
+그리고 아래의 호스팅 서비스 제공업체와 함께 작동합니다.
 
 지난 1년 동안 다음과 같은 주요 기능을 추가했습니다.
 
-- **Tool calling**은 모든 provider에서 작동합니다.
-- **Guided generation** 역시 모든 provider에서 작동하며,
+- **Tool calling**은 모든 서비스 제공업체에서 작동합니다.
+- **Guided generation** 역시 모든 서비스 제공업체에서 작동하며,
   중첩된 `@Generable` 타입과 그 배열도 지원합니다.
 - **Image support**를 사용하면 Foundation Models 27의 구문으로
   프롬프트에 이미지를 첨부할 수 있습니다.
@@ -103,7 +103,7 @@ Hugging Face Hub에서 Swift 앱으로 가속된 모델 다운로드를 지원�
   (custom base URL을 통한 연결)
 
 Inference Providers를 사용하면
-디바이스에서 실행하기에는 너무 큰 open-weight 모델도
+디바이스에서 실행하기에는 너무 큰 가중치 공개 모델도
 동일한 세션 코드로 사용할 수 있습니다.
 
 ```swift
@@ -116,7 +116,7 @@ let model = OpenAILanguageModel(
 ```
 
 
-호스팅 provider는 로컬 모델과 동일한 기능을 제공합니다.
+호스팅 서비스 제공업체는 로컬 모델과 동일한 기능을 제공합니다.
 Guided generation, streaming을 지원하는 tool calling,
 응답의 token usage가 이에 포함됩니다.
 
@@ -180,7 +180,7 @@ dependencies: [
 마이그레이션 가이드를 참고하세요.
 
 커뮤니티의 피드백과 기여는 여러 주요 기능을 형성하는 데 중요한 역할을 했습니다.
-AnyLanguageModel을 앱 개발자에게 더욱 유용하게 만드는 데 도움을 주신
+AnyLanguageModel을 앱 개발자에게 더 유용하게 만들 수 있도록
 [기여해 주신 모든 분](https://github.com/huggingface/AnyLanguageModel/graphs/contributors)께 감사드립니다.
 
 ## 앞으로의 계획 {#section-5}
