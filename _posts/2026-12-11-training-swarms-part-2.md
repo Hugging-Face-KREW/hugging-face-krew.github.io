@@ -36,7 +36,7 @@ Review instructions:
 
 # 스웜, 솔로, 메시지보드, 아티팩토리: 스웜이 대화하도록 하면 언제 도움이 될까?
 
-*스크래치부터 Agent Swarms를 구축하는 방법을 다루는 블로그 시리즈의 2부입니다. [1부 읽기](https://huggingface.co/blog/training-swarms#our-first-experiment-four-agents-ordering-numbers).*
+*에이전트 스웜을 처음부터 구축하는 방법을 다루는 블로그 시리즈의 2부입니다. [1부 읽기](https://huggingface.co/blog/training-swarms#our-first-experiment-four-agents-ordering-numbers).*
 
 이 시리즈에서는 멀티 에이전트 시스템에서 협력하도록 에이전트를 학습시키고자 합니다. 로컬에서, 저렴하게 진행해 재미있게 해보려 합니다! 1부에서는 네 개의 소형 에이전트가 각각 숫자 하나를 받고, 학습을 통해 숫자를 공유한 뒤 정렬된 목록을 반환하도록 했습니다. 이는 소형 모델도 의사소통을 학습할 수 있음을 보여주지만, 과제 자체는 다소 인위적입니다. 어떤 단일 에이전트도 네 숫자를 모두 볼 수 없었으므로 팀과 비교할 단일 에이전트 기준선이 없었습니다. 이에 이 시리즈가 계속 던지는 질문이 남습니다. 에이전트가 소통하면 도움이 될까요, 아니면 연산만 더 사용한 것일까요?
 
@@ -46,11 +46,11 @@ Review instructions:
 
 에이전트들이 함께 더 어려운 과제를 풀거나, 같은 과제를 더 빠르게 풀기를 바랍니다. 이 도식은 모든 설정에서 동일한 모델을 사용할 때 어떤 모습이 될 수 있는지를 보여줍니다. 위쪽일수록 해결한 과제가 많다는 뜻입니다. 왼쪽일수록 답변까지 걸리는 시간이 짧다는 뜻입니다.
 
-<iframe src="https://huggingface-training-swarms-part-2-figures.static.hf.space/quality-latency.html" title="Illustrative comparison of answer quality and time" width="100%" height="560" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
+<iframe src="https://huggingface-training-swarms-part-2-figures.static.hf.space/quality-latency.html" title="답변 품질과 소요 시간 비교 예시" width="100%" height="560" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
 
 이 도식에서 팀은 유용한 단서를 공유하면서 위로 이동하고, 작업을 병렬로 수행하면서 왼쪽으로 이동합니다. 실제로는 절약한 시간이 조정에 든 시간을 넘어야 합니다. 과제를 수행하는 **solo** 에이전트, 더 느린 **serial solo**, 향상되지만 더 느린 **independent vote of 4 agents**, 그리고 더 향상되고 더 빠른 **communicating team**이 있습니다.
 
-소통이 더하는 가치를 측정하려면 동일한 토큰 예산에서 팀과 독립 에이전트를 비교합니다. 속도를 측정하려면 각 설정이 동일한 solve rate에 도달하는 데 걸리는 시간을 비교합니다.
+소통이 더하는 가치를 측정하려면 동일한 토큰 예산에서 팀과 독립 에이전트를 비교합니다. 속도를 측정하려면 각 설정이 동일한 문제 해결률에 도달하는 데 걸리는 시간을 비교합니다.
 
 ## 스웜의 기준선은 무엇일까? {#section-2}
 
@@ -71,13 +71,13 @@ Review instructions:
 | **Solo accuracy (pass@1)** | 독립적인 한 번의 시도가 맞힌 질문의 비율입니다. |
 | **Majority vote (Maj@n)** | 가장 많이 나온 독립 답변이 맞힌 질문의 비율입니다. |
 | **pass@n** | n번의 독립적인 시도 중 하나 이상이 정답인 질문의 비율입니다. 네 번 중 단 한 번만 정답이어도 pass@4에서는 해당 질문을 성공으로 계산합니다. |
-| **Matched budget** | 스웜이 생성한 토큰으로 구매할 수 있는 독립적인 시도의 수입니다. 이 수가 vote 및 pass@n 기준선을 정합니다. |
-| **Margin** | 일치하는 예산에서의 스웜 정확도에서 pass@n을 뺀 값입니다. 양수 마진은 스웜이 더 많은 질문을 해결했다는 뜻입니다. |
+| **Matched budget** | 스웜이 생성한 토큰으로 수행할 수 있는 독립적인 시도의 수입니다. 이 수가 vote 및 pass@n 기준선을 정합니다. |
+| **Margin** | 동일한 예산에서의 스웜 정확도에서 pass@n을 뺀 값입니다. 양수 마진은 스웜이 더 많은 질문을 해결했다는 뜻입니다. |
 
-평가 사다리는 각 단계에서 기준을 높입니다. **level 1**에서는 스웜이 일반적인 독립 시도 하나를 능가합니다. **level 2**에서는 토큰으로 구매할 수 있는 만큼의 독립 시도에서 나온 투표를 능가합니다. **level 3**에서는 동일한 비용의 **pass@n**을 능가합니다. Pass@n은 독립 그룹의 답 중 *하나라도* 정답이면 해당 그룹을 성공으로 인정합니다. 정답 키를 사용하면 사후에 이를 계산할 수 있습니다. 이 기준을 넘는 팀은 독립 답변 중에서 잘 고르는 것 이상의 일을 할 수 있습니다.
+평가 사다리는 각 단계에서 기준을 높입니다. **level 1**에서는 스웜이 일반적인 독립 시도 하나를 능가합니다. **level 2**에서는 토큰으로 수행할 수 있는 만큼의 독립 시도에서 나온 투표를 능가합니다. **level 3**에서는 동일한 비용의 **pass@n**을 능가합니다. Pass@n은 독립 그룹의 답 중 *하나라도* 정답이면 해당 그룹을 성공으로 인정합니다. 정답 키를 사용하면 사후에 이를 계산할 수 있습니다. 이 기준을 넘는 팀은 독립 답변 중에서 잘 고르는 것 이상의 일을 할 수 있습니다.
 
 <figure class="image text-center">
-  <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/evaluation-ladder.png" alt="Three levels of collective intelligence, from beating a single independent attempt to beating the vote and pass@n at the matched budget" width="100%">
+  <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/evaluation-ladder.png" alt="단일 시도, 동일 예산 투표, 동일 예산 pass@n을 차례로 넘는 집단 지능의 세 단계" width="100%">
   <figcaption>동일 예산 평가 사다리. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 2</a>.</figcaption>
 </figure>
 
@@ -92,11 +92,11 @@ Select@4는 네 번의 독립 시도를 사용하는 또 다른 방법입니다.
 아래 그림은 각 소통 프로토콜의 정확도 마진을 보여줍니다. 각 프로토콜은 서로 다른 수의 completion token을 사용하므로 각자 고유한 pass@n 기준값을 적용받습니다.
 
 <figure class="image text-center">
-  <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/hiddenbench-protocols.png" alt="HiddenBench accuracy margins over token-matched pass@n for debate and evidence-sharing protocols, with 95% intervals" width="75%">
+  <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/hiddenbench-protocols.png" alt="토론 및 근거 공유 방식별 동일 토큰 예산 대비 HiddenBench 정확도 차이와 95% 구간" width="75%">
   <figcaption>HiddenBench 소통 프로토콜. <a href="https://huggingface.co/papers/2611.32606">He et al., Figure 5(b)</a>.</figcaption>
 </figure>
 
-이러한 결정 전반에서 에이전트가 메시지를 보내는 일반적인 블랙보드는 **36.9%**를 기록했습니다. 이는 independent vote를 능가하기에 충분했습니다. 여러 에이전트가 같은 미끼 답을 선택하면 예상보다 훨씬 쉬운 상대가 됩니다. fact-forwarding 프로토콜에서는 사실이 나뉘어 있다고 알려주고 각자 자신의 근거를 전달하도록 했습니다. 이들은 **95.9%**를 기록했으며, 독립적인 pass@n보다 약 31 percentage points 높았고, 독립 시도 6.2회의 equivalent를 사용했습니다. 일반 보드는 8.6을 사용했습니다. 또 다른 비교 기준으로, 동일한 예산에서 *모든* 사실을 제공받은 단일 에이전트는 94.2%를 기록했습니다.
+이러한 결정 전반에서 에이전트가 메시지를 보내는 일반적인 블랙보드는 **36.9%**를 기록했습니다. 이는 independent vote를 능가하기에 충분했습니다. 여러 에이전트가 같은 미끼 답을 선택하면 예상보다 훨씬 쉬운 상대가 됩니다. fact-forwarding 프로토콜에서는 사실이 나뉘어 있다고 알려주고 각자 자신의 근거를 전달하도록 했습니다. 이들은 **95.9%**를 기록했으며, 독립적인 pass@n보다 약 31%포인트 높았고, 독립적으로 6.2회 시도할 때와 같은 양의 토큰을 사용했습니다. 일반 게시판에서는 독립 시도 8.6회에 해당하는 토큰을 썼습니다. 또 다른 비교 기준으로, 동일한 예산에서 *모든* 사실을 제공받은 단일 에이전트는 94.2%를 기록했습니다.
 
 [Table 2](https://huggingface.co/papers/2611.32606). 소통 프로토콜별 HiddenBench 결과
 
@@ -116,16 +116,16 @@ Select@4는 네 번의 독립 시도를 사용하는 또 다른 방법입니다.
 
 ## 한 에이전트가 문제를 풀 수 있을 때 무엇이 달라질까? {#section-4}
 
-여러 에이전트에게 같은 어려운 과학 질문을 주면 동일한 단서는 덜 유용해집니다. He et al.이 에이전트 모두에게 같은 정보를 제공한 여섯 개 벤치마크에서 테스트한 결과, debate, shared blackboard, coordinator agent는 모두 Qwen3.5-9B의 token-matched vote 이하의 점수를 기록했습니다.
+여러 에이전트에게 같은 어려운 과학 질문을 주면 동일한 단서는 덜 유용해집니다. He et al.이 에이전트 모두에게 같은 정보를 제공한 여섯 개 벤치마크에서 테스트한 결과, debate, shared blackboard, coordinator agent는 모두 Qwen3.5-9B의 같은 토큰 예산으로 진행한 독립 투표 이하의 점수를 기록했습니다.
 
-DocSweep에서는 모든 에이전트가 같은 문서를 열 수 있었지만, 답에 필요한 사실이 한 에이전트가 제한 시간 안에 읽을 수 있는 것보다 많은 문서에 분산되어 있었습니다. 팀은 서로 다른 독자에게 서로 다른 문서를 할당한 다음, 조사 결과를 하나의 답으로 결합했습니다. 일치하는 생성 예산에서 pass@n을 능가했습니다. 다시 말해 독립 실행 중 하나라도 정답을 만들었을 때 정답 키로 이를 선택한다고 해도, 독립 실행이 다룰 수 있는 것보다 팀이 더 많은 질문에 정답으로 답했습니다. [DocSweep results and setup, Section 5.2](https://huggingface.co/papers/2611.32606)
+DocSweep에서는 모든 에이전트가 같은 문서를 열 수 있었지만, 답에 필요한 사실이 한 에이전트가 주어진 예산 안에 읽을 수 있는 것보다 많은 문서에 분산되어 있었습니다. 팀은 서로 다른 독자에게 서로 다른 문서를 할당한 다음, 조사 결과를 하나의 답으로 결합했습니다. 같은 생성 예산에서 pass@n을 능가했습니다. 다시 말해 독립 실행 중 하나라도 정답을 만들었을 때 정답 키로 이를 선택한다고 해도, 독립 실행이 다룰 수 있는 것보다 팀이 더 많은 질문에 정답으로 답했습니다. [DocSweep 결과와 실험 설정, 5.2절](https://huggingface.co/papers/2611.32606)
 
-He et al.은 자체 그룹 대화의 턴으로 9B 모델도 학습시켰습니다. 한 번 생성한 뒤에는 solo 에이전트가 동일한 점수를 기록했습니다. 그러나 두 생성 방식 모두 혼자서 풀 수 있었던 질문에서는 사실이 분할되었을 때 학습된 팀이 17.7 percentage points 향상되었습니다. 다른 에이전트를 활용하는 능력이 좋아진 것입니다.
+He et al.은 자체 그룹 대화의 턴으로 9B 모델도 학습시켰습니다. 한 세대 학습시킨 뒤에도 solo 에이전트가 동일한 점수를 기록했습니다. 그러나 학습 전후 두 세대의 모델이 모두 혼자서 풀 수 있었던 질문에서는 사실이 분할되었을 때 학습된 팀이 17.7%포인트 향상되었습니다. 다른 에이전트를 활용하는 능력이 좋아진 것입니다.
 
-답을 기다리는 상황에서는 정확도만으로 결정할 수 없습니다. General Reasoning의 예비 Avalon-M1 보고서에서는 AIME 2026을 푸는 한 에이전트가 최대 8명의 채용 인력을 둔 조직만큼 많은 output token으로 사고할 수 있었습니다. 두 방식 모두 **96.7%**에 도달했습니다. [General Reasoning](https://www.gr.inc/releases/avalon-m1)은 가장 긴 종속 작업 체인의 토큰과 도구 사용 시간을 반영해 실행을 재생함으로써 latency를 추정합니다.
+답을 기다리는 상황에서는 정확도만으로 결정할 수 없습니다. General Reasoning의 예비 Avalon-M1 보고서에서는 AIME 2026을 푸는 한 에이전트가 최대 8명의 하위 에이전트를 고용한 조직만큼 많은 output token으로 사고할 수 있었습니다. 두 방식 모두 **96.7%**에 도달했습니다. [General Reasoning](https://www.gr.inc/releases/avalon-m1)은 가장 긴 종속 작업 체인의 토큰과 도구 사용 시간을 반영해 실행을 재생함으로써 latency를 추정합니다.
 
 <figure class="image text-center">
-  <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/avalon-aime.png" alt="AIME 2026 accuracy versus derived latency for a single agent, extended thinking, and an organisation with up to eight hires" width="75%">
+  <img class="mx-auto" src="https://huggingface.co/buckets/huggingface/training-swarms-blog-assets/resolve/part-2/avalon-aime.png" alt="단일 에이전트, 장시간 추론, 최대 8개 하위 에이전트를 둔 조직의 AIME 2026 정확도와 추정 지연 시간" width="75%">
   <figcaption>예비 Avalon-M1 릴리스의 AIME 2026. <a href="https://www.gr.inc/avalonm1.pdf#page=21">General Reasoning, Figure 6</a>.</figcaption>
 </figure>
 
@@ -155,7 +155,7 @@ winget install llama.cpp
 ```
 
 
-Hugging Face CLI를 설치한 다음 [public Hugging Face bucket](https://huggingface.co/buckets/burtenshaw/training-swarms)에서 스크립트와 기록된 결과를 가져옵니다. 로그인하지 않고도 다운로드할 수 있습니다. 이 명령은 macOS, Linux 또는 Windows PowerShell의 터미널에서 작동합니다.
+Hugging Face CLI를 설치한 다음 [공개 Hugging Face bucket](https://huggingface.co/buckets/burtenshaw/training-swarms)에서 스크립트와 기록된 결과를 가져옵니다. 로그인하지 않고도 다운로드할 수 있습니다. 이 명령은 macOS, Linux 또는 Windows PowerShell의 터미널에서 작동합니다.
 
 ```bash
 uv tool install --upgrade huggingface_hub
@@ -171,7 +171,7 @@ uv run exercise.py --quick
 ```
 
 
-스크립트는 개발 질문 하나를 64-token cap에서 두 번 실행합니다. 한 번은 단서를 분할하고, 한 번은 단서를 공유합니다. 터미널에 결과가 출력됩니다. 점수는 `swarm-results/dev/summary.json`, 단서와 답변은 `swarm-results/dev/records.jsonl`를 확인하세요.
+스크립트는 개발 질문 하나를 64토큰 한도에서 두 번 실행합니다. 한 번은 단서를 분할하고, 한 번은 단서를 공유합니다. 터미널에 결과가 출력됩니다. 점수는 `swarm-results/dev/summary.json`, 단서와 답변은 `swarm-results/dev/records.jsonl`를 확인하세요.
 
 ### 2. 에이전트가 공유한 내용 확인
 
@@ -186,7 +186,7 @@ independent vote부터 시작합니다. 잘못된 답을 골랐지만 네 에이
 
 ### 3. 전체 60개 질문 실행
 
-보유한 60개 질문 전체에서 두 예산을 모두 실행하려면 플래그를 생략합니다. 초기 다운로드를 제외하면 64 GB M3 Max에서 약 40분이 걸렸습니다.
+개발에 쓰지 않은 평가 질문 60개 전체에서 두 예산을 모두 실행하려면 플래그를 생략합니다. 초기 다운로드를 제외하면 64 GB M3 Max에서 약 40분이 걸렸습니다.
 
 ```bash
 uv run exercise.py
@@ -215,28 +215,28 @@ uv run generate_figures.py
 
 하나의 4-bit [Qwen3-4B-Instruct-2507](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/tree/a06e946bb6b655725eafa393f4a9745d460374c9) 모델을 사용했습니다. 각 에이전트는 고유한 컨텍스트를 가졌습니다. HiddenBench 질문 1–5는 개발용으로 남겨두고 나머지 60개를 paired test로 사용했습니다. 모든 시스템은 같은 질문에서 동일하게 섞인 선택지를 보았습니다. 호스트는 채점을 위해 정답 키를 보관했습니다.
 
-Serial solo는 전체 token cap을 사용하는 에이전트 하나로 구성됩니다. 증거가 분할된 경우에는 공유 단서와 한 좌석에 할당된 비공개 단서를 보았으며, 질문마다 좌석을 바꿨습니다. 네 에이전트 설정에서는 각 구성원이 자신의 좌석에 해당하는 단서를 보았습니다. 증거가 공유된 경우에는 Serial solo도 네 에이전트 각각과 마찬가지로 모든 단서를 한 번에 보았습니다. 두 버전을 64- 및 128-token cap에서 실행했습니다. 네 에이전트 설정에서는 cap을 동일하게 나눴습니다.
+Serial solo는 전체 token cap을 사용하는 에이전트 하나로 구성됩니다. 증거가 분할된 경우에는 공유 단서와 한 좌석에 할당된 비공개 단서를 보았으며, 질문마다 좌석을 바꿨습니다. 네 에이전트 설정에서는 각 구성원이 자신의 좌석에 해당하는 단서를 보았습니다. 증거가 공유된 경우에는 Serial solo도 네 에이전트 각각과 마찬가지로 모든 단서를 한 번에 보았습니다. 두 버전을 64토큰 및 128토큰 한도에서 실행했습니다. 네 에이전트 설정에서는 cap을 동일하게 나눴습니다.
 
-각 솔버는 문자를 선택하기 전에 비공개로 사고할 수 있었습니다. communicating team에서는 에이전트가 어떤 사실을 전달할지 결정해야 했습니다. 각 에이전트는 볼 수 있는 단서의 이름을 말하거나 pass하기 위해 최대 네 개의 generated token을 사용할 수 있었습니다. 호스트는 원문을 보드에 복사하고, 중복을 제거했으며, 해당 에이전트의 packet에 없는 내용은 거부했습니다. 그런 다음 각 에이전트는 남은 할당량을 사용해 사고하고 투표했습니다. seeded tie rule은 모든 팀에서 동일했습니다.
+각 솔버는 문자를 선택하기 전에 비공개로 사고할 수 있었습니다. communicating team에서는 에이전트가 어떤 사실을 전달할지 결정해야 했습니다. 각 에이전트는 볼 수 있는 단서의 이름을 말하거나 pass하기 위해 최대 네 개의 generated token을 사용할 수 있었습니다. 호스트는 원문을 보드에 복사하고, 중복을 제거했으며, 해당 에이전트의 packet에 없는 내용은 거부했습니다. 그런 다음 각 에이전트는 남은 할당량을 사용해 사고하고 투표했습니다. 고정된 시드를 사용한 동점 처리 규칙은 모든 팀에서 동일했습니다.
 
 **hidden-board control**도 실행했습니다. 동일한 forwarding 결정을 사용하고 그 토큰을 비용으로 계산한 다음, 각 에이전트가 자신이 보내려 했던 내용을 기억하도록 했습니다. 전달된 보드는 숨긴 채 비공개 추론을 다시 실행하고 재투표했습니다. 이 두 팀을 비교하면 팀원이 메시지를 *읽음*으로써 얻은 것이 무엇인지 테스트할 수 있습니다. 보드가 보이는 경우와 independent vote를 비교하면 전체 교환이 비용만큼 가치 있었는지 테스트할 수 있습니다.
 
 ### 소통은 무엇을 달성했을까?
 
-각 항목은 동일한 60개 질문 중 해결한 질문의 수입니다. 차트에서는 Serial solo를 Solo로 표시합니다. Pass@4는 구성원 중 누구라도 정답을 선택하면 independent team을 성공으로 인정합니다. 7,200개의 모든 model call이 완료되었고, 3,120개의 모든 최종 답변은 유효한 선택지였습니다.
+각 항목은 동일한 60개 질문 중 해결한 질문의 수입니다. 차트에서는 Serial solo를 Solo로 표시합니다. Pass@4는 구성원 중 누구라도 정답을 선택하면 independent team을 성공으로 인정합니다. 7,200개의 모델 호출이 모두 완료되었고, 3,120개의 모든 최종 답변은 유효한 선택지였습니다.
 
-<iframe src="https://huggingface-training-swarms-part-2-figures.static.hf.space/heldout-scores.html" title="Held-out HiddenBench scores by system, token cap, and evidence setting" width="100%" height="500" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
+<iframe src="https://huggingface-training-swarms-part-2-figures.static.hf.space/heldout-scores.html" title="시스템, 토큰 한도, 단서 제공 방식별 HiddenBench 평가 점수" width="100%" height="500" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
 
-**split evidence**에서는 더 큰 cap에서 보드가 vote를 10개 질문 차이로 앞섰습니다. vote가 놓친 15개를 되찾았고, vote가 맞힌 5개는 놓쳤습니다. 이는 16.7 percentage points의 향상이며, paired 95% interval은 +3.3에서 +30.0이었습니다. 에이전트가 올바른 정보를 반영하고 오해를 유도하는 단서를 무시할 가능성이 더 높았음을 보여줍니다.
+**split evidence**에서는 128토큰 한도에서 보드가 독립 투표보다 10개 질문을 더 맞혔습니다. 독립 투표가 놓친 15개를 되찾았고, 독립 투표가 맞힌 5개는 놓쳤습니다. 이는 16.7%포인트의 향상이며, 대응 표본의 95% 구간은 +3.3에서 +30.0이었습니다. 에이전트가 올바른 정보를 반영하고 오해를 유도하는 단서를 무시할 가능성이 더 높았음을 보여줍니다.
 
-**shared evidence**에서는 모든 보드가 새로운 사실을 하나도 전달하지 않았습니다. 그럼에도 팀은 어느 cap에서든 29개 질문을 해결했으며, 이는 independent vote보다 11개 많습니다. 128-token cap에서 Serial solo는 모든 단서를 보고 24개 질문을 해결했습니다. independent vote 대비 보드의 향상은 18.3 points였고, paired 95% interval은 +6.7에서 +30.0이었습니다. 보드를 숨기자 점수가 29에서 17로 감소했습니다. 이는 에이전트가 사실을 바탕으로 자신의 컨텍스트를 업데이트했을 가능성도 높았음을 보여줍니다.
+**shared evidence**에서는 모든 보드가 새로운 사실을 하나도 전달하지 않았습니다. 그럼에도 팀은 두 한도 모두에서 29개 질문을 해결했으며, 이는 independent vote보다 11개 많습니다. 128토큰 한도에서 Serial solo는 모든 단서를 보고 24개 질문을 해결했습니다. independent vote 대비 보드의 향상은 18.3%포인트였고, 대응 표본의 95% 구간은 +6.7에서 +30.0이었습니다. 보드를 숨기자 점수가 29에서 17로 감소했습니다. 이는 에이전트가 사실을 바탕으로 자신의 컨텍스트를 업데이트했을 가능성도 높았음을 보여줍니다.
 
-<iframe src="https://huggingface-training-swarms-part-2-figures.static.hf.space/paired-intervals.html" title="Paired accuracy differences with 95% intervals" width="100%" height="790" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
+<iframe src="https://huggingface-training-swarms-part-2-figures.static.hf.space/paired-intervals.html" title="대응 표본의 정확도 차이와 95% 구간" width="100%" height="790" frameborder="0" sandbox="allow-scripts" referrerpolicy="same-origin" loading="lazy"></iframe>
 
-보드가 보이는 경우 더 큰 cap에서 split facts의 independent pass@4와 동률을 이뤘고(각각 22개), shared facts에서는 이를 넘어섰습니다(29 대 21). 분할된 단서에서는 forwarding이 에이전트에 새로운 정보를 제공할 수 있었습니다. 공유된 단서에서는 에이전트가 이미 알고 있던 사실에 다시 주의를 기울이게 할 수 있었습니다.
+보드가 보이는 경우 128토큰 한도에서 split facts의 independent pass@4와 동률을 이뤘고(각각 22개), shared facts에서는 이를 넘어섰습니다(29 대 21). 분할된 단서에서는 forwarding이 에이전트에 새로운 정보를 제공할 수 있었습니다. 공유된 단서에서는 에이전트가 이미 알고 있던 사실에 다시 주의를 기울이게 할 수 있었습니다.
 
-노트북 실행에서는 처음부터 끝까지 같은 model weights를 사용했습니다. 팀이 협력을 학습할 수 있는지 테스트하려면 자체 대화의 성공 trace로 fine-tuning하기 전과 후에 Team@4를 실행할 수 있습니다. 그런 다음 동일한 과제의 solo trace로 학습한 checkpoint와 비교합니다. 이를 통해 팀 경험에 대한 학습이 에이전트의 협업 방식을 개선하는지 확인할 수 있습니다.
+노트북 실행에서는 처음부터 끝까지 같은 모델 가중치를 사용했습니다. 팀이 협력을 학습할 수 있는지 테스트하려면 자체 대화의 성공 trace로 fine-tuning하기 전과 후에 Team@4를 실행할 수 있습니다. 그런 다음 동일한 과제의 solo trace로 학습한 checkpoint와 비교합니다. 이를 통해 팀 경험에 대한 학습이 에이전트의 협업 방식을 개선하는지 확인할 수 있습니다.
 
 ## 결론 {#section-6}
 
-HiddenBench에서 facts-only board는 모두가 같은 단서에서 시작했을 때도 네 에이전트가 동일한 generation cap에서 independent voting을 능가하도록 도왔습니다. 공유는 빠진 사실을 가져오거나 간과한 단서를 다시 주목하게 할 수 있습니다. 다음으로는 성공적인 팀 대화에 대한 학습이 새로운 과제에서 협력을 개선하는지 테스트할 예정입니다.
+HiddenBench에서 facts-only board는 모두가 같은 단서에서 시작했을 때도 네 에이전트가 동일한 생성 토큰 한도에서 독립 투표를 능가하도록 도왔습니다. 공유는 빠진 사실을 가져오거나 간과한 단서를 다시 주목하게 할 수 있습니다. 다음으로는 성공적인 팀 대화에 대한 학습이 새로운 과제에서 협력을 개선하는지 테스트할 예정입니다.
