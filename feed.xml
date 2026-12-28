@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T13:58:35+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T14:01:05+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
   <li><a href="#1-몇-문단이면-될-일을-수백만-줄씩" id="markdown-toc-1-몇-문단이면-될-일을-수백만-줄씩">1. 몇 문단이면 될 일을 수백만 줄씩</a></li>
   <li><a href="#2-에이전트라면-이-pr을-열지-마세요" id="markdown-toc-2-에이전트라면-이-pr을-열지-마세요">2. 에이전트라면 이 PR을 열지 마세요</a></li>
   <li><a href="#3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유" id="markdown-toc-3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유">3. 맥을 여러 대 쓰는 개발자가 커널을 만드는 이유</a></li>
@@ -1867,7 +1867,246 @@ reply size: median 15,656 chars
 <p>그런 다음 에이전트에 연결합니다.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>funes add claude
-</code></pre></div></div>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[recall-eval은 실제 코딩 에이전트 기록에서 메모리 도구가 답을 얼마나 잘 찾는지 측정하는 데이터셋으로, 세 언어 여섯 세트에 질문 676개와 메시지 수준 ground truth, 종속성 없는 scorer, 비교 기준이 되는 메모리 도구를 포함합니다. BM25 baseline과 funes 1.14.0의 평가 결과를 함께 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것</title><link href="https://huggingface-krew.co/cuga-lessons-from-vakra/" rel="alternate" type="text/html" title="구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것" /><published>2026-12-02T00:00:00+09:00</published><updated>2026-12-02T00:00:00+09:00</updated><id>https://huggingface-krew.co/cuga-lessons-from-vakra</id><content type="html" xml:base="https://huggingface-krew.co/cuga-lessons-from-vakra/"><![CDATA[<ul id="markdown-toc">
+</code></pre></div></div>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[recall-eval은 실제 코딩 에이전트 기록에서 메모리 도구가 답을 얼마나 잘 찾는지 측정하는 데이터셋으로, 세 언어 여섯 세트에 질문 676개와 메시지 수준 ground truth, 종속성 없는 scorer, 비교 기준이 되는 메모리 도구를 포함합니다. BM25 baseline과 funes 1.14.0의 평가 결과를 함께 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Hugging Face Hub의 포스트 퀀텀 SSH</title><link href="https://huggingface-krew.co/ssh-post-quantum/" rel="alternate" type="text/html" title="Hugging Face Hub의 포스트 퀀텀 SSH" /><published>2026-12-08T00:00:00+09:00</published><updated>2026-12-08T00:00:00+09:00</updated><id>https://huggingface-krew.co/ssh-post-quantum</id><content type="html" xml:base="https://huggingface-krew.co/ssh-post-quantum/"><![CDATA[<ul id="markdown-toc">
+  <li><a href="#hugging-face-hub의-포스트-퀀텀-ssh" id="markdown-toc-hugging-face-hub의-포스트-퀀텀-ssh">Hugging Face Hub의 포스트 퀀텀 SSH</a>    <ul>
+      <li><a href="#section-1" id="markdown-toc-section-1">영향을 받는 대상</a></li>
+      <li><a href="#section-2" id="markdown-toc-section-2">변경 사항</a></li>
+      <li><a href="#section-3" id="markdown-toc-section-3">해야 할 일</a>        <ul>
+          <li><a href="#on-your-machine" id="markdown-toc-on-your-machine">컴퓨터에서</a></li>
+          <li><a href="#ci-및-자동화에서" id="markdown-toc-ci-및-자동화에서">CI 및 자동화에서</a></li>
+          <li><a href="#아직-dsa-키를-사용하는-경우" id="markdown-toc-아직-dsa-키를-사용하는-경우">아직 DSA 키를 사용하는 경우</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-4" id="markdown-toc-section-4">새 호스트 키 지문</a>        <ul>
+          <li><a href="#known_hosts-lines" id="markdown-toc-known_hosts-lines">known_hosts 줄</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-5" id="markdown-toc-section-5">지금 포스트 퀀텀 SSH로 전환하는 이유</a></li>
+      <li><a href="#section-6" id="markdown-toc-section-6">키 교환 확인</a></li>
+      <li><a href="#section-7" id="markdown-toc-section-7">포스트 퀀텀 키 사용해 보기</a></li>
+      <li><a href="#section-8" id="markdown-toc-section-8">FAQ</a></li>
+      <li><a href="#section-9" id="markdown-toc-section-9">커뮤니티를 위해</a></li>
+    </ul>
+  </li>
+</ul>
+<!--toc-->
+<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/ssh-post-quantum">Post-quantum SSH on the Hub</a>를 한국어로 번역한 글입니다.</em></p>
+
+<!-- Source: https://huggingface.co/blog/ssh-post-quantum -->
+
+<hr />
+
+<!--
+Review instructions:
+- Verify the Korean translation against the source post.
+- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
+-->
+
+<h1 id="hugging-face-hub의-포스트-퀀텀-ssh">Hugging Face Hub의 포스트 퀀텀 SSH</h1>
+
+<blockquote>
+  <p><strong>편집 (2026년 12월 9일):</strong> OpenSSH 10.6보다 오래된 버전에서는 <code class="language-plaintext highlighter-rouge">ssh-mldsa44-ed25519</code> 줄을 <code class="language-plaintext highlighter-rouge">known_hosts</code> 파일에 추가하지 마세요. <code class="language-plaintext highlighter-rouge">ssh-keygen -R</code> 및 <code class="language-plaintext highlighter-rouge">ssh-keygen -H</code>가 모든 호스트에 대해 파일 전체를 거부합니다. 이전 클라이언트에서는 이 줄을 건너뛰도록 <a href="#on-your-machine">아래 명령</a>을 업데이트했습니다. 이미 추가했다면 <code class="language-plaintext highlighter-rouge">known_hosts</code> 파일에서 제거하세요. 알려 주신 독자분께 감사드립니다!</p>
+</blockquote>
+
+<p><strong>2026년 12월 9일 수요일 09:00 UTC</strong>에 <code class="language-plaintext highlighter-rouge">hf.co</code>(SSH를 통한 Git), <code class="language-plaintext highlighter-rouge">ssh.hf.space</code>(Spaces), <code class="language-plaintext highlighter-rouge">ssh.hf.jobs</code>(Jobs)의 SSH 호스트 키를 교체합니다. 새 키 세트에는 각각 포스트 퀀텀 호스트 키가 포함됩니다. 계정에서 포스트 퀀텀 SSH 키를 선택적으로 사용할 수 있습니다.</p>
+
+<h2 id="section-1">영향을 받는 대상</h2>
+
+<p>컴퓨터 또는 CI에서 SSH를 통해 Hugging Face Hub에 연결한다면 영향을 받습니다.</p>
+
+<ul>
+  <li>Git을 사용하는 경우: 리포지토리에서 <code class="language-plaintext highlighter-rouge">git remote -v</code>를 실행합니다. 원격 저장소가 <code class="language-plaintext highlighter-rouge">git@hf.co:</code>로 시작하면 계속 읽어 주세요. <code class="language-plaintext highlighter-rouge">https://huggingface.co/</code>로 시작하면 변경 사항이 없습니다.</li>
+  <li><code class="language-plaintext highlighter-rouge">ssh</code> 또는 <code class="language-plaintext highlighter-rouge">hf spaces ssh</code> 및 <code class="language-plaintext highlighter-rouge">hf jobs ssh</code>를 사용해 Space 또는 Job에 연결하는 경우입니다.</li>
+</ul>
+
+<p>토큰과 HTTPS 액세스에는 영향을 주지 않습니다.</p>
+
+<h2 id="section-2">변경 사항</h2>
+
+<p>2026년 12월 9일 09:00 UTC에 다음과 같이 변경됩니다.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">hf.co</code>, <code class="language-plaintext highlighter-rouge">ssh.hf.space</code>, <code class="language-plaintext highlighter-rouge">ssh.hf.jobs</code>의 호스트 키가 변경됩니다.</li>
+  <li><code class="language-plaintext highlighter-rouge">hf.co</code>, <code class="language-plaintext highlighter-rouge">ssh.hf.space</code>, <code class="language-plaintext highlighter-rouge">ssh.hf.jobs</code>는 SHA-1을 사용하는 RSA 서명(<code class="language-plaintext highlighter-rouge">ssh-rsa</code>)을 거부합니다.</li>
+</ul>
+
+<p>어떤 크기의 RSA 키든 계속 작동합니다. 7.2(2016년) 이후의 모든 OpenSSH 클라이언트는 SHA-2(<code class="language-plaintext highlighter-rouge">rsa-sha2-256</code> 또는 <code class="language-plaintext highlighter-rouge">rsa-sha2-512</code>)로 RSA 키에 서명합니다. 영향을 받는 것은 이전 클라이언트 또는 항상 SHA-1로 서명하는 라이브러리뿐입니다.</p>
+
+<p>세 엔드포인트 모두에서 다음이 적용됩니다.</p>
+
+<ul>
+  <li>서버는 하이브리드 포스트 퀀텀 키 교환 <code class="language-plaintext highlighter-rouge">mlkem768x25519-sha256</code>을 제공합니다. 이는 2026년 12월 3일부터 활성화되어 있습니다.</li>
+  <li>2026년 12월 7일부터 <a href="https://huggingface.co/settings/keys">SSH 키 설정</a>에서 <code class="language-plaintext highlighter-rouge">ssh-mldsa44-ed25519</code> 키를 추가할 수 있습니다.</li>
+  <li>DSA(<code class="language-plaintext highlighter-rouge">ssh-dss</code>) 키는 더 이상 허용되지 않습니다.</li>
+</ul>
+
+<p>Ed25519, ECDSA 및 RSA 키는 계속 작동합니다.</p>
+
+<h2 id="section-3">해야 할 일</h2>
+
+<h3 id="on-your-machine">컴퓨터에서</h3>
+
+<p>교체 후 SSH를 통한 다음 <code class="language-plaintext highlighter-rouge">git pull</code> 또는 <code class="language-plaintext highlighter-rouge">git push</code>, 혹은 Space 또는 Job에 대한 다음 SSH 연결이 다음 메시지와 함께 중단됩니다.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!
+</code></pre></div></div>
+
+<p>먼저 공식 키를 설치한 다음 엄격한 검사를 사용해 연결하세요.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Remove the old entries from ~/.ssh/known_hosts</span>
+ssh-keygen <span class="nt">-R</span> hf.co
+ssh-keygen <span class="nt">-R</span> ssh.hf.space
+ssh-keygen <span class="nt">-R</span> ssh.hf.jobs
+
+<span class="c"># Add the new entries, copied from the "known_hosts lines" section below.</span>
+<span class="c"># Clients older than OpenSSH 10.6 do not know ssh-mldsa44-ed25519: skip those lines.</span>
+<span class="k">if </span>ssh <span class="nt">-Q</span> key | <span class="nb">grep</span> <span class="nt">-qx</span> ssh-mldsa44-ed25519<span class="p">;</span> <span class="k">then
+  </span><span class="nb">cat</span> <span class="o">&gt;&gt;</span> ~/.ssh/known_hosts
+<span class="k">else
+  </span><span class="nb">grep</span> <span class="nt">-v</span> ssh-mldsa44-ed25519 <span class="o">&gt;&gt;</span> ~/.ssh/known_hosts
+<span class="k">fi</span> <span class="o">&lt;&lt;</span><span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+&lt;paste the lines here&gt;
+</span><span class="no">EOF
+
+</span><span class="c"># Connect: SSH refuses any key that is not in known_hosts</span>
+ssh <span class="nt">-o</span> <span class="nv">StrictHostKeyChecking</span><span class="o">=</span><span class="nb">yes</span> <span class="nt">-T</span> git@hf.co
+</code></pre></div></div>
+
+<p>다른 <code class="language-plaintext highlighter-rouge">known_hosts</code> 파일을 사용하는 경우 <code class="language-plaintext highlighter-rouge">-f &lt;file&gt;</code>을 <code class="language-plaintext highlighter-rouge">ssh-keygen -R</code>에 추가하세요. <code class="language-plaintext highlighter-rouge">~/.ssh/config</code>의 별칭을 통해 연결하거나 사용자 지정 포트를 사용하는 경우 <code class="language-plaintext highlighter-rouge">known_hosts</code> 파일에 있는 이름을 사용하세요.</p>
+
+<p>SSH가 요청할 때 키를 수락하는 방식을 선호한다면, 키 유형과 전체 SHA256 지문을 <a href="#section-4">아래 목록</a>과 비교하세요. 일치하지 않는 항목이 하나라도 있으면 중단하고 security@huggingface.co로 문의하세요.</p>
+
+<h3 id="ci-및-자동화에서">CI 및 자동화에서</h3>
+
+<p>CI, Docker 이미지 또는 배포 스크립트에서 호스트 키를 고정해 사용하는 경우:</p>
+
+<ol>
+  <li><strong>교체 전에</strong> <a href="#known_hosts-lines">새 <code class="language-plaintext highlighter-rouge">known_hosts</code> 줄</a>을 기존 줄 옆에 추가하세요. SSH는 어느 줄과든 일치하면 키를 허용하므로, 전환 중에도 작업이 계속 작동합니다.</li>
+  <li><strong>교체 후에</strong> 기존 줄을 제거하세요. <code class="language-plaintext highlighter-rouge">ssh-keygen -R &lt;host&gt;</code>는 해당 호스트의 <em>모든</em> 줄을 제거하며 새 줄도 포함된다는 점에 유의하세요. 파일을 직접 편집하거나, 명령을 실행한 후 새 줄을 다시 추가하세요.</li>
+</ol>
+
+<p>몇 분 정도 걸리는 전환 중에는 이전 키를 사용하는 서버에 연결될 수도 있습니다. 파일에 두 키 세트가 모두 있으면 어느 경우든 작동합니다.</p>
+
+<p>CI에서 <code class="language-plaintext highlighter-rouge">StrictHostKeyChecking=yes</code>를 유지하고, Git 프로세스가 읽는 <code class="language-plaintext highlighter-rouge">known_hosts</code> 파일에 고정된 키가 들어 있는지 확인하세요. CI 이미지에서 OpenSSH 10.6보다 오래된 버전(예: Ubuntu 24.04 또는 Debian 12)을 실행한다면, <a href="#known_hosts-lines">아래 설명</a>대로 <code class="language-plaintext highlighter-rouge">ssh-mldsa44-ed25519</code> 줄을 제외하세요. 파일을 채우기 위해 <code class="language-plaintext highlighter-rouge">ssh-keyscan</code>을 사용하지 마세요. 그 출력은 인증되지 않습니다.</p>
+
+<p>서버는 OpenSSH의 <code class="language-plaintext highlighter-rouge">UpdateHostKeys</code> 확장을 지원하지 않으므로 클라이언트가 새 키를 자동으로 가져오지 않습니다.</p>
+
+<h3 id="아직-dsa-키를-사용하는-경우">아직 DSA 키를 사용하는 경우</h3>
+
+<p>Ed25519 키(<code class="language-plaintext highlighter-rouge">ssh-keygen -t ed25519</code>)로 교체하고 <a href="https://huggingface.co/settings/keys">계정에 추가하세요</a>.</p>
+
+<h2 id="section-4">새 호스트 키 지문</h2>
+
+<p>2026년 12월 9일 09:00 UTC부터 서버가 다음 키를 제시합니다.</p>
+
+<p><code class="language-plaintext highlighter-rouge">hf.co</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ED25519           SHA256:dbt2eFXulrxTk9MqjCF0R7u389eHU31jtukZ0H0S9XA
+ECDSA             SHA256:OLPPfgCLE0YHfCAibysvBRBrrHuY41Rn5ioaaYxpu2Q
+RSA               SHA256:Lr8HviRpbPoK+9BBl617fr3g8ZwBAEqgyFvVM3IxzkM
+MLDSA44-ED25519   SHA256:aFj2Bc9LTzUCvve365QR4mhIuEwJ+hN0SFirsgvPPAw
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">ssh.hf.space</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ED25519           SHA256:smPx/JsoCaURTEX2lTcqkQhj53UUhglLtd5x7vBsdMI
+MLDSA44-ED25519   SHA256:ayeTzFcpS8uCRxx5+udanLxMf7Hv3WgH1MdJeKdgfAc
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">ssh.hf.jobs</code>:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ED25519           SHA256:63p4RKJiW4Xb3ztGI2SwdcErn8TeZWHcsMikmQwPq1k
+MLDSA44-ED25519   SHA256:2XcMcCpwufVp38Xh8J9IuH6RO1vc7gCjF4orqpvyTLc
+</code></pre></div></div>
+
+<p>그때까지는 현재 키를 제시합니다.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>hf.co          ED25519           SHA256:dVjzGIdV7d6cwKIeZiCoRMa2gMvSKfGZAvHf4gMiMao
+hf.co          ECDSA             SHA256:aBG5R7IomF4BSsx/h6tNAUVLhEkkaNGB8Sluyh/Q/qY
+hf.co          RSA               SHA256:uqjYymysBGCXXiMVebB8L8RIuWbPSKGBxQQNhcT5a3Q
+hf.co          MLDSA44-ED25519   SHA256:IL0b936CC6dYQ6cNwcdrLtIz0p0keo2oo/1MsZDKswk
+ssh.hf.space   ED25519           SHA256:hDOLEkms3mtv/Nkk1Nanj2qb1aHuOJWWE1nv1DfIZ5I
+ssh.hf.space   MLDSA44-ED25519   SHA256:aadkIxUh1Y8ZgfAswl9fM9eQGM6ghDEiggnXedFbjmA
+ssh.hf.jobs    ED25519           SHA256:+b69EmerC8mh2apqi2A5fJMuyoIDhfIMUFiRpigZSyg
+ssh.hf.jobs    MLDSA44-ED25519   SHA256:u1huMl/45OkgT7OX6TjdhcWgKT387k47hl7KyXc7MNA
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">known_hosts</code> 파일에 있는 항목의 지문을 확인하려면 다음을 실행하세요.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssh-keygen <span class="nt">-l</span> <span class="nt">-F</span> hf.co
+</code></pre></div></div>
+
+<h3 id="known_hosts-lines">known_hosts 줄</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>hf.co ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGNYgm/8BnQtYUvEuKYVv0k7zbhdJO7P+EdZMOlMqVVb
+hf.co ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIOTmDkOLWHOIH2nB1qUxbTJPl2doeJggbpF5XKz3G+5XYXC+5iMKAnJDPTaqNZnVq7ErjssZPhl16Xbv4B/QMw=
+hf.co ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDPuuzMyquz4wVXYbgJeWfiwM/wxksF0fjvcm1iFPBZLMuHXkOFScEz7OYdXxWYu8k3Pe33xJdxLlm6u4ZrqGB5VoW3M8o97fsnTpEiRKpRIafvA7vDRgi4xy/67pUcFJKopm3MgNOLKbIzEW8F+swls/AhK4PYlVhvSRa7F/ZaqioVfgcWdV4+roMP86ldG6TNx8t2Z3KbeQfCIc8Nn1x7o3nLsa0wppNTTcdRQ9dBBufOWyQ1VqoZTu1iRD5FZBy/G0+HmTqBJbAKsTwJagCloBdP4glf8lnRdQBWTK30HD1O2V52WCtSqlBiA6xtlc7somP7ytnYapyh6z7wvM5QBC/7PMnnv5Bm4ENKXjPNOKitSjhj1v4I121Kd2jt2KFgHx/Tm80TJKZrut6VUlFhEJlFdj1cv89Tqr8zAgEnpPI9Q7I8S+q+uvG6sD6yxZ1RJW0wrngE0/xVYys7VtYhqwLUwdsO458OvIkNTjmyF7zQ4RXSWw6vN/aXGiGVNX8=
+hf.co ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVA2xOEEJMkk3/0wcFK3gTd3iooLR0i7zDam1mFGOnf+s9/SN92OJHEpaEdYG5htXhZrI6A9eogJKDjd/7VmASuSPhZaDSdr+doXHn3/26STRgzn71AFtRfWNhZdlhfFuH+8ZXgpjG4WJro2NHmDZGIXG03IFT+NPVLUJcEiCsgp+wBOf2IifSMZ9LhtSAdYHhIfb3vGfUcjh8fvJrB1I3rojW/N+yYKitwd3rvn5EpkzXK2ANPb4QO99kBRnwR6+W9WGEYWxyhyorGq3BIs4OO1q1fR0hhOaSPlDaluI+wADhBZiHx15R2Pc52Tkvwa5ViXn4Q2hZJmdr6l42JRNE3YC3Ww7rGzyjfBzMddBNNha0KvOIb9lnN3KLDwJWDMAklP8BA8yU9o97VuLJusCm6KknGx9LgHvD0C6yUCMb+IfJLbvvVnLn1ZE96M01gfk85x1FRlc/C97wWK/yx/cKxBaehvKVz93o02nlG5/IXd3FY8xcOtX6eJm/OQEA0VidJZ29eVOdEWuLqcS8oo083PdRCh9QfPwat68qLaA+lVxKu2ycr5GzLXaHgvN+/WUVhwhbXQlSHHl2oAEJcX/FCsGmeyr0Cj8XoNK1wu64mFFPPsbUQXJ3Ave1EJUu/PXXHdosOF/XVVgeIzgxnERYP6CNt/BAfc94+aDPRb6CnpWghUfndmR3gxPiYgeVfVGTlYctyhd1dRRaEMMEEx6O+LxjERat8k2VbU+Msm6W5jvwBVUbXkqiygXMMiEb0myzKxi+8so+Dfg7RYIJPksT6BCtA7ySUPU27ujs2UYNnJxNHaHFwBfgn2C+mmZNGRjVm58hxbZdx/zYiwCq+a6fxx2Emx+nTyC8BPZlcn2GAj9mYfrECdXykqSxVp1hgp4vP49shLCi5kuFmI69TmamTIZaBfl54+7qAzy+udl3y+f7X+rYv8IWjX/HE3V4rnsvDH/gf5oYW6Tu/g8Qspv6OIGvAyh2NM6LZaY7bEyBC6TUu0PqUCC9mrB6qry6ukIMKW4S4Tf5FJQiAmnhb82h22q4mgW7pKL2q2jscWFcQQeE4ZMnde1LOLmqrjvSmvfJovmXL9DLe1717ORZIE1E6Wf5Jf6XdUPscDGIKi/CCW5CoAU2AMRmxsqrF4YJK4Rr9N2UYBqloD03alH0JosfkfvQY4teHxEoboCftW56bf0wkjRdEEePHa0qxKRukzkoLX/z6qTPXkMf+fuNspbMezrY4hFJpw/j0YBmBIkTqnWeAfhA/vVxNbgzBTHTcVOodNCEzMfRjqyS0oDeUImVpHhxIrHNV46mWIJEKN98ptL+t2ayXysvyFXJTAUckaPdNbdwuCwpozeWSIJvXYrpxRQY492gqfye6bhClH8DxJHAOHSekYSzWoYMPbKIwUUV1pqQMxNnDK/YrlToA4rfJyaWDmYh7S6eNj/WOFHXnE1r4brITkEvbmu4lMvnH0mu2KFMFn0w+FsHfeSJLe8OBp+er/cYBK2ypO/Qx4oi6tyYmP1e+htFmnKCg/k4hZZDl7CYyUacIkgNkIvj99PzMvQo0ZssicQu+qE/yCuGeP2y/6FkbUkCBh6uQs3Q2JMosZyFbpqMrrkjnxRRQRS1k3oJ2L7RcKfHscpMhp9ySeGuavGE5PpCjbboeWwKFmxsQzRhXBM1RM5LDvHUhqFLFR+9eb1zgmZAifWRnHisq72SQRMGacMmurq+kDxb519EdYpLNSg/3eMw9xwzkMxb40QTCSoehhuJ3QoJSTsnuv3efLQC6CNDxNUGXMQnaKCBH
+ssh.hf.space ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGwmvPbK2/kpwJIkTklkPRVbyNVLYQ9xaWkzft8Ev2/F
+ssh.hf.space ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAFYfm8ne/BEMWOVWONvAFyXhkz0YQwVAHQLhssjY7719+uonuofO2bnnsED6O/F/45c0b5UmLcRpKL/5Vh6aLnfXlZz3hdkRnSrEqqzqn/RP/GK+r5FC3DHuK8Yln2bmYpfmLL1TjtrF1kkvO+Zr3opNUMO+tjvPbkuZVQDlJVrYTZb5I7Ctg5RzEMK69et8BJmf/p5Fo5IPJohoqmzjVpq1EtnR9X9fR2ZzdODphNS255Ioat1sSdLiTOw0SVzAbIEPduHCJhmHCgBBdU9Oh9I6qIOUFOJuRf7h4CLCRor3kK+a+NzsD1XpZ3m71G7Mtjh8XmDVGiUnQNTHNkZ25D0WiUk5i8ca/Hgo36VUcSMyXy/9bcumeQjmuyX8/1fgwOCqrd0SYOc3JBPDDvUSWScQA/Bh+tb0NJ6isPQf/MBJyIK6JBfGr64lIhlRFoYQ0qpZ+n1IuYaMkCOY7u1CaUmr/6BR38n9aQiENSWoS9B5JTuHHAQ7tDFN8+n3d1N+MwS8OaHbbSuSTEi19f6ktpea+DNj3gvmSIpMMyFfx+VPxOBJrxZKtwQamUV+6HaV5s0uoUPkcI4jJ/Qwhf5XfHIRNFtsVs5XJnHeKE/VSHjA1sLorvbKB0gaK0bduccagRgsEGbMuwOF+AP4wmaZMpb8dqOlBlVYGYgYlr/RzQitJfa2BQmLKiO8A/1djsrq+p09/sVHJzICw0pTPekzPvo2L4Lu54UlhjZ02nXUIeFZfzQ3GdcTD0GgrLcTMztYWuEju1/hX5xrYuUMIjiJnYe2Zwf8Nnr0OhvzdrS5pfpJ8rnEutG1/DwrLc46cb8dgNXVfi7K9sTP0+Z7mO6L6gcFSeMF66Ume/9WAie2zM54m+k1L/vRzo1jJ+8DwreBrAoS8bELZkZM3fznVQ5u9jTLvdtK3eROmlCG2Z0SffyubEoPxzqG7xq+0zoYq4Wg6f5EC7qKPn9fqnY7THZc5Ch4lpjdZAkzWV20yMdWXnkHY5zCDR2rDJLndV3TkM3xM/yofg1MnBjLM+owjR5AcxpuTtoZERTQVQVKpK9bw3cE1z9E/VKJcOQqRahCuJZ3qqMP9UepFpHnOmfBqLi2/YMKQ0mxZADR0bvP6KtbV01/XSDEDlM+cXmfH3/Mco5OoyB7LVFmAdEtPmOFdRK9O2au1BS4canSqUXySHMCX16DI76BDt4J8hMXgWIvd98zEjGdnhzKVDc1H67VYgUeLI8rzJh87uUnv3gyGEDhcEoBjRf4Ps+G44M5EMusEAlA6v3c5a9gLNzcfaugWBB/g6WRwD/TV9xst8As5mOWn+/mcgflNARTVN+Q+439apdy3wuzWvcQPiv1jtWfYKOTAcNgVkYdP0Q/nsmS+ANHMCsXUFZaD48aYMjx8neiq+X2TiDoUMuy40PBbdHvhBX3dhjwPiaUcGboT33c+/LUrYZTNILPF06aXUdqNP5jBNnWx6ozNO/KWriUQHrlUAjsj1pfcIJUbIr/ZbYctewxx4e0+BEnv2rvO66IZ0b+eI+51BT3VDiOwuBioUl601Aq+dFaMxmhDesZ9XOZDT0BgXMSHlcJ9nCrBgOXXTlDsf1Nrf+kLUHiov5IvZI8MjIk51xZZwwDs+aA5Cl54WfVNMC1aUZnA8zcI76OFFMfuS1F6r/G+DtpYW33Zi8gf6DXHPPt+yiD9cRJqUgYJ5deeNXEaY1k4frujfB2rOPHmvHnx8YcgiHfGpb5C7mg5ENNoj9LZrfcq4c1IU3OnHoAxZCHCsqy6cTysmy2JY5apx/pU
+ssh.hf.jobs ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDEjB+RXNBeumnwUxWByi8U+MpVKC0CoYPkDhO8HxDZB
+ssh.hf.jobs ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAXZD9Pc3wUos1HIi6v2gKXtnd1Sq24r4qt67YEin0qn8A9lpVJRVOfPBoibmBUcXHYSl0iRF/qS8Xmh/t/knWl5Wwx5Giq+NiskLbLU6+1oHcuUfGWKb70Bwvb8SbDoWRVjswrQ8n4sjdmlIBJwYY8gkgjqxP0VCjkl41+4fBhLDTgv9126/G8Vu9Tsna1xe5cq79td9vnFOGA+sdWkg3WoCC2qhROaxxp928Bf/WQ0YErEVtoTXnUlcdqiUqRQw6vCySH88UYGsMwdLxW9Ll4BbC3W/U72gxoMaEsW+AzB6zXGDKaRZY2m0IetYt0QhqA5VdqNImCGGbrY2j5g6HIm6M0hg9BQwVVdYyKCf8Y41K+vo9piW4rySO1bc0rzGTYkLOxG661cx+oT1ppSpxe8uSFWjXP9E6A9ZAgy5Gu0F7EQ3WIkIxXANUlVo5nkLDo5gLYvkFQr+OSbH9CFRfL2CUnQDX55FkqknHS39mTAKhtsJDHKqLPDKfX1Q48u+e8ftbOUlcWuHJrOzAG4c0QETkRuRLt/u7K6MQiGVPiIGG7nM5ljLOCf5tQ7C+owNlrn6D5jFIza89eC13u6PO4uQqCC0qdZVqr/N5lcIOw3XtaMyNCLzlpwtqQ6svv3WSojnqU+6vQhfgtUTYyKEdu9zTNDcnQpLpM2Z7K97hbr2QeibLQnokkgpQovM+FEdNgxfHSiAhbQpc5Ns2Omc0EgrXACNlnVt6HiDEAphjvo2Edx5FY5DP2Ng47MPIO1R+PTsfEP3+fIe8MxlGI28GlAU11OZpmgaGwdN53rwDF9IXmCORykFanU3RfLoffsWFu+Tt2f6daHbjsLbQddbS1Z0Y7Wl1Xhh9l4X985K3ceyba7KskDA4+aZG0I4TBszoQN8Kzq6RROPu1My9KY8VKQSXm1gs6OJ70eALm4+mwzhnvYLK8pxcJ7FTZrQNJ8jqB2sSIBJibJ/380yVY5dCft501HuTIc1/7gtXKylRyVCl6AWODfkIkA4xvQ07Sv16oF/wCu69N+iIfJOTQGQ7EWKRAKWbbQpcYpFm5Exa+Etf6z8DKfrzS95YfqkZzxV2mQIAVBF1EnRi7KlsAoISpWinqaadegaA5ZGDaUoCHGLUkVsBaIQrZu0tGGTO4oOqO1TDn0BDxSWTyKTYsMnpPLfBxL3V8OPkHoTo+EPdsaJOq6mVspZ8eaFjGVMULGz2CC8LR1ofRvd8Rkazb4WMgeemX477yQ/od+b8IjhkbfafOLqocoaJGQJg40c8G3lhO0uLwTa/vOZnR76uBoMKKjo/urladKiQljYzvjJ6Xynbl4IPbzXbB/j9X3n7n3tMjTpRPmPxftJqY76uQVtQ9kDgYuNF7NEkylOq/X9JKrUc4C/m8RgqzSIdeGVenbObHG6cCID/liOs9rTeaGlWc3iTE467/Qj+2A0jyByg8lUhpuvt0Li51o5MiV45mA/uwYQt6X4U6sDxdyLHrpsTgxDYMY9Ef05oieXlkFFcaFMJsRlDAA16BLMCfjA/vg9uw2zfYDYgOffLoo7ekssL6wCLZAPkjCjyLnTApsiQ8pErgCI2Sqi/IwV0Vsz0ZFgROHIrrhTPfk9cD2fBb/iT5EfA8yQ9sTY5GvJsUMuW3zK81apEnHcRjmZgvSCLtfX2wTbYudjkR1zjFCCqm2Cbd674/lV5FuvKzjSeSLtLIr/UF1f5n9WpkgO5fVZKdIl9gZGl/ZBXGDCQsU6mWuwinsyEp62uOGrXblICfC3yXrjOBQztZ4IUtLyp1ZC7jmWd
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">hf.co</code> 줄의 <code class="language-plaintext highlighter-rouge">ssh-rsa</code>는 SHA-1 서명 알고리즘이 아니라 공개 키의 유형입니다.</p>
+
+<blockquote>
+  <p>클라이언트가 지원하는 경우에만 <code class="language-plaintext highlighter-rouge">ssh-mldsa44-ed25519</code> 줄을 추가하세요. <code class="language-plaintext highlighter-rouge">ssh -Q key | grep -x ssh-mldsa44-ed25519</code>는 OpenSSH 10.6 이상에서 유형을 출력합니다. 이전 클라이언트도 파일에 이 줄이 있으면 연결할 수 있지만, <code class="language-plaintext highlighter-rouge">ssh-keygen -R</code> 및 <code class="language-plaintext highlighter-rouge">ssh-keygen -H</code>는 모든 호스트에 대해 파일 전체를 거부하고 변경하지 않은 상태로 둡니다. 이미 이런 일이 발생했다면 <code class="language-plaintext highlighter-rouge">known_hosts</code> 파일에서 <code class="language-plaintext highlighter-rouge">ssh-mldsa44-ed25519</code> 줄을 제거하세요.</p>
+</blockquote>
+
+<h2 id="section-5">지금 포스트 퀀텀 SSH로 전환하는 이유</h2>
+
+<p>최근까지 포스트 퀀텀 암호화(일부에서는 <a href="https://x.com/julien_c/status/2128449062991221201">포스트 AI 암호화라고도 부릅니다</a>)의 필요성은 미래에 관한 것이었습니다. 충분히 강력한 양자 컴퓨터가 언젠가 SSH가 의존하는 타원 곡선을 깨뜨릴 수 있으며, 오늘 기록한 트래픽이 그때 복호화될 수 있다는 것입니다(“지금 저장하고 나중에 복호화”). 대부분의 추정에서는 그러한 컴퓨터가 2030년대에 등장할 것으로 예상합니다.</p>
+
+<p>이제는 이러한 일정만이 전환해야 하는 유일한 이유가 아닙니다. 12월 5일, Anthropic과 OpenAI는 연구자들이 오늘날 인터넷에서 사용하는 일부 암호화의 취약점을 발견했으며, NIST의 포스트 퀀텀 표준은 “동일한 취약점을 공유하지 않는 서로 다른 수학적 원리에 의존한다”고 <a href="https://www.anthropic.com/news/joint-statement-cryptography">발표했습니다</a>. 두 회사 모두 자체적인 마이그레이션 일정을 2027년 상반기로 앞당기고 있습니다.</p>
+
+<p>SSH의 경우 이는 두 가지를 의미합니다.</p>
+
+<ul>
+  <li><strong>키 교환이 트래픽을 보호합니다.</strong> <code class="language-plaintext highlighter-rouge">mlkem768x25519-sha256</code>은 ML-KEM-768(NIST FIPS 203)과 X25519를 결합합니다. 둘 중 하나라도 안전한 한 연결은 안전하게 유지되므로, 현재 사용하는 방식보다 절대 약하지 않습니다. OpenSSH 10.0부터 기본값이며, OpenSSH 10.1 이상은 연결에서 이를 사용하지 않을 때 경고합니다.</li>
+  <li><strong>서명이 양 끝에 있는 상대방의 신원을 증명합니다.</strong> <code class="language-plaintext highlighter-rouge">ssh-mldsa44-ed25519</code>는 ML-DSA-44(NIST FIPS 204)와 Ed25519를 결합하며, 두 부분이 모두 검증되는 경우에만 서명이 유효합니다. OpenSSH 10.6부터 지원합니다.</li>
+</ul>
+
+<p><code class="language-plaintext highlighter-rouge">hf.co</code>, <code class="language-plaintext highlighter-rouge">ssh.hf.space</code>, <code class="language-plaintext highlighter-rouge">ssh.hf.jobs</code>의 모든 호스트 키를 포스트 퀀텀 키를 포함해 한 번에 교체하므로, <code class="language-plaintext highlighter-rouge">known_hosts</code>를 한 번만 업데이트하면 됩니다.</p>
+
+<h2 id="section-6">키 교환 확인</h2>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssh <span class="nt">-v</span> <span class="nt">-S</span> none <span class="nt">-T</span> git@hf.co 2&gt;&amp;1 | <span class="nb">grep</span> <span class="s2">"kex: algorithm"</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">kex: algorithm: mlkem768x25519-sha256</code>이 표시되어야 합니다. <code class="language-plaintext highlighter-rouge">-S none</code> 옵션은 <code class="language-plaintext highlighter-rouge">ControlMaster</code>로 기존 연결을 재사용하는 경우에도 새 연결을 강제합니다.</p>
+
+<h2 id="section-7">포스트 퀀텀 키 사용해 보기</h2>
+
+<p>OpenSSH 10.6 이상이 필요합니다(<code class="language-plaintext highlighter-rouge">ssh -V</code>로 확인). 키를 생성하세요.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssh-keygen <span class="nt">-t</span> mldsa44-ed25519 <span class="nt">-C</span> <span class="s2">"your_email@example.com"</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">~/.ssh/id_mldsa44_ed25519.pub</code>의 내용을 <a href="https://huggingface.co/settings/keys">SSH 키 설정</a>에 추가하세요. 그런 다음 이 키만 사용해 테스트합니다.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ssh <span class="nt">-v</span> <span class="nt">-S</span> none <span class="nt">-o</span> <span class="nv">IdentitiesOnly</span><span class="o">=</span><span class="nb">yes</span> <span class="nt">-i</span> ~/.ssh/id_mldsa44_ed25519 <span class="nt">-T</span> git@hf.co
+</code></pre></div></div>
+
+<p>출력에 이 키의 경로가 포함된 <code class="language-plaintext highlighter-rouge">Server accepts key:</code> 줄이 있고, 인사말에 사용자 이름이 표시되는지 확인하세요. 동일한 키가 <code class="language-plaintext highlighter-rouge">ssh.hf.space</code> 및 <code class="language-plaintext highlighter-rouge">ssh.hf.jobs</code>에서도 작동합니다.</p>
+
+<h2 id="section-8">FAQ</h2>
+
+<p><strong>새 SSH 키를 생성해야 하나요?</strong>
+아니요. 이번 교체는 서버의 키에만 해당합니다. 여전히 DSA를 사용하는 경우에만 새 키가 필요합니다.</p>
+
+<p><strong>포스트 퀀텀 키를 반드시 사용해야 하나요?</strong>
+아니요. 선택 사항입니다. 사용하는 키 유형과 관계없이 클라이언트가 포스트 퀀텀 키 교환을 협상하는 즉시 트래픽 기록 공격으로부터 보호됩니다.</p>
+
+<p><strong>“REMOTE HOST IDENTIFICATION HAS CHANGED”가 표시됩니다. 공격인가요?</strong>
+12월 9일 09:00 UTC 전이라면 공격으로 간주하세요. 연결하지 마세요. 그 이후라면 위에 설명된 대로 새 키를 설치하세요. 지문이 일치하지 않으면 security@huggingface.co로 문의하세요.</p>
+
+<p><strong>HTTPS 또는 토큰에도 영향을 주나요?</strong>
+아니요. SSH만 영향을 받습니다.</p>
+
+<h2 id="section-9">커뮤니티를 위해</h2>
+
+<p>이 게시물과 일치하지 않는 지문이 보이면 security@huggingface.co로 문의하세요. 설정 관련 질문은 <a href="https://discuss.huggingface.co/">포럼</a>에서 스레드를 열어 주세요. Hugging Face Hub를 안전하게 유지하는 데 도움을 주셔서 감사합니다!</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[2026년 12월 9일 hf.co, ssh.hf.space, ssh.hf.jobs의 SSH 호스트 키가 포스트 퀀텀 키를 포함해 교체됩니다. 새 지문과 known_hosts 설정 방법을 안내합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-08-ssh-post-quantum/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-08-ssh-post-quantum/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것</title><link href="https://huggingface-krew.co/cuga-lessons-from-vakra/" rel="alternate" type="text/html" title="구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것" /><published>2026-12-02T00:00:00+09:00</published><updated>2026-12-02T00:00:00+09:00</updated><id>https://huggingface-krew.co/cuga-lessons-from-vakra</id><content type="html" xml:base="https://huggingface-krew.co/cuga-lessons-from-vakra/"><![CDATA[<ul id="markdown-toc">
   <li><a href="#구성으로-구현하는-하니스-엔지니어링-vakra가-cuga에-알려준-것" id="markdown-toc-구성으로-구현하는-하니스-엔지니어링-vakra가-cuga에-알려준-것">구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것</a>    <ul>
       <li><a href="#section-1" id="markdown-toc-section-1">오픈 웨이트 모델에서 하니스가 중요한 이유</a></li>
       <li><a href="#section-2" id="markdown-toc-section-2">출발점</a></li>
@@ -2115,46 +2354,4 @@ function = "my_package.clean_answer"          # your function that cleans the an
 
 <h2 id="section-10">감사의 말</h2>
 
-<p>CUGA 팀은 이 글에서 소개한 구성 변경 사항을 설계하고 구축했습니다. VAKRA 팀은 작업의 특성을 이해하도록 지원했으며, 작업 과정에서 중간 결과를 평가했습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[모델을 바꾸지 않고 CUGA 하니스 구성 세 가지를 개선해 VAKRA 멀티홉 성공률을 19%에서 52.8%로 높인 사례를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-01-cuga-lessons-from-vakra/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-01-cuga-lessons-from-vakra/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</title><link href="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/" rel="alternate" type="text/html" title="Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models</id><content type="html" xml:base="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/"><![CDATA[<ul id="markdown-toc">
-  <li><a href="#granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델" id="markdown-toc-granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</a></li>
-</ul>
-<!--toc-->
-<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models">Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion</a>를 한국어로 번역한 글입니다.</em></p>
-
-<!-- Source: https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models -->
-
-<hr />
-
-<!--
-Review instructions:
-- Verify the Korean translation against the source post.
-- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
--->
-
-<h1 id="granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</h1>
-
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ovpGAmfIvfg_7za3z1pD-.png" alt="01_carved_landscape (1)" /></a></p>
-
-<p>문서는 단순한 텍스트 그 이상입니다. 표, 수식, 코드, 목록, 그림, 그리고 문서를 읽는 순서에도 모두 의미가 담겨 있지만, 대부분의 변환 도구는 변환 과정에서 그 의미의 일부를 잃습니다. 오늘 IBM의 <a href="https://docling.ai">Docling</a> 팀은 Granite Docling V2를 출시합니다. Granite Docling V2는 모든 페이지를 각 요소가 제자리에 배치된 완전하고 구조화된 문서로 단일 단계에서 변환하는 두 가지 컴팩트 오픈 모델입니다.</p>
-
-<p>Granite Docling V2는 <a href="https://huggingface.co/ds4sd/SmolDocling-256M-preview">SmolDocling</a>과 <a href="https://huggingface.co/ibm-granite/granite-docling-258M">Granite Docling 258M</a>의 다음 단계입니다. 전체 페이지를 읽는 하나의 소형 모델이라는 두 모델의 유용한 특성을 유지하면서 정확도를 크게 향상했으며, 새로운 500M 모델은 Granite Docling 258M보다 빠르기도 합니다.</p>
-
-<ul>
-  <li>
-    <p><a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b">Granite Docling V2 2B</a>: 가장 정확한 모델로, 10개의 벤치마크 전체에서 가장 높은 정확도와 최고의 페이지 레이아웃 성능을 제공합니다. 밀도 높은 페이지, 작은 글씨, 복잡한 표와 수식을 읽을 수 있으며, 과학 논문과 재무 보고서부터 양식, 신문, 슬라이드까지 폭넓은 문서를 처리합니다.</p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m">Granite Docling V2 500M</a>: H100 한 대에서 초당 18.49페이지를 처리하며 정확도 면에서 근소하게 뒤처집니다. 밀도 높은 페이지나 작은 글씨처럼 더 면밀한 처리가 필요한 페이지만 자세히 살펴보므로, 그 외의 문서에서는 빠른 속도를 유지합니다. 대규모 문서 모음 변환을 위해 설계되었습니다.</p>
-  </li>
-</ul>
-
-<p><a href="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/ZN5wDWawhDn5YbCg0wqtB.png" alt="teaser" /></a>
-Granite Docling V2는 10개의 문서 변환 벤치마크 전체에서 정확도와 속도의 프런티어를 제시합니다. 2B 모델은 가장 정확하며, 500M 모델은 훨씬 더 높은 속도로 이에 근접한 정확도를 제공합니다.</p>
-
-<p>두 모델 모두 IBM, NVIDIA, Red Hat, ABBYY, HumanSignal이 LF AI &amp; Data 산하에서 설립한 워킹 그룹이 개발한 문서용 오픈 형식인 <a href="https://doclang.ai">DocLang</a>을 사용합니다. 모든 제목, 문단, 표, 수식, 그림은 유형과 페이지 내 위치, 읽기 순서상의 위치를 유지하므로 일반 텍스트로 평탄화되지 않습니다. 하나의 출력 결과를 Docling을 사용해 Markdown, HTML 또는 JSON으로 쉽게 변환할 수 있으며, 검색, RAG, 에이전트에 바로 사용할 수 있습니다. 페이지의 일부만 필요하신가요? 표, 수식 또는 텍스트만 요청하면 됩니다.</p>
-
-<p>더 빠른 속도가 필요하신가요? Granite Docling V2 2B Flash와 500M Flash는 Docling for IBM watsonx 및 Docling for IBM watsonx Software에서 동일한 정확도를 더 빠르게 제공합니다.</p>
-
-<p>두 모델 모두 Apache 2.0 라이선스로 공개되며, <a href="https://github.com/huggingface/transformers">Hugging Face Transformers</a>, 빠른 서빙을 위한 <a href="https://github.com/vllm-project/vllm">vLLM</a>, Apple silicon에서의 <a href="https://github.com/Blaizzy/mlx-vlm">MLX-VLM</a>, <a href="https://github.com/docling-project/docling">Docling</a>과 함께 실행할 수 있습니다.</p>
-
-<p>시작하기: <a href="https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground">Granite Docling V2 Playground</a>에서 사용해 보고, <a href="https://docling.ai/benchmarks/">Docling Benchmark Explorer</a>에서 두 모델의 성능을 비교해 보며, <a href="https://arxiv.org/pdf/2611.37727">기술 보고서</a>를 읽고 어떻게 구축되었는지 알아보세요. 자세한 내용은 <a href="https://docling.ai">docling.ai</a>에서 확인할 수 있습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[IBM Docling 팀이 공개한 Granite Docling V2 2B·500M 모델 소개로, 문서 페이지를 구조화된 DocLang 형식으로 단일 단계 변환하는 컴팩트 비전-언어 모델입니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-granite-docling-v2-compact-vision-language-models/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-granite-docling-v2-compact-vision-language-models/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>CUGA 팀은 이 글에서 소개한 구성 변경 사항을 설계하고 구축했습니다. VAKRA 팀은 작업의 특성을 이해하도록 지원했으며, 작업 과정에서 중간 결과를 평가했습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[모델을 바꾸지 않고 CUGA 하니스 구성 세 가지를 개선해 VAKRA 멀티홉 성공률을 19%에서 52.8%로 높인 사례를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-01-cuga-lessons-from-vakra/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-01-cuga-lessons-from-vakra/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
