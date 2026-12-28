@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T13:38:28+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T13:39:02+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
   <li><a href="#1-몇-문단이면-될-일을-수백만-줄씩" id="markdown-toc-1-몇-문단이면-될-일을-수백만-줄씩">1. 몇 문단이면 될 일을 수백만 줄씩</a></li>
   <li><a href="#2-에이전트라면-이-pr을-열지-마세요" id="markdown-toc-2-에이전트라면-이-pr을-열지-마세요">2. 에이전트라면 이 PR을 열지 마세요</a></li>
   <li><a href="#3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유" id="markdown-toc-3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유">3. 맥을 여러 대 쓰는 개발자가 커널을 만드는 이유</a></li>
@@ -1434,7 +1434,255 @@ reply size: median 15,656 chars
 <p>그런 다음 에이전트에 연결합니다.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>funes add claude
-</code></pre></div></div>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[recall-eval은 실제 코딩 에이전트 기록에서 메모리 도구가 답을 얼마나 잘 찾는지 측정하는 데이터셋으로, 세 언어 여섯 세트에 질문 676개와 메시지 수준 ground truth, 종속성 없는 scorer, 비교 기준이 되는 메모리 도구를 포함합니다. BM25 baseline과 funes 1.14.0의 평가 결과를 함께 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</title><link href="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/" rel="alternate" type="text/html" title="Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models</id><content type="html" xml:base="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/"><![CDATA[<ul id="markdown-toc">
+</code></pre></div></div>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[recall-eval은 실제 코딩 에이전트 기록에서 메모리 도구가 답을 얼마나 잘 찾는지 측정하는 데이터셋으로, 세 언어 여섯 세트에 질문 676개와 메시지 수준 ground truth, 종속성 없는 scorer, 비교 기준이 되는 메모리 도구를 포함합니다. BM25 baseline과 funes 1.14.0의 평가 결과를 함께 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-09-recall-eval/thumbnail.jpg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것</title><link href="https://huggingface-krew.co/cuga-lessons-from-vakra/" rel="alternate" type="text/html" title="구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것" /><published>2026-12-02T00:00:00+09:00</published><updated>2026-12-02T00:00:00+09:00</updated><id>https://huggingface-krew.co/cuga-lessons-from-vakra</id><content type="html" xml:base="https://huggingface-krew.co/cuga-lessons-from-vakra/"><![CDATA[<ul id="markdown-toc">
+  <li><a href="#구성으로-구현하는-하니스-엔지니어링-vakra가-cuga에-알려준-것" id="markdown-toc-구성으로-구현하는-하니스-엔지니어링-vakra가-cuga에-알려준-것">구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것</a>    <ul>
+      <li><a href="#section-1" id="markdown-toc-section-1">오픈 웨이트 모델에서 하니스가 중요한 이유</a></li>
+      <li><a href="#section-2" id="markdown-toc-section-2">출발점</a></li>
+      <li><a href="#section-3" id="markdown-toc-section-3">VAKRA가 알려준 것</a></li>
+      <li><a href="#section-4" id="markdown-toc-section-4">새로 추가한 세 가지 설정</a></li>
+      <li><a href="#section-5" id="markdown-toc-section-5">엔터프라이즈 자동화에서 이것이 중요한 이유</a></li>
+      <li><a href="#section-6" id="markdown-toc-section-6">결과</a></li>
+      <li><a href="#section-7" id="markdown-toc-section-7">수치가 보여주지 않는 것</a></li>
+      <li><a href="#section-8" id="markdown-toc-section-8">벤치마크 코드가 아닌 구성</a></li>
+      <li><a href="#section-9" id="markdown-toc-section-9">관련 읽을거리</a>        <ul>
+          <li><a href="#cuga-관련" id="markdown-toc-cuga-관련">CUGA 관련</a></li>
+          <li><a href="#vakra-관련" id="markdown-toc-vakra-관련">VAKRA 관련</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-10" id="markdown-toc-section-10">감사의 말</a></li>
+    </ul>
+  </li>
+</ul>
+<!--toc-->
+<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra">Harness Engineering Through Configuration: What VAKRA Taught CUGA</a>를 한국어로 번역한 글입니다.</em></p>
+
+<!-- Source: https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra -->
+
+<hr />
+
+<!--
+Review instructions:
+- Verify the Korean translation against the source post.
+- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
+-->
+
+<h1 id="구성으로-구현하는-하니스-엔지니어링-vakra가-cuga에-알려준-것">구성으로 구현하는 하니스 엔지니어링: VAKRA가 CUGA에 알려준 것</h1>
+
+<p>TL;DR: 모델을 변경하지 않고 AI 에이전트를 얼마나 개선할 수 있을까요? 오픈 소스 에이전트인 <a href="https://github.com/cuga-project/cuga-agent">CUGA</a>를 <a href="https://huggingface.co/openai/gpt-oss-120b">GPT-OSS-120B</a>를 사용해 <a href="https://github.com/IBM/vakra">VAKRA</a> 벤치마크에서 테스트했습니다. 모델을 변경하는 대신 에이전트 하니스를 개선했습니다. 즉, 도구를 선택하고 다단계 작업을 실행하며 답변을 생성하는 방식을 개선했습니다. 이러한 개선 사항은 벤치마크에 종속된 수정이 아니라 재사용 가능한 구성 옵션입니다. 이제 CUGA는 VAKRA의 네 가지 역량 모두에서 동일한 모델을 사용하는 LangGraph ReAct 에이전트보다 높은 성능을 보입니다. 멀티홉 작업에서는 성공률이 19%에서 52.8%로 증가했습니다. 모든 개선 사항은 오픈 소스이며, VAKRA에 특화된 통합은 별도의 어댑터에 유지됩니다.</p>
+
+<h2 id="section-1">오픈 웨이트 모델에서 하니스가 중요한 이유</h2>
+
+<p>에이전트는 모델과 하니스로 구성됩니다. 하니스는 모델이 무엇을 보는지, 에이전트가 도구를 어떻게 호출하는지, 최종 답변을 어떻게 제공하는지를 제어합니다. 최첨단 모델은 약한 하니스도 더 잘 보완합니다. 100B급 오픈 웨이트 모델은 그렇지 못한 경우가 많으며, 많은 기업은 비용, 개인정보 보호 또는 온프레미스 배포를 위해 오픈 웨이트 모델을 사용해야 합니다.</p>
+
+<p>모델을 동일하게 유지할 때 하니스가 성능 격차를 얼마나 줄일 수 있는지 알고 싶었습니다. VAKRA는 이를 측정할 방법을 제공했습니다.</p>
+
+<h2 id="section-2">출발점</h2>
+
+<p>VAKRA는 엔터프라이즈 에이전트를 네 가지 역량으로 평가합니다. 비즈니스 인텔리전스(BI) API, 도구 선택 작업, 멀티홉 작업, 그리고 정책을 지키며 여러 데이터 출처를 활용하는 멀티홉 작업입니다. 공정한 비교를 위해 CUGA를 동일한 모델을 사용하는 비교 기준 에이전트와 비교합니다. 즉, GPT-OSS-120B 기반의 LangGraph ReAct 에이전트입니다.</p>
+
+<p>첫 실행에서는 변경 없이 CUGA를 그대로 사용했습니다. 작업 샘플에서 CUGA는 도구 선택 작업의 12%, 멀티홉 작업의 19%를 해결했습니다. 비교 기준 에이전트는 각각 50.5%와 25.1%를 해결했습니다. 검토한 각 실패 사례는 모델이 아니라 하니스를 가리켰습니다.</p>
+
+<h2 id="section-3">VAKRA가 알려준 것</h2>
+
+<p><strong>서로 거의 똑같아 보이는 수백 개의 도구 중에서 모델이 선택하도록 할 수는 없습니다.</strong> VAKRA는 에이전트에 대규모 API 카탈로그를 제공하며, 그중 상당수는 이름과 스키마가 비슷합니다. 이들을 모두 프롬프트에 넣으면 모델은 잘못된 도구를 선택하거나 인자를 지어냅니다. 모델이 카탈로그를 보기 전에 도구 선택을 별도의 단계로 수행해야 합니다.</p>
+
+<p><strong>코드 우선 실행은 결과를 하나라도 보기 전에 전체 도구 호출 체인을 확정합니다.</strong> 기본적으로 CUGA는 여러 도구를 순서대로 호출하는 짧은 Python 스크립트를 작성합니다. 단계가 서로 독립적일 때는 잘 작동합니다. 멀티홉 작업에서는 각 단계가 이전 단계의 출력을 필요로 하므로, 모델이 미리 작성한 스크립트는 잘못된 값을 사용하는 경우가 많습니다. 이러한 작업에서는 다음 단계를 수행하기 전에 에이전트가 각 결과를 확인해야 합니다.</p>
+
+<p>다음은 VAKRA 학습 세트의 실제 작업입니다. “하버드대학교가 있는 나라에서 2016년 대학생 중 여성의 비율은 얼마였나요?” 이 작업에는 두 개의 순차적인 도구가 필요합니다. 하나는 대학의 국가를 식별하고, 다른 하나는 해당 국가와 연도의 비율을 조회합니다. 코드 우선 모드에서 CUGA는 중간 결과를 확인하지 않고 두 도구를 모두 호출했습니다. 첫 번째 도구는 <code class="language-plaintext highlighter-rouge">{"country_name": "United States of America"}</code>를 반환했지만, CUGA는 국가 이름을 추출하는 대신 전체 레코드를 두 번째 도구에 전달했습니다. 조회가 실패했습니다.</p>
+
+<p><strong>답변은 모델이 실제로 본 데이터에서 나와야 합니다.</strong> 일부 실행에서는 올바른 데이터를 찾고도 잘못된 형식으로 답하거나, 데이터가 뒷받침하지 않는 답변을 제공했습니다. 실행 도중 실패하면 에이전트가 채점 가능한 답변을 전혀 반환하지 않는 경우도 있었습니다.</p>
+
+<h2 id="section-4">새로 추가한 세 가지 설정</h2>
+
+<p>각 교훈은 모든 CUGA 배포에서 사용할 수 있는 설정이 되었습니다.</p>
+
+<ol>
+  <li>
+    <p>네이티브 함수 호출. 이는 코드 우선 실행 외에 선택할 수 있는 두 번째 실행 모드입니다. 에이전트는 실제 도구를 한 번 호출하고, 결과를 확인한 다음, 다음 호출을 선택합니다. API와 대화하는 형태의 작업에 사용합니다. 이 모드는 멀티홉 작업의 한계를 넘어서는 성능을 보였습니다.</p>
+  </li>
+  <li>
+    <p>설정 가능한 도구 후보 선별기. 후보 선별기는 모델이 하나를 선택하기 전에 도구 카탈로그를 소수의 후보 도구로 줄입니다. 이제 후보 선별기가 사용하는 전략을 각 배포의 설정으로 지정할 수 있습니다. 세 가지 기본 제공 전략 중 하나를 선택하거나 직접 연결할 수 있습니다. llm은 모델이 도구를 선택하는 방식(기본값)이고, embedding은 모델 호출 없이 빠르게 유사도를 검색하는 방식이며, hybrid는 유사도 검색으로 목록을 줄인 다음 모델이 선택하는 방식입니다.</p>
+  </li>
+  <li>
+    <p>최종 답변 파이프라인. 마지막 한 단계에서 답변 생성 과정을 제어합니다. 엄격한 출력 형식, 일정한 규칙에 따른 후처리, 재시도 조건을 적용합니다. 실행이 완료되기 전에 실패하더라도 에이전트는 채점할 수 있는 답변을 제공합니다.</p>
+  </li>
+</ol>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># The CUGA settings for the three configuration points:
+# # cuga-agent: src/cuga/settings.toml
+
+[advanced_features]
+cuga_lite_execution_mode = "function_calling"    # default: "codeact" (code-first)
+cuga_lite_step_discipline = "one_tool_per_step"  # default: "off"
+
+[shortlister]
+strategy = "embedding"  # default: "llm"; also "hybrid", or your own class
+top_k = 128             # how many tools the similarity search keeps
+
+[final_answer]
+instructions = "Answer with the value only."  # how the model should write the answer
+function = "my_package.clean_answer"          # your function that cleans the answer text
+</code></pre></div></div>
+
+<p>어떤 변경이 가장 큰 효과를 냈을까요? 성능 향상의 약 45%는 함수 호출에서, 30%는 후보 선별기에서, 20%는 최종 답변 파이프라인에서, 5%는 작은 변경 사항에서 비롯된 것으로 추정합니다.</p>
+
+<h2 id="section-5">엔터프라이즈 자동화에서 이것이 중요한 이유</h2>
+
+<p>CUGA는 에이전트가 여러 비즈니스 시스템에 걸쳐 작업하는 엔터프라이즈 자동화를 위한 하니스입니다. VAKRA가 우리에게 유용한 이유는 VAKRA의 작업이 이러한 업무와 같은 형태를 띠기 때문입니다. 각 설정 항목은 엔터프라이즈 팀이 직면하는 문제에 대응합니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>VAKRA가 테스트하는 것</th>
+      <th>엔터프라이즈 자동화의 문제</th>
+      <th>CUGA 설정</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>이름과 스키마가 비슷한 수백 개의 API</td>
+      <td>엔터프라이즈 시스템은 대규모 API 카탈로그를 노출하며, 하나의 작업에 여러 버전이 존재합니다.</td>
+      <td>설정 가능한 도구 후보 선별기</td>
+    </tr>
+    <tr>
+      <td>각 단계가 이전 단계의 출력을 사용하는 멀티홉 작업</td>
+      <td>비즈니스 프로세스가 레코드를 읽고, 이를 바탕으로 의사결정을 내린 다음, 다음 시스템에 기록합니다.</td>
+      <td>네이티브 함수 호출</td>
+    </tr>
+    <tr>
+      <td>채점기가 읽어야 하는 답변</td>
+      <td>다운스트림 시스템이나 사람이 수동 정리 없이 출력을 받아들여야 합니다.</td>
+      <td>최종 답변 파이프라인</td>
+    </tr>
+    <tr>
+      <td>정책을 지키며 여러 데이터 출처를 활용하는 멀티홉 작업</td>
+      <td>자동화는 데이터와 작업에 관한 문서화된 규칙을 따라야 합니다.</td>
+      <td>세 가지 모두 함께</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>역량 4는 실제 엔터프라이즈 업무에 가장 가깝습니다. 여러 출처와 여러 단계가 있고, 준수해야 할 정책이 있기 때문입니다. 또한 GPT-5.5와 ReAct 에이전트를 사용하는 경우보다 GPT-OSS-120B 기반 CUGA의 점수가 더 높은 역량이기도 합니다. 33.4% 대 28.8%입니다. 역량 4의 모든 점수는 낮으므로, 이 역량을 충분히 갖췄다고 볼 수는 없습니다.</p>
+
+<p>각 수정 사항이 설정으로 제공되므로 엔터프라이즈 팀은 워크플로마다 새로운 하니스를 작성할 필요가 없습니다. 하나의 배포에서 독립적인 단계에는 코드 우선 실행을, 종속적인 단계의 체인에는 함수 호출을 선택할 수 있습니다.</p>
+
+<h2 id="section-6">결과</h2>
+
+<p>다음은 VAKRA 테스트 세트의 최종 결과입니다. CUGA와 비교 기준 에이전트는 모두 GPT-OSS-120B를 사용합니다.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>역량</th>
+      <th>CUGA, 첫 번째 실행</th>
+      <th>비교 기준 에이전트</th>
+      <th>CUGA, 현재</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1 · BI APIs</td>
+      <td>~20% *</td>
+      <td>41.9%</td>
+      <td>47.2%</td>
+    </tr>
+    <tr>
+      <td>2 · 도구 선택</td>
+      <td>12%</td>
+      <td>50.4%</td>
+      <td>67.9%</td>
+    </tr>
+    <tr>
+      <td>3 · Multihop</td>
+      <td>19%</td>
+      <td>27.9%</td>
+      <td>52.8%</td>
+    </tr>
+    <tr>
+      <td>4 · Multihop, 여러 데이터 출처, 정책 적용</td>
+      <td>~16% *</td>
+      <td>18.7%</td>
+      <td>33.4%</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>역량 1과 4의 첫 번째 실행 점수는 추정치입니다.</li>
+</ul>
+
+<p>LangGraph ReAct 비교 기준 에이전트와 비교했을 때 가장 큰 향상은 멀티홉 작업(+24.9퍼센트포인트)에서 나타났고, 그다음은 도구 선택(+17.5포인트)과 정책을 적용한 멀티홉 작업(+14.7포인트)이었습니다. BI API의 향상 폭은 가장 작았습니다(+5.3포인트).</p>
+
+<p><a href="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png"><img src="https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/gYGDH6W48Px9-7O-F_fqO.png" alt="vakra-results" /></a></p>
+
+<p>그림 1. 역량별 VAKRA 작업 성공률. 빗금 표시된 막대는 추정치입니다.</p>
+
+<h2 id="section-7">수치가 보여주지 않는 것</h2>
+
+<p>결과는 하나의 벤치마크와 하나의 모델에서 얻은 것이며, 한계가 있습니다.</p>
+
+<p>최첨단 모델은 여전히 대부분의 역량에서 더 나은 성능을 보입니다. ReAct 에이전트를 사용하는 GPT-5.5는 역량 1~3에서 각각 50.3%, 72.2%, 54.7%를 기록합니다. GPT-OSS-120B 기반 CUGA가 더 높은 점수를 기록한 것은 역량 4뿐이며, 33.4% 대 28.8%입니다. 더 나은 하니스는 오픈 웨이트 모델에서 최첨단 모델과의 격차를 줄였습니다. 그러나 격차를 없애지는 못했습니다.</p>
+
+<p>일부 수치는 추정치입니다. 역량 1과 4의 첫 번째 실행 점수가 추정치이므로, 이 두 역량의 향상 폭도 근사치입니다. 세 가지 설정 항목 사이의 향상 폭 분배 역시 추정치입니다. 각각을 단독으로 테스트하지 않았기 때문입니다.</p>
+
+<p>VAKRA가 작업을 채점하는 방식: VAKRA는 에이전트의 도구 호출을 다시 실행하고 두 가지를 확인합니다. 첫째, 답변이 정확해야 합니다. 즉, 도구 호출이 기준 풀이에서 사용하는 모든 데이터를 반환했거나, 평가 모델(GPT-OSS-120B, 온도 0)이 답변이 예상 답변과 일치한다고 판단해야 합니다. 둘째, 답변은 근거가 있어야 합니다. 평가 모델은 도구에서 얻은 데이터가 답변을 뒷받침하는지 확인합니다. 역량 4에서는 규칙 기반 검사도 에이전트가 도구 사용 정책을 위반한 대화를 실패로 처리합니다. 이 글의 각 점수는 단일 실행에서 얻은 것입니다.</p>
+
+<h2 id="section-8">벤치마크 코드가 아닌 구성</h2>
+
+<p>CUGA의 핵심에는 VAKRA에 특화된 코드가 없습니다. 모든 작업은 <a href="https://github.com/cuga-project/cuga-agent">cuga-agent</a>와 cuga-eval에 병합되었습니다. CUGA에 대한 변경 사항은 15개의 pull request를 통해 cuga-agent에 병합되었습니다. 세 가지 설정 항목은 #777(함수 호출), #664(후보 선별기), #707(final answer)입니다. VAKRA에 특화된 부분은 cuga-eval의 공개 어댑터에 있습니다.</p>
+
+<p>이것이 우리가 이 작업을 구성으로 구현하는 하니스 엔지니어링이라고 부르는 이유입니다. 다음 벤치마크나 다음 배포는 이러한 설정에서 시작하므로 새로운 하니스가 필요하지 않습니다. 새로운 벤치마크마다 여전히 설정 작업이 필요하지만, CUGA에서는 이제 반복 가능한 순서가 되었습니다. 작업을 연구하고, 도구를 연결하고, 에이전트를 구성하고, 맞지 않는 부분을 조정한 다음, 반복합니다.</p>
+
+<p>개선 효과를 유지하기 위해 CUGA에 대한 pull request는 벤치마크의 회귀 테스트용 데이터로 검증합니다. 에이전트의 VAKRA 성능을 낮추는 변경 사항은 병합 전에 실패 처리됩니다.</p>
+
+<ul>
+  <li>
+    <p><a href="https://cuga.dev/">CUGA</a> · <a href="https://github.com/cuga-project/cuga-agent">코드</a> · <a href="https://arxiv.org/abs/2510.23856">논문: 벤치마크에서 비즈니스 영향까지</a></p>
+  </li>
+  <li>
+    <p><a href="https://arxiv.org/abs/2608.12282">VAKRA 논문</a> · <a href="https://github.com/IBM/vakra">코드</a> · <a href="https://huggingface.co/datasets/ibm-research/VAKRA">데이터셋</a> · <a href="https://ibm-research-vakra.hf.space/">리더보드</a></p>
+  </li>
+</ul>
+
+<h2 id="section-9">관련 읽을거리</h2>
+
+<h3 id="cuga-관련">CUGA 관련</h3>
+
+<ul>
+  <li>
+    <p><a href="https://research.ibm.com/blog/cuga-agent-framework">CUGA 소개: 엔터프라이즈에 바로 사용할 수 있는 구성 가능한 범용 에이전트(IBM Research 블로그)</a></p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">Hugging Face의 CUGA: 구성 가능한 AI 에이전트의 대중화</a>: 데모 Space와 함께 Hugging Face에 공개된 CUGA</p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/cuga-apps">CUGA를 사용해 실제 에이전트 앱 구축하기: 경량 하니스에서 작동하는 24개의 예제</a></p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/cuga-harness">동일한 모델, 다른 하니스: CUGA, Hermes, Deep Agents — 언제 CUGA를 선택해야 할까?</a>: 하나의 오픈 웨이트 모델을 사용해 AppWorld에서 동일한 하니스 문제를 살펴봅니다.</p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga">CUGA를 사용한 인도 지역 언어 음성 에이전트</a></p>
+  </li>
+</ul>
+
+<h3 id="vakra-관련">VAKRA 관련</h3>
+
+<ul>
+  <li>
+    <p><a href="https://www.ibm.com/new/announcements/introducing-vakra-benchmark">VAKRA 소개(IBM 발표)</a></p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/vakra-benchmark-analysis">VAKRA 내부 살펴보기: 에이전트의 추론, 도구 사용, 실패 모드</a>: VAKRA 팀의 오류 분석으로, 여기서 설명한 실패 사례를 보완하는 유용한 자료입니다.</p>
+  </li>
+  <li>
+    <p>VAKRA에서 다른 에이전트를 실행한다면 결과를 보고 싶습니다. <a href="https://sites.google.com/view/vakrasemeval2027">SemEval 2027에서 VAKRA 공유 태스크 등록하기</a></p>
+  </li>
+</ul>
+
+<h2 id="section-10">감사의 말</h2>
+
+<p>CUGA 팀은 이 글에서 소개한 구성 변경 사항을 설계하고 구축했습니다. VAKRA 팀은 작업의 특성을 이해하도록 지원했으며, 작업 과정에서 중간 결과를 평가했습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[모델을 바꾸지 않고 CUGA 하니스 구성 세 가지를 개선해 VAKRA 멀티홉 성공률을 19%에서 52.8%로 높인 사례를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-01-cuga-lessons-from-vakra/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-12-01-cuga-lessons-from-vakra/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</title><link href="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/" rel="alternate" type="text/html" title="Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델" /><published>2026-12-01T00:00:00+09:00</published><updated>2026-12-01T00:00:00+09:00</updated><id>https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models</id><content type="html" xml:base="https://huggingface-krew.co/granite-docling-v2-compact-vision-language-models/"><![CDATA[<ul id="markdown-toc">
   <li><a href="#granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델" id="markdown-toc-granite-docling-v2-엔드투엔드-문서-변환을-위한-컴팩트-비전-언어-모델">Granite Docling V2: 엔드투엔드 문서 변환을 위한 컴팩트 비전-언어 모델</a></li>
 </ul>
 <!--toc-->
@@ -1759,162 +2007,4 @@ Review instructions:
   year      = {2026},
   url       = {https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026},
 }
-</code></pre></div></div>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[2026년 가을 Hugging Face 오픈 소스 생태계의 모델·데이터셋·주권·평가 동향을 지표로 살펴봅니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-state-of-os-hf-fall-2026/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-state-of-os-hf-fall-2026/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Nemotron 3.5 Parse 기반 구축: 공개 데이터, 미세 조정, 더 빠른 추론</title><link href="https://huggingface-krew.co/building-on-nemotron-35-parse-open-data-fine-tunin/" rel="alternate" type="text/html" title="Nemotron 3.5 Parse 기반 구축: 공개 데이터, 미세 조정, 더 빠른 추론" /><published>2026-11-26T00:00:00+09:00</published><updated>2026-11-26T00:00:00+09:00</updated><id>https://huggingface-krew.co/building-on-nemotron-35-parse-open-data-fine-tunin</id><content type="html" xml:base="https://huggingface-krew.co/building-on-nemotron-35-parse-open-data-fine-tunin/"><![CDATA[<ul id="markdown-toc">
-  <li><a href="#nemotron-35-parse-기반-구축-공개-데이터-미세-조정-더-빠른-추론" id="markdown-toc-nemotron-35-parse-기반-구축-공개-데이터-미세-조정-더-빠른-추론">Nemotron 3.5 Parse 기반 구축: 공개 데이터, 미세 조정, 더 빠른 추론</a>    <ul>
-      <li><a href="#section-1" id="markdown-toc-section-1">Parse 3.5가 생성하는 결과</a></li>
-      <li><a href="#section-2" id="markdown-toc-section-2">SFT는 기능을 가르치고, RLVR은 일관성을 개선합니다</a></li>
-      <li><a href="#section-3" id="markdown-toc-section-3">아키텍처와 DFlash2를 통한 더 빠른 추론</a></li>
-      <li><a href="#section-4" id="markdown-toc-section-4">동일한 SFT/RLVR 접근 방식을 문서에 적용하기</a></li>
-    </ul>
-  </li>
-</ul>
-<!--toc-->
-<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin">Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference</a>를 한국어로 번역한 글입니다.</em></p>
-
-<!-- Source: https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin -->
-
-<hr />
-
-<!--
-Review instructions:
-- Verify the Korean translation against the source post.
-- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
--->
-
-<h1 id="nemotron-35-parse-기반-구축-공개-데이터-미세-조정-더-빠른-추론">Nemotron 3.5 Parse 기반 구축: 공개 데이터, 미세 조정, 더 빠른 추론</h1>
-
-<p>최근 <a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse">NVIDIA Nemotron 3.5 Parse</a>를 출시했습니다. 이는 페이지 이미지를 검색 증강 생성(RAG) 및 에이전트를 위한 구조화된 데이터로 변환하는 소형 문서 모델입니다.</p>
-
-<p>이제 합성 학습 데이터셋, 미세 조정 레시피, 더 빠른 추론을 위한 DFlash2 speculator를 통해 이 릴리스를 발전시키고 있습니다. 또한 Parse 3.5를 학습한 방법도 공유합니다. 먼저 지도 미세 조정을 통해 문서 이해를 가르친 다음, 강화 학습을 사용해 정확도, 일관성, 안정적 완료를 개선했습니다.</p>
-
-<h2 id="section-1">Parse 3.5가 생성하는 결과</h2>
-
-<p>Parse는 문서 페이지에서 콘텐츠를 추출해 읽기 순서로 정렬하고, 제목, 문단, 표, 차트와 같은 콘텐츠 클래스를 할당하며, 콘텐츠의 위치를 나타내는 바운딩 박스를 반환합니다. 표와 차트는 후속 문서 처리 애플리케이션에서 사용할 수 있는 구조화된 레코드로 변환됩니다.</p>
-
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-01-page-structure.png" alt="An operations brief with predicted regions on the left and its structured extraction on the right." /></a></p>
-
-<p>그림 1. 합성 운영 브리프에서 얻은 실제 모델 출력으로, 페이지와 구조화된 표현 사이의 연결을 보여줍니다.</p>
-
-<p>Parse의 이번 최신 버전은 특히 더 어렵고 모호한 경우에 차트와 표를 읽는 능력을 크게 확장했습니다. 예를 들어 표시된 숫자 값이 전혀 없는 막대 차트나 기타 플롯을 처리할 수 있습니다. 모델은 축과 막대의 높이를 살펴 값을 추론합니다. 표는 구조가 매우 중요하기 때문에 특히 까다로울 수 있습니다. 행이나 열이 한 칸만 이동해도 해석과 의미가 완전히 달라질 수 있습니다. 이러한 발전은 알려진 ground truth를 사용해 차트와 표의 다양한 렌더링 변형을 생성한 다음, 이 과정을 역으로 수행하도록 모델을 학습하는 합성 데이터 생성에 크게 힘입었습니다.</p>
-
-<p>Parse 3.5 학습에 사용한 세 가지 데이터셋을 오픈 소스로 공개합니다.</p>
-
-<ul>
-  <li>
-    <p><a href="https://huggingface.co/datasets/nvidia/Synthetic-Charts-V1">Synthetic Charts V1 — 예제 9.98M개</a>: 카테고리, 시리즈, 수치 값을 학습하기 위한 렌더링된 차트와 구조화된 주석입니다.</p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/datasets/nvidia/Synthetic-Tables-V1">Synthetic Tables V1 — 예제 1M개</a>: 행, 열, 헤더, 셀 간 관계를 보존하는 target이 포함된 렌더링된 HTML 표입니다.</p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/datasets/nvidia/OCR-Synthetic-Multilingual-v2">OCR Synthetic Multilingual v2 — 예제 7.9M개</a>: 다양한 글꼴과 레이아웃에 걸쳐 Parse 형식의 target을 포함하는 합성 문서 페이지로, 다국어 OCR 및 구조화된 페이지 읽기를 위한 데이터입니다.</p>
-  </li>
-</ul>
-
-<p>각 릴리스에는 이미지, 주석, 생성 문서, 학습 형식이 포함됩니다. 이 쌍을 사용해 문서 모델을 미세 조정하거나, 대상 문서 유형 또는 언어에 맞는 새로운 변형을 만들 수 있습니다.</p>
-
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-02-chart-geometry.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-02-chart-geometry.png" alt="A bar chart without printed bar values, alongside the released model’s extracted values of 18, 27, 39, and 54." /></a></p>
-
-<p>그림 2. Parse가 차트 기하 구조에서 18, 27, 39, 54를 복원합니다.</p>
-
-<h2 id="section-2">SFT는 기능을 가르치고, RLVR은 일관성을 개선합니다</h2>
-
-<p>Parse 3.5는 두 단계로 학습했습니다. 텍스트, 레이아웃, 표, 차트, 다국어 문서를 아우르는 지도 미세 조정(SFT)을 먼저 수행했습니다. 구조화된 목표 출력을 예측하도록 학습하면서 페이지를 읽고 그 내용을 표현하는 일반적인 기능을 확립했습니다.</p>
-
-<p>그런 다음 Group Relative Policy Optimization (GRPO)을 사용해 검증 가능한 보상을 통한 강화 학습(RLVR)을 계속 진행했습니다. 보상은 샘플링된 추출 결과의 품질을 확인합니다. 예를 들어 차트 추출은 올바른 시리즈와 값을 복원하고, 사용할 수 있는 구조를 생성하며, 동일한 콘텐츠를 반복해서 생성하지 않고 완료될 때 더 높은 보상을 받을 수 있습니다.</p>
-
-<p>어려운 페이지에는 여러 가지 유효한 표현이 있을 수 있습니다. 이러한 검사는 정확히 하나의 토큰 시퀀스를 지정하지 않고도 모델이 올바른 답을 찾을 수 있도록 유연성을 제공하며, 반복과 미완성 출력을 억제합니다.</p>
-
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-03-sft-grpo-gains.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-03-sft-grpo-gains.png" alt="A matched training comparison showing extraction gains after GRPO and fewer repetition flags and token-cap hits." /></a></p>
-
-<p>그림 3. 동일한 평가 설정을 적용해 SFT와 GRPO를 통제된 방식으로 비교한 결과입니다. 이는 최종 공개 모델과는 별개인 개발 체크포인트입니다. 루프 수는 반복 검사를 사용합니다. <a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md#training-and-adaptation-figures">방법</a>.</p>
-
-<p>동일 조건 비교에서 효과가 확인됩니다. 루프로 표시된 출력은 126페이지에서 29페이지로 감소해 약 77% 줄었고, 9,000토큰 한도에 도달한 출력은 185개에서 35개로 감소했습니다. 전체 점수는 66.24에서 71.38로 향상되었으며, 표에서 +5.18점, 차트에서 +4.15점을 기록했습니다.</p>
-
-<h2 id="section-3">아키텍처와 DFlash2를 통한 더 빠른 추론</h2>
-
-<p>파서는 모든 페이지에 대해 상당한 양의 텍스트와 구조를 생성해야 합니다. 학습 작업과 함께 Parse 3.5가 이미지를 처리하고 해당 출력을 디코딩하는 방식도 최적화했습니다.</p>
-
-<table>
-  <thead>
-    <tr>
-      <th>구성 요소</th>
-      <th>Parse 2.0</th>
-      <th>Parse 3.5</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>페이지 전처리</td>
-      <td>고정된 2048 × 1664 캔버스</td>
-      <td>NaViT 동적 직사각형 입력</td>
-    </tr>
-    <tr>
-      <td>이미지-텍스트 연결</td>
-      <td>인코더–디코더 cross-attention</td>
-      <td>인과적 prefix로서의 압축된 시각 토큰</td>
-    </tr>
-    <tr>
-      <td>디코더 self-attention</td>
-      <td>Multi-head attention</td>
-      <td>GQA-8: 16개 query head, 8개 key/value head</td>
-    </tr>
-    <tr>
-      <td>Speculative decoding</td>
-      <td> </td>
-      <td>One-token lookahead (MTP); 선택적 DFlash2</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>NaViT 전처리는 페이지에 맞게 입력 형태를 조정합니다. visual adapter가 이미지 시퀀스를 압축하고, 텍스트 디코더는 이를 prefix로 처리하므로 encoder–decoder cross-attention을 대체합니다. 8개의 key/value head를 사용하는 grouped-query attention(GQA-8)은 디코더 attention-cache 메모리를 줄입니다.</p>
-
-<p>내장된 multi-token prediction(MTP) head는 one-token lookahead를 제공합니다. <a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse/tree/main/dflash2">DFlash2 speculator</a>는 여기서 더 나아갑니다. 소형 draft model이 최대 32토큰 앞까지 제안하고, Parse가 제안들을 함께 검증합니다. 측정된 32토큰 설정에서는 평균 약 14개의 draft token을 수용하며, target token을 포함하면 verification step당 진행되는 출력이 약 15토큰입니다.</p>
-
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-04-parse-concurrency.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-04-parse-concurrency.png" alt="Throughput curves comparing Parse 2.0 with Parse 3.5 base, MTP, and DFlash2." /></a></p>
-
-<p>그림 4. 동일한 2,078페이지를 사용해 H200 한 대에서 BF16으로 측정한 native single-pass throughput입니다. Parse 2.0은 각 지점에서 한 번의 trial을 사용하고, Parse 3.5는 세 번의 trial에서 얻은 중앙값을 보여줍니다. 화살표는 Parse 3.5 base에서 DFlash2로 얻은 향상을 나타냅니다. <a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/measurement-notes.md">측정 세부 정보</a>.</p>
-
-<p>H200 한 대에서 BF16으로 수행한 native single-pass benchmark에서 DFlash2는 speculative decoding을 비활성화한 Parse 3.5와 비교해 concurrency 1에서 throughput을 7.62배, concurrency 512에서 1.52배 높였습니다. 512에서 Parse 3.5는 speculation 없이 13.48 pages/s, DFlash2 사용 시 20.44 pages/s에 도달하며, Parse 2.0은 2.98 pages/s입니다. 이는 각각 Parse 2.0 throughput의 4.53배와 6.86배입니다.</p>
-
-<p>빠른 파싱을 통해 어려운 영역을 다시 살펴볼 여지가 생깁니다. 먼저 전체 페이지를 예측한 다음, 문서에 필요한 부분을 집중적으로 재처리합니다.</p>
-
-<ul>
-  <li>
-    <p>Single pass - 텍스트, 레이아웃, 표, 차트에 대해 전체 페이지를 한 번 파싱합니다.</p>
-  </li>
-  <li>
-    <p>Double pass - 밀집된 표와 작은 차트 세부 정보에 사용합니다. 파서가 찾은 표와 차트 영역을 잘라 내고, 더 높은 세부 수준으로 다시 파싱한 다음, 개선된 결과를 페이지 출력에 병합합니다.</p>
-  </li>
-  <li>
-    <p>Triple pass - 모델의 full page parsing bounding box만 사용하는 대신, detection mode에서 모델을 두 번째 pass로 실행해 모든 box가 정확하게 발견되었고 텍스트가 누락되지 않았는지 확인한 다음, 발견된 차트나 표를 세 번째 pass에서 다시 추출합니다.</p>
-  </li>
-</ul>
-
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-05-multipass.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-05-multipass.png" alt="Single-pass page parsing, double-pass crop refinement, and triple-pass refinement with an independent region detector." /></a></p>
-
-<p>그림 5. 추가 단계는 어려운 영역에 연산을 집중합니다. 여러 crop을 사용하면 여러 요청이 필요할 수 있습니다.</p>
-
-<p>공개된 reference evaluation에서 double pass와 triple pass는 single pass보다 ParseBench 점수를 각각 2.18점과 2.46점 높였습니다. 이렇게 추가 처리하면 처리량은 다소 줄지만 복잡한 영역을 더 정확하게 추출할 수 있습니다. <a href="https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass">참고 결과 및 서빙 측정값</a>.</p>
-
-<h2 id="section-4">동일한 SFT/RLVR 접근 방식을 문서에 적용하기</h2>
-
-<p>개발자가 paired data generation, NeMo Automodel SFT, NeMo RL GRPO를 단계별로 수행할 수 있는 <a href="https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/index.md">Parse 미세 조정 레시피</a>를 공유합니다. 이 과정에서는 vLLM을 사용해 후보 답변을 생성합니다.</p>
-
-<p>예제에서는 odontogram이 포함된 합성 치과 양식을 사용합니다. odontogram은 치아, 예정된 시술, 영향을 받은 치아 표면을 보여주는 차트입니다. 적응 전 Parse는 인쇄된 치아 번호는 읽지만 예정된 시술 표를 놓칩니다. SFT는 각 표시된 치아를 시술 및 치아에서의 위치와 연결하도록 학습합니다.</p>
-
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-06-dental-adaptation.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-06-dental-adaptation.png" alt="A synthetic dental page, the base model’s tooth-number transcription, and the intended tooth/procedure/surface table." /></a></p>
-
-<p>그림 6. 기록된 recipe 예시입니다. SFT 후 차트의 6개 행이 모두 target과 일치합니다. <a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/examples/dental-adaptation.md">전체 이미지 및 native training label</a>.</p>
-
-<p>이후 RLVR은 정확하고 일관된 완료를 강화합니다. 치과 문서에 대한 기준 실험에서 추정된 첫 시도 성공률(샘플링된 pass@1)은 base model의 0.00%에서 SFT 후 95.85%, RLVR 후 96.58%로 상승했습니다.</p>
-
-<p><a href="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png"><img src="https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png" alt="Dental sampled pass@1: 95.85% after SFT and 96.58% after RLVR, with the y-axis shown from 90% to 100%" /></a></p>
-
-<p>그림 7. 동일한 합성 생성기에서 만든 보류 양식 256개에 대해 페이지당 8개의 샘플로 수행한 동일 조건 평가입니다. 성공하려면 자연스러운 완료, 정확한 차트 콘텐츠, 오류 없는 정규화된 페이지 텍스트가 필요합니다. <a href="https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/workflow.md#evaluation-and-dental-example-results">평가 프로토콜</a>.</p>
-
-<p>이 레시피를 적용하려면 직접 준비한 이미지와 레이블 쌍과 verifier를 제공하면 됩니다. verifier는 추출 결과가 올바른지 판단하는 검사입니다. 포함된 <a href="https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards">문서 보상 구성 요소</a>는 텍스트 충실도, bounding box, 표, 차트 정보, 완료를 다룹니다. 작업과 관련된 구성 요소를 결합하고, schema 검사와 함께 completion 및 repetition 검사를 추가해 루프나 미완성 출력을 억제할 수 있습니다.</p>
-
-<p>이미 커뮤니티가 <a href="https://huggingface.co/iapp/OpenThai2.1-OCR-Markdown-20261118">태국어</a>, <a href="https://huggingface.co/Reza2kn/Bina-0.4-Koochik">페르시아어/파르시</a>, <a href="https://huggingface.co/g3ida/absir-arabic-ocr-mini">아랍어</a>에 맞게 Parse를 확장하고 개선했다는 점을 기쁘게 생각합니다. 이러한 추가 데이터셋과 미세 조정 레시피가 이러한 노력과 향후 모델 개발을 촉진하는 데 도움이 되기를 바랍니다.</p>
-
-<p>vLLM 통합과 독립적인 성능 검증을 수행한 Denis Ovchinnikov, 미세 조정 레시피의 런타임 설정과 재현성을 개선한 Oliver Holworthy, 기술 검토를 맡은 Bo Liu에게 감사드립니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[Nemotron 3.5 Parse의 공개 학습 데이터, SFT·RLVR 학습 방법, DFlash2를 이용한 추론 가속 결과를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-building-on-nemotron-35-parse-open-data-fine-tunin/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-building-on-nemotron-35-parse-open-data-fine-tunin/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+</code></pre></div></div>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[2026년 가을 Hugging Face 오픈 소스 생태계의 모델·데이터셋·주권·평가 동향을 지표로 살펴봅니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-state-of-os-hf-fall-2026/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-30-state-of-os-hf-fall-2026/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
