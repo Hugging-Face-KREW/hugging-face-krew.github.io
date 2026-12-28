@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Granite Speech 5.0: 더 정확하고 빠른 전사, 번역 및 귀속"
+title: "Granite Speech 5.0: 더 정확하고 빠른 전사, 번역 및 화자 식별"
 description: "IBM Granite Speech의 세 가지 업데이트를 소개합니다. 정확도와 강건성이 향상된 granite-speech-5.0-2b, 다국어를 지원하는 Turbo CTC, 화자 귀속과 타임스탬프가 개선된 4.1-2b-plus를 다룹니다."
 deduplicate_title: true
 author: dailybot
@@ -33,9 +33,9 @@ Review instructions:
 - Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
 -->
 
-# Granite Speech 5.0: 더 정확하고 빠른 전사, 번역 및 귀속
+# Granite Speech 5.0: 더 정확하고 빠른 전사, 번역 및 화자 식별
 
-IBM의 Granite Speech 컬렉션에 대한 세 가지 업데이트를 공유하게 되어 기쁩니다. 새로운 음성 언어 모델인 [granite-speech-5.0-2b](https://huggingface.co/ibm-granite/granite-speech-5.0-2b)과 커뮤니티에서 이미 사용 중인 두 모델의 개정 버전인 [granite-speech-5.0-470m-turboctc](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) 및 [granite-speech-4.1-2b-plus](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus)를 선보입니다. 이 모델들은 엔터프라이즈 음성 작업의 전체 범위를 아우릅니다. 높은 정확도의 전사와 번역, 엣지 환경에서의 초고속 전사, 그리고 무엇을 말했는지만큼 누가 언제 말했는지가 중요한 녹음 처리까지 지원합니다.
+IBM의 Granite Speech 컬렉션에 대한 세 가지 업데이트를 공유하게 되어 기쁩니다. 새로운 음성 언어 모델인 [granite-speech-5.0-2b](https://huggingface.co/ibm-granite/granite-speech-5.0-2b)와 커뮤니티에서 이미 사용 중인 두 모델의 개정 버전인 [granite-speech-5.0-470m-turboctc](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc) 및 [granite-speech-4.1-2b-plus](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus)를 선보입니다. 이 모델들은 엔터프라이즈 음성 작업의 전체 범위를 아우릅니다. 높은 정확도의 전사와 번역, 엣지 환경에서의 초고속 전사, 그리고 무엇을 말했는지만큼 누가 언제 말했는지가 중요한 녹음 처리까지 지원합니다.
 
 | 모델 | 상태 | 새로운 기능 | 적합한 용도 |
 | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ IBM의 Granite Speech 컬렉션에 대한 세 가지 업데이트를 공유하�
 
 업데이트된 `granite-speech-4.1-2b-plus`는 엔터프라이즈에서 실제로 접하는 녹음, 즉 여러 화자가 장시간 참여하는 회의, 지원 통화 및 인터뷰에 맞게 조정되었습니다. 아키텍처, 프롬프트 형식 및 API가 변경되지 않았기 때문에 4.1이라는 이름을 유지하며, 향상된 가중치를 적용한 현재 모델의 드롭인 교체 모델입니다. 이번 개정판은 다음 네 가지 영역을 개선합니다:
 
-- 화자 귀속: 누가 말하고 있는지 더 정확하게 라벨링합니다. 단어 화자 다이어리제이션 오류율(WDER)은 7%, 화자 귀속 WER(cpWER)은 전체적으로 7% 감소합니다.
+- 화자 귀속: 누가 말하고 있는지 더 정확하게 라벨링합니다. 단어 단위 화자 분리 오류율(WDER)은 7%, 화자 귀속 WER(cpWER)은 전체적으로 7% 감소합니다.
 
 - 타임스탬프: 평균 타임스탬프 이동(AAS)을 절반 이상 줄여 자막, 검색 및 검토에서 더 정확한 타이밍을 제공합니다.
 
@@ -108,10 +108,10 @@ IBM의 Granite Speech 컬렉션에 대한 세 가지 업데이트를 공유하�
 
 - 높은 전사 정확도, 번역 또는 키워드 편향이 필요한가요? [granite-speech-5.0-2b](https://huggingface.co/ibm-granite/granite-speech-5.0-2b)를 사용하고 WebGPU 데모로 시험해 보세요.
 
-- 원시 속도 또는 온디바이스 전사가 필요한가요? [granite-speech-5.0-470m-turboctc](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)를 사용하고, WebGPU 스트리밍 데모를 통해 브라우저에서 사용해 보세요.
+- 빠른 처리 속도나 온디바이스 전사가 필요한가요? [granite-speech-5.0-470m-turboctc](https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc)를 사용하고, WebGPU 스트리밍 데모를 통해 브라우저에서 사용해 보세요.
 
 - 회의 또는 다화자 통화를 처리하나요? [granite-speech-4.1-2b-plus](https://huggingface.co/ibm-granite/granite-speech-4.1-2b-plus)를 사용하세요.
 
-이 모델들은 모두 Apache 2.0 라이선스로 공개되며 Transformers를 네이티브로 지원합니다. 전체 평가 결과, 아키텍처 세부 정보, 학습 데이터 및 사용 예시는 각 모델 카드에서 확인할 수 있습니다. 추가적인 위험 탐지가 필요한 프로덕션 배포에는 [Granite Guardian](https://huggingface.co/collections/ibm-granite/granite-guardian)를 함께 사용할 것을 권장합니다.
+이 모델들은 모두 Apache 2.0 라이선스로 공개되며 Transformers를 네이티브로 지원합니다. 전체 평가 결과, 아키텍처 세부 정보, 학습 데이터 및 사용 예시는 각 모델 카드에서 확인할 수 있습니다. 추가적인 위험 탐지가 필요한 프로덕션 배포에는 [Granite Guardian](https://huggingface.co/collections/ibm-granite/granite-guardian)을 함께 사용할 것을 권장합니다.
 
 직접 사용해 보고 어떻게 생각하는지 알려 주세요!
