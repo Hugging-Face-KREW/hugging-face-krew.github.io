@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T13:25:24+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en_us"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://huggingface-krew.co/feed.xml" rel="self" type="application/atom+xml" /><link href="https://huggingface-krew.co/" rel="alternate" type="text/html" hreflang="en_us" /><updated>2026-12-28T13:26:13+09:00</updated><id>https://huggingface-krew.co/feed.xml</id><title type="html">Hugging Face KREW</title><author><name>Admin</name></author><entry xml:lang="ko"><title type="html">허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까</title><link href="https://huggingface-krew.co/hugging-face-tokyo-interview.html" rel="alternate" type="text/html" title="허깅페이스의 고민, AI가 코드를 쓰면 사람은 무엇을 기여할까" /><published>2026-12-27T00:00:00+09:00</published><updated>2026-12-27T00:00:00+09:00</updated><id>https://huggingface-krew.co/hugging-face-tokyo-interview</id><content type="html" xml:base="https://huggingface-krew.co/hugging-face-tokyo-interview.html"><![CDATA[<ul id="markdown-toc">
   <li><a href="#1-몇-문단이면-될-일을-수백만-줄씩" id="markdown-toc-1-몇-문단이면-될-일을-수백만-줄씩">1. 몇 문단이면 될 일을 수백만 줄씩</a></li>
   <li><a href="#2-에이전트라면-이-pr을-열지-마세요" id="markdown-toc-2-에이전트라면-이-pr을-열지-마세요">2. 에이전트라면 이 PR을 열지 마세요</a></li>
   <li><a href="#3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유" id="markdown-toc-3-맥을-여러-대-쓰는-개발자가-커널을-만드는-이유">3. 맥을 여러 대 쓰는 개발자가 커널을 만드는 이유</a></li>
@@ -1458,7 +1458,176 @@ Review instructions:
 
 <h2 id="section-5">함께 이야기 나누기</h2>
 
-<p>테스트 인프라를 제공하고 설정을 검증하는 데 도움을 주신 AMD 팀에 감사드립니다! <a href="https://ggml-org-llamacpp-amd-bench.static.hf.space/index.html">대시보드</a>를 사용해 보고, <a href="https://huggingface.co/buckets/ggml-org/install.sh-benches-data">데이터</a>를 확인한 다음, 다음에는 어떤 모델과 워크로드를 보고 싶은지 알려 주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[AMD Ryzen 및 Radeon 하드웨어에서 llama.cpp 빌드·모델·양자화에 따른 추론 성능을 추적하는 벤치마크 대시보드를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">에이전트 평가를 구축하고 유지 관리하는 방법</title><link href="https://huggingface-krew.co/agentic-evals/" rel="alternate" type="text/html" title="에이전트 평가를 구축하고 유지 관리하는 방법" /><published>2026-11-23T00:00:00+09:00</published><updated>2026-11-23T00:00:00+09:00</updated><id>https://huggingface-krew.co/agentic-evals</id><content type="html" xml:base="https://huggingface-krew.co/agentic-evals/"><![CDATA[<ul id="markdown-toc">
+<p>테스트 인프라를 제공하고 설정을 검증하는 데 도움을 주신 AMD 팀에 감사드립니다! <a href="https://ggml-org-llamacpp-amd-bench.static.hf.space/index.html">대시보드</a>를 사용해 보고, <a href="https://huggingface.co/buckets/ggml-org/install.sh-benches-data">데이터</a>를 확인한 다음, 다음에는 어떤 모델과 워크로드를 보고 싶은지 알려 주세요.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[AMD Ryzen 및 Radeon 하드웨어에서 llama.cpp 빌드·모델·양자화에 따른 추론 성능을 추적하는 벤치마크 대시보드를 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-26-llamacpp-amd-bench/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">CUGA를 활용한 인도 지역 언어 음성 에이전트</title><link href="https://huggingface-krew.co/an-indic-voice-agent-with-cuga/" rel="alternate" type="text/html" title="CUGA를 활용한 인도 지역 언어 음성 에이전트" /><published>2026-11-25T00:00:00+09:00</published><updated>2026-11-25T00:00:00+09:00</updated><id>https://huggingface-krew.co/an-indic-voice-agent-with-cuga</id><content type="html" xml:base="https://huggingface-krew.co/an-indic-voice-agent-with-cuga/"><![CDATA[<ul id="markdown-toc">
+  <li><a href="#cuga를-활용한-인도-지역-언어-음성-에이전트" id="markdown-toc-cuga를-활용한-인도-지역-언어-음성-에이전트">CUGA를 활용한 인도 지역 언어 음성 에이전트</a>    <ul>
+      <li><a href="#section-1" id="markdown-toc-section-1">사용 사례: 농업 도우미</a></li>
+      <li><a href="#section-2" id="markdown-toc-section-2">CUGA의 역할</a>        <ul>
+          <li><a href="#어려운-부분은-음성이-아닙니다" id="markdown-toc-어려운-부분은-음성이-아닙니다">어려운 부분은 음성이 아닙니다</a></li>
+          <li><a href="#자연스럽게-들리게-만들고-안전하게-유지하기" id="markdown-toc-자연스럽게-들리게-만들고-안전하게-유지하기">자연스럽게 들리게 만들고 안전하게 유지하기</a></li>
+        </ul>
+      </li>
+      <li><a href="#section-3" id="markdown-toc-section-3">사용해 보기</a></li>
+      <li><a href="#section-4" id="markdown-toc-section-4">농업을 넘어: Bharat를 위한 확장</a></li>
+      <li><a href="#section-5" id="markdown-toc-section-5">CUGA에 대해 더 알아보기</a></li>
+    </ul>
+  </li>
+</ul>
+<!--toc-->
+<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga">An Indic Voice Agent with CUGA</a>를 한국어로 번역한 글입니다</em>.</p>
+
+<!-- Source: https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga -->
+
+<hr />
+
+<!--
+Review instructions:
+- Verify the Korean translation against the source post.
+- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
+-->
+
+<h1 id="cuga를-활용한-인도-지역-언어-음성-에이전트">CUGA를 활용한 인도 지역 언어 음성 에이전트</h1>
+
+<p>가장 유용한 지식은 대부분 영어로 작성되고 디지털화되어 있습니다. 하지만 그 지식이 필요한 사람들은 대부분 힌디어, 타밀어, 텔루구어, 구자라트어, 마라티어 등 자신의 지역 언어로 말하고 생각합니다. 많은 사람들은 입력하는 것보다 말하는 것을 선호합니다.</p>
+
+<p>이 간극을 좁히기 위해 <a href="https://cuga.dev">CUGA</a>를 에이전트 하니스로 사용하는 작은 음성 에이전트를 만들었습니다. 이 글에서는 사용 사례와 그 과정에서 얻은 교훈을 설명합니다. <a href="https://huggingface.co/spaces/ibm-research/cuga-apps">CUGA Apps</a>에서 직접 사용해 볼 수 있습니다.</p>
+
+<h2 id="section-1">사용 사례: 농업 도우미</h2>
+
+<p>한 농부가 자신의 언어로 말로 질문합니다. 좋은 씨앗과 나쁜 씨앗을 어떻게 구분하나요? 에이전트는 다음과 같이 동작합니다.</p>
+
+<ul>
+  <li>
+    <p>음성을 듣고 텍스트로 변환합니다.</p>
+  </li>
+  <li>
+    <p>영어로 작성된 154페이지의 농업 핸드북을 검색합니다.</p>
+  </li>
+  <li>
+    <p>질문을 받은 언어로, 핸드북에 적힌 내용만 사용해 두 문장에서 네 문장으로 답변합니다.</p>
+  </li>
+  <li>
+    <p>답변을 음성으로 들려주고 출처 페이지를 표시하여 답변을 확인할 수 있게 합니다.</p>
+  </li>
+</ul>
+
+<p>누군가 크리켓이나 코딩에 관해 질문하면 내용을 지어내는 대신 정중하게 다시 농업에 관한 질문으로 유도합니다.</p>
+
+<h2 id="section-2">CUGA의 역할</h2>
+
+<p><a href="https://cuga.dev">CUGA</a>(ConfigUrable Generalist Agent)는 IBM Research의 오픈 소스 에이전트 하니스입니다. 모델 연결, 도구 관리, 상태 및 가드레일을 처리하므로, 에이전트 루프 대신 도구와 프롬프트를 작성하면 됩니다. 여기서는 작은 웹 앱 내부에 임베드된 SDK로 사용하여 다음 세 가지를 처리합니다.</p>
+
+<ul>
+  <li>
+    <p>하나의 에이전트, 어떤 모델이든 사용 가능. 설정 하나로 watsonx와 OpenAI 사이를 전환할 수 있습니다.</p>
+  </li>
+  <li>
+    <p>지식 엔진. PDF를 파싱하고, 청크로 나누고, 임베딩한 다음 <code class="language-plaintext highlighter-rouge">agent.knowledge.search()</code>를 사용해 로컬에서 검색합니다.</p>
+  </li>
+  <li>
+    <p>대화 스레드. 각 질문마다 새로운 스레드를 생성하므로 한 사용자의 언어나 컨텍스트가 다른 사용자의 대화로 유출되지 않습니다.</p>
+  </li>
+</ul>
+
+<p>핵심 설계 아이디어는 간단합니다. CUGA는 텍스트를 입력받아 텍스트를 출력하는 두뇌입니다. 음성은 그 주변에 추가되는 얇은 두 계층입니다.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>audio ──▶ speech-to-text ──▶ knowledge.search ──▶ CUGA (grounded answer) ──▶ text-to-speech ──▶ audio
+</code></pre></div></div>
+
+<p>에이전트는 오직 텍스트만 보기 때문에 먼저 일반 텍스트로 구축하고 테스트한 다음 음성 인식과 합성 기능을 추가할 수 있습니다. 에이전트를 수정하지 않고 음성 제공업체를 교체할 수도 있습니다. 여기서는 두 가지를 지원합니다. 하나는 사용자의 브라우저에서 직접 호출하는 Sarvam AI의 클라우드 음성 API이고, 다른 하나는 자체 서버에서 실행하는 오픈 소스 모델(SraVaani는 음성-텍스트 변환, Svara는 텍스트-음성 변환)입니다.</p>
+
+<h3 id="어려운-부분은-음성이-아닙니다">어려운 부분은 음성이 아닙니다</h3>
+
+<p>음성을 추가하는 일은 쉽습니다. 어려운 부분은 서로 다른 언어 사이의 검색입니다. 힌디어 질문으로 영어 문단을 찾아야 하기 때문입니다.</p>
+
+<p>검색은 텍스트를 벡터로 변환한 다음 가장 가까운 벡터를 찾는 방식으로 작동합니다. CUGA의 기본 임베딩 모델은 영어만 지원하므로 힌디어를 의미가 거의 담기지 않은 벡터로 변환합니다. 이 모델을 사용하면 힌디어나 타밀어 질문에 대해 여전히 다섯 개의 문단을 검색하지만, 엉뚱한 문단이 반환됩니다. 주어진 내용만 바탕으로 답하라는 지시를 정확히 따른 모델은 조용히 “핸드북에 해당 내용이 없습니다”라고 답합니다. 모든 계층이 올바르게 동작하므로 오류도 경고도 없습니다.</p>
+
+<p>해결 방법은 다국어 임베딩 모델(여기서는 <code class="language-plaintext highlighter-rouge">intfloat/multilingual-e5-large</code>를 사용)을 사용하는 것입니다. 그러면 언어가 무엇이든 같은 의미가 같은 위치에 놓입니다. 개념적으로는 간단하지만, 이를 CUGA에 연결하려면 약간의 우회 작업이 필요했습니다(튜토리얼에서 설명합니다). 그 이후에는 하나의 영어 문서로 모든 언어를 지원할 수 있으며, 따로 번역본을 만들 필요가 없습니다.</p>
+
+<p>저희가 드리는 조언은 다음과 같습니다. 프롬프트 하나를 조정하기 전에 영어가 아닌 언어로 에이전트에 질문을 하나 던지고 올바른 페이지를 찾는지 확인하세요.</p>
+
+<h3 id="자연스럽게-들리게-만들고-안전하게-유지하기">자연스럽게 들리게 만들고 안전하게 유지하기</h3>
+
+<p>예상보다 큰 영향을 미친 몇 가지 작은 결정이 있었습니다.</p>
+
+<ul>
+  <li>
+    <p>귀로 듣는 것을 기준으로 작성합니다. Markdown, 글머리 기호, 인용 태그, 그리고 “millet (बाजरा)”와 같은 괄호 안 번역은 소리 내어 읽으면 모두 어색하게 들립니다. 프롬프트에서 모델이 이러한 요소를 생성하지 않도록 요청하고, 음성 변환 전에 간단한 포매터로 남아 있는 요소를 제거합니다.</p>
+  </li>
+  <li>
+    <p>가드레일에 드는 비용을 낮춥니다. 간단한 입력 검사를 통해 명백히 주제에서 벗어난 질문을 잡아냅니다. 검사를 통과한 주제 밖 질문에는 모델은 <code class="language-plaintext highlighter-rouge">OFF_TOPIC</code>으로 답변을 시작하고, 앱이 정중한 안내 문구로 바꿉니다. 두 번째 LLM 호출이 없으므로 음성 경로가 빠르게 유지됩니다.</p>
+  </li>
+  <li>
+    <p>모든 답변에 근거를 제시합니다. 모델에는 검색된 문단만 제공하고 외부 지식을 사용하지 말라고 지시하며, 페이지 출처를 사용자에게 표시합니다.</p>
+  </li>
+  <li>
+    <p>키를 서버에 두지 않습니다. Sarvam 옵션을 사용하면 브라우저가 Sarvam과 직접 통신합니다. 서버는 텍스트만 받고 사용자의 키는 볼 수 없습니다.</p>
+  </li>
+</ul>
+
+<h2 id="section-3">사용해 보기</h2>
+
+<p>작동하는 모습을 보기 위해 별도로 설정할 필요는 없습니다. Hugging Face Spaces의 CUGA Apps에서 음성 에이전트를 열고, 자신의 언어로 농업에 관한 질문을 한 다음 답변을 들어 보세요.</p>
+
+<p><a href="https://huggingface.co/spaces/ibm-research/cuga-apps">Hugging Face의 CUGA Apps →</a></p>
+
+<p>직접 만들어 보고 싶으신가요? 단계별 튜토리얼인 <a href="https://huggingface.co/blog/ibm-research/build-an-indic-voice-agent-with-cuga">Build an Indic Voice Agent with CUGA</a>에서는 빈 폴더에서 시작해 각 계층을 차례로 추가합니다.</p>
+
+<h2 id="section-4">농업을 넘어: Bharat를 위한 확장</h2>
+
+<p>여기서 사용한 방식은 농업에만 해당되지 않습니다. 핸드북을 정부 제도 문서, 건강 관련 안내문 또는 법률 가이드로 바꾸면 다른 도우미를 만들 수 있습니다. 음성 제공업체를 바꾸면 에이전트를 다시 작성하지 않고도 배포 모델을 변경할 수 있습니다. 예를 들어 속도를 위해 클라우드를 사용하거나 데이터 주권을 위해 온프레미스를 사용할 수 있습니다.</p>
+
+<p>음성을 중심으로 설계한 다국어 도우미를 통해 영어 텍스트 화면을 이용하기 어려웠던 사람들에게도 디지털 서비스를 제공할 수 있습니다. 사람들이 확인할 수 있는 출처에 답변을 연결하고, 개방적이며 감사 가능한 하니스 위에 이를 구축해야 신뢰를 얻을 수 있습니다.</p>
+
+<p>이 접근 방식은 IBM Bharat Core를 통해 저희가 구축하는 것과 정확히 맞닿아 있습니다. Bharat Core는 IBM Sovereign Core를 기반으로 구축된 최적화된 AI 스택으로, 인도 생태계를 위해 특별히 설계되었으며 로컬 인프라에서 Indic AI 워크로드를 안전하게 실행합니다. 음성 에이전트를 프로토타입에서 안전한 엔터프라이즈 애플리케이션(예: 현지 언어 기반 KYC 시스템 또는 다국어 정부 봇)으로 확장할 때는 데이터 주권에 대한 더 큰 통제력이 필요합니다. CUGA의 유연한 에이전트 하니스와 Bharat Core의 즉시 배포 가능한 Indic 커넥터 및 미세 조정 모델을 결합하면, 개발자는 인도의 고유한 언어적 다양성에 맞춘 완전한 규정 준수형 주권 AI 솔루션을 구축할 수 있습니다.</p>
+
+<p>인도를 대상으로 대규모 서비스를 구축하고 있다면 <a href="https://www.ibmbharatcore.info/">IBM Bharat Core</a>에서 진행 중인 작업을 확인해 보세요.</p>
+
+<h2 id="section-5">CUGA에 대해 더 알아보기</h2>
+
+<p>CUGA가 처음이신가요? 다음 자료부터 시작해 보세요.</p>
+
+<ul>
+  <li>
+    <p><a href="https://cuga.dev">cuga.dev</a>: CUGA 홈페이지입니다.</p>
+  </li>
+  <li>
+    <p><a href="https://github.com/cuga-project/cuga-agent">GitHub의 CUGA</a>: 오픈 소스 하니스입니다(Apache 2.0). Star를 누르거나, 이슈를 등록하거나, 처음 참여하기 좋은 이슈를 골라 참여해 보세요.</p>
+  </li>
+  <li>
+    <p><a href="https://docs.cuga.dev">CUGA 문서</a>: 설정, SDK, 지식, 정책 및 구성에 관한 문서입니다.</p>
+  </li>
+  <li>
+    <p><a href="https://github.com/cuga-project/cuga-apps">GitHub의 CUGA Apps 갤러리</a>: Hugging Face Space에 있는 앱의 소스입니다.</p>
+  </li>
+</ul>
+
+<p>브라우저에서 사용해 볼 수 있는 Spaces:</p>
+
+<ul>
+  <li>
+    <p><a href="https://huggingface.co/spaces/ibm-research/cuga-agent">CUGA Agent</a>: 데모 CRM 시나리오에서 실행되는 범용 에이전트입니다.</p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/spaces/ibm-research/cuga-apps">CUGA Apps</a>: 하나의 대시보드에서 작동하는 CUGA 앱을 실행합니다.</p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/spaces/ibm-research/cuga-policy-playground">CUGA Policy Playground</a>: 나란히 배치된 두 개의 라이브 에이전트로, 하나에는 정책이 적용되고 다른 하나에는 적용되지 않습니다.</p>
+  </li>
+</ul>
+
+<p>Hugging Face 블로그에서 더 많은 CUGA 게시물을 확인해 보세요.</p>
+
+<ul>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/cuga-on-hugging-face">Hugging Face의 CUGA: Configurable AI Agents의 대중화</a>: CUGA와 구성 가능한 추론 모드를 소개하는 글입니다.</p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/cuga-apps">CUGA를 사용해 실제 에이전트 앱 구축하기: 경량 하니스에서 작동하는 24개의 예제</a>: 이 음성 에이전트가 속한 앱 갤러리입니다.</p>
+  </li>
+  <li>
+    <p><a href="https://huggingface.co/blog/ibm-research/cuga-harness">같은 모델, 다른 하니스: CUGA, Hermes, Deep Agents — CUGA는 언제 선택해야 할까?</a>: 모델이 같을 때 하니스가 얼마나 중요한지 설명합니다.</p>
+  </li>
+</ul>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[CUGA 에이전트 하니스로 만든 인도 지역 언어 음성 에이전트와 다국어 검색에서 얻은 교훈을 소개합니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-25-an-indic-voice-agent-with-cuga/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-25-an-indic-voice-agent-with-cuga/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">에이전트 평가를 구축하고 유지 관리하는 방법</title><link href="https://huggingface-krew.co/agentic-evals/" rel="alternate" type="text/html" title="에이전트 평가를 구축하고 유지 관리하는 방법" /><published>2026-11-23T00:00:00+09:00</published><updated>2026-11-23T00:00:00+09:00</updated><id>https://huggingface-krew.co/agentic-evals</id><content type="html" xml:base="https://huggingface-krew.co/agentic-evals/"><![CDATA[<ul id="markdown-toc">
   <li><a href="#에이전트-평가를-구축하고-유지-관리하는-방법" id="markdown-toc-에이전트-평가를-구축하고-유지-관리하는-방법">에이전트 평가를 구축하고 유지 관리하는 방법</a>    <ul>
       <li><a href="#section-1" id="markdown-toc-section-1">개요</a></li>
       <li><a href="#section-2" id="markdown-toc-section-2">1. 서론: 평가 설계는 어떻게 변해 왔는가</a>        <ul>
@@ -2058,195 +2227,4 @@ harbor run <span class="nt">-p</span> datasets/my-evals <span class="nt">-a</spa
 
 <p><strong>Trace:</strong> rollout의 전체 기록입니다. 모델의 message, tool call, 각 command가 반환한 내용을 포함합니다. Trajectory라고도 합니다.</p>
 
-<p><strong>Verifier:</strong> 저장된 output 또는 environment의 최종 상태를 확인해 rollout을 채점하는 code입니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[에이전트 평가를 구축·유지하는 방법을 Raman spectrum fitting 예시로 설명합니다. 평가의 세 시대, 여덟 단계 구축 과정, 벤치마크 오류와 오염·포화, 구성 요소별 전략적 공개 방법을 다룹니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-23-agentic-evals/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-23-agentic-evals/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">DaisyRose-27B: 사후 학습 효율성의 한계를 넓히다</title><link href="https://huggingface-krew.co/daisyrose-27b-pushing-the-frontier-of-post-trainin/" rel="alternate" type="text/html" title="DaisyRose-27B: 사후 학습 효율성의 한계를 넓히다" /><published>2026-11-19T00:00:00+09:00</published><updated>2026-11-19T00:00:00+09:00</updated><id>https://huggingface-krew.co/daisyrose-27b-pushing-the-frontier-of-post-trainin</id><content type="html" xml:base="https://huggingface-krew.co/daisyrose-27b-pushing-the-frontier-of-post-trainin/"><![CDATA[<ul id="markdown-toc">
-  <li><a href="#daisyrose-27b-사후-학습-효율성의-한계를-넓히다" id="markdown-toc-daisyrose-27b-사후-학습-효율성의-한계를-넓히다">DaisyRose-27B: 사후 학습 효율성의 한계를 넓히다</a>    <ul>
-      <li><a href="#section-1" id="markdown-toc-section-1">DaisyRose-27B 실행</a></li>
-      <li><a href="#section-2" id="markdown-toc-section-2">벤치마크 결과</a></li>
-      <li><a href="#section-3" id="markdown-toc-section-3">고품질 학습 데이터</a></li>
-      <li><a href="#section-4" id="markdown-toc-section-4">효율적인 학습 백엔드</a></li>
-      <li><a href="#section-5" id="markdown-toc-section-5">견고한 샌드박스 서비스</a></li>
-      <li><a href="#section-6" id="markdown-toc-section-6">모델을 사용해 보거나 직접 학습하기</a></li>
-    </ul>
-  </li>
-</ul>
-<!--toc-->
-<p><em>이 글은 Hugging Face 블로그의 <a href="https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin">DaisyRose-27B: Pushing the Frontier of Post-Training Efficiency</a>를 한국어로 번역한 글입니다.</em></p>
-
-<!-- Source: https://huggingface.co/blog/RadixArk/daisyrose-27b-pushing-the-frontier-of-post-trainin -->
-
-<hr />
-
-<!--
-Review instructions:
-- Verify the Korean translation against the source post.
-- Preserve technical meaning, code blocks, links, headings, model names, API names, and product names.
--->
-
-<h1 id="daisyrose-27b-사후-학습-효율성의-한계를-넓히다">DaisyRose-27B: 사후 학습 효율성의 한계를 넓히다</h1>
-
-<p><a href="https://www.radixark.com/images/daisyrose-27b/hero.png"><img src="https://www.radixark.com/images/daisyrose-27b/hero.png" alt="DaisyRose-27B" /></a></p>
-
-<p>오늘 RadixArk의 첫 번째 모델인 DaisyRose-27B를 공개합니다. 이 모델은 Qwen3.8-27B를 기반으로 구축되었으며 <a href="https://miles.radixark.com/">Miles</a>를 사용해 강화 학습을 거쳤습니다. 최대 1M 토큰의 세션을 사용하는 장기 에이전트 작업으로 18일 동안 144 H200 GPU에서 엄선된 1,200개의 작업만을 학습했습니다. DaisyRose-27B는 Terminal-Bench 4.1 pass@1을 5.6%에서 12.0%로 향상합니다. Terminal-Bench 4.1뿐 아니라 다양한 추론, 지시 따르기, 코딩 벤치마크에서도 성능 향상을 보입니다.</p>
-
-<p>체크포인트는 Apache 2.0 라이선스로 제공됩니다:</p>
-
-<ul>
-  <li>
-    <p><a href="https://huggingface.co/RadixArk/DaisyRose-27B">BF16</a></p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/RadixArk/DaisyRose-27B-FP8">FP8</a></p>
-  </li>
-  <li>
-    <p><a href="https://huggingface.co/RadixArk/DaisyRose-27B-NVFP4">NVFP4</a></p>
-  </li>
-</ul>
-
-<p>이 모델은 Qwen3.8-27B의 아키텍처, 토크나이저, 채팅 템플릿, 이미지 이해 기능 및 256K 토큰 컨텍스트 윈도우를 그대로 유지합니다. 더 긴 학습 세션에서는 여러 궤적에 걸쳐 작업할 수 있도록 harness summarization을 사용합니다. 모델 속성과 추론 설정은 <a href="https://huggingface.co/RadixArk/DaisyRose-27B">모델 카드</a>를 참조하세요.</p>
-
-<h2 id="section-1">DaisyRose-27B 실행</h2>
-
-<p>DaisyRose-27B는 SGLang과 DSpark speculative decoding을 사용해 서빙하는 것을 권장합니다. <a href="https://docs.sglang.io/cookbook/autoregressive/RadixArk/DaisyRose-27B">SGLang cookbook</a>에서는 다양한 GPU와 체크포인트 형식에 대한 실행 구성을 제공합니다.</p>
-
-<p>포트 <code class="language-plaintext highlighter-rouge">30000</code>에서 서빙되는 모델 이름 <code class="language-plaintext highlighter-rouge">DaisyRose-27B</code>로 서버를 시작한 후에는 OpenAI Python 클라이언트를 사용해 요청을 보낼 수 있습니다:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>from openai import OpenAI
-
-client = OpenAI(
-    base_url="http://localhost:30000/v1",
-    api_key="none",
-)
-
-response = client.chat.completions.create(
-    model="DaisyRose-27B",
-    messages=[
-        {
-            "role": "user",
-            "content": "How many positive divisors does 360 have?",
-        }
-    ],
-    temperature=1.0,
-    top_p=0.95,
-    extra_body={"top_k": 20, "min_p": 0.0},
-)
-
-print(response.choices[0].message.reasoning_content)
-print(response.choices[0].message.content)
-</code></pre></div></div>
-
-<p>이 모델은 기본적으로 답변하기 전에 사고합니다. 추론은 <code class="language-plaintext highlighter-rouge">reasoning_content</code>에, 최종 답변은 <code class="language-plaintext highlighter-rouge">content</code>에 반환됩니다. 이러한 설정은 <a href="https://huggingface.co/RadixArk/DaisyRose-27B#3-getting-started">모델 카드의 빠른 시작 가이드</a>를 따릅니다.</p>
-
-<h2 id="section-2">벤치마크 결과</h2>
-
-<p><a href="https://www.radixark.com/images/daisyrose-27b/benchmarks.png"><img src="https://www.radixark.com/images/daisyrose-27b/benchmarks.png" alt="DaisyRose-27B compared with eight models across seven benchmarks" /></a></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>벤치마크</th>
-      <th>Qwen3.8-27B</th>
-      <th>DaisyRose-27B</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Terminal Bench 4.1</td>
-      <td>5.6</td>
-      <td><strong>12.0</strong></td>
-    </tr>
-    <tr>
-      <td>Terminal Bench 2.1</td>
-      <td>73.0</td>
-      <td><strong>75.5</strong></td>
-    </tr>
-    <tr>
-      <td>DeepSWE v1.1</td>
-      <td>42.2</td>
-      <td><strong>46.2</strong></td>
-    </tr>
-    <tr>
-      <td>SWE Bench Pro v2</td>
-      <td>91.3</td>
-      <td><strong>94.7</strong></td>
-    </tr>
-    <tr>
-      <td>HLE (text-only)</td>
-      <td>33.9</td>
-      <td><strong>34.3</strong></td>
-    </tr>
-    <tr>
-      <td>IFBench</td>
-      <td>79.5</td>
-      <td><strong>82.4</strong></td>
-    </tr>
-    <tr>
-      <td>GPQA Diamond</td>
-      <td>89.2</td>
-      <td><strong>90.7</strong></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>DaisyRose-27B는 위의 모든 벤치마크에서 기존 Qwen3.8-27B 모델보다 높은 점수를 기록합니다. 가장 큰 향상은 Terminal Bench 4.1에서 나타났으며, pass@1이 5.6%에서 12.0%로 상승했습니다.</p>
-
-<p>점수는 각 벤치마크에서 BF16 실행과 FP8 실행 중 더 높은 값을 사용했습니다. 두 형식을 모두 평가한 경우 두 결과의 차이는 1점 미만입니다. <a href="https://huggingface.co/RadixArk/DaisyRose-27B#2-evaluations">모델 카드</a>에는 비교 자료와 평가 설정이 포함되어 있습니다.</p>
-
-<p>이번 출시를 가능하게 한 학습 설정의 핵심은 세 가지였습니다. 신중하게 설계한 작업, 효율적인 학습 백엔드, 안정적인 샌드박스입니다.</p>
-
-<h2 id="section-3">고품질 학습 데이터</h2>
-
-<p><a href="https://www.eigent.ai/">Eigent AI</a>와 협력해 작업을 구축했으며, 머신 러닝, 소프트웨어 엔지니어링, 과학 및 기타 분야의 대규모 작업 풀에서 시작했습니다. 함께 수천 개의 후보 작업을 구축했고, 이 중 약 1,200개가 최종 학습 세트에 포함되었습니다.</p>
-
-<p>다음 세 가지 기준을 사용해 작업을 선택했습니다:</p>
-
-<ul>
-  <li>
-    <p>각 작업은 원래 모델이 저지르는 실수를 대상으로 합니다. 모든 작업에 Qwen3.8-27B를 실행하고, 모델이 더 이상 저지르지 않기를 바라는 실수를 중심으로 각 작업을 재설계했습니다. 그런 다음 해결률이 유용한 학습 범위에 들어올 때까지 난이도를 조정했습니다.</p>
-  </li>
-  <li>
-    <p>각 작업은 서로 의존하는 여러 단계를 요구합니다. 에이전트는 장시간의 작업 전반에 걸쳐 추론하고, 계획하고, 실행해야 합니다. 각 시도에는 샌드박스에서 최대 1.5시간이 주어지며, 100회가 넘는 도구 호출과 256K가 넘는 출력 토큰을 사용할 수 있습니다.</p>
-  </li>
-  <li>
-    <p>작업은 실제로 문제를 해결했을 때 보상을 제공해야 합니다. 모든 작업을 모델의 시도와 함께 검토했습니다. 의도한 문제를 해결하지 않고도 통과할 수 있거나 설계 결함이 있는 작업은 수정하거나 제거했습니다.</p>
-  </li>
-</ul>
-
-<h2 id="section-4">효율적인 학습 백엔드</h2>
-
-<p>RadixArk는 대규모 모델 사후 학습을 위한 오픈 소스 강화 학습 프레임워크인 Miles를 사용해 DaisyRose-27B를 완전 비동기 모드로 학습했습니다. 에이전트가 작업을 계속 수행하는 동안 모델이 학습하며, 어느 쪽도 다른 쪽을 기다리지 않습니다. 128개의 H200이 에이전트 작업에 대한 추론을 실행하는 동안, 추가 16개가 트레이너를 실행하고 궤적에서 학습합니다. 각 단계가 끝나면 업데이트된 모델이 에이전트를 실행하는 128개 GPU로 전달됩니다. 학습은 에이전트 학습에 맞게 구축된 내부 학습 백엔드에서 실행됩니다. 이 백엔드는 일부 세션이 1M 토큰에 달하는 매우 긴 세션 몇 개에서 각 단계마다 학습하며, harness summarization을 통해 이를 여러 궤적으로 나눕니다.</p>
-
-<p>학습 비용이 57% 낮습니다. 이번 출시에서 각 GPU의 최대 연산량 중 37%가 백엔드에서 유용한 학습 작업에 사용되었습니다(model FLOPs utilization, 즉 MFU). Megatron을 기반으로 구축된 오픈 소스 트레이너는 비슷한 실행에서 16%에 도달했습니다. 따라서 동일한 학습에 필요한 GPU 시간이 57% 줄어듭니다. mixture-of-experts 모델에서는 향상이 더욱 큽니다. Qwen3.6-35B-A3B에서는 6.2배, 약 300B 파라미터의 GLM-5.3-Flash에서는 10배 이상입니다.</p>
-
-<p><a href="https://www.radixark.com/images/daisyrose-27b/gpu-efficiency.png"><img src="https://www.radixark.com/images/daisyrose-27b/gpu-efficiency.png" alt="GPU efficiency: RadixArk’s internal backend compared with the open-source trainer" /></a></p>
-
-<p>엔드투엔드로 2배 빠릅니다. 에이전트가 작업에 사용하는 시간까지 포함하면, 이번 출시 학습 실행은 144개 GPU 전체에서 초당 약 16,800개 토큰을 처리했습니다. 오픈 소스 트레이너는 동일한 GPU에서 약 8,300개에 도달했습니다.</p>
-
-<p><a href="https://www.radixark.com/images/daisyrose-27b/training-speed.png"><img src="https://www.radixark.com/images/daisyrose-27b/training-speed.png" alt="End-to-end training speed: 16.8k versus 8.3k tokens per second on 144 H200s" /></a></p>
-
-<p>수 주 동안 안정적으로 유지됩니다. 이번 출시 실행은 144개의 H200에서 수 주 동안 학습했으며, 총 63,000 GPU-hours가 사용되었습니다. 첫 단계부터 마지막 단계까지 속도와 효율이 안정적으로 유지되었습니다.</p>
-
-<p><a href="https://www.radixark.com/images/daisyrose-27b/training-stability.png"><img src="https://www.radixark.com/images/daisyrose-27b/training-stability.png" alt="Training speed and GPU efficiency across the DaisyRose-27B release run" /></a></p>
-
-<p>144개의 H200에서 진행한 DaisyRose-27B 출시 학습 실행의 모든 학습 단계를 총 학습 시간에 대해 표시한 그래프입니다. 점선은 비슷한 실행에서 오픈 소스 트레이너가 보인 결과입니다.</p>
-
-<h2 id="section-5">견고한 샌드박스 서비스</h2>
-
-<p>모든 학습 시도는 샌드박스에서 실행됩니다. 샌드박스는 작업 환경을 새로 복사한 공간으로, 에이전트가 명령을 실행하고 파일을 편집한 후 평가를 받습니다.</p>
-
-<p>이 서비스는 오픈 소스 <a href="https://github.com/kvcache-ai/AgentENV">AgentENV</a> 프로젝트를 기반으로 구축되었으며, 저희도 이 프로젝트에 수정 사항을 기여하고 있습니다. 9월 중순부터 11월 중순까지 이 프로젝트를 위해 약 944,000개의 샌드박스를 실행했으며, 최대 1,566개가 동시에 실행되었습니다.</p>
-
-<p>서비스는 한 대의 머신에서 최대 12대까지 확장되었습니다. 학습이 실행되는 동안에도 대부분의 업그레이드를 진행하면서 총 10회의 업그레이드를 배포했습니다. 9주 전체에 걸쳐 샌드박스 생성의 99%가 성공했으며, 10월 말 이후에는 이 수치가 99.95%를 초과했습니다.</p>
-
-<p><a href="https://www.radixark.com/images/daisyrose-27b/sandboxes.png"><img src="https://www.radixark.com/images/daisyrose-27b/sandboxes.png" alt="944K total sandboxes, 1,566 peak concurrent sandboxes, and a 99.95% success rate in the final run" /></a></p>
-
-<p>프로젝트의 샌드박스에 사용한 클라우드 인프라 비용은 인기 있는 클라우드 샌드박스 제공업체를 통해 동일한 샌드박스를 실행하는 경우보다 약 80% 낮았습니다. 비용을 낮추는 한 가지 방법은 각 샌드박스의 메모리 할당량이 실제 사용량에 따라 늘어나고 줄어들도록 하는 것입니다. 이를 통해 더 많은 샌드박스가 각 머신을 공유할 수 있습니다.</p>
-
-<h2 id="section-6">모델을 사용해 보거나 직접 학습하기</h2>
-
-<p><a href="https://huggingface.co/RadixArk/DaisyRose-27B">DaisyRose-27B</a>를 다운로드하고, <a href="https://docs.sglang.io/cookbook/autoregressive/RadixArk/DaisyRose-27B">SGLang serving guide</a>를 따르거나, <a href="https://miles.radixark.com/">Miles</a>를 사용해 직접 에이전트를 학습해 보세요.</p>
-
-<p>DaisyRose-27B가 여러분의 작업에서 어떻게 성능을 발휘하는지, 그리고 어떤 부분에서 한계를 보이는지 듣고 싶습니다. 모델의 Community 탭에서 여러분의 설정과 결과를 공유해 주세요.</p>
-
-<p>학습 데이터 구축에 긴밀히 협력해 준 Eigent AI와 Qwen3.8-27B를 만든 Qwen 팀에 감사드립니다. 또한 Miles 및 <a href="https://www.sglang.io/">SGLang</a> 커뮤니티와 slime, AgentENV, Harbor를 비롯한 여러 오픈 소스 프로젝트에도 감사드립니다.</p>
-
-<p><a href="https://www.radixark.com/blog/daisyrose-27b">RadixArk 원문</a>에서 각색했습니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[RadixArk의 첫 모델 DaisyRose-27B는 Qwen3.8-27B를 Miles 강화 학습으로 사후 학습한 모델입니다. 엄선한 1,200개 작업으로 18일간 144 H200에서 학습해 Terminal-Bench 4.1 pass@1을 5.6%에서 12.0%로 높였습니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-18-daisyrose-27b-pushing-the-frontier-of-post-trainin/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-18-daisyrose-27b-pushing-the-frontier-of-post-trainin/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p><strong>Verifier:</strong> 저장된 output 또는 environment의 최종 상태를 확인해 rollout을 채점하는 code입니다.</p>]]></content><author><name>dailybot</name></author><category term="Translation" /><category term="HuggingFace" /><summary type="html"><![CDATA[에이전트 평가를 구축·유지하는 방법을 Raman spectrum fitting 예시로 설명합니다. 평가의 세 시대, 여덟 단계 구축 과정, 벤치마크 오류와 오염·포화, 구성 요소별 전략적 공개 방법을 다룹니다.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-23-agentic-evals/thumbnail.png" /><media:content medium="image" url="https://huggingface-krew.co/assets/images/blog/posts/2026-11-23-agentic-evals/thumbnail.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
