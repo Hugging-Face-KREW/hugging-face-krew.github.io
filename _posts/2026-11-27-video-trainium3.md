@@ -49,11 +49,11 @@ AWS와의 파트너십 덕분에 한 달 동안 Trainium3 머신([trn3.48xlarge]
     playsinline
     preload="metadata"
     style="display: block; width: 100%; height: auto;"
-    aria-label="The seal film, made with LTX-2.5 on Trainium3"
+    aria-label="Trainium3에서 LTX-2.5로 만든 물범 영화"
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/seal.mp4"
   ></video>
   <figcaption style="text-align: center;">
-    <em>물개가 따뜻한 모래를 꿈꿉니다. 전부 Trainium3에서 생성했습니다.</em>
+    <em>물범가 따뜻한 모래를 꿈꿉니다. 전부 Trainium3에서 생성했습니다.</em>
   </figcaption>
 </figure>
 
@@ -65,7 +65,7 @@ CUDA와 비교할 만한 실제 수치는 찾지 못했습니다. 유일한 수�
 
 ## 작동 방식 {#section-2}
 
-입력은 영화입니다. 각 쇼트에 이름과 프롬프트가 포함된 JSON 목록으로, 스토리보드와 비슷합니다. LTX-2.5는 긴 프롬프트에서 더 좋은 성능을 내므로 각 프롬프트는 스타일, 피사체, 움직임, 카메라, 조명, 사운드를 설명하는 한 단락으로 작성됩니다. 다음은 물개 영화의 파일이며, 프롬프트는 짧게 줄였습니다.
+입력은 영화입니다. 각 쇼트에 이름과 프롬프트가 포함된 JSON 목록으로, 스토리보드와 비슷합니다. LTX-2.5는 긴 프롬프트에서 더 좋은 성능을 내므로 각 프롬프트는 스타일, 피사체, 움직임, 카메라, 조명, 사운드를 설명하는 한 단락으로 작성됩니다. 다음은 물범 영화의 파일이며, 프롬프트는 짧게 줄였습니다.
 
 ```json
 [
@@ -80,25 +80,25 @@ CUDA와 비교할 만한 실제 수치는 찾지 못했습니다. 유일한 수�
 ```
 
 
-각 쇼트에는 `name`와 `prompt`이 있으며, 여러 테이크 중 선택한 테이크를 유지하기 위해 `seed`를 지정할 수도 있습니다. 쇼트는 두 개의 키를 사용해 연결합니다. 프롬프트만으로는 한 쇼트에서 다음 쇼트까지 피사체의 일관성을 유지할 수 없기 때문에 이 연결이 중요합니다.
+각 쇼트에는 `name`과 `prompt`이 있으며, 여러 테이크 중 선택한 테이크를 유지하기 위해 `seed`를 지정할 수도 있습니다. 쇼트는 두 개의 키를 사용해 연결합니다. 프롬프트만으로는 한 쇼트에서 다음 쇼트까지 피사체의 일관성을 유지할 수 없기 때문에 이 연결이 중요합니다.
 
 - `from`: 쇼트가 이전 쇼트의 마지막 프레임에서 시작합니다. 이전 쇼트의 마지막 프레임에서 시작하면 컷을 넘어 피사체의 모습을 유지할 수 있고, 마지막 25개 프레임(1초)에서 시작하면 움직임도 이어집니다.
 - `to`: 쇼트가 이후 쇼트의 첫 프레임에서 끝나므로, 다음 쇼트로 자연스럽게 이어집니다.
 
 쇼트를 잘라 내거나 그 위에 캡션을 표시할 수도 있습니다.
 
-쇼트로 영화를 만드는 방식은 애니메이션과 비슷하며, 진행 방식은 두 가지입니다. 스트레이트 어헤드 방식에서는 각 쇼트가 바로 앞의 쇼트를 이어 갑니다. 포즈 투 포즈 방식에서는 먼저 핵심 쇼트를 만들고 마음에 드는 결과를 얻을 때까지 다듬습니다. 그런 다음 그 앞의 쇼트는 핵심 쇼트의 첫 프레임(`to`)에서 끝나고, 뒤의 쇼트는 핵심 쇼트의 마지막 프레임(`from`)에서 시작합니다. 영화가 페이오프(모든 전개가 향해 가는 순간)로 이어지는 구조라면, 페이오프가 핵심 쇼트입니다. 저는 시행착오를 거쳐 이 순서를 찾았고, 물개 영화는 `iceberg`에서 시작해 포즈 투 포즈 방식으로 만들었습니다.
+쇼트로 영화를 만드는 방식은 애니메이션과 비슷하며, 진행 방식은 두 가지입니다. 스트레이트 어헤드 방식에서는 각 쇼트가 바로 앞의 쇼트를 이어 갑니다. 포즈 투 포즈 방식에서는 먼저 핵심 쇼트를 만들고 마음에 드는 결과를 얻을 때까지 다듬습니다. 그런 다음 그 앞의 쇼트는 핵심 쇼트의 첫 프레임(`to`)에서 끝나고, 뒤의 쇼트는 핵심 쇼트의 마지막 프레임(`from`)에서 시작합니다. 영화가 페이오프(모든 전개가 향해 가는 순간)로 이어지는 구조라면, 페이오프가 핵심 쇼트입니다. 저는 시행착오를 거쳐 이 순서를 찾았고, 물범 영화는 `iceberg`에서 시작해 포즈 투 포즈 방식으로 만들었습니다.
 
-페이오프는 `iceberg`입니다. 빙산이 뒤집히고, 그 파도가 물개를 흠뻑 적십니다. 잠든 물개인 `nap`은 `iceberg`의 첫 9개 프레임(`to`)에서 끝나므로, 페이오프까지 물개와 빙원, 빙산이 같은 모습으로 유지됩니다. `shake`는 `iceberg`의 마지막 25개 프레임(`from`)에서 시작합니다. 물을 뚝뚝 흘리는 물개가 몸을 털어 물을 털어 내고 빙원 위에 털썩 주저앉습니다. `dream`은 별도로 만들고, 컷으로 나머지 부분에 연결했습니다.
+페이오프는 `iceberg`입니다. 빙산이 뒤집히고, 그 파도가 물범를 흠뻑 적십니다. 잠든 물범인 `nap`은 `iceberg`의 첫 9개 프레임(`to`)에서 끝나므로, 페이오프까지 물범와 유빙, 빙산이 같은 모습으로 유지됩니다. `shake`는 `iceberg`의 마지막 25개 프레임(`from`)에서 시작합니다. 물을 뚝뚝 흘리는 물범가 몸을 털어 물을 털어 내고 유빙 위에 털썩 주저앉습니다. `dream`은 별도로 만들고, 컷으로 나머지 부분에 연결했습니다.
 
 <figure class="image text-center">
-  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/shot-chain-diagram.svg" alt="Diagram of the seal film's four shots: dream stands alone, nap ends on the first 9 frames of iceberg, and shake starts from the last 25 frames of iceberg." width="90%">
-  <figcaption>물개 영화의 쇼트 연결. 페이오프인 <code>iceberg</code>를 먼저 만들고, <code>nap</code>은 그 첫 9개 프레임에서 끝나며 <code>shake</code>는 마지막 25개 프레임에서 시작하므로 물개와 빙원, 빙산이 같은 모습으로 유지됩니다.</figcaption>
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/shot-chain-diagram.svg" alt="물범 영화 구성도. dream은 독립된 장면이며 nap은 iceberg의 첫 9프레임으로 끝나고 shake는 마지막 25프레임으로 시작합니다." width="90%">
+  <figcaption>물범 영화의 쇼트 연결. 페이오프인 <code>iceberg</code>를 먼저 만들고, <code>nap</code>은 그 첫 9개 프레임에서 끝나며 <code>shake</code>는 마지막 25개 프레임에서 시작하므로 물범와 유빙, 빙산이 같은 모습으로 유지됩니다.</figcaption>
 </figure>
 
-diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5-Diffusers)의 모델을 공유합니다. `LTX2Pipeline`는 프롬프트만으로 쇼트를 만들고, `LTX2ConditionPipeline`는 다른 쇼트의 프레임에서 시작하거나 끝나는 쇼트를 만듭니다. 이 두 파이프라인은 모델 카드에 설명된 2단계 증류 레시피를 따릅니다. 먼저 8단계를 수행하고, 세 번째 파이프라인인 `LTX2LatentUpsamplePipeline`가 최종 3단계를 수행하기 전에 latent를 ×2로 업스케일합니다.
+diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5-Diffusers)의 모델을 공유합니다. `LTX2Pipeline`은 프롬프트만으로 쇼트를 만들고, `LTX2ConditionPipeline`은 다른 쇼트의 프레임에서 시작하거나 끝나는 쇼트를 만듭니다. 이 두 파이프라인은 모델 카드에 설명된 2단계 증류 레시피를 따릅니다. 먼저 8단계를 수행하고, 세 번째 파이프라인인 `LTX2LatentUpsamplePipeline`이 최종 3단계를 수행하기 전에 latent를 ×2로 업스케일합니다.
 
-모든 생성 작업은 diffusers 파이프라인이 처리합니다. 영화 제작 부분은 그 위에 얹은 약 160줄의 Python 코드입니다. 영화 파일을 읽고, 각 키프레임이 이를 필요로 하는 쇼트보다 먼저 존재하도록 쇼트 순서를 정하고, 프레임을 잘라 전달합니다. 그런 다음 트리밍과 캡션 삽입을 수행하고, 사운드 레벨을 고르게 만든 뒤 영화를 조립합니다. 코드는 [dacorvo/video-generation](https://github.com/dacorvo/video-generation)에 있습니다. 제가 보관한 영화와 JSON 파일은 [dacorvo/video-generation](https://huggingface.co/buckets/dacorvo/video-generation/tree/entertainment) 버킷에 있습니다. 물개, 여우, 염소 영화가 있으며, 염소 영화는 두 쇼트를 잘라 내고 페이오프 위에 캡션을 표시합니다.
+모든 생성 작업은 diffusers 파이프라인이 처리합니다. 영화 제작 부분은 그 위에 얹은 약 160줄의 Python 코드입니다. 영화 파일을 읽고, 각 키프레임이 이를 필요로 하는 쇼트보다 먼저 존재하도록 쇼트 순서를 정하고, 프레임을 잘라 전달합니다. 그런 다음 트리밍과 캡션 삽입을 수행하고, 사운드 레벨을 고르게 만든 뒤 영화를 조립합니다. 코드는 [dacorvo/video-generation](https://github.com/dacorvo/video-generation)에 있습니다. 제가 보관한 영화와 JSON 파일은 [dacorvo/video-generation](https://huggingface.co/buckets/dacorvo/video-generation/tree/entertainment) 버킷에 있습니다. 물범, 여우, 염소 영화가 있으며, 염소 영화는 두 쇼트를 잘라 내고 페이오프 위에 캡션을 표시합니다.
 
 <figure>
   <video
@@ -106,7 +106,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
     playsinline
     preload="metadata"
     style="display: block; width: 100%; height: auto;"
-    aria-label="The fox film, made with LTX-2.5 on Trainium3"
+    aria-label="Trainium3에서 LTX-2.5로 만든 여우 영화"
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/fox.mp4"
   ></video>
   <figcaption style="text-align: center;">
@@ -120,7 +120,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
     playsinline
     preload="metadata"
     style="display: block; width: 100%; height: auto;"
-    aria-label="The goat film, made with LTX-2.5 on Trainium3"
+    aria-label="Trainium3에서 LTX-2.5로 만든 염소 영화"
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/entertainment/goat.mp4"
   ></video>
   <figcaption style="text-align: center;">
@@ -130,7 +130,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
 
 ## Trainium3에서 실행하기 {#section-3}
 
-기본 상태에서는 모델이 NeuronCores에서 실행되지 않습니다. transformer가 하나의 코어에 들어가지 않고, diffusers에는 이를 분할할 계획이 없기 때문입니다. 실행에 성공한 첫 시도는 모델 카드의 파이프라인에 transformer를 4개 코어에 분할하는 작업과 몇 가지 패치를 적용한 것이었는데, 10초 클립 하나에 약 **5분 20초**가 걸렸습니다. 그중 NeuronCores가 실제로 계산한 시간은 약 45초뿐이었습니다. 게다가 목표 해상도에는 도달할 수 없었습니다.
+기본 상태에서는 모델이 NeuronCores에서 실행되지 않습니다. transformer가 하나의 코어에 들어가지 않고, diffusers에는 이를 분할하는 설정이 기본으로 제공되지 않기 때문입니다. 실행에 성공한 첫 시도는 모델 카드의 파이프라인에 transformer를 4개 코어에 분할하는 작업과 몇 가지 패치를 적용한 것이었는데, 10초 클립 하나에 약 **5분 20초**가 걸렸습니다. 그중 NeuronCores가 실제로 계산한 시간은 약 45초뿐이었습니다. 게다가 목표 해상도에는 도달할 수 없었습니다.
 
 5일 후:
 
@@ -142,7 +142,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
 여기까지 도달하려면 세 종류의 작업이 필요했습니다. 모델을 NeuronCores에서 실행되게 만들고(텐서 병렬 처리 필요), 더 많은 코어에 분할하고(시퀀스 병렬 처리), 호스트가 코어의 속도를 따라가도록 만드는 일이었습니다.
 
 <figure class="image text-center">
-  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/parallelism-layout.svg" alt="Layout of the 32 NeuronCores that make one clip: the clip split in 8 stretches of time, one per chip (sequence parallelism); each core also keeps one band of every layer's weight table (tensor parallelism). Each core holds a quarter of the weights and an eighth of the tokens." width="90%">
+  <img class="mx-auto" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/video-trainium3/parallelism-layout.svg" alt="클립 하나를 처리하는 코어 32개의 배치도. 칩 8개가 시간 구간을 나눠 맡고 각 코어는 가중치 4분의 1과 토큰 8분의 1을 보유합니다." width="90%">
   <figcaption>TP-4 × SP-8: 클립 하나에 코어 32개. 가중치는 4방향으로 나뉘어 코어마다 각 레이어의 한 구간을 맡고, 비디오 토큰은 8방향으로 나뉘어 칩마다 클립의 한 구간을 맡습니다.</figcaption>
 </figure>
 
@@ -152,9 +152,9 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
 
 | 문제 | 해결 방법 | 결과 |
 |---|---|---|
-| transformer가 하나의 NeuronCore에 들어가지 않고, diffusers에는 이를 위한 텐서 병렬 계획이 없음 | [계획](https://github.com/dacorvo/video-generation/blob/main/parallel.py#L50)과 한 rank의 헤드에서 실행되는 [attention processor](https://github.com/dacorvo/video-generation/blob/main/parallel.py#L65)를 구현 | transformer가 4개 코어에서 실행됨 |
+| transformer가 하나의 NeuronCore에 들어가지 않고, diffusers에는 이를 위한 텐서 병렬 분할 설정이 없음 | [계획](https://github.com/dacorvo/video-generation/blob/main/parallel.py#L50)과 한 rank의 헤드에서 실행되는 [attention processor](https://github.com/dacorvo/video-generation/blob/main/parallel.py#L65)를 구현 | transformer가 4개 코어에서 실행됨 |
 | transformer 옆에 텍스트 인코더를 NeuronCore에 함께 배치할 수 없어 CPU에서 실행됨. diffusers는 이런 방식의 파이프라인 분할을 지원하지만, LTX-2 파이프라인은 텍스트 인코더의 입력을 NeuronCores에서 전달함 | 파이프라인을 호스트에 고정하고, transformer의 입력을 코어로 이동한 뒤 출력을 다시 가져옴 | transformer를 코어에서 실행하는 파이프라인이 작동함 |
-| 하나의 그래프로 컴파일하면 transformer가 특정 크기에서 NaN을 반환하고, 그래프가 모두 캐시에 있어도 새 프로세스마다 다시 트레이싱함 | `compile_repeated_blocks`를 사용해 블록 하나를 컴파일 | 유한한 출력과 함께 트레이싱 시간이 388초에서 18초로 감소 |
+| 하나의 그래프로 컴파일하면 transformer가 특정 입력 크기에서 NaN을 반환하고, 그래프가 모두 캐시에 있어도 새 프로세스마다 다시 트레이싱함 | `compile_repeated_blocks`를 사용해 블록 하나를 컴파일 | 유한한 출력과 함께 트레이싱 시간이 388초에서 18초로 감소 |
 | torch-neuronx는 상수를 포함해 bf16 GELU를 완전히 bf16으로 계산함([#1049](https://github.com/aws-neuron/torch-neuronx/issues/1049)) | GELU를 fp32로 계산 | fp32 대비 transformer 오차: 0.297 → 0.158(CPU bf16: 0.160) |
 | 2048×1024에서 4방향으로 분할된 transformer의 블록 그래프를 로드할 수 없음 | 비디오 토큰을 상위 단계에서 8방향으로 분할(시퀀스 병렬 처리): diffusers의 `set_attn_processor` 훅에 두 개의 custom attention processor를 추가하고, 각각 collective 호출 전후에 몇 가지 텐서 reshape를 수행([코드](https://github.com/dacorvo/video-generation/blob/main/parallel.py#L141)) | Stage 2가 4 × 8 = 32개 코어에서 스텝당 3.0초로 실행됨 |
 | 프레임에서 시작하는 쇼트에는 각 비디오 토큰마다 timestep이 있어 블록 그래프를 로드할 수 없음 | 두 timestep만 임베딩하고, 각 토큰에 하나를 선택([코드](https://github.com/dacorvo/video-generation/blob/main/timesteps.py)) | 프레임에서 시작하는 쇼트가 프롬프트에서 시작하는 쇼트와 거의 같은 시간에 생성됨 |
@@ -165,13 +165,13 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
 |---|---|---|
 | 각 rank(NeuronCore당 하나의 프로세스)가 전체 파이프라인을 실행했고, 모든 rank가 한 소켓의 CPU에서 프롬프트를 인코딩함 | rank 0에서만 파이프라인을 실행하고, 다른 rank에는 각 호출의 인자를 전달 | 프롬프트 인코딩: 약 205초 → 7.5초 |
 | torch-neuronx의 allocator가 대부분의 메모리 세그먼트를 사용하지 않음([#1052](https://github.com/aws-neuron/torch-neuronx/issues/1052)) | 파라미터를 최대 1GiB 크기의 버퍼에 패킹 | 코어당 메모리: 22.96GiB → 10.2GiB |
-| 시퀀스 길이가 128토큰의 배수가 아니면 attention이 일반 연산으로 실행됨 | `NEURON_LOGICAL_NC_CONFIG=2`을 사용해 1024×512(프레임당 512토큰)로 생성 | transformer 스텝: 4.3초 → 3.0초 |
+| 시퀀스 길이가 128토큰의 배수가 아니면 attention이 일반 연산으로 실행됨 | `NEURON_LOGICAL_NC_CONFIG=2`를 사용해 1024×512(프레임당 512토큰)로 생성 | transformer 스텝: 4.3초 → 3.0초 |
 | CPU에서 비디오 디코딩이 느리고, CPU 코어를 늘려도 도움이 되지 않음 | NeuronCores에서 프레임 단위로 나누어 디코딩하고, 공유 메모리를 통해 프레임을 rank 0에 전달 | 2048×1024 디코딩: 357초 → 1.6초 |
 | 디바이스로 복사되는 strided slice가 디바이스에서 느린 복사 방식으로 채워짐([#1050](https://github.com/aws-neuron/torch-neuronx/issues/1050)) | 복사 전에 [`.contiguous()`](https://github.com/dacorvo/video-generation/blob/main/parallel.py#L231-L235) | 16개 코어에서의 스텝: 5.6초 → 1.0초 |
 | rank 0만 파이프라인의 CPU 단계(text encoder, upsampler, vocoder)를 실행하지만, 모든 rank가 노드 전체에 걸친 torch 스레드 풀을 할당받아 31개 rank가 이를 고갈시킴 | rank 0의 스레드를 다른 rank가 사용하지 않는 CPU에 고정하고, 나머지 rank의 스레드 수를 공정한 몫으로 제한([코드](https://github.com/dacorvo/video-generation/blob/main/generate.py#L330)) | 프롬프트 인코딩: 7.4초 → 3.3초. Stage 1 스텝: 0.9초 → 0.6초 |
-| 파이프라인이 프롬프트를 1024토큰으로 패딩하고, CPU에서 실행되는 text encoder도 패딩을 인코딩함 | 프롬프트의 실제 토큰만 text encoder에서 실행 | 프롬프트 인코딩: 3.4초 → 1.4초 |
+| 파이프라인이 프롬프트를 1024토큰으로 패딩하고, CPU에서 실행되는 text encoder도 패딩을 인코딩함 | 텍스트 인코더로 프롬프트의 실제 토큰만 인코딩 | 프롬프트 인코딩: 3.4초 → 1.4초 |
 
-세 가지 문제는 끝내 설명하지 못했습니다. transformer를 하나의 그래프로 컴파일하면 특정 크기에서 NaN을 반환했고, 새 프로세스에서 첫 번째 키프레임 종료 쇼트가 느렸으며(모든 그래프가 캐시에 있어도 마찬가지였습니다), latent upsampler는 transformer 옆에서 로드되지 않아 CPU에 남아 있습니다.
+세 가지 문제는 끝내 설명하지 못했습니다. transformer를 하나의 그래프로 컴파일하면 특정 입력 크기에서 NaN을 반환했고, 새 프로세스에서 첫 번째 키프레임 종료 쇼트가 느렸으며(모든 그래프가 캐시에 있어도 마찬가지였습니다), latent upsampler는 transformer 옆에서 로드되지 않아 CPU에 남아 있습니다.
 
 이 문제 중 일부는 upstream에서 수정되고 있습니다. [diffusers#15420](https://github.com/huggingface/diffusers/pull/15420)(열려 있음)은 LTX-2 파이프라인을 수정하며, 이를 통해 위의 두 번째 해결 방법은 필요 없어집니다. [diffusers#14725](https://github.com/huggingface/diffusers/pull/14725)(아직 열려 있음)은 텐서 병렬 처리와 컨텍스트 병렬 처리를 하나의 `ParallelConfig`로 통합하며, LTX-2.5를 위한 `_tp_plan`도 계획되어 있습니다.
 
@@ -187,7 +187,7 @@ diffusers 측에서는 세 개의 파이프라인이 [LTX-2.5](https://huggingfa
 
 ## 전문적인 사용 사례 {#section-5}
 
-성능 측면에서는 모델을 로드한 뒤 사운드가 포함된 2048×1024 해상도의 10초 클립을 22~23초에 생성합니다. 인스턴스의 절반만 사용해 LTX의 유료 API에 필적하는 성능입니다. 서비스에서는 프로세스를 계속 실행해 둘 수 있습니다. 모델을 로드하는 데 약 3분이 걸리고, 첫 클립을 생성하는 데 80초가 걸리기 때문입니다.
+성능 측면에서는 모델을 로드한 뒤 사운드가 포함된 2048×1024 해상도의 10초 클립을 22~23초에 생성합니다. 인스턴스의 절반만 사용해 LTX의 유료 API에 필적하는 성능입니다. 서비스에서는 프로세스를 종료하지 않고 계속 띄워 두는 편이 좋습니다. 모델을 로드하는 데 약 3분이 걸리고, 첫 클립을 생성하는 데 80초가 걸리기 때문입니다.
 
 기능 측면에서 diffusers는 영화 초안을 만들 수 있는 요소를 갖추고 있습니다. 쇼트는 프롬프트에서 생성되며, 다른 쇼트의 프레임에서 시작하거나 끝나도록 해 쇼트 간 피사체를 유지합니다. 테이크는 seed에 따라 달라지고, 영화 파일에는 제가 선택한 테이크가 기록됩니다. 같은 코드와 영화 파일로 다시 실행하면 바이트 단위로 동일한 영화를 얻습니다. 쇼트는 스토리보드 프레임이나 캐릭터 시트 같은 이미지에서 시작할 수도 있습니다. condition pipeline은 이를 프레임과 같은 방식으로 처리합니다(영화에서는 시도하지 않았습니다).
 
@@ -209,7 +209,7 @@ LTX는 LTX-2.5를 월드 모델이라고 부르며, 로보틱스를 새로운 �
     playsinline
     preload="metadata"
     style="display: block; width: 100%; height: auto;"
-    aria-label="Real footage from the head camera of a GR1-T2 humanoid next to the continuation invented from its first second"
+    aria-label="GR1-T2 머리 카메라 실사 영상과 첫 1초를 바탕으로 생성한 장면 비교"
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/robotics/gr1-orange/happened-side-by-side.mp4"
   ></video>
   <figcaption style="text-align: center;">
@@ -225,7 +225,7 @@ LTX는 LTX-2.5를 월드 모델이라고 부르며, 로보틱스를 새로운 �
     playsinline
     preload="metadata"
     style="display: block; width: 100%; height: auto;"
-    aria-label="The real clip followed by five generated takes of a person helping the robot carry the orange"
+    aria-label="실제 영상과 사람이 로봇의 오렌지 운반을 돕는 장면을 생성한 다섯 가지 예시"
     src="https://huggingface.co/buckets/dacorvo/video-generation/resolve/robotics/gr1-orange/human-side-by-side.mp4"
   ></video>
   <figcaption style="text-align: center;">
@@ -235,7 +235,7 @@ LTX는 LTX-2.5를 월드 모델이라고 부르며, 로보틱스를 새로운 �
 
 각 테이크에서 사람의 동작과 타이밍이 달라지고, 로봇의 팔은 그에 맞춰 움직입니다. 이것이 학습에 유용한 이유입니다. 클립을 한 번 이어 붙인 결과가 아니라, 각각의 영화 파일과 seed로 재현할 수 있는 여러 결과의 분포를 얻을 수 있습니다.
 
-버킷의 [robotics](https://huggingface.co/buckets/dacorvo/video-generation/tree/robotics) 폴더에는 JSON 파일과 함께 다섯 개의 테이크가 들어 있으며, 눈보라 속 자동차의 전방 카메라로 촬영한 두 번째 예시([Boreas](https://www.boreas.utias.utoronto.ca/))도 있습니다. 이 예시에서는 지나가는 트럭이 렌즈에 슬러시를 튀기는 것이 대체 사건입니다. 대신 자동차를 가속하라고 지시했지만 모델은 속도를 유지했습니다. 프롬프트가 영상의 첫 1초에 이미 암시된 내용을 덮어쓸 수는 없기 때문입니다.
+버킷의 [robotics](https://huggingface.co/buckets/dacorvo/video-generation/tree/robotics) 폴더에는 JSON 파일과 함께 다섯 개의 테이크가 들어 있으며, 눈보라 속 자동차의 전방 카메라로 촬영한 두 번째 예시([Boreas](https://www.boreas.utias.utoronto.ca/))도 있습니다. 이 예시에서는 지나가는 트럭이 렌즈에 녹아서 질척해진 눈을 튀기는 것이 대체 사건입니다. 대신 자동차를 가속하라고 지시했지만 모델은 속도를 유지했습니다. 프롬프트가 영상의 첫 1초에 이미 암시된 내용을 덮어쓸 수는 없기 때문입니다.
 
 이 동영상은 로봇이나 자동차의 명령이 아니라 프롬프트를 따릅니다. 따라서 학습 설정에서는 해당 동작을 조건으로 한 생성이 필요합니다. 이를 위해 한 팀은 자체 로봇의 프레임과 동작을 사용해 [LTX-2.5의 사전 학습 체크포인트](https://huggingface.co/Lightricks/LTX-2.5-Pre-Trained)를 파인튜닝합니다.
 
