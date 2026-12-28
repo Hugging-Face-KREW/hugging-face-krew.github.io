@@ -37,7 +37,7 @@ Review instructions:
 
 ![Color with her calendar, reminders, and daily tasks](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/color-banner.webp)
 
-수요일인데 토요일이면 엄마 생신입니다. 가까운 사람이 충분히 여유를 두고 생신 이야기를 꺼내고, 엄마가 가장 좋아하는 그 식당의 창가 자리를 예약해 준다고 상상해 보세요. 여러분이 부탁하기도 전에 이미 처리된 일이죠. 이것이 Color가 하는 일입니다. 그런 다음 엄마가 먼저 이야기를 꺼내고, 여러분은 이렇게 대답할 수 있습니다. "응, 저녁 좋지… 동생이 언제 도착하는지만 확인해 줄래?" 그런데 여러분이 “좋지”라고 말한 뒤 잠깐 멈춘 순간에만 Color가 응답한다면, 여러분이 말한 내용의 핵심을 놓친 것입니다. 사람의 음성 대화는 시끄럽고, 불규칙하며, 이리저리 흘러갑니다. 진정으로 유용하고 공감하는 어시스턴트라면 몇 단어만 듣고 반응하는 것이 아니라, 문장과 주장의 전체 흐름에 주의를 기울여야 합니다.
+수요일인데 토요일이면 엄마 생신입니다. 가까운 사람이 충분히 여유를 두고 생신 이야기를 꺼내고, 엄마가 가장 좋아하는 그 식당의 창가 자리를 예약해 준다고 상상해 보세요. 여러분이 부탁하기도 전에 이미 처리된 일이죠. 이것이 Color가 하는 일입니다. 그런 다음 Color가 예약한 내용을 알려 주면 여러분은 이렇게 대답할 수 있습니다. "응, 저녁 좋지… 동생이 언제 도착하는지만 확인해 줄래?" 그런데 여러분이 “좋지”라고 말한 뒤 잠깐 멈춘 순간에만 Color가 응답한다면, 여러분이 말한 내용의 핵심을 놓친 것입니다. 사람의 음성 대화는 시끄럽고, 불규칙하며, 이리저리 흘러갑니다. 진정으로 유용하고 공감하는 어시스턴트라면 몇 단어만 듣고 반응하는 것이 아니라, 문장 전체와 말의 맥락에 주의를 기울여야 합니다.
 
 우리는 Color를 여러분을 지켜주는 AI 가디언으로 만들고 있습니다. Color는 개성과 목소리를 지녔고, 다른 어떤 AI 에이전트와도 다르게 여러분을 돌보는 방식을 갖고 있습니다. Color는 여러분에게 중요한 일을 기억하고, 부탁하기도 전에 필요한 일을 처리할 수 있습니다. 우리의 목표는 여러분이 휴대폰을 내려놓고 편안히 쉬면서, 삶에서 중요한 사람들과 일에 집중할 수 있도록 하는 것입니다. 여기에는 실시간 대화에서 발휘되는 높은 수준의 정서 지능이 필요합니다.
 
@@ -56,7 +56,7 @@ Review instructions:
 
 <figure>
   <a href="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/speech-path.webp"><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/color-speech/speech-path.webp" alt="Silero gates streaming ASR. At a pause, Smart Turn and ASR run in parallel. The agent decides when to respond, then the language model, speech synthesis and Charsiu alignment drive Color’s voice and lips." /></a>
-  <figcaption><em>사용자가 Color에게 말하고 Color가 응답할 때 일어나는 일의 breakdown. Silero VAD 모델이 사용자 음성을 감지하면 ASR 엔진으로 오디오 stream을 열고, ASR은 transcript delta를 backend로 보냅니다. 멈춤이 감지되면 버퍼링된 오디오는 점수 산정을 위해 endpointing 모델에 전달되고, 그사이 ASR은 transcript를 확정합니다. 에이전트는 두 결과와 wait policy를 사용해 언제 turn을 가져갈지 결정합니다. Color의 음성 응답은 CustomVoice Qwen3-TTS 체크포인트를 서빙하는 vLLM-Omni 엔진이 생성하고, lipsync를 구동하는 phoneme을 만드는 Charsiu neural alignment 모델이 실시간으로 정렬합니다. 이 모델들은 모두 open-weights이며, LiveKit과 vLLM 프로젝트는 오픈 소스 소프트웨어입니다.</em></figcaption>
+  <figcaption><em>사용자가 Color에게 말하고 Color가 응답할 때 일어나는 과정. Silero VAD 모델이 사용자 음성을 감지하면 ASR 엔진으로 오디오 stream을 열고, ASR은 transcript delta를 backend로 보냅니다. 멈춤이 감지되면 버퍼링된 오디오는 점수 산정을 위해 endpointing 모델에 전달되고, 그사이 ASR은 transcript를 확정합니다. 에이전트는 두 결과와 wait policy를 사용해 언제 turn을 가져갈지 결정합니다. Color의 음성 응답은 CustomVoice Qwen3-TTS 체크포인트를 서빙하는 vLLM-Omni 엔진이 생성하고, lipsync를 구동하는 phoneme을 만드는 Charsiu neural alignment 모델이 실시간으로 정렬합니다. 이 모델들은 모두 open-weights이며, LiveKit과 vLLM 프로젝트는 오픈 소스 소프트웨어입니다.</em></figcaption>
 </figure>
 
 ## Color가 멈춤을 알아듣게 하기 {#section-1}
