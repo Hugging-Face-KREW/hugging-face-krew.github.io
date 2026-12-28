@@ -45,7 +45,7 @@ Review instructions:
 
 [Gradium Studio](https://studio.gradium.ai/)에서 텍스트 설명으로 맞춤형 음성을 설계하거나 짧은 녹음으로 음성을 복제한 다음, Phonon용으로 다운로드할 수 있습니다. **이 정도로 작은 다른 모델 중 이만큼 유연하게 원하는 음성을 선택할 수 있는 모델은 없습니다**(저희가 아는 한).
 
-더 작고, 더 뛰어납니다. [어려운 문장](https://huggingface.co/datasets/gradium/tts-hard-sentences-202610)(숫자, 날짜, 통화, 이름)에서 Phonon 13M은 10월에 출시된 Phonon 31M보다 오류가 적으며(단어 오류율 1.83% 대 2.08%), 더 자연스럽게 들립니다. 또한 blind listening test에서 청취자들은 152회의 일대일 비교 중 89회에서 31M 모델보다 Phonon 13M을 선호했습니다(Elo 1563 대 1512).
+더 작고, 더 뛰어납니다. [어려운 문장](https://huggingface.co/datasets/gradium/tts-hard-sentences-202610)(숫자, 날짜, 통화, 이름)에서 Phonon 13M은 10월에 출시된 Phonon 31M보다 오류가 적으며(단어 오류율 1.83% 대 2.08%), 더 자연스럽게 들립니다. 또한 블라인드 청취 평가에서 청취자들은 152회의 일대일 비교 중 89회에서 31M 모델보다 Phonon 13M을 선호했습니다(Elo 1563 대 1512).
 
 **훨씬 더 작은 codec.** 각 모델은 주 네트워크로 음성을 생성한 다음, codec decoder가 그 출력을 여러분이 듣는 오디오로 변환합니다. 모델명에는 주 네트워크만 포함됩니다. codec도 10월 출시 당시의 10.3M 파라미터에서 오늘날 2.7M으로 줄어들어 거의 4배 작아졌으며, 세 모델 모두 이 크기의 decoder를 사용합니다(Phonon 6.8M과 13M은 [이 decoder](https://huggingface.co/gradium/phonon-mimi-77f27d6a)를 공유합니다). 이것이 다운로드 크기가 매우 작은 주요 이유입니다. codec을 포함한 전체 Phonon 4.5M은 7.2M 파라미터입니다.
 
@@ -72,7 +72,7 @@ Review instructions:
 
 <iframe src="https://gradium-phonon-blog-figures.static.hf.space/small-elo.html" width="100%" height="440" frameborder="0" scrolling="no" title="Elo from the blind listening test, with 95% intervals"></iframe>
 
-*방법: 2026년 12월에 진행한 blind pairwise listening test로, 모든 모델이 서로 한 번씩 비교되었습니다. 비교 대상은 신규 모델 3종, Phonon 31M(출시됨), [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M)(82M), [Magpie](https://huggingface.co/nvidia/magpie_tts_multilingual_357m)(357M)입니다. 총 2,851표로, 각 쌍당 60~160표, 영어 문장 20개를 사용했습니다. Phonon 모델은 9개 음성으로, Kokoro와 Magpie는 성별을 맞춘 자체 음성으로 평가했습니다. Elo: Bradley-Terry 적합, 1500 = 평균.*
+*방법: 2026년 12월에 진행한 두 모델씩 짝지어 진행한 블라인드 청취 평가로, 가능한 모든 모델 조합을 쌍으로 비교했습니다. 비교 대상은 신규 모델 3종, Phonon 31M(출시됨), [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M)(82M), [Magpie](https://huggingface.co/nvidia/magpie_tts_multilingual_357m)(357M)입니다. 총 2,851표로, 각 쌍당 60~160표, 영어 문장 20개를 사용했습니다. Phonon 모델은 9개 음성으로, Kokoro와 Magpie는 성별을 맞춘 자체 음성으로 평가했습니다. Elo: Bradley-Terry 적합, 1500 = 평균.*
 
 **정확도**
 
@@ -92,7 +92,7 @@ Review instructions:
   <tr><td><audio controls style="width:100%" preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-13m-vs-kokoro-final_phonon.mp3"></audio></td><td><audio controls style="width:100%" preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-13m-vs-kokoro-final_kokoro.mp3"></audio></td></tr>
 </table>
 
-**Phonon 4.5M 9 voices의 기본 음성 9개**: 음성마다 하나의 샘플을 제공하며, 각 샘플은 blind listening test에서 가장 뚜렷한 우위를 보인 문장입니다.
+**Phonon 4.5M 9 voices의 기본 음성 9개**: 음성마다 하나의 샘플을 제공하며, 각 샘플은 블라인드 청취 평가에서 가장 뚜렷한 우위를 보인 문장입니다.
 
 | 음성 | 텍스트 | 듣기 |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Review instructions:
 | Freya | "그녀는 저녁 내내 창가에서 기다렸지만, 그는 끝내 집에 돌아오지 않았다." | <audio controls preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-freya.mp3"></audio> |
 | Sterling | "나는 그의 편지를 수년간 간직했지만, 다시 읽을 용기는 끝내 내지 못했다." | <audio controls preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-sterling.mp3"></audio> |
 | Reuben | "안녕하세요. 저는 가상 상담원입니다. 오늘 어떻게 도와드릴까요?" | <audio controls preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-reuben.mp3"></audio> |
-| Russell | "짜증 날 만해요. 놓친 창구가 벌써 세 번째예요. 이번에는 애매한 예상 시간은 말하지 않을게요." | <audio controls preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-russell.mp3"></audio> |
+| Russell | "짜증 날 만해요. 약속한 시간을 벌써 세 번이나 놓쳤네요. 이번에는 애매한 예상 시간은 말하지 않을게요." | <audio controls preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-russell.mp3"></audio> |
 | Toby | "네, 환불금은 오늘 아침에 지급됐어요. 사흘 정도 후면 확인하실 수 있을 거예요." | <audio controls preload="none" src="https://huggingface.co/datasets/gradium/phonon-blog-assets/resolve/main/phonon-small/phonon-4.5m-voice-toby.mp3"></audio> |
 
 ## 선택된 장치에서의 성능 {#section-3}
@@ -150,13 +150,13 @@ uvx ptts --lang en --model hf://gradium/phonon-13m-en "This is Phonon, Gradium's
 ```
 
 
-`out.wav`을 열어 결과를 들어 보거나, macOS에서 `afplay out.wav`을 실행하세요. 다른 모델의 경우 `hf://gradium/phonon-6.8m-en` 또는 `hf://gradium/phonon-4.5m-en-9voices`을 사용하세요.
+`out.wav`를 열어 결과를 들어 보거나, macOS에서 `afplay out.wav`를 실행하세요. 다른 모델의 경우 `hf://gradium/phonon-6.8m-en` 또는 `hf://gradium/phonon-4.5m-en-9voices`을 사용하세요.
 
 Python, 브라우저, Swift, Android 또는 C 통합은 README를 참고하세요: [github.com/gradium-ai/xn-ptts](https://github.com/gradium-ai/xn-ptts).
 
-### coding agent를 사용하시나요?
+### 코딩 에이전트를 사용하시나요?
 
-다음 프롬프트를 agent에 붙여 넣으세요.
+다음 프롬프트를 에이전트에 붙여 넣으세요.
 
 ```txt
 Set up Phonon from https://github.com/gradium-ai/xn-ptts (latest release).
