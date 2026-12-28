@@ -37,7 +37,7 @@ Review instructions:
 
 [![DaisyRose-27B](https://www.radixark.com/images/daisyrose-27b/hero.png)](https://www.radixark.com/images/daisyrose-27b/hero.png)
 
-오늘 RadixArk의 첫 번째 모델인 DaisyRose-27B를 공개합니다. 이 모델은 Qwen3.8-27B를 기반으로 구축되었으며 [Miles](https://miles.radixark.com/)를 사용해 강화 학습으로 학습되었습니다. 최대 1M 토큰의 세션을 사용하는 장기 에이전트 작업으로 18일 동안 144 H200 GPU에서 엄선된 1,200개의 작업만을 학습했습니다. DaisyRose-27B는 Terminal-Bench 4.1 pass@1을 5.6%에서 12.0%로 향상합니다. Terminal-Bench 4.1뿐 아니라 다양한 추론, 지시 따르기, 코딩 벤치마크에서도 성능 향상을 보입니다.
+오늘 RadixArk의 첫 번째 모델인 DaisyRose-27B를 공개합니다. 이 모델은 Qwen3.8-27B를 기반으로 구축되었으며 [Miles](https://miles.radixark.com/)를 사용해 강화 학습을 거쳤습니다. 최대 1M 토큰의 세션을 사용하는 장기 에이전트 작업으로 18일 동안 144 H200 GPU에서 엄선된 1,200개의 작업만을 학습했습니다. DaisyRose-27B는 Terminal-Bench 4.1 pass@1을 5.6%에서 12.0%로 향상합니다. Terminal-Bench 4.1뿐 아니라 다양한 추론, 지시 따르기, 코딩 벤치마크에서도 성능 향상을 보입니다.
 
 체크포인트는 Apache 2.0 라이선스로 제공됩니다:
 
@@ -53,7 +53,7 @@ Review instructions:
 
 DaisyRose-27B는 SGLang과 DSpark speculative decoding을 사용해 서빙하는 것을 권장합니다. [SGLang cookbook](https://docs.sglang.io/cookbook/autoregressive/RadixArk/DaisyRose-27B)에서는 다양한 GPU와 체크포인트 형식에 대한 실행 구성을 제공합니다.
 
-포트 `30000`에서 서빙되는 모델 이름 `DaisyRose-27B`으로 서버를 시작한 후에는 OpenAI Python 클라이언트를 사용해 요청을 보낼 수 있습니다:
+포트 `30000`에서 서빙되는 모델 이름 `DaisyRose-27B`로 서버를 시작한 후에는 OpenAI Python 클라이언트를 사용해 요청을 보낼 수 있습니다:
 
 ```
 from openai import OpenAI
@@ -117,7 +117,7 @@ DaisyRose-27B는 위의 모든 벤치마크에서 기존 Qwen3.8-27B 모델보�
 
 ## 효율적인 학습 백엔드 {#section-4}
 
-RadixArk는 대규모 모델 사후 학습을 위한 오픈 소스 강화 학습 프레임워크인 Miles를 사용해 DaisyRose-27B를 완전 비동기 모드로 학습했습니다. 에이전트가 작업을 계속 수행하는 동안 모델이 학습하며, 어느 쪽도 다른 쪽을 기다리지 않습니다. 128개의 H200이 에이전트 작업에 대한 추론을 실행하는 동안, 추가 16개가 트레이너를 실행하고 궤적에서 학습합니다. 각 단계가 끝나면 업데이트된 모델이 에이전트를 실행하는 128개 GPU로 전달됩니다. 학습은 에이전트 학습에 맞게 구축된 내부 학습 백엔드에서 실행됩니다. 이 백엔드는 일부 세션이 1M 토큰에 달하는 매우 긴 세션 몇 개에서 각 단계마다 학습하며, harness summarization을 통해 이를 여러 궤적으로 묶습니다.
+RadixArk는 대규모 모델 사후 학습을 위한 오픈 소스 강화 학습 프레임워크인 Miles를 사용해 DaisyRose-27B를 완전 비동기 모드로 학습했습니다. 에이전트가 작업을 계속 수행하는 동안 모델이 학습하며, 어느 쪽도 다른 쪽을 기다리지 않습니다. 128개의 H200이 에이전트 작업에 대한 추론을 실행하는 동안, 추가 16개가 트레이너를 실행하고 궤적에서 학습합니다. 각 단계가 끝나면 업데이트된 모델이 에이전트를 실행하는 128개 GPU로 전달됩니다. 학습은 에이전트 학습에 맞게 구축된 내부 학습 백엔드에서 실행됩니다. 이 백엔드는 일부 세션이 1M 토큰에 달하는 매우 긴 세션 몇 개에서 각 단계마다 학습하며, harness summarization을 통해 이를 여러 궤적으로 나눕니다.
 
 학습 비용이 57% 낮습니다. 이번 출시에서 각 GPU의 최대 연산량 중 37%가 백엔드에서 유용한 학습 작업에 사용되었습니다(model FLOPs utilization, 즉 MFU). Megatron을 기반으로 구축된 오픈 소스 트레이너는 비슷한 실행에서 16%에 도달했습니다. 따라서 동일한 학습에 필요한 GPU 시간이 57% 줄어듭니다. mixture-of-experts 모델에서는 향상이 더욱 큽니다. Qwen3.6-35B-A3B에서는 6.2배, 약 300B 파라미터의 GLM-5.3-Flash에서는 10배 이상입니다.
 
