@@ -118,7 +118,7 @@ lerobot-rollout \
 
 ### EO-1
 
-EO-1은 간섭된 비전-텍스트-액션 데이터로 사전학습된 VLA를 LeRobot에 합류시켰습니다. Qwen2.5-VL-3B 백본과 흐름 매칭 액션 헤드를 포함하며, 논문 저자 중 한 명이 기여했습니다. 표준 `lerobot-train` 워크플로우를 사용하여 `--policy.type=eo1`로 학습합니다. 세부 내용은 [documentation](https://huggingface.co/docs/lerobot/v0.6.0/eo1)와 [paper](https://arxiv.org/abs/2508.21112)에 있습니다.
+EO-1은 시각 정보와 텍스트, 행동을 번갈아 배치한 데이터로 사전학습된 VLA를 LeRobot에 합류시켰습니다. Qwen2.5-VL-3B 백본과 흐름 매칭 액션 헤드를 포함하며, 논문 저자 중 한 명이 기여했습니다. 표준 `lerobot-train` 워크플로우를 사용하여 `--policy.type=eo1`로 학습합니다. 세부 내용은 [documentation](https://huggingface.co/docs/lerobot/v0.6.0/eo1)와 [paper](https://arxiv.org/abs/2508.21112)에 있습니다.
 
 ### Multitask DiT
 
@@ -180,7 +180,7 @@ lerobot-annotate \
 ```
 
 
-그 다음 YAML 레시피 레이어가 이 주석들을 샘플 시점의 채팅 스타일 학습 메시지로 렌더링합니다. 내일의 장기적 계획과 대화를 나누는 로봇 정책이 학습할 정확한 데이터입니다. HF Jobs로 확장하고 더 자세한 내용은 [annotation pipeline docs](https://huggingface.co/docs/lerobot/v0.6.0/annotation_pipeline)를 읽어보시길 바랍니다.
+그 다음 YAML 레시피 레이어가 이 주석들을 샘플 시점의 채팅 스타일 학습 메시지로 렌더링합니다. 앞으로 장기 과제를 수행하며 대화하는 로봇 정책이 바로 이 데이터로 학습하게 됩니다. HF Jobs로 확장하고 더 자세한 내용은 [annotation pipeline docs](https://huggingface.co/docs/lerobot/v0.6.0/annotation_pipeline)를 읽어보시길 바랍니다.
 
 ### 데이터 로딩 최대 2배 빠르게
 
