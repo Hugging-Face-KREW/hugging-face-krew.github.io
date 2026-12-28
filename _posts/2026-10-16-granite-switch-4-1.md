@@ -72,6 +72,8 @@ Granite-Switch-4.1-8B와 -30B는 “batteries included” 방식으로 출시됩
 
 Jev와 마찬가지로 저희의 맞춤형 3B parameter Granite Switch 모델은 Doom 게임을 탐색하기 위해 찰나의 순간에 의사 결정을 내렸지만, Jev가 보고한 초당 10회의 의사 결정과 비교해 초당 60~100회의 의사 결정을 내릴 수 있었습니다.[^1] Jev와 달리 이 Granite Switch 모델은 플레이하는 동안 사용자의 질문에 답하고 상황을 설명할 수도 있습니다.
 
+앞으로 몇 주 안에 Granite Switch에 관한 더 자세한 정보와 데이터를 공개할 예정입니다. 그동안 최신 Switch 모델과 아래의 입문 자료를 활용해 보세요.
+
 ## 어디서나 사용 가능 {#section-3}
 
 8b와 30b 크기로 제공되는 Granite Switch 4.1은 workload가 실행되는 어디에든 배치할 수 있습니다. 이 모델은 플러그인과 함께 vllm에서 실행되며(아래의 Granite Switch repo 참고), `llama.cpp` 및 downstream 플랫폼에서 native inference를 지원합니다. 따라서 어디에서든 사용 중인 `/v1/systemone` API 호출을 모델로 원활하게 대체할 수 있고, 기존 chat 호출도 모두 공유 prefix cache를 사용해 처리할 수 있습니다.
