@@ -65,7 +65,7 @@ Parse 3.5 학습에 사용한 세 가지 데이터셋을 오픈 소스로 공개
 
 ## SFT는 기능을 가르치고, RLVR은 일관성을 개선합니다 {#section-2}
 
-Parse 3.5는 두 단계로 학습했습니다. 텍스트, 레이아웃, 표, 차트, 다국어 문서를 아우르는 지도 미세 조정(SFT)을 먼저 수행했습니다. 구조화된 target을 예측하도록 학습하면서 페이지를 읽고 그 내용을 표현하는 일반적인 기능을 확립했습니다.
+Parse 3.5는 두 단계로 학습했습니다. 텍스트, 레이아웃, 표, 차트, 다국어 문서를 아우르는 지도 미세 조정(SFT)을 먼저 수행했습니다. 구조화된 목표 출력을 예측하도록 학습하면서 페이지를 읽고 그 내용을 표현하는 일반적인 기능을 확립했습니다.
 
 그런 다음 Group Relative Policy Optimization (GRPO)을 사용해 검증 가능한 보상을 통한 강화 학습(RLVR)을 계속 진행했습니다. 보상은 샘플링된 추출 결과의 품질을 확인합니다. 예를 들어 차트 추출은 올바른 시리즈와 값을 복원하고, 사용할 수 있는 구조를 생성하며, 동일한 콘텐츠를 반복해서 생성하지 않고 완료될 때 더 높은 보상을 받을 수 있습니다.
 
@@ -102,7 +102,7 @@ H200 한 대에서 BF16으로 수행한 native single-pass benchmark에서 DFlas
 
 - Single pass - 텍스트, 레이아웃, 표, 차트에 대해 전체 페이지를 한 번 파싱합니다.
 
-- Double pass - 밀집된 표와 작은 차트 세부 정보에 사용합니다. 파서가 찾은 표와 차트 영역을 crop하고, 더 높은 세부 수준으로 다시 파싱한 다음, 개선된 결과를 페이지 출력에 병합합니다.
+- Double pass - 밀집된 표와 작은 차트 세부 정보에 사용합니다. 파서가 찾은 표와 차트 영역을 잘라 내고, 더 높은 세부 수준으로 다시 파싱한 다음, 개선된 결과를 페이지 출력에 병합합니다.
 
 - Triple pass - 모델의 full page parsing bounding box만 사용하는 대신, detection mode에서 모델을 두 번째 pass로 실행해 모든 box가 정확하게 발견되었고 텍스트가 누락되지 않았는지 확인한 다음, 발견된 차트나 표를 세 번째 pass에서 다시 추출합니다.
 
@@ -110,7 +110,7 @@ H200 한 대에서 BF16으로 수행한 native single-pass benchmark에서 DFlas
 
 그림 5. 추가 단계는 어려운 영역에 연산을 집중합니다. 여러 crop을 사용하면 여러 요청이 필요할 수 있습니다.
 
-공개된 reference evaluation에서 double pass와 triple pass는 single pass보다 ParseBench 점수를 각각 2.18점과 2.46점 높였습니다. 추가 작업을 통해 애플리케이션은 throughput 일부를 더 나은 어려운 영역 추출과 교환할 수 있습니다. [참고 결과 및 서빙 측정값](https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass).
+공개된 reference evaluation에서 double pass와 triple pass는 single pass보다 ParseBench 점수를 각각 2.18점과 2.46점 높였습니다. 이렇게 추가 처리하면 처리량은 다소 줄지만 복잡한 영역을 더 정확하게 추출할 수 있습니다. [참고 결과 및 서빙 측정값](https://huggingface.co/nvidia/Nemotron-3.5-Parse#single-double-or-triple-pass).
 
 ## 동일한 SFT/RLVR 접근 방식을 문서에 적용하기 {#section-4}
 
@@ -122,13 +122,13 @@ H200 한 대에서 BF16으로 수행한 native single-pass benchmark에서 DFlas
 
 그림 6. 기록된 recipe 예시입니다. SFT 후 차트의 6개 행이 모두 target과 일치합니다. [전체 이미지 및 native training label](https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/blob/main/examples/dental-adaptation.md).
 
-이후 RLVR은 정확하고 일관된 완료를 강화합니다. 치과 reference run에서 추정된 첫 시도 성공률(샘플링된 pass@1)은 base model의 0.00%에서 SFT 후 95.85%, RLVR 후 96.58%로 상승했습니다.
+이후 RLVR은 정확하고 일관된 완료를 강화합니다. 치과 문서에 대한 기준 실험에서 추정된 첫 시도 성공률(샘플링된 pass@1)은 base model의 0.00%에서 SFT 후 95.85%, RLVR 후 96.58%로 상승했습니다.
 
 [![Dental sampled pass@1: 95.85% after SFT and 96.58% after RLVR, with the y-axis shown from 90% to 100%](https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png)](https://huggingface.co/datasets/nvidia/Nemotron-Parse-Blog-Assets/resolve/main/images/figure-07-dental-sft-rlvr.png)
 
 그림 7. 동일한 합성 생성기에서 만든 보류 양식 256개에 대해 페이지당 8개의 샘플로 수행한 동일 조건 평가입니다. 성공하려면 자연스러운 완료, 정확한 차트 콘텐츠, 오류 없는 정규화된 페이지 텍스트가 필요합니다. [평가 프로토콜](https://github.com/NVIDIA-NeMo/Nemotron/blob/main/docs/nemotron/parse/workflow.md#evaluation-and-dental-example-results).
 
-이 레시피를 적용하려면 자체 image/label 쌍과 verifier를 제공하면 됩니다. verifier는 추출 결과가 올바른지 판단하는 검사입니다. 포함된 [문서 보상 구성 요소](https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards)는 텍스트 충실도, bounding box, 표, 차트 정보, 완료를 다룹니다. 작업과 관련된 구성 요소를 결합하고, schema 검사와 함께 completion 및 repetition 검사를 추가해 루프나 미완성 출력을 억제할 수 있습니다.
+이 레시피를 적용하려면 직접 준비한 이미지와 레이블 쌍과 verifier를 제공하면 됩니다. verifier는 추출 결과가 올바른지 판단하는 검사입니다. 포함된 [문서 보상 구성 요소](https://github.com/NVIDIA-NeMo/Nemotron/tree/main/src/nemotron/recipes/parse/document_rewards)는 텍스트 충실도, bounding box, 표, 차트 정보, 완료를 다룹니다. 작업과 관련된 구성 요소를 결합하고, schema 검사와 함께 completion 및 repetition 검사를 추가해 루프나 미완성 출력을 억제할 수 있습니다.
 
 이미 커뮤니티가 [태국어](https://huggingface.co/iapp/OpenThai2.1-OCR-Markdown-20261118), [페르시아어/파르시](https://huggingface.co/Reza2kn/Bina-0.4-Koochik), [아랍어](https://huggingface.co/g3ida/absir-arabic-ocr-mini)에 맞게 Parse를 확장하고 개선했다는 점을 기쁘게 생각합니다. 이러한 추가 데이터셋과 미세 조정 레시피가 이러한 노력과 향후 모델 개발을 촉진하는 데 도움이 되기를 바랍니다.
 
