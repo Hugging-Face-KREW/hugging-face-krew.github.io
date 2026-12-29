@@ -279,9 +279,9 @@ Review instructions:
 
 <h2 id="section-2">EVA-Bench를 현실적인 다국어 환경으로 확장하기</h2>
 
-<p>EVA의 시나리오는 세 가지 엔터프라이즈 도메인(항공사 CSM, 의료 HR 및 IT 서비스 관리 또는 ITSM)을 아우르며, 각 대화는 두 세트의 지표로 점수화됩니다. 작업 완료도, 내용 충실도, 발음 정확도를 결합한 정확도(EVA-A)와 대화 진행, 간결성, 발화 순서 관리을 다루는 대화 경험(EVA-X)입니다. 벤치마크에 관한 전체 내용은 <a href="https://arxiv.org/abs/2605.13841">EVA-Bench 논문</a>와 <a href="https://servicenow.github.io/eva/">프로젝트 웹사이트</a>에서 확인할 수 있습니다.</p>
+<p>EVA의 시나리오는 세 가지 엔터프라이즈 도메인(항공사 CSM, 의료 HR 및 IT 서비스 관리 또는 ITSM)을 아우르며, 각 대화는 두 세트의 지표로 점수화됩니다. 작업 완료도, 내용 충실도, 발음 정확도를 결합한 정확도(EVA-A)와 대화 진행, 간결성, 발화 순서 관리를 다루는 대화 경험(EVA-X)입니다. 벤치마크에 관한 전체 내용은 <a href="https://arxiv.org/abs/2605.13841">EVA-Bench 논문</a>과 <a href="https://servicenow.github.io/eva/">프로젝트 웹사이트</a>에서 확인할 수 있습니다.</p>
 
-<p>이번 릴리스는 영어, 유럽 프랑스어, 유럽 스페인어, 이탈리아어, 독일어, 네덜란드어, 일본어, 한국어, 힌디어를 다루며, 각 언어에서 세 도메인 전체를 포함합니다. 위에서 설명한 언어별 과제를 평가하기 위해 EVA를 두 가지 방식으로 확장했습니다. 시나리오 데이터를 현지화하고, 지표에 언어별 평가 지침를 추가했습니다.</p>
+<p>이번 릴리스는 영어, 유럽 프랑스어, 유럽 스페인어, 이탈리아어, 독일어, 네덜란드어, 일본어, 한국어, 힌디어를 다루며, 각 언어에서 세 도메인 전체를 포함합니다. 위에서 설명한 언어별 과제를 평가하기 위해 EVA를 두 가지 방식으로 확장했습니다. 시나리오 데이터를 현지화하고, 지표에 언어별 평가 지침을 추가했습니다.</p>
 
 <h3 id="현지화된-데이터">현지화된 데이터</h3>
 
@@ -291,7 +291,7 @@ Review instructions:
 
 <h3 id="언어별-지표">언어별 지표</h3>
 
-<p>우리는 훈련받은 원어민 언어학자들과 협력해 EVA의 LLM 평가자를 위한 언어별 지침를 작성했습니다. 이 지침를 통해 다음을 반영합니다.</p>
+<p>우리는 훈련받은 원어민 언어학자들과 협력해 EVA의 LLM 평가자를 위한 언어별 지침을 작성했습니다. 이 지침을 통해 다음을 반영합니다.</p>
 
 <ul>
   <li>
@@ -418,9 +418,9 @@ EVA-A pass@1과 EVA-X pass@1은 각각의 세 지표를 모두 통과해야 하�
 
 <p>이번 릴리스는 영어(<code class="language-plaintext highlighter-rouge">en</code>), 유럽 프랑스어(<code class="language-plaintext highlighter-rouge">fr</code>), 유럽 스페인어(<code class="language-plaintext highlighter-rouge">es</code>), 독일어(<code class="language-plaintext highlighter-rouge">de</code>), 힌디어(<code class="language-plaintext highlighter-rouge">hi</code>), 이탈리아어(<code class="language-plaintext highlighter-rouge">it</code>), 네덜란드어(<code class="language-plaintext highlighter-rouge">nl</code>), 일본어(<code class="language-plaintext highlighter-rouge">ja</code>), 한국어(<code class="language-plaintext highlighter-rouge">ko</code>)를 다루며, 각 언어에서 세 도메인 전체를 포함합니다.</p>
 
-<p>이 언어 외의 언어를 사용한다면 EVA-Bench에는 추가 언어와 locale을 쉽게 추가할 수 있는 도구가 포함되어 있습니다. 생성 스크립트는 현지화된 발신자 이름과 첫 요청을 생성하고, 별칭과 인사말을 번역하며, 새 언어를 등록하고, 음성 인식 정규화와 사용자 시뮬레이터를 위한 초기 설정 파일을 만들고, 언어별 평가 지침를 생성합니다.</p>
+<p>이 언어 외의 언어를 사용한다면 EVA-Bench에는 추가 언어와 locale을 쉽게 추가할 수 있는 도구가 포함되어 있습니다. 생성 스크립트는 현지화된 발신자 이름과 첫 요청을 생성하고, 별칭과 인사말을 번역하며, 새 언어를 등록하고, 음성 인식 정규화와 사용자 시뮬레이터를 위한 초기 설정 파일을 만들고, 언어별 평가 지침을 생성합니다.</p>
 
-<p>이는 시작점으로 활용할 수 있지만, 생성된 데이터와 평가 지침를 대상 locale의 화자가 검토하도록 하는 것이 여전히 권장됩니다. 그런 다음 평가를 실행하려면 호환되는 사용자 시뮬레이터 음성과 음성 서비스 제공업체를 선택하기만 하면 됩니다. 규모를 확장하기 전에 데이터베이스 무결성 테스트와 샘플 대화의 수동 검토를 완료해야 합니다. 전체 지침은 저장소의 <a href="https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language">언어 확장 가이드</a>에 있습니다.</p>
+<p>이는 시작점으로 활용할 수 있지만, 생성된 데이터와 평가 지침을 대상 locale의 화자가 검토하도록 하는 것이 여전히 권장됩니다. 그런 다음 평가를 실행하려면 호환되는 사용자 시뮬레이터 음성과 음성 서비스 제공업체를 선택하기만 하면 됩니다. 규모를 확장하기 전에 데이터베이스 무결성 테스트와 샘플 대화의 수동 검토를 완료해야 합니다. 전체 지침은 저장소의 <a href="https://github.com/ServiceNow/eva/blob/main/README.md#adding-a-language">언어 확장 가이드</a>에 있습니다.</p>
 
 <h2 id="section-8">핵심 요약</h2>
 
